@@ -403,7 +403,7 @@ HTTP/1.1 201 Created
 Content-Type: application/json
 
 { "payment": { "id": "pay-1", "bookingCode": "GS-1024", "type": "deposit", "amount": 540000, "status": "Chờ thanh toán", "createdAt": "…", "expiresAt": "…", "settledAt": null },
-  "redirectUrl": "https://sandbox.vnpayment.vn/paymentv2/vpcpay.html?vnp_Amount=54000000&…&vnp_SecureHash=…" }
+  "redirectUrl": "…" }
 ```
 
 Tests: `R3 deposit uses the agreed price and signs the gateway amount in hundredths`, `R3 refuses client amounts, prices, roles and malformed creation fields`, `R3 remaining uses the snapshot, not a changed catalogue price`.
@@ -426,7 +426,7 @@ Content-Type: application/json
 HTTP/1.1 201 Created
 Content-Type: application/json
 
-{ "payment": { "id": "pay-1", "bookingCode": "GS-1024", "type": "deposit", "amount": 540000, "status": "Chờ thanh toán", … }, "redirectUrl": "https://sandbox.vnpayment.vn/paymentv2/vpcpay.html?…&vnp_TxnRef=…&vnp_SecureHash=…" }
+{ "payment": { "id": "pay-1", "bookingCode": "GS-1024", "type": "deposit", "amount": 540000, "status": "Chờ thanh toán", … }, "redirectUrl": "…" }
 ```
 
 The agreed slot is still free and the booking still waits:
@@ -525,13 +525,86 @@ Content-Type: application/json
 
 Then, in the same order:
 
-| Request | Answer |
-| --- | --- |
-| customer2: `PUT /api/bookings/GS-1020/selection` `{ "photoIds": ["ph-GS-1020-001"] }` | `403 FORBIDDEN`, `Bạn không có quyền thực hiện thao tác này.` |
-| Tuấn (staff): the same request | `403 FORBIDDEN`, the same message |
-| Linh: `PUT /api/bookings/GS-1024/selection` `{ "photoIds": ["ph-GS-1020-001"] }` | `409 INVALID_STATUS`, `Chỉ chọn ảnh khi booking đang ở trạng thái Đã đặt lịch.` |
-| An: `PUT /api/bookings/GS-1022/selection` `{ "photoIds": ["ph-GS-1022-002"] }` (70% paid) | `409 INVALID_STATUS`, `Bạn đã thanh toán 70%, danh sách ảnh đã khóa.` |
-| An: `GET /api/bookings/GS-1022/gallery` | `200`, `selection` `{ "photoIds": ["ph-GS-1022-003", "ph-GS-1022-001"], …, "locked": true }`: the paid choice stays |
+```http
+PUT /api/bookings/GS-1020/selection HTTP/1.1
+Authorization: Bearer {{token:customer2}}
+Content-Type: application/json
+
+{ "photoIds": ["ph-GS-1020-001"] }
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{ "error": { "code": "FORBIDDEN", "message": "Bạn không có quyền thực hiện thao tác này." } }
+```
+
+Tuấn (staff), the same request:
+
+```http
+PUT /api/bookings/GS-1020/selection HTTP/1.1
+Authorization: Bearer {{token:tuan}}
+Content-Type: application/json
+
+{ "photoIds": ["ph-GS-1020-001"] }
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{ "error": { "code": "FORBIDDEN", "message": "Bạn không có quyền thực hiện thao tác này." } }
+```
+
+Linh, on GS-1024 (waiting for its deposit):
+
+```http
+PUT /api/bookings/GS-1024/selection HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "photoIds": ["ph-GS-1020-001"] }
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{ "error": { "code": "INVALID_STATUS", "message": "Chỉ chọn ảnh khi booking đang ở trạng thái Đã đặt lịch." } }
+```
+
+An, on GS-1022 (70% paid):
+
+```http
+PUT /api/bookings/GS-1022/selection HTTP/1.1
+Authorization: Bearer {{token:an}}
+Content-Type: application/json
+
+{ "photoIds": ["ph-GS-1022-002"] }
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{ "error": { "code": "INVALID_STATUS", "message": "Bạn đã thanh toán 70%, danh sách ảnh đã khóa." } }
+```
+
+The paid choice stays:
+
+```http
+GET /api/bookings/GS-1022/gallery HTTP/1.1
+Authorization: Bearer {{token:an}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "gallery": { "bookingCode": "GS-1022", "selection": { "photoIds": ["ph-GS-1022-003", "ph-GS-1022-001"], "locked": true, … }, … } }
+```
+
 
 Tests: `R5 exactly ten is saved in her order; a later save replaces the whole choice`, `R5 eleven for a limit of ten is 422 with details, and the previous choice stays`, `R5 Premium GS-1024: 30 saved, 31 refused; a catalogue change does not move it`, `R5 class booking: 60 saved, 61 refused, also after the catalogue raises the count`, `R5 each wrong ID gets its own message, together, and nothing is saved`, `R5 the owner only, in the contract order: 401/403 role, 400 code, 404, 403 owner`, `R5 only while Đã đặt lịch: waiting, cancelled and completed bookings are 409`, `R5 once the remaining is paid the choice is locked: 409, nothing saved, notes too`, `R5 a live payment locks nothing: the choice can still be replaced` (`server/test/R5-photo-choice.test.js`); the save against a signed 70% confirmation, in both orders, in `server/test/integration-selection-payment-final-link.test.js`.
 
@@ -572,12 +645,69 @@ Content-Type: application/json
 { "error": { "code": "INVALID_STATUS", "message": "Bạn cần thanh toán 70% trước khi nhận ảnh." } }
 ```
 
-| Request | Answer |
-| --- | --- |
-| Linh: `POST /api/bookings/GS-1024/receive` (waiting for its deposit) | `409 INVALID_STATUS`, `Booking này không thể nhận ảnh.` |
-| Tuấn: `PATCH /api/staff/jobs/job-GS-1020-edit` `{ "status": "Đang làm" }` | `409 INVALID_STATUS`, `Chỉ bắt đầu chỉnh ảnh khi khách đã lưu ảnh chọn và trả đủ 70%.` |
-| Thảo: `PUT /api/admin/bookings/GS-1020/final-link` `{ "finalFileUrl": "https://files.example.org/GS-1020" }` | `409 INVALID_STATUS`, `Chỉ gắn link khi khách đã trả đủ và việc chỉnh ảnh đã hoàn thành.` |
-| Linh: `PUT /api/bookings/GS-1020/selection` `{ "photoIds": ["ph-GS-1020-003", "ph-GS-1020-001", "ph-GS-1020-007"] }` | `200`, `canPayRemaining: true` |
+```http
+POST /api/bookings/GS-1024/receive HTTP/1.1
+Authorization: Bearer {{token:linh}}
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{ "error": { "code": "INVALID_STATUS", "message": "Booking này không thể nhận ảnh." } }
+```
+
+Tuấn cannot start editing, and Thảo cannot add the link, before the choice and the 70%:
+
+```http
+PATCH /api/staff/jobs/job-GS-1020-edit HTTP/1.1
+Authorization: Bearer {{token:tuan}}
+Content-Type: application/json
+
+{ "status": "Đang làm" }
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{ "error": { "code": "INVALID_STATUS", "message": "Chỉ bắt đầu chỉnh ảnh khi khách đã lưu ảnh chọn và trả đủ 70%." } }
+```
+
+```http
+PUT /api/admin/bookings/GS-1020/final-link HTTP/1.1
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{ "finalFileUrl": "https://files.example.org/GS-1020" }
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{ "error": { "code": "INVALID_STATUS", "message": "Chỉ gắn link khi khách đã trả đủ và việc chỉnh ảnh đã hoàn thành." } }
+```
+
+Linh saves her choice; the 70% is now allowed:
+
+```http
+PUT /api/bookings/GS-1020/selection HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "photoIds": ["ph-GS-1020-003", "ph-GS-1020-001", "ph-GS-1020-007"] }
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "gallery": { "bookingCode": "GS-1020", "bookingStatus": "Đã đặt lịch", "photoLimit": 10,
+  "selection": { "photoIds": ["ph-GS-1020-003", "ph-GS-1020-001", "ph-GS-1020-007"], "savedAt": "2026-10-23T14:00:00+07:00", "locked": false },
+  "canPayRemaining": true, … } }
+```
+
 
 With the choice saved, the 70% attempt is created for the booking's remaining amount; the signed URL is made locally and nothing is sent to VNPay:
 
@@ -594,15 +724,40 @@ HTTP/1.1 201 Created
 Content-Type: application/json
 
 { "payment": { "id": "pay-1", "bookingCode": "GS-1020", "type": "remaining", "amount": 483000, "status": "Chờ thanh toán", "createdAt": "…", "expiresAt": "…", "settledAt": null },
-  "redirectUrl": "https://sandbox.vnpayment.vn/paymentv2/vpcpay.html?vnp_Amount=48300000&…&vnp_SecureHash=…" }
+  "redirectUrl": "…" }
 ```
 
 While it is live, the shoot cannot go back (PO 34), and `Nhận ảnh` is still refused:
 
-| Request | Answer |
-| --- | --- |
-| Tuấn: `PATCH /api/staff/jobs/job-GS-1020-shoot` `{ "status": "Đang làm" }` | `409 INVALID_STATUS`, `Khách đang thanh toán 70%. Bạn có thể cập nhật việc chụp sau …`, `details.expiresAt` the attempt's `expiresAt` |
-| Linh: `POST /api/bookings/GS-1020/receive` | `409 INVALID_STATUS`, `Bạn cần thanh toán 70% trước khi nhận ảnh.` |
+```http
+PATCH /api/staff/jobs/job-GS-1020-shoot HTTP/1.1
+Authorization: Bearer {{token:tuan}}
+Content-Type: application/json
+
+{ "status": "Đang làm" }
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{ "error": { "code": "INVALID_STATUS", "message": "…", "details": { "expiresAt": "…" } } }
+```
+
+The message is `Khách đang thanh toán 70%. Bạn có thể cập nhật việc chụp sau <time>.` and `details.expiresAt` is the `expiresAt` of the attempt above.
+
+```http
+POST /api/bookings/GS-1020/receive HTTP/1.1
+Authorization: Bearer {{token:linh}}
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{ "error": { "code": "INVALID_STATUS", "message": "Bạn cần thanh toán 70% trước khi nhận ảnh." } }
+```
+
 
 GS-1022 is paid; without the final link `Nhận ảnh` is refused, with it the booking and its conversation become `Hoàn thành`, and a second press is refused:
 
@@ -787,7 +942,7 @@ Content-Type: application/json
 HTTP/1.1 201 Created
 Content-Type: application/json
 
-{ "payment": { "id": "pay-1", "bookingCode": "GS-1024", "type": "deposit", "amount": 540000, "status": "Chờ thanh toán", … }, "redirectUrl": "https://sandbox.vnpayment.vn/paymentv2/vpcpay.html?…&vnp_TxnRef=…&vnp_SecureHash=…" }
+{ "payment": { "id": "pay-1", "bookingCode": "GS-1024", "type": "deposit", "amount": 540000, "status": "Chờ thanh toán", … }, "redirectUrl": "…" }
 ```
 
 A result without a valid signature is refused, whatever it claims. Unsigned:
@@ -851,7 +1006,7 @@ A genuine signed result, a replay of it and a failed or cancelled payment come o
 
 These checks use the deposit already paid on GS-1023, while GS-1024 needs a successful sandbox deposit [confirmed by the server under R4](#r4) before its reminder is scheduled.
 
-Use the [Mailpit and command setup in section 8](#reminders). Run each case on a fresh seed with Express at `APP_NOW=2026-10-23T14:00`. Override the clock only for the individual commands below. Count **new** messages in Mailpit because reseeding leaves its inbox intact.
+Use the [Mailpit and command setup in section 8](#reminders). Run case A on a fresh seed with Express at `APP_NOW=2026-10-23T14:00`; case B continues from where A ends, with no new seed, whether or not A's commands were run. Override the clock only for the individual commands below. Count **new** messages in Mailpit because reseeding leaves its inbox intact.
 
 **A. Replace an unsent reminder.** Move An’s paid GS-1023 to a free time. This confirms the booking and creates `rem-3`. Read An’s account before moving it again.
 
@@ -970,7 +1125,7 @@ Repeat at the same time. Expect `{"sent":0,"failed":0}` and no additional messag
 APP_NOW=2026-10-25T10:00 npm run reminders
 ```
 
-**B. Cancel before delivery.** Stop Express, run `npm run seed` and restart Express. Sign in again as Thảo and An. Confirm GS-1023 and check the pending reminder before cancelling.
+**B. Cancel before delivery.** Continue from A. Move GS-1023 once more, to 27 October, so it has a reminder that is not sent yet: 24 hours before its 13:00 make-up.
 
 ```http
 PATCH /api/admin/bookings/GS-1023/schedule HTTP/1.1
@@ -978,8 +1133,8 @@ Authorization: Bearer {{token:thao}}
 Content-Type: application/json
 
 { "items": [
-  { "resources": ["staff:mai"], "start": "2026-10-25T13:00:00+07:00", "end": "2026-10-25T14:00:00+07:00" },
-  { "resources": ["staff:tuan", "room:phong-b"], "start": "2026-10-25T14:00:00+07:00", "end": "2026-10-25T16:00:00+07:00" }
+  { "resources": ["staff:mai"], "start": "2026-10-27T13:00:00+07:00", "end": "2026-10-27T14:00:00+07:00" },
+  { "resources": ["staff:tuan", "room:phong-b"], "start": "2026-10-27T14:00:00+07:00", "end": "2026-10-27T16:00:00+07:00" }
 ] }
 ```
 
@@ -989,10 +1144,12 @@ Content-Type: application/json
 
 { "booking": { "code": "GS-1023", "conversationId": "conv-studio-1023", "customerId": "u-an", "status": "Đã đặt lịch",
   "items": [
-    { "label": "Trang điểm", "resources": ["staff:mai"], "start": "2026-10-25T13:00:00+07:00", "end": "2026-10-25T14:00:00+07:00" },
-    { "label": "Chụp ảnh", "resources": ["staff:tuan", "room:phong-b"], "start": "2026-10-25T14:00:00+07:00", "end": "2026-10-25T16:00:00+07:00" }
+    { "label": "Trang điểm", "resources": ["staff:mai"], "start": "2026-10-27T13:00:00+07:00", "end": "2026-10-27T14:00:00+07:00" },
+    { "label": "Chụp ảnh", "resources": ["staff:tuan", "room:phong-b"], "start": "2026-10-27T14:00:00+07:00", "end": "2026-10-27T16:00:00+07:00" }
   ], … } }
 ```
+
+An's account lists the new reminder `rem-5` for GS-1023, `sendAt` `2026-10-26T13:00:00+07:00`, `Chưa gửi`, after the GS-1022 reminder. When A's commands were run, the sent `rem-4` stays between them, `Đã gửi`; when they were not, the move replaced it, so the list after the first item is written `…`:
 
 ```http
 GET /api/reminders HTTP/1.1
@@ -1005,7 +1162,7 @@ Content-Type: application/json
 
 { "reminders": [
   { "id": "rem-1", "bookingCode": "GS-1022", "milestone": "Trang điểm 13:00 ngày 22/10/2026", "sendAt": "2026-10-22T08:05:00+07:00", "channels": ["email", "account"], "emailStatus": "Đã gửi" },
-  { "id": "rem-3", "bookingCode": "GS-1023", "milestone": "Trang điểm 13:00 ngày 25/10/2026", "sendAt": "2026-10-24T13:00:00+07:00", "channels": ["email", "account"], "emailStatus": "Chưa gửi" }
+  …
 ] }
 ```
 
@@ -1038,10 +1195,10 @@ Content-Type: application/json
 ] }
 ```
 
-At the cancelled deadline the command returns `{"sent":0,"failed":0}` and Mailpit receives nothing new.
+At the cancelled reminder's time the command returns `{"sent":0,"failed":0}` and Mailpit receives nothing new.
 
 ```sh
-APP_NOW=2026-10-24T13:00 npm run reminders
+APP_NOW=2026-10-26T13:00 npm run reminders
 ```
 
 <a id="s1"></a>
@@ -1184,43 +1341,245 @@ Content-Type: application/json
 { "error": { "code": "FORBIDDEN", "message": "Bạn không có quyền thực hiện thao tác này." } }
 ```
 
-| Request (as customer2) | Answer |
-| --- | --- |
-| `POST /api/payments` `{ "bookingCode": "GS-1024", "type": "deposit" }` | `403 FORBIDDEN` |
-| `PUT /api/bookings/GS-1024/selection` `{ "photoIds": ["ph-GS-1020-001"] }` | `403 FORBIDDEN` |
-| `GET /api/conversations/conv-linh-1024` | `403 FORBIDDEN` |
-| `GET /api/previews/ph-GS-1020-001` (Linh's preview) | `404 NOT_FOUND`, `Không tìm thấy ảnh này.` |
-| `GET /api/bookings` | `200` `{ "bookings": [] }`: only their own |
+```http
+POST /api/payments HTTP/1.1
+Authorization: Bearer {{token:customer2}}
+Content-Type: application/json
+
+{ "bookingCode": "GS-1024", "type": "deposit" }
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{ "error": { "code": "FORBIDDEN", "message": "Bạn không có quyền thực hiện thao tác này." } }
+```
+
+```http
+PUT /api/bookings/GS-1024/selection HTTP/1.1
+Authorization: Bearer {{token:customer2}}
+Content-Type: application/json
+
+{ "photoIds": ["ph-GS-1020-001"] }
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{ "error": { "code": "FORBIDDEN", "message": "Bạn không có quyền thực hiện thao tác này." } }
+```
+
+```http
+GET /api/conversations/conv-linh-1024 HTTP/1.1
+Authorization: Bearer {{token:customer2}}
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{ "error": { "code": "FORBIDDEN", "message": "Bạn không có quyền thực hiện thao tác này." } }
+```
+
+Linh's preview:
+
+```http
+GET /api/previews/ph-GS-1020-001 HTTP/1.1
+Authorization: Bearer {{token:customer2}}
+```
+
+```http
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+
+{ "error": { "code": "NOT_FOUND", "message": "Không tìm thấy ảnh này." } }
+```
+
+Only their own bookings:
+
+```http
+GET /api/bookings HTTP/1.1
+Authorization: Bearer {{token:customer2}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "bookings": [] }
+```
+
 
 As staff3, on the jobs of GS-1024 (none yet: it waits for its deposit) and of GS-1020 (Tuấn's):
 
-| Request (as staff3) | Answer |
-| --- | --- |
-| `PATCH /api/staff/jobs/job-GS-1024-shoot` `{ "status": "Đang làm" }` | `404 NOT_FOUND`, `Không tìm thấy việc này.` |
-| `PATCH /api/staff/jobs/job-GS-1020-shoot` `{ "status": "Đang làm" }` | `403 FORBIDDEN` |
-| upload to `job-GS-1020-shoot`, below | `403 FORBIDDEN`, no file written to `UPLOAD_DIR` |
-| `GET /api/staff/jobs` | `200` `{ "jobs": [] }`: only their own |
+```http
+PATCH /api/staff/jobs/job-GS-1024-shoot HTTP/1.1
+Authorization: Bearer {{token:staff3}}
+Content-Type: application/json
+
+{ "status": "Đang làm" }
+```
+
+```http
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+
+{ "error": { "code": "NOT_FOUND", "message": "Không tìm thấy việc này." } }
+```
+
+```http
+PATCH /api/staff/jobs/job-GS-1020-shoot HTTP/1.1
+Authorization: Bearer {{token:staff3}}
+Content-Type: application/json
+
+{ "status": "Đang làm" }
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{ "error": { "code": "FORBIDDEN", "message": "Bạn không có quyền thực hiện thao tác này." } }
+```
+
+Only their own jobs:
+
+```http
+GET /api/staff/jobs HTTP/1.1
+Authorization: Bearer {{token:staff3}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "jobs": [] }
+```
+
+Their upload to `job-GS-1020-shoot` is refused too, with no file written to `UPLOAD_DIR`:
+
 
 From the **repository root** (the photo path is relative to it):
 
 ```sh
-curl -i -X POST http://localhost:3001/api/staff/jobs/job-GS-1020-shoot/photos \
-  -H "Authorization: Bearer <token of staff3>" \
-  -F "photo=@mock/data/previews/ph-GS-1020-001.jpg;type=image/jpeg"
-# HTTP/1.1 403 Forbidden … {"error":{"code":"FORBIDDEN","message":"Bạn không có quyền thực hiện thao tác này."}}
+curl -i -X POST http://localhost:3001/api/staff/jobs/job-GS-1020-shoot/photos -H "Authorization: Bearer {{token:staff3}}" -F "photo=@mock/data/previews/ph-GS-1020-001.jpg;type=image/jpeg"
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{ "error": { "code": "FORBIDDEN", "message": "Bạn không có quyền thực hiện thao tác này." } }
 ```
 
 As Linh, Admin actions; as Thảo, Superadmin actions; and without a token:
 
-| Request | Answer |
-| --- | --- |
-| Linh: `POST /api/admin/bookings` `{ "conversationId": "conv-linh-pending", "assignments": { "makeup": "u-mai", "shoot": "u-tuan", "edit": "u-tuan" } }` | `403 FORBIDDEN` |
-| Linh: `PATCH /api/admin/bookings/GS-1024/schedule` (the agreed times) | `403 FORBIDDEN` |
-| Linh: `POST /api/admin/bookings/GS-1024/cancel` | `403 FORBIDDEN` |
-| Linh: `PUT /api/admin/bookings/GS-1020/final-link` `{ "finalFileUrl": "https://drive.example/gs1020" }` | `403 FORBIDDEN`, `Bạn không có quyền thực hiện thao tác này.`; GS-1020 keeps `finalFileUrl: null` (run again with this body on a fresh seed on 16 December 2026; the row first sent `{ "url": … }`, which is not the contract body) |
-| Thảo: `POST /api/admin/accounts` `{ "name": "Admin Mới", "email": "moi@gradstudio.test", "password": "demo12345" }` | `403 FORBIDDEN` |
-| Thảo: `PUT /api/admin/settings` `{ "reminderLeadHours": 48 }` | `403 FORBIDDEN` |
-| no token: `GET /api/previews/ph-GS-1020-001` | `401 UNAUTHENTICATED`, `Bạn cần đăng nhập.` |
+```http
+POST /api/admin/bookings HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "conversationId": "conv-linh-pending", "assignments": { "makeup": "u-mai", "shoot": "u-tuan", "edit": "u-tuan" } }
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{ "error": { "code": "FORBIDDEN", "message": "Bạn không có quyền thực hiện thao tác này." } }
+```
+
+Linh moving GS-1024 to the agreed times:
+
+```http
+PATCH /api/admin/bookings/GS-1024/schedule HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "items": [ { "resources": ["staff:mai"], "start": "2026-10-24T13:00:00+07:00", "end": "2026-10-24T14:00:00+07:00" }, { "resources": ["staff:tuan", "room:phong-b"], "start": "2026-10-24T14:00:00+07:00", "end": "2026-10-24T16:00:00+07:00" } ] }
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{ "error": { "code": "FORBIDDEN", "message": "Bạn không có quyền thực hiện thao tác này." } }
+```
+
+```http
+POST /api/admin/bookings/GS-1024/cancel HTTP/1.1
+Authorization: Bearer {{token:linh}}
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{ "error": { "code": "FORBIDDEN", "message": "Bạn không có quyền thực hiện thao tác này." } }
+```
+
+```http
+PUT /api/admin/bookings/GS-1020/final-link HTTP/1.1
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{ "finalFileUrl": "https://drive.example/gs1020" }
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{ "error": { "code": "FORBIDDEN", "message": "Bạn không có quyền thực hiện thao tác này." } }
+```
+
+GS-1020 keeps `finalFileUrl: null` (run again with this body on a fresh seed on 16 December 2026; the row first sent `{ "url": … }`, which is not the contract body). Thảo, Superadmin actions:
+
+```http
+POST /api/admin/accounts HTTP/1.1
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{ "name": "Admin Mới", "email": "moi@gradstudio.test", "password": "demo12345" }
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{ "error": { "code": "FORBIDDEN", "message": "Bạn không có quyền thực hiện thao tác này." } }
+```
+
+```http
+PUT /api/admin/settings HTTP/1.1
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{ "reminderLeadHours": 48 }
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{ "error": { "code": "FORBIDDEN", "message": "Bạn không có quyền thực hiện thao tác này." } }
+```
+
+Without a token:
+
+```http
+GET /api/previews/ph-GS-1020-001 HTTP/1.1
+```
+
+```http
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+
+{ "error": { "code": "UNAUTHENTICATED", "message": "Bạn cần đăng nhập." } }
+```
+
 
 Afterwards GS-1024 is still `Chờ cọc 30%`, `GET /api/admin/settings` as the Superadmin still has `reminderLeadHours: 24`, the Admin list still has only `thao@` and `khoi@`, and `UPLOAD_DIR` has the same files.
 
@@ -1230,23 +1589,45 @@ Tests: `server/test/S4-ownership.test.js` (conversations), `server/test/S4-rubri
 
 ### S5
 
-Checked on a fresh seed on 15 December 2026 (branch `hang/pa4-backend-h1` at `32288b7a`, `APP_NOW=2026-10-23T14:00`, `UPLOAD_DIR` an empty absolute folder outside the repository), the requests in this order. The uploads go to GS-1020's shoot job, which the seed gives to Tuấn; GS-1024 has no job before its deposit (see [S4](#s4)). From the **repository root** (the real JPEG's path is relative to it), with the tokens of `POST /api/auth/login` in `TUAN`, `MAI` and `STAFF3`, and two files made for the check in a scratch folder:
+Checked on a fresh seed on 15 December 2026 (branch `hang/pa4-backend-h1` at `32288b7a`, `APP_NOW=2026-10-23T14:00`, `UPLOAD_DIR` an empty absolute folder outside the repository), the requests in this order. The uploads go to GS-1020's shoot job, which the seed gives to Tuấn; GS-1024 has no job before its deposit (see [S4](#s4)). From the **repository root** (file paths are relative to it). Each `curl` line is in its own block, followed by its answer, so the course checker sends it as written; `{{token:tuan}}` is Tuấn's token from `POST /api/auth/login`.
+
+One byte over the limit. `{{file:over.png:2097153B}}` is a file of 2 097 153 bytes the checker makes (a PNG signature, then spaces); by hand on 15 December the same request was sent with a 2 097 153-byte file starting with the JPEG signature `FF D8 FF`, with the same answer:
 
 ```sh
-F=$(mktemp -d)
-# 2 097 153 bytes, one over the limit, starting with the JPEG signature FF D8 FF
-node -e "require('fs').writeFileSync(process.argv[1], Buffer.concat([Buffer.from([0xff,0xd8,0xff]), Buffer.alloc(2097150)]))" "$F/over.jpg"
-# an HTML page named photo.jpg
-printf '<!DOCTYPE html><title>x</title><script>alert(1)</script>\n' > "$F/photo.jpg"
+curl -i -X POST http://localhost:3001/api/staff/jobs/job-GS-1020-shoot/photos -H "Authorization: Bearer {{token:tuan}}" -F "photo=@{{file:over.png:2097153B}};type=image/jpeg"
+```
 
-curl -i -X POST http://localhost:3001/api/staff/jobs/job-GS-1020-shoot/photos -H "Authorization: Bearer $TUAN" -F "photo=@$F/over.jpg;type=image/jpeg"
-# HTTP/1.1 413 Payload Too Large … {"error":{"code":"FILE_TOO_LARGE","message":"Ảnh tối đa 2 MB.","details":{"field":"photo","maxBytes":2097152}}}
+```http
+HTTP/1.1 413 Payload Too Large
+Content-Type: application/json
 
-curl -i -X POST http://localhost:3001/api/staff/jobs/job-GS-1020-shoot/photos -H "Authorization: Bearer $TUAN" -F "photo=@$F/photo.jpg;type=image/jpeg"
-# HTTP/1.1 400 Bad Request … {"error":{"code":"VALIDATION_FAILED","message":"Dữ liệu chưa hợp lệ.","details":{"fields":{"photo":"Ảnh phải là JPEG hoặc PNG."}}}}
+{ "error": { "code": "FILE_TOO_LARGE", "message": "Ảnh tối đa 2 MB.", "details": { "field": "photo", "maxBytes": 2097152 } } }
+```
 
-curl -i -X POST http://localhost:3001/api/staff/jobs/job-GS-1020-shoot/photos -H "Authorization: Bearer $TUAN" -F "photo=@mock/data/previews/ph-GS-1020-001.jpg;filename=../../index.js;type=text/html"
-# HTTP/1.1 201 Created … {"photo":{"photoId":"ph-GS-1020-013","bookingCode":"GS-1020","url":"/api/previews/ph-GS-1020-013","alt":"Ảnh xem trước 013 của booking GS-1020","uploadedAt":"2026-10-23T14:00:00+07:00"}}
+An HTML page named `photo.jpg` and declared `image/jpeg` ([`checks/fixtures/html-named-photo.jpg`](checks/fixtures/html-named-photo.jpg), 57 bytes: `<!DOCTYPE html><title>x</title><script>alert(1)</script>`):
+
+```sh
+curl -i -X POST http://localhost:3001/api/staff/jobs/job-GS-1020-shoot/photos -H "Authorization: Bearer {{token:tuan}}" -F "photo=@checks/fixtures/html-named-photo.jpg;filename=photo.jpg;type=image/jpeg"
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{ "error": { "code": "VALIDATION_FAILED", "message": "Dữ liệu chưa hợp lệ.", "details": { "fields": { "photo": "Ảnh phải là JPEG hoặc PNG." } } } }
+```
+
+A real JPEG named `../../index.js` and declared `text/html`:
+
+```sh
+curl -i -X POST http://localhost:3001/api/staff/jobs/job-GS-1020-shoot/photos -H "Authorization: Bearer {{token:tuan}}" -F "photo=@mock/data/previews/ph-GS-1020-001.jpg;filename=../../index.js;type=text/html"
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{ "photo": { "photoId": "ph-GS-1020-013", "bookingCode": "GS-1020", "url": "/api/previews/ph-GS-1020-013", "alt": "Ảnh xem trước 013 của booking GS-1020", "uploadedAt": "2026-10-23T14:00:00+07:00" } }
 ```
 
 The first two are refused and leave `UPLOAD_DIR` with the 15 files the seed copied and GS-1020 with 12 previews. The third sends the part header `filename="../../index.js"` with `Content-Type: text/html`; the server reads neither: it stores the 51 139 bytes as `<random UUID>.jpg` inside `UPLOAD_DIR` (nothing is written at `../../index.js`), with `content_type` `image/jpeg` from the first bytes. Read back:
@@ -1439,6 +1820,7 @@ Status on 17 December 2026. The 16 December baseline was `main` `2202eb9d`. The 
 | V6 on the local integration tree | Vy | On 15 December 2026 Claude Code ran the [first V6 checks](checks/pa4-v6-20261215/README.md) for Vy on tree `9446da8b` (`7376cd7d` of #100 + `18a1feac` of #101 + `d027ba28` of #96). Node 22 slim with one CPU, 1 GB and 256 processes on an internal network with PostgreSQL 17 gave 792/792 in 221.0 s, startup in 1.9–2.7 s, 29/29 printed by the API script (G9 limitation below), persistence after restart and API 401 after changing `JWT_SECRET`. On that tree the course checker read nine PA#3-only examples that the runner excluded. It passed 17/19 files without `--strict-values` and 15/19 with it. Before the merge the original checker passed the four affected files in both modes on `70cd5d2c`, and `calendar-sync.md` 8/8 on a local trial merge with `e2b99929` (Claude Code ran the four files for Vy on the edited files later committed as `af038b09`, and for Hằng on `70cd5d2c`; the trial merge with `calendar-sync.md` was run for Hằng only; [review](https://github.com/hnatzdzy/grad-studio/pull/105#pullrequestreview-6365301229)). On 16 December, [PR #105](https://github.com/hnatzdzy/grad-studio/pull/105) merged at `2202eb9d`. The nine examples remain in [the PA#3 set](docs/api/mock/pa3/README.md) only. The [main CI run 49725496802](https://github.com/hnatzdzy/grad-studio/actions/runs/49725496802) passed gates and 792/792 server tests. Backend failed with 18/19 strict contract files passing. The only mismatch was the JPEG body at `gallery.md:443` (HTTP 200). The full V6 run on the submission revision is still pending. **Not checked on that tree:** the walk of G1–G11 in the browser, a real VNPay or ZaloPay payment, and the 401 walk in the browser. Vy's ZaloPay sandbox deposit of 14 December (GS-1025, 540 000 đ) was made on the earlier 5173 demo and is kept as separate evidence ([`zalopay-manual-20261214.md`](checks/pa4-v6-20261215/zalopay-manual-20261214.md)) |
 | [V6 on main before #107](checks/pa4-v6-final-20261216/README.md) | Vy | On 16–17 December, Claude Code for Vy ran step 1 on `2bb28171`. Server 793/793 three times (timings above), startup in 1.9–2.8 s, original checker 19/19 files by default and 18/19 strict (JPEG only). The API script printed 29/29. Data persisted after restart, then a new `JWT_SECRET` caused 401 for the old token. Codex for Vy walked G1–G11 in headless Chrome at port 4173. G1 was partial (no reviews). On GS-1024, one VNPay sandbox cancel preceded the 540 000 đ deposit. The reminders command sent one email to Mailpit and the reminder appeared in the account. Tuấn uploaded 31 previews, S4 covered `ph-GS-1024-031`, Linh chose 30, paid 1 260 000 đ via VNPay and used Nhận ảnh. Codex also checked the browser 401 after changing the secret. Claude Code read the payments and booking back from `v6f_ui`. Vy inspected the screenshots, repeated parts by hand and checked the 13 errors Codex found. [#107](checks/pa4-v6-ui-fixes-20261217/README.md) addressed them. Its merge `686d4eb9` has CI but no repeat of this full run. ZaloPay, real phone, real zoom, screen reader and W3C remain unchecked here. |
 | [V6 API replay on #108](checks/pa4-v6-pr108-20261217/README.md) | Yến | Both historical 29/29 counts accepted HTTP 200 with an empty G9 limit. Codex for Yến verified `gallery.photoLimit` of 10 for GS-1020 and 30 for GS-1024, GS-1020 JPEG bytes and permissions at `0edb9b59`. GS-1025 persisted after restart and the old token got 401 after a secret change. On `a653e397` the server passed 795/795 in 252.5 s by Node. The course checker passed 19/19 files in default mode and failed in strict mode at 18/19 (JPEG only). No sandbox or browser replay. |
+| [Rubric check of the candidate](checks/pa4-rubric-check-20261218/README.md) | Vy | On 17–18 December, Claude Code for Vy, in the rubric's setup (one CPU, 1 GB, internal network, empty databases). On `686d4eb9`: every endpoint given missing, wrong-type, too-long and huge fields, unknown fields, broken JSON and missing IDs, 189 OK, 0 FAIL, no 500; the tests of each of R1–R9 and S1–S5 fail at the commit that first added them (14/14 ids). On `5cc01140` (`vy/pa4-pre-v7`): §5 above with the course checker 14/14 checks, 80/80 examples by default (strict: R9, whose `npm run reminders` blocks the checker does not run, and the S5 JPEG body); every `docs/api/` file 19/19 by default, 18/19 strict (`gallery.md:443`); edited tokens 401 and a registered `role` refused; seeding twice 35 tables, 216 rows, no difference; server 795/795 in 230.8 s, then, after the seed's inserts were batched (`1b7661dc`, the same data, checked by a dump of every table), 797/797 in 203 s and 180 s. [Not weakened](checks/pa4-not-weakened-20261217/README.md): every changed test file in its first form on the final code, no weakened test; the missing `## Changes` line for Admin notification reads was added on 18 December (`6f9f5f3e`). The seed gained GS-1019, Phúc's completed and reviewed booking, so G1 shows a review on a fresh seed (`ec13256c` contract, `9b726a02` tests, `5cc01140` seed); not yet walked in the browser. On 18 December: every `## Changes` line since PA#3 checked and six missing ones added late (`6f9f5f3e`, `6ac49363`, `7304f297`); two more for the rule changes behind changed test assertions (`2ebd08b3`); R9's cancellation case continues from its first case (`314c4fe2`). On 19 December, on the final revision `dc46c1bb` (GS-1019's reminder and Hằng's GS-1019 gallery merged): server 810/810 twice in 184 s; §5 14/14 checks, 80/80 examples by default; every `docs/api/` file 19/19 by default, 18/19 strict (`gallery.md:444`); seeding twice 35 tables, 225 rows, no difference; the not-weakened replay finds the same 68 failures in 22 files, none new; 66 contract changes since PA#3, 57 with their line in the same commit. Vy has not repeated these checks. |
 | Payments through the sandbox | Vy | Vy reported the ZaloPay QR and VNPay card paths working on 10 December. V6 on `2bb28171` covers the VNPay cancel and both payments. No replay of a genuine signed return or ZaloPay order was recorded there. Offline tests sign with a key made for the run (see [R4](#r4), [R8](#r8)). |
 | VNPay without IPN | Vy | Confirmation depends on the signed return reaching the customer's browser (section 8, *VNPay limitation*) |
 | Google Calendar sync | Vy | [Hằng approved `4586c2bf`](https://github.com/hnatzdzy/grad-studio/pull/96#pullrequestreview-6364941521) and merged [PR #96](https://github.com/hnatzdzy/grad-studio/pull/96) into `main` at `e2b99929`, meeting the [V5 approval condition](docs/team/SUA-PA4-DOT-1.md). The preliminary V6 run used `d027ba28`. [N3b](docs/team/google-calendar-sync.md) is a limitation accepted for PA#4 by Vy and Hằng on 15 December 2026: when a customer shares calendar ownership across accounts, switching accounts can reuse the earlier calendar and update or delete its events; reproduced with fake Google only. **Checked, final revision `4586c2bf` (merged at `e2b99929`):** the whole Calendar flow with a fake Google (the in-process stand-in of the server tests) and a simulated API in the browser check; CI and the independent runs are in [Hằng's approving review](https://github.com/hnatzdzy/grad-studio/pull/96#pullrequestreview-6364941521). **Not checked on that revision:** real Google (OAuth consent, creating, changing and deleting events, revoking, and keeping the Calendar project apart from Google sign-in), calendar ownership on real accounts, a screen reader, real browser zoom and a real phone. Hằng accepted these limits for PA#4 when she approved `4586c2bf`; that approval does not confirm that the real Google flow works, and she asked for a report once the separate Google Cloud project is tried (calendar ownership, and Google sign-in after disconnecting Calendar). **Older manual evidence, kept apart:** on 15 December 2026 Vy reported trying create, change of time and cancel with a real Google account, before the review fixes of that day ([`2026-12-15T08-30-vy-calendar-auto-sync.md`](docs/ai-log/entries/pa4/2026-12-15T08-30-vy-calendar-auto-sync.md); account and booking not recorded), and later, on a separate Cloud project, the same three flows on "the final #96 branch" ([V6 README](checks/pa4-v6-20261215/README.md); SHA not recorded). Neither report names a revision, so neither counts for `4586c2bf`; disconnect, reconnecting without duplicates and Google sign-in after a disconnect were not reported. |

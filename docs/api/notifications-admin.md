@@ -131,8 +131,14 @@ Errors use the shared shape: 400 VALIDATION_FAILED for an unexpected body or que
 
 ## Changes
 
+- 2026-12-19: Seed data only. The four previews of GS-1019 ([gallery.md](gallery.md#examples)) add one `previewsUploaded` item, `ntf-previews-GS-1019`, `Tuấn đã đăng 4 ảnh xem trước cho booking GS-1019.` at `2026-10-10T14:03:00+07:00`. It is older than the first item of the `GET /api/admin/notifications` example, so that example is unchanged. No rule, field or error changes.
+
+- 2026-12-18 (recorded late): on 2026-12-09 (`2e585409`) the example of `GET /api/admin/notifications` was rewritten for a fresh PostgreSQL seed (the newest item is the retained deposit `ntf-pay-9003` of GS-1023, kind `depositPaidSlotTaken`), the PA#3 mock sequence moved to [mock/notifications-admin.md](mock/notifications-admin.md), and the owner became Vy. No endpoint, field or rule changed; this line was missing then.
+
 - 2026-11-30: Define the Admin-only read of notifications derived from existing conversation, payment and preview records for the Admin bell (issue #30). The feed uses those records and has no independent store (`4d462be`).
 
 - 2026-12-02: an editing report may now carry an internal link candidate. The existing `editingCompleted` notification still links to the booking, where Admin reads the candidate; no URL is added to the notification schema and identical retries keep the same notification/time. A replacement candidate refreshes the report event, and reopening removes it.
 
 - 2026-12-02: Vy approved a computed `editingCompleted` notification from the staff editing report; idempotent reports retain one notification, reopening removes it. The existing GET endpoint and sorting/error conventions remain.
+
+- 2026-12-18 (recorded late): on 2026-12-09 `1d35cec5` added `readAt` to each notification and `PUT /api/admin/notifications/{id}/read`, before its test (`24698293`) and its code (`10d84b2e`); this line was missing then. No rule, field or example changes now.

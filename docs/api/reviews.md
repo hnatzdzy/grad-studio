@@ -227,7 +227,7 @@ Content-Type: application/json
 
 ### Complete an existing booking, then submit and reload
 
-No seed booking is initially `Hoàn thành`. GS-1022 belongs to **An**, not `customer2`; its deposit, balance and editing are already complete. These two existing operations from Yến's/Hằng's contracts prepare this file's fresh seed through HTTP. They are not new endpoints or changes to those resources. An's existing credentials are in BACKEND.md for token resolution.
+The seed's only `Hoàn thành` booking is Phúc's GS-1019, already reviewed. GS-1022 belongs to **An**, not `customer2`; its deposit, balance and editing are already complete. These two existing operations from Yến's/Hằng's contracts prepare this file's fresh seed through HTTP. They are not new endpoints or changes to those resources. An's existing credentials are in BACKEND.md for token resolution.
 
 ```http
 PUT /api/admin/bookings/GS-1022/final-link HTTP/1.1
@@ -318,7 +318,7 @@ Success `200`: exactly `{ "reviews": [PublicReview, …] }`, filtered by the sto
 
 Errors: common 400, service 404 and 500; no 401/403 on this public endpoint. Output only the six allowlisted fields, never an OwnerReview or private fields from joins. The public review sections fetch the current list when the customer revisits the service or package after submission.
 
-This file has now submitted exactly one booking review; legacy catalogue quotes are excluded.
+This file has now submitted exactly one booking review, An's; with Phúc's seeded review of GS-1019 there are two. Legacy catalogue quotes are excluded.
 
 ```http
 GET /api/reviews?serviceId=svc-tot-nghiep HTTP/1.1
@@ -339,11 +339,27 @@ GET /api/reviews HTTP/1.1
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{ "reviews": [ { "reviewId": "…", "serviceId": "svc-tot-nghiep", "authorName": "An", "rating": 5, "text": "Ảnh đẹp, studio tư vấn nhiệt tình và giao ảnh đúng hẹn.", "createdAt": "…" } ] }
+{ "reviews": [
+  { "reviewId": "…", "serviceId": "svc-tot-nghiep", "authorName": "An", "rating": 5, "text": "Ảnh đẹp, studio tư vấn nhiệt tình và giao ảnh đúng hẹn.", "createdAt": "…" },
+  { "reviewId": "rvw-seed-gs-1019", "serviceId": "svc-chan-dung", "authorName": "Phúc", "rating": 5, "text": "Ảnh CV đẹp, trang điểm nhẹ nhàng và giao ảnh đúng hẹn.", "createdAt": "2026-10-13T09:10:00+07:00" }
+] }
 ```
 
 ```http
 GET /api/reviews?serviceId=svc-chan-dung HTTP/1.1
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "reviews": [ { "reviewId": "rvw-seed-gs-1019", "serviceId": "svc-chan-dung", "authorName": "Phúc", "rating": 5, "text": "Ảnh CV đẹp, trang điểm nhẹ nhàng và giao ảnh đúng hẹn.", "createdAt": "2026-10-13T09:10:00+07:00" } ] }
+```
+
+A service with no review answers an empty list:
+
+```http
+GET /api/reviews?serviceId=svc-ky-yeu-lop HTTP/1.1
 ```
 
 ```http
@@ -387,6 +403,8 @@ The examples specify behaviour; the linked verification record distinguishes act
 6. This file from a fresh seed, with no seed edit or forged payment result. Preserve PA#3 examples and existing gates; report missing implementation as failures until it works.
 
 ## Changes
+
+- 2026-12-18: The seed adds GS-1019, Phúc's CV shoot of 10/10/2026 (make-up Mai, shoot Tuấn in Phòng B), `Hoàn thành` with both payments, the final link and one booking review, so the public reviews of G1 are not empty on a fresh seed (Vy, PA#4 rubric criterion 3). `GET /api/reviews` and `?serviceId=svc-chan-dung` now list Phúc's review; the empty-list example moves to `svc-ky-yeu-lop`. No rule, field or error changes.
 
 - 2026-12-13: Describe the implemented modal and public review sections after PR #91 review. No endpoint or example changed.
 

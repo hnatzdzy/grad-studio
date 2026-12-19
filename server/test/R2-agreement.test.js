@@ -70,7 +70,8 @@ test('R2 two concurrent creates yield one booking and one duplicate refusal', as
   assert.equal(responses[1].status, 409, responses[1].text);
   assert.equal(responses[1].body.error.code, 'INVALID_STATUS');
   assert.deepEqual(await linkedCodes(accepted), [booking.code]);
-  assert.equal((await db.query('SELECT count(*)::int AS n FROM bookings')).rows[0].n, 6);
+  // The seed has six bookings, GS-1019 to GS-1024; one more is created.
+  assert.equal((await db.query('SELECT count(*)::int AS n FROM bookings')).rows[0].n, 7);
 });
 
 test('R2 cancellation preserves the conversation link and prevents another creation', async () => {
@@ -123,6 +124,6 @@ test('R2 a conversation that already has a booking is refused with the contract 
   assert.equal(refused.status, 409, refused.text);
   assert.equal(refused.body.error.code, 'INVALID_STATUS');
   assert.equal(refused.body.error.message, 'Hội thoại này đã có booking.');
-  assert.equal((await db.query('SELECT count(*)::int AS n FROM bookings')).rows[0].n, 5);
+  assert.equal((await db.query('SELECT count(*)::int AS n FROM bookings')).rows[0].n, 6);
   assertCreated(await create(accepted), accepted);
 });

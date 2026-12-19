@@ -6,8 +6,11 @@
 //   GS-1021  An, Chờ cọc 30%, a deposit payment still running (pay-9004).
 //   GS-1022  An, Đã đặt lịch, everything paid and edited, waiting for the final link.
 //   GS-1023  An, Chờ cọc 30%, deposit paid (pay-9003).
+//   GS-1019  Phúc, CV shoot 10/10/2026, Hoàn thành: paid, delivered and reviewed (the seed's one
+//            booking review, so the public reviews of G1 are not empty).
 // The amounts are written here as data; the server computes them with depositFor/remainingFor.
 import { CONVERSATIONS } from './conversations.js';
+import { insertMany } from './bulk.js';
 
 /** Deletes the rows this file adds. @param {import('pg').PoolClient} client */
 export async function remove(client) {
@@ -45,68 +48,153 @@ export const BOOKINGS = [
   ],
   ['GS-1023', 'conv-studio-1023', 'Chờ cọc 30%', null, null],
   ['GS-1024', 'conv-linh-1024', 'Chờ cọc 30%', null, null],
+  [
+    'GS-1019',
+    'conv-phuc-1019',
+    'Hoàn thành',
+    '2026-10-08T10:12:00+07:00',
+    { makeup: 'Hoàn thành', shoot: 'Hoàn thành', edit: 'Hoàn thành' },
+  ],
 ];
+
+// A completed booking: when Phúc pressed Nhận ảnh, the link he received, and his review.
+const COMPLETED = {
+  'GS-1019': {
+    completedAt: '2026-10-13T09:00:00+07:00',
+    finalLink: 'https://files.example.org/GS-1019',
+    review: {
+      id: 'rvw-seed-gs-1019',
+      serviceId: 'svc-chan-dung',
+      authorName: 'Phúc',
+      rating: 5,
+      text: 'Ảnh CV đẹp, trang điểm nhẹ nhàng và giao ảnh đúng hẹn.',
+      createdAt: '2026-10-13T09:10:00+07:00',
+    },
+  },
+};
 
 const plusMinutes = (iso, minutes) => new Date(Date.parse(iso) + minutes * 60000).toISOString();
 
 /** @param {import('pg').PoolClient} client */
 export async function insert(client) {
+  const bookings = [];
+  const items = [];
+  const assignments = [];
+  const jobs = [];
   for (const [code, conversationId, status, bookedAt, jobStatuses] of BOOKINGS) {
     const c = CONVERSATIONS.find((x) => x.conversationId === conversationId);
     const answer = c.messages.find((m) => m.kind === 'proposalAnswer' && m.decision === 'accepted');
     const p = c.messages.find((m) => m.kind === 'proposal' && m.proposalId === answer.proposalId);
     const { shootType, deposit } = PACKAGE[p.packageId];
-    await client.query(
-      `INSERT INTO bookings (code, conversation_id, proposal_id, customer_id, created_by, package_id,
-         package_name, shoot_type, price, deposit, remaining, edited_photos, extras, headcount,
-         makeup_required, status, created_at, booked_at)
-       VALUES ($1, $2, $3, $4, 'u-thao', $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17)`,
-      [
-        code,
-        conversationId,
-        p.proposalId,
-        c.customerId,
-        p.packageId,
-        p.package,
-        shootType,
-        p.price,
-        deposit,
-        p.price - deposit,
-        p.editedPhotos,
-        p.extras ?? [],
-        p.headcount ?? null,
-        p.makeupRequired,
-        status,
-        plusMinutes(answer.sentAt, 3),
-        bookedAt,
-      ],
-    );
-    for (const [position, item] of p.items.entries()) {
-      const { rows } = await client.query(
-        `INSERT INTO booking_items (booking_code, position, label, start_at, end_at)
-         VALUES ($1, $2, $3, $4, $5) RETURNING id`,
-        [code, position, item.label, item.start, item.end],
-      );
-      for (const resource of item.resources) {
-        await client.query(
-          'INSERT INTO booking_item_resources (item_id, resource) VALUES ($1, $2)',
-          [rows[0].id, resource],
-        );
-      }
-    }
+    bookings.push([
+      code,
+      conversationId,
+      p.proposalId,
+      c.customerId,
+      'u-thao',
+      p.packageId,
+      p.package,
+      shootType,
+      p.price,
+      deposit,
+      p.price - deposit,
+      p.editedPhotos,
+      p.extras ?? [],
+      p.headcount ?? null,
+      p.makeupRequired,
+      status,
+      plusMinutes(answer.sentAt, 3),
+      bookedAt,
+      COMPLETED[code]?.completedAt ?? null,
+      COMPLETED[code]?.finalLink ?? null,
+    ]);
+    for (const [position, item] of p.items.entries()) items.push([code, position, item]);
     for (const [type, userId] of Object.entries(ASSIGNMENTS)) {
-      await client.query(
-        'INSERT INTO booking_assignments (booking_code, job_type, user_id) VALUES ($1, $2, $3)',
-        [code, type, userId],
-      );
+      assignments.push([code, type, userId]);
       if (jobStatuses) {
-        await client.query(
-          `INSERT INTO jobs (id, booking_code, type, user_id, status, created_at, updated_at)
-           VALUES ($1, $2, $3, $4, $5, $6, $6)`,
-          [`job-${code}-${type}`, code, type, userId, jobStatuses[type], bookedAt],
-        );
+        jobs.push([
+          `job-${code}-${type}`,
+          code,
+          type,
+          userId,
+          jobStatuses[type],
+          bookedAt,
+          bookedAt,
+        ]);
       }
     }
   }
+  await insertMany(
+    client,
+    'bookings',
+    [
+      'code',
+      'conversation_id',
+      'proposal_id',
+      'customer_id',
+      'created_by',
+      'package_id',
+      'package_name',
+      'shoot_type',
+      'price',
+      'deposit',
+      'remaining',
+      'edited_photos',
+      'extras',
+      'headcount',
+      'makeup_required',
+      'status',
+      'created_at',
+      'booked_at',
+      'completed_at',
+      'final_link',
+    ],
+    bookings,
+  );
+  // The ids of the items, in the order they were inserted, link each item to its resources.
+  const itemIds = await insertMany(
+    client,
+    'booking_items',
+    ['booking_code', 'position', 'label', 'start_at', 'end_at'],
+    items.map(([code, position, item]) => [code, position, item.label, item.start, item.end]),
+    'id',
+  );
+  await insertMany(
+    client,
+    'booking_item_resources',
+    ['item_id', 'resource'],
+    items.flatMap(([, , item], k) => item.resources.map((resource) => [itemIds[k], resource])),
+  );
+  await insertMany(
+    client,
+    'booking_assignments',
+    ['booking_code', 'job_type', 'user_id'],
+    assignments,
+  );
+  await insertMany(
+    client,
+    'jobs',
+    ['id', 'booking_code', 'type', 'user_id', 'status', 'created_at', 'updated_at'],
+    jobs,
+  );
+  await insertMany(
+    client,
+    'booking_reviews',
+    [
+      'id',
+      'booking_code',
+      'customer_id',
+      'service_id',
+      'author_name',
+      'rating',
+      'text',
+      'created_at',
+    ],
+    Object.entries(COMPLETED).map(([code, { review: r }]) => {
+      const conversationId = BOOKINGS.find(([c]) => c === code)[1];
+      const c = CONVERSATIONS.find((x) => x.conversationId === conversationId);
+      return [r.id, code, c.customerId, r.serviceId, r.authorName, r.rating, r.text, r.createdAt];
+    }),
+  );
   await client.query("SELECT setval('booking_number_seq', 1025, false)");
 }

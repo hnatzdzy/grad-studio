@@ -262,6 +262,8 @@ For example, a customer request can contain `{"shootType":"Chân dung CV","prefe
 
 ## Changes
 
+- 2026-12-18: The seed adds GS-1019, Phúc's CV shoot of 10/10/2026 (make-up Mai, shoot Tuấn in Phòng B), `Hoàn thành` with both payments, the final link and one booking review, so the public reviews of G1 are not empty on a fresh seed (Vy, PA#4 rubric criterion 3). Its conversation `conv-phuc-1019` (`Hoàn thành`) appears in `GET /api/admin/conversations`. No rule, field or error changes.
+
 - 2026-12-09: Clarify request-side invalidation for shootType without a chosen package and absent earlier requests, and preserve declined proposals, matching the shared PO36 handoff.
 
 - 2026-12-09: Document PO 36 invalidated proposals, invalidationReason and invalidatedAt on current proposals and proposal messages, the costume-only exception and fresh agreement after replacement. Extend fresh-seed examples with null invalidation metadata.

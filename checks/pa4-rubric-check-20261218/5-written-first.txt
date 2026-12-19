@@ -1,0 +1,125 @@
+e7f345d0 npm ci 0
+wf-R1-e7f345d0 | R1 | tests 4, fail 4, exit 1
+   ✗ R1 make-up with Mai at 09:00 on 24/10/2026 clashes, names Mai and 08:00–12:00, and offers a free time :: Expected values to be strictly equal:
+   ✗ R1 make-up 13:00–14:00 with Mai and the shoot 14:00–16:00 with Tuấn in Phòng B are free :: Expected values to be strictly equal:
+   ✗ R1 12:00–13:00 does not clash with Mai’s 08:00–12:00 (half-open ranges) :: Expected values to be strictly equal:
+   ✗ R1 a booking in Đã đặt lịch blocks its people and room; one in Chờ cọc 30% does not :: Expected values to be strictly equal:
+97e718b9 npm ci 0
+wf-S1-97e718b9 | S1 | tests 4, fail 4, exit 1
+   ✗ S1 sign-in: injection in the password fails like a wrong password, never 500 :: ' OR '1'='1
+   ✗ S1 sign-in: injection in an e-mail of a valid form finds no account, never 500 :: 'OR'1'='1@gradstudio.test
+   ✗ S1 sign-in: an object instead of a string ({"$ne": null}) is refused by validation :: Expected values to be strictly equal:
+   ✗ S1 sign-in: after all of these the users table is intact and linh still signs in :: Expected values to be strictly equal:
+wf-S2-97e718b9 | S2 | tests 4, fail 1, exit 1
+   ✗ S2 with a JWT_SECRET the same server starts and signs a demo account in :: Expected values to be strictly equal:
+wf-S3-97e718b9 | S3 | tests 3, fail 2, exit 1
+   ✗ S3 a request from another origin gets no Access-Control-Allow-Origin, and still works :: the request itself is answered
+   ✗ S3 only the origin in CORS_ORIGIN is allowed, by name, never * :: Expected values to be strictly equal:
+5ddacdc9 npm ci 0
+wf-R2-5ddacdc9 | R2 | tests 7, fail 7, exit 1
+   ✗ R2 refuses creation when the proposal is pending and creates only from current agreement :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R2 refuses creation when the proposal is declined and creates only from current agreement :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R2 refuses creation when the proposal is absent and creates only from current agreement :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R2 two concurrent creates yield one booking and one duplicate refusal :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R2 cancellation preserves the conversation link and prevents another creation :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R2 an older acceptance cannot authorize a replacement proposal :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R2 a conversation that already has a booking is refused with the contract message :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+wf-R7-5ddacdc9 | R7 | tests 16, fail 16, exit 1
+   ✗ R7 a clash at the proposed time names Mai and the busy interval and preserves the booking :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R7 moving into another appointment succeeds while it awaits deposit and clashes once booked :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R7 cancelling releases both staff and the room and keeps jobs, payment and conversation :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R7 a paid deposit confirms the new slot once and moves the unsent reminder :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R7 moving a booked appointment keeps its sent reminder and uses the current lead hours :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R7 reschedule locks a live deposit until its local expiry :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R7 reschedule locks a live remaining until its local expiry :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R7 cancel locks a live deposit until its local expiry :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R7 cancel locks a live remaining until its local expiry :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R7 outside-hours moves identify the interval and hours and allow an in-hours past date :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R7 a shoot marked Đang làm prevents rescheduling :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R7 a shoot marked Hoàn thành prevents rescheduling :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R7 a booking marked Đã hủy refuses a move and a cancellation :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R7 a booking marked Hoàn thành refuses a move and a cancellation :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R7 reschedule ignores an abandoned attempt when the deposit is already paid :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R7 cancel ignores an abandoned attempt when the deposit is already paid :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+320d4860 npm ci 0
+wf-R3-320d4860 | R3 | tests 3, fail 3, exit 1
+   ✗ R3 deposit uses the agreed price and signs the gateway amount in hundredths :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R3 refuses client amounts, prices, roles and malformed creation fields :: Expected values to be strictly equal:
+   ✗ R3 remaining uses the snapshot, not a changed catalogue price :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+wf-R4-320d4860 | R4 | tests 5, fail 5, exit 1
+   ✗ R4 creating an attempt holds nothing; verified deposit creates jobs and earliest reminder once :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R4 clash after starting payment retains the paid deposit without booking, jobs or reminder :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R4 gateway failure leaves booking unreserved and allows a retry :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R4 half-open resource ranges and changed opening hours do not block a paid free slot :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R4 concurrent deposits on different overlapping bookings reserve only one slot :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+wf-R8-320d4860 | R8 | tests 8, fail 8, exit 1
+   ✗ R8 payment URL uses the real sandbox, unique references, signature and 15 minute gateway deadline :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R8 unsigned, tampered, wrong-key, wrong-amount, wrong-terminal and duplicate-field returns change nothing :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R8 sequential and concurrent replays apply a success only once without server errors :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R8 expiry at the exact deadline refuses a signed success and records failure at the deadline :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R8 valid late success on a cancelled booking records money without restoring its booking :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R8 another successful attempt prevents applying the same part twice, even after cancellation :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R8 remaining requires completed shoot, paid deposit and a nonempty saved selection :: Expected values to be strictly equal:
+   ✗ R8 Express never accepts an unsigned PA3 outcome as a real payment confirmation :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+361be210 npm ci 0
+wf-R5-361be210 | R5 | tests 16, fail 16, exit 1
+   ✗ R5 Linh reads GS-1020: twelve previews oldest first, no choice, limit 10 from the booking :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R5 only the owning customer: 401, 403 for staff and Admin and another customer, 404, 400 :: Expected values to be strictly equal:
+   ✗ R5 a booking waiting for its deposit has an empty gallery and no jobs :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R5 exactly ten is saved in her order; a later save replaces the whole choice :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R5 eleven for a limit of ten is 422 with details, and the previous choice stays :: Expected values to be strictly equal:
+   ✗ R5 each wrong ID gets its own message, together, and nothing is saved :: Expected values to be strictly equal:
+   ✗ R5 a missing, non-list or empty choice and an unknown field are 400; nothing is saved :: {}
+   ✗ R5 the owner only, in the contract order: 401/403 role, 400 code, 404, 403 owner :: Expected values to be strictly deep-equal:
+   ✗ R5 only while Đã đặt lịch: waiting, cancelled and completed bookings are 409 :: Expected values to be strictly deep-equal:
+   ✗ R5 Premium GS-1024: 30 saved, 31 refused; a catalogue change does not move it :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R5 class booking: 60 saved, 61 refused, also after the catalogue raises the count :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R5 a note is trimmed and read back; a blank one is dropped; {} clears them :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R5 a wrong note fails the whole save: choice and notes stay as they were :: Expected values to be strictly equal:
+   ✗ R5 once the remaining is paid the choice is locked: 409, nothing saved, notes too :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R5 a live payment locks nothing: the choice can still be replaced :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R5 a payment past its deadline, a failed one or a late success stored Thất bại lock nothing :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+081cad30 npm ci 0
+wf-R6-081cad30 | R6 | tests 13, fail 13, exit 1
+   ✗ R6 the 70% can be paid only when booked, deposit paid, shoot done and a choice saved :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R6 a live, failed or late-and-failed payment changes nothing; a paid one ends it :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R6 a cancelled booking says so :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R6 paid and linked: the booking and its conversation become Hoàn thành together :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R6 refused before the 70% is paid, also with the link, a live payment or a late result :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R6 refused without the final link, even when paid :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R6 refused for a booking waiting for its deposit or cancelled :: Expected values to be strictly deep-equal:
+   ✗ R6 who may press it: 401, 403 role and owner, 404, 400 for a code or a body field :: Expected values to be strictly deep-equal:
+   ✗ R6 atomic: when the conversation cannot be completed, the booking does not move either :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R6 the edit job starts only after the 70% is paid (PO 29, 34) :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R6 the 70% is refused before the photo choice is saved :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R6 the 70% is refused while the shoot job is not Hoàn thành :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ R6 the control: shoot done and a choice saved, the 70% is created for the remaining amount :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+4b125347 npm ci 0
+wf-R9-4b125347 | R9 | tests 8, fail 8, exit 1
+   ✗ R9 sends GS-1024 to Linh with its time and place exactly when due :: Command failed: npm run reminders
+   ✗ R9 leaves a future reminder pending :: Command failed: npm run reminders
+   ✗ R9 sends an overdue reminder on the next run (PO 30) :: Command failed: npm run reminders
+   ✗ R9 running reminders twice delivers only one copy :: Command failed: npm run reminders
+   ✗ R9 sends no mail for a cancelled booking with a due reminder :: Command failed: npm run reminders
+   ✗ R9 a rescheduled booking whose reminder was sent gets exactly one new reminder (PO 30) :: Command failed: npm run reminders
+   ✗ R9 records delivery on the same reminder in Linh’s account :: Command failed: npm run reminders
+   ✗ R9 records SMTP failure and retries that reminder on the next run :: Command failed: npm run reminders
+d9633a7e npm ci 0
+wf-S4-d9633a7e | S4 | tests 1, fail 1, exit 1
+   ✗ S4 customer2 cannot read Linh through the admin list, detail or either write response :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+adf07023 npm ci 0
+wf-S5-adf07023 | S5 | tests 13, fail 13, exit 1
+   ✗ S5 a real JPEG: 201, a server-made name in UPLOAD_DIR, the same bytes read back :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ S5 a real PNG is stored and served as image/png; both previews are listed in order :: Expected values to be strictly equal:
+   ✗ S5 the file name ../../index.js and a declared text/html type are ignored :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ S5 exactly 2 097 152 bytes is accepted :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ S5 a live remaining payment, or only failed ones, does not stop uploads :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ S5 one byte over the limit is 413 with details :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ S5 HTML sent as a JPEG is refused by its first bytes :: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ S5 each wrong form gets its field message; then a valid upload is the first number :: empty file: {"error":{"code":"NOT_FOUND","message":"Không tìm thấy nội dung này."}}
+   ✗ S5 who may upload, checked before the file: 401, 403 role, 404, 403 owner and job type :: Expected values to be strictly deep-equal:
+   ✗ S5 a cancelled or completed booking, or a paid remaining, takes no more previews :: Expected values to be strictly deep-equal:
+   ✗ S5 the owner and the shoot or edit assignee read it; others get 404, Admin 403, no token 401 :: linh
+   ✗ S5 a token in the query string is not accepted :: '404'
+   ✗ S5 previews stay readable by the same people after the booking is cancelled :: Expected values to be strictly equal:
+done

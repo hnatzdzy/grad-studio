@@ -1,0 +1,157 @@
+{
+  "final": "686d4eb9",
+  "firsts": {
+    "R1": {
+      "commit": "e7f345d06a895f6cb3ebce33117eb178e88a9c50",
+      "files": ["server/test/R1-clash.test.js"],
+      "srcChanged": 0
+    },
+    "R2": {
+      "commit": "5ddacdc98734ce1395beb67a0c0e69da31b5d23d",
+      "files": ["server/test/R2-agreement.test.js"],
+      "srcChanged": 0
+    },
+    "R3": {
+      "commit": "320d4860af9dcf8ef8de3c96751d8c6107aa03eb",
+      "files": ["server/test/R3-money.test.js"],
+      "srcChanged": 0
+    },
+    "R4": {
+      "commit": "320d4860af9dcf8ef8de3c96751d8c6107aa03eb",
+      "files": ["server/test/R4-deposit.test.js"],
+      "srcChanged": 0
+    },
+    "R5": {
+      "commit": "361be21081b3b8088e28fc0bfa9746a903461e8e",
+      "files": ["server/test/R5-photo-choice.test.js"],
+      "srcChanged": 0
+    },
+    "R6": {
+      "commit": "081cad309effb78bade9b0881cd94f4b42e4c39e",
+      "files": ["server/test/R6-steps.test.js"],
+      "srcChanged": 0
+    },
+    "R7": {
+      "commit": "5ddacdc98734ce1395beb67a0c0e69da31b5d23d",
+      "files": ["server/test/R7-change-cancel.test.js"],
+      "srcChanged": 0
+    },
+    "R8": {
+      "commit": "320d4860af9dcf8ef8de3c96751d8c6107aa03eb",
+      "files": ["server/test/R8-gateway.test.js"],
+      "srcChanged": 0
+    },
+    "R9": {
+      "commit": "4b1253475b88e52debddfa1bee6558aeb5725525",
+      "files": ["server/test/R9-reminder-mail.test.js"],
+      "srcChanged": 0
+    },
+    "S1": {
+      "commit": "97e718b97bc1b0d3a6e9dc6fe94e3ab52e4cedaa",
+      "files": ["server/test/S1-injection.test.js"],
+      "srcChanged": 0
+    },
+    "S2": {
+      "commit": "97e718b97bc1b0d3a6e9dc6fe94e3ab52e4cedaa",
+      "files": ["server/test/S2-secret.test.js"],
+      "srcChanged": 0
+    },
+    "S3": {
+      "commit": "97e718b97bc1b0d3a6e9dc6fe94e3ab52e4cedaa",
+      "files": ["server/test/S3-cors.test.js"],
+      "srcChanged": 0
+    },
+    "S4": {
+      "commit": "d9633a7e1f21b0ffa11a4c493d5d338ad007e676",
+      "files": ["server/test/conversations-admin.test.js"],
+      "srcChanged": 0
+    },
+    "S5": {
+      "commit": "adf070232d7a12c81eb0140c3337da0a2f421ccf",
+      "files": ["server/test/S5-upload.test.js"],
+      "srcChanged": 0
+    }
+  },
+  "files": {
+    "server/test/B5-google-login.test.js": "9d633c52ab4cc58c5b52143d86e22c42b2e27a92",
+    "server/test/B5-payment-receipts.test.js": "2ae39381388586726a95948ffa24a6e7a2677006",
+    "server/test/B5-reviews.test.js": "07b072bffa2318c60810523f3c34f97ad1f83aa1",
+    "server/test/PO39-late-receipt-admin.test.js": "65717a235ffd141994b4b4a4c737c85520ce34af",
+    "server/test/R1-clash.test.js": "e7f345d06a895f6cb3ebce33117eb178e88a9c50",
+    "server/test/R1-suggestion-note.test.js": "6021808c530ee04505195d5abd8b3ac5ff330e63",
+    "server/test/R2-PO36-bookings-admin-legacy-extras.test.js": "f9dbc33cb6eae7c170703850b8cdfe81089c5634",
+    "server/test/R2-PO36-bookings-admin-order.test.js": "950663565b0583f16b82fe43d2446045a07e43e9",
+    "server/test/R2-PO36-bookings-admin.test.js": "04bf24c857ee0fa44445de01ceb435a03d871f2d",
+    "server/test/R2-PO36-customer-endpoints.test.js": "0cfa5ea04d0dd8fa40c30bd1cc20085cc5344fec",
+    "server/test/R2-PO36-proposal-invalidation.test.js": "2d7e831aea11c6ca69972f2f7dc1c57f01ed777b",
+    "server/test/R2-agreement.test.js": "5ddacdc98734ce1395beb67a0c0e69da31b5d23d",
+    "server/test/R3-money.test.js": "320d4860af9dcf8ef8de3c96751d8c6107aa03eb",
+    "server/test/R4-deposit.test.js": "320d4860af9dcf8ef8de3c96751d8c6107aa03eb",
+    "server/test/R5-photo-choice.test.js": "361be21081b3b8088e28fc0bfa9746a903461e8e",
+    "server/test/R6-PO37-remaining-checkout.test.js": "0ae7c455ace325f1e1d7693078e7c15eb7bc5203",
+    "server/test/R6-remaining-payment.test.js": "0ae7c455ace325f1e1d7693078e7c15eb7bc5203",
+    "server/test/R6-steps.test.js": "081cad309effb78bade9b0881cd94f4b42e4c39e",
+    "server/test/R7-admin-payment-expiry.test.js": "60f7b7bcc1ca4322c4a746e2d177006f8b4fe111",
+    "server/test/R7-change-cancel.test.js": "5ddacdc98734ce1395beb67a0c0e69da31b5d23d",
+    "server/test/R7-gateway-expiry.test.js": "e6b5d1333c20678abeb6ddfc3e747a8bf9e86d00",
+    "server/test/R8-PO37-live-checkout.test.js": "209ff16c546b347d2d8d6fd51333d2e40d26e63f",
+    "server/test/R8-clock-backfill.test.js": "8a08d212acdce1461180ad4c356f0840e8986ef5",
+    "server/test/R8-gateway.test.js": "320d4860af9dcf8ef8de3c96751d8c6107aa03eb",
+    "server/test/R8-provider-policy.test.js": "779d9cf7794f2031fb0cf72e52daec5cd03b8169",
+    "server/test/R8-receive-time.test.js": "4c026d18137b4e1ca027a5633549b8793c36c9df",
+    "server/test/R8-vnpay-deadline.test.js": "c06bcc55890a490a8cbf74acba6803d24ec06a63",
+    "server/test/R8-zalopay-checkout.test.js": "090da1061f37607b4cbcca06bb1c38193d0b3c1a",
+    "server/test/R8-zalopay.test.js": "0f8a65bd67b177963b1c7e96b3e6154045e80137",
+    "server/test/R9-reminder-mail.test.js": "4b1253475b88e52debddfa1bee6558aeb5725525",
+    "server/test/S1-injection.test.js": "97e718b97bc1b0d3a6e9dc6fe94e3ab52e4cedaa",
+    "server/test/S1-url-decoding.test.js": "5d6918c967cacb8d03d0a4dda58777d3588f512d",
+    "server/test/S2-secret.test.js": "97e718b97bc1b0d3a6e9dc6fe94e3ab52e4cedaa",
+    "server/test/S3-cors.test.js": "97e718b97bc1b0d3a6e9dc6fe94e3ab52e4cedaa",
+    "server/test/S4-ownership.test.js": "5d6918c967cacb8d03d0a4dda58777d3588f512d",
+    "server/test/S4-rubric-gaps.test.js": "c2817c4457f7743469bc3a1909dc3f7618e045f3",
+    "server/test/S5-upload.test.js": "adf070232d7a12c81eb0140c3337da0a2f421ccf",
+    "server/test/admin-notifications.test.js": "0a080f3a6c482825e468a96d5a1313a5ae8b1718",
+    "server/test/admin-status.test.js": "3c1c90e45d6dd12b23ec25b673213e1a011c7011",
+    "server/test/admin.test.js": "ef0f97ae879675d7646331d9301ef70a0f8ed0b7",
+    "server/test/auth.test.js": "97e718b97bc1b0d3a6e9dc6fe94e3ab52e4cedaa",
+    "server/test/availability-api.test.js": "e7f345d06a895f6cb3ebce33117eb178e88a9c50",
+    "server/test/availability-review.test.js": "452644fda044eb3410f66936906f087e8c2b08cc",
+    "server/test/availability.test.js": "1b4c189ebe61b64f2e16f25cd225d0a335313991",
+    "server/test/bookings-admin-concurrency.test.js": "021e788f0fa8898dff97bfbb072dafc9d6714605",
+    "server/test/bookings-admin.test.js": "5ddacdc98734ce1395beb67a0c0e69da31b5d23d",
+    "server/test/calendar-sync-review-fixes.test.js": "6ffce698f5e2fcc3b2d46ddf78953e862df11b40",
+    "server/test/calendar-sync-upgrade.test.js": "aa471b0bcd2aac20fb18fe68f61ffc0af581b789",
+    "server/test/calendar-sync.test.js": "aa471b0bcd2aac20fb18fe68f61ffc0af581b789",
+    "server/test/catalogue.test.js": "525ffa7cc230d33d8770adf2fc3218f65ba41b86",
+    "server/test/clock.test.js": "0210fd99b49cc044035bc7bdc381a1ae1e6a2b09",
+    "server/test/config.test.js": "0210fd99b49cc044035bc7bdc381a1ae1e6a2b09",
+    "server/test/conversation-core.test.js": "1b4c189ebe61b64f2e16f25cd225d0a335313991",
+    "server/test/conversations-admin-concurrency.test.js": "c6f9c24b0df0a5cc93b762ce76fb0fca47a7f832",
+    "server/test/conversations-admin-po36.test.js": "fd877cd7383f19899f6db5fc990d8a31d73c1c2f",
+    "server/test/conversations-admin.test.js": "d9633a7e1f21b0ffa11a4c493d5d338ad007e676",
+    "server/test/conversations-customer.test.js": "780a20a4f9d450efe38c40e2359ab90d34a12470",
+    "server/test/customer-notifications.test.js": "6daa6a80649f3c274ca11daeab163af93959b971",
+    "server/test/database.test.js": "0210fd99b49cc044035bc7bdc381a1ae1e6a2b09",
+    "server/test/f7-api.test.js": "320d4860af9dcf8ef8de3c96751d8c6107aa03eb",
+    "server/test/f7-display.test.js": "184111d0822b55972b7b9bd7efeeaf416f1930f2",
+    "server/test/f7-input.test.js": "3d59132b1779a77a0c38f3f447e67cdc12eb7742",
+    "server/test/f7-recovery.test.js": "8759ba42cf65d75695c39674d0ac0e3a5d325274",
+    "server/test/gallery-expiry-clock-controls.test.js": "499480a10d1dd4d959c7c7a26d582b5e9a2fe049",
+    "server/test/gallery-expiry-clock-regression.test.js": "264646233de83e0f1f9fc2961275d8cc8293b02a",
+    "server/test/gallery-gateway-expiry-boundary.test.js": "f2d791bbfd338604cd1f957d6e6d9a348b047795",
+    "server/test/gallery-staff-payment-expiry.test.js": "ad704eea7dbd40a25137f8cb3dbc6f3da1b5fa3a",
+    "server/test/integration-po36-admin-customer.test.js": "b004b5f17d14d65ab3c55e3129c35363902152b6",
+    "server/test/integration-selection-payment-final-link.test.js": "b004b5f17d14d65ab3c55e3129c35363902152b6",
+    "server/test/jobs-core.test.js": "1b4c189ebe61b64f2e16f25cd225d0a335313991",
+    "server/test/money.test.js": "1b4c189ebe61b64f2e16f25cd225d0a335313991",
+    "server/test/reminder-schedule.test.js": "1b4c189ebe61b64f2e16f25cd225d0a335313991",
+    "server/test/require-auth.test.js": "9b6119ee30a2c4dba40a4873cc5cce11983891e1",
+    "server/test/seed.test.js": "1b4c189ebe61b64f2e16f25cd225d0a335313991",
+    "server/test/shared-reminder-regressions.test.js": "5d6918c967cacb8d03d0a4dda58777d3588f512d",
+    "server/test/skeleton.test.js": "0210fd99b49cc044035bc7bdc381a1ae1e6a2b09",
+    "server/test/staff-jobs.test.js": "2d23955f4921176e94cc5de6719a4fd203829821",
+    "server/test/states.test.js": "1b4c189ebe61b64f2e16f25cd225d0a335313991",
+    "server/test/test-database-guard.test.js": "f197ac1cd306fb65ea2fe8895dc8080b248d29c9",
+    "server/test/transitions.test.js": "1b4c189ebe61b64f2e16f25cd225d0a335313991"
+  }
+}

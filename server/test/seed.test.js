@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import bcrypt from 'bcryptjs';
 import { seed } from '../db/seed/index.js';
-import { createTestDb, resetDb } from './helpers/index.js';
+import { createTestDb, resetDb, startTestServer } from './helpers/index.js';
 
 // Every row of every table and the state of every sequence, in a stable order. The password hash
 // is left out: bcrypt salts each hash, so it differs between two seeds by design.
@@ -188,7 +188,15 @@ describe('seed', () => {
       { id: 'job-GS-1020-shoot', status: 'Hoàn thành' },
     ]);
     const previews = await db.query('SELECT file_name FROM previews ORDER BY id');
-    assert.equal(previews.rowCount, 15);
+    assert.equal(previews.rowCount, 19);
+    const perBooking = await db.query(
+      'SELECT booking_code, count(*)::int AS n FROM previews GROUP BY booking_code ORDER BY booking_code',
+    );
+    assert.deepEqual(perBooking.rows, [
+      { booking_code: 'GS-1019', n: 4 },
+      { booking_code: 'GS-1020', n: 12 },
+      { booking_code: 'GS-1022', n: 3 },
+    ]);
     const files = await readdir(uploadDir);
     for (const { file_name: name } of previews.rows) assert.ok(files.includes(name), name);
     const reminders = await db.query(
@@ -197,7 +205,58 @@ describe('seed', () => {
     assert.deepEqual(reminders.rows, [
       { booking_code: 'GS-1022', email_status: 'Đã gửi' },
       { booking_code: 'GS-1020', email_status: 'Đã gửi' },
+      { booking_code: 'GS-1019', email_status: 'Đã gửi' },
     ]);
+  });
+
+  test('seed: every booked or completed booking has the reminder its deposit set, for its earliest milestone (R4)', async () => {
+    const { rows } = await db.query(
+      `SELECT b.code, b.status,
+              (SELECT count(*)::int FROM reminders r WHERE r.booking_code = b.code AND r.replaced_at IS NULL) AS reminders,
+              (SELECT min(start_at) FROM booking_items i WHERE i.booking_code = b.code) AS earliest,
+              (SELECT r.milestone_at FROM reminders r WHERE r.booking_code = b.code AND r.replaced_at IS NULL) AS milestone_at,
+              (SELECT r.send_at FROM reminders r WHERE r.booking_code = b.code AND r.replaced_at IS NULL) AS send_at,
+              (SELECT r.sent_at FROM reminders r WHERE r.booking_code = b.code AND r.replaced_at IS NULL) AS sent_at
+         FROM bookings b WHERE b.status IN ('Đã đặt lịch', 'Hoàn thành') ORDER BY b.code`,
+    );
+    assert.deepEqual(
+      rows.map((r) => r.code),
+      ['GS-1019', 'GS-1020', 'GS-1022'],
+    );
+    for (const r of rows) {
+      assert.equal(r.reminders, 1, `${r.code} has one reminder`);
+      assert.deepEqual(r.milestone_at, r.earliest, `${r.code} is about its earliest milestone`);
+      assert.ok(r.send_at <= r.milestone_at, `${r.code} is sent before its milestone`);
+      assert.ok(r.sent_at, `${r.code} was sent, its shoot is over on 23/10`);
+    }
+    // Sent 24 hours before the make-up at 08:30, as GS-1020's is (the default lead, inside the window).
+    const gs1019 = rows.find((r) => r.code === 'GS-1019');
+    assert.equal(gs1019.milestone_at.toISOString(), '2026-10-10T01:30:00.000Z');
+    assert.equal(gs1019.send_at.toISOString(), '2026-10-09T01:30:00.000Z');
+  });
+
+  test("seed: Phúc's account lists the reminder of GS-1019 over HTTP (R4, R9)", async () => {
+    const server = await startTestServer({ db });
+    try {
+      const login = await server.request('POST', '/api/auth/login', {
+        body: { email: 'phuc@gradstudio.test', password: 'demo1234' },
+      });
+      assert.equal(login.status, 200, login.text);
+      const res = await server.request('GET', '/api/reminders', { token: login.body.token });
+      assert.equal(res.status, 200, res.text);
+      assert.deepEqual(res.body.reminders, [
+        {
+          id: 'rem-9019',
+          bookingCode: 'GS-1019',
+          milestone: 'Trang điểm 08:30 ngày 10/10/2026',
+          sendAt: '2026-10-09T08:30:00+07:00',
+          channels: ['email', 'account'],
+          emailStatus: 'Đã gửi',
+        },
+      ]);
+    } finally {
+      await server.close();
+    }
   });
 
   test('seed: no reminder is waiting to be sent for a shoot that is already over', async () => {

@@ -1,0 +1,101 @@
+32 changed files
+9d633c52 nw-B5-google-login | all | tests 6, fail 0, exit 0
+07b072bf nw-B5-reviews | all | tests 19, fail 6, exit 1
+   ✗ B5 refuses review in Đã hủy, even with the seeded payments :: 'new row for relation "bookings" violates check constraint "bookings_check1"'
+   ✗ B5 validates missing, non-object, forged and unknown fields without storing a review :: {"answer":{"review":{"reviewId":"rvw-3bebdb1a-6d39-40f1-be1d-4a37e56f68a2","serviceId":"svc-tot-nghiep","authorName":"An","rating":5,"text":"Ảnh đẹp, giao đúng hẹn.","createdAt":"2026-10-23T14:00:00+0
+   ✗ B5 simultaneous submissions commit exactly one row :: Expected values to be strictly equal:
+   ✗ B5 public output excludes private data and catalogue quotes, preserves plain text, and filters services :: Expected values to be strictly deep-equal:
+   ✗ B5 an actual insert failure returns a safe error and publishes nothing :: Expected values to be strictly deep-equal:
+   ✗ B5 one customer may review separate completed bookings with deterministic public ordering :: 'new row for relation "bookings" violates check constraint "bookings_check2"'
+65717a23 nw-PO39-late-receipt-admin | all | tests 8, fail 1, exit 1
+   ✗ R8 PO39 the Admin list leaves the late receipt out :: 'pay-1'
+5ddacdc9 nw-R2-agreement | all | tests 7, fail 2, exit 1
+   ✗ R2 two concurrent creates yield one booking and one duplicate refusal :: Expected values to be strictly equal:
+   ✗ R2 a conversation that already has a booking is refused with the contract message :: Expected values to be strictly equal:
+081cad30 nw-R6-steps | all | tests 13, fail 3, exit 1
+   ✗ R6 the 70% is refused before the photo choice is saved :: Expected values to be strictly deep-equal:
+   ✗ R6 the 70% is refused while the shoot job is not Hoàn thành :: Expected values to be strictly deep-equal:
+   ✗ R6 the control: shoot done and a choice saved, the 70% is created for the remaining amount :: Expected values to be strictly equal:
+60f7b7bc nw-R7-admin-payment-expiry | all | tests 21, fail 0, exit 0
+320d4860 nw-R8-gateway | all | tests 8, fail 2, exit 1
+   ✗ R8 payment URL uses the real sandbox, unique references, signature and 15 minute gateway deadline :: {"error":{"code":"INVALID_STATUS","message":"Bạn đang có một giao dịch chờ thanh toán đến 21:01.","details":{"paymentId":"pay-1","expiresAt":"2026-12-18T21:01:04+07:00"}}}
+   ✗ R8 another successful attempt prevents applying the same part twice, even after cancellation :: {"error":{"code":"INVALID_STATUS","message":"Bạn đang có một giao dịch chờ thanh toán đến 21:01.","details":{"paymentId":"pay-1","expiresAt":"2026-12-18T21:01:05+07:00"}}}
+0f8a65bd nw-R8-zalopay | all | tests 5, fail 3, exit 1
+   ✗ R8 lists configured providers and signs a ZaloPay QR order for the agreed deposit :: Expected values to be strictly equal:
+   ✗ R8 refuses a foreign or malformed ZaloPay result and credits only a verified exact amount once :: Expected values to be strictly deep-equal:
+   ✗ R8 rejects unsafe ZaloPay redirects and prevents applying a result to the other provider :: Expected values to be strictly equal:
+4b125347 nw-R9-reminder-mail | all | tests 8, fail 0, exit 0
+97e718b9 nw-S1-injection | all | tests 4, fail 0, exit 0
+5d6918c9 nw-S4-ownership | all | tests 4, fail 1, exit 1
+   ✗ S4 customer2 cannot answer Linh proposal while Linh can answer that same pending proposal :: the answer endpoint must accept the owner of this proposal
+c2817c44 nw-S4-rubric-gaps | all | tests 7, fail 0, exit 0
+0a080f3a nw-admin-notifications | all | tests 3, fail 1, exit 1
+   ✗ The editing report appears once with its author, count and timestamp and disappears on reopen :: Expected values to be strictly deep-equal:
+ef0f97ae nw-admin | all | tests 7, fail 1, exit 1
+   ✗ F11 rejects malformed, partial, mixed, nested unknown and invalid settings without partial writes :: Expected values to be strictly equal:
+1b4c189e nw-availability | all | tests 11, fail 0, exit 0
+5ddacdc9 nw-bookings-admin | all | tests 63, fail 1, exit 1
+   ✗ list returns the five seeded bookings in descending order with full detail :: Expected values to be strictly deep-equal:
+6ffce698 nw-calendar-sync-review-fixes | all | tests 26, fail 0, exit 0
+aa471b0b nw-calendar-sync-upgrade | all | tests 1, fail 1, exit 1
+   ✗ Upgrading after 014–017 keeps the studio invitation history and stops the old triggers :: 'Migration 019-calendar-known-calendars.sql failed: relation "calendar_links" does not exist'
+aa471b0b nw-calendar-sync | all | tests 26, fail 25, exit 1
+   ✗ Calendar sync is customer-only, validated and inert without configuration :: Expected values to be strictly equal:
+   ✗ Consent asks only for app-created calendars, binds one browser and encrypts the token :: The input did not match the regular expression /Path=\/api\/calendar\/callback/i. Input:
+   ✗ Denied consent or a missing calendar scope stores nothing and returns to the bookings page :: an unusable grant is revoked at once
+   ✗ No calendar work on a failed deposit :: Expected values to be strictly equal:
+   ✗ No calendar work on a late deposit :: Expected values to be strictly equal:
+   ✗ No calendar work on a clash deposit :: Expected values to be strictly equal:
+   ✗ A deposit adds one event to a new GradStudio calendar without calling Google in the payment :: Expected values to be strictly equal:
+   ✗ A reschedule patches the same event and a cancellation deletes it :: Expected values to be strictly equal:
+   ✗ Event text keeps the outer bounds of overlapping and multi-day milestones :: Expected values to be strictly equal:
+   ✗ A lost insert response is recognised by the event marker, never inserted twice :: Expected values to be strictly equal:
+   ✗ Connecting later syncs future confirmed bookings only :: Expected values to be strictly equal:
+   ✗ Disconnecting revokes the token, keeps calendar and events, and pauses later changes :: Expected values to be strictly equal:
+   ✗ A failed revoke still erases the token locally :: Expected values to be strictly equal:
+   ✗ Reconnecting reuses the calendar and creates no duplicate event :: Expected values to be strictly equal:
+   ✗ A calendar deleted in Google is created again with the current bookings :: Expected values to be strictly equal:
+   ✗ An event deleted by the customer comes back on the next change :: Expected values to be strictly equal:
+   ✗ A revoked grant asks to reconnect without spending attempts, and a stale answer keeps a newer grant :: Expected values to be strictly equal:
+   ✗ An unreadable stored token asks the customer to reconnect :: Expected values to be strictly equal:
+   ✗ Transient failures back off, stop at the fifth attempt and the owner can retry :: Expected values to be strictly equal:
+   ✗ Calendar 403 ["rateLimitExceeded"] gives pending :: Expected values to be strictly equal:
+   ✗ Calendar 403 ["userRateLimitExceeded","rateLimitExceeded"] gives pending :: Expected values to be strictly equal:
+   ✗ Calendar 403 ["forbidden"] gives error :: Expected values to be strictly equal:
+   ✗ Calendar 403 [] gives error :: Expected values to be strictly equal:
+   ✗ A booking change committed during a write keeps the newer revision pending :: Expected values to be strictly equal:
+   ✗ A rolled back confirmation leaves no calendar work :: Expected values to be strictly equal:
+525ffa7c nw-catalogue | all | tests 15, fail 5, exit 1
+   ✗ F1 answers a visitor without a token, as JSON with the four lists :: Expected values to be strictly deep-equal:
+   ✗ F1 packages: order, the contract values, fixed and per-person pricing, no internal field :: pkg-ky-yeu
+   ✗ F1 pkg-ky-yeu: the summary fields, its service name, extras, samples and reviews :: Expected values to be strictly deep-equal:
+   ✗ F1 pkg-tot-nghiep-premium: the summary fields, its service name, extras, samples and reviews :: Expected values to be strictly deep-equal:
+   ✗ F1 pkg-chan-dung-cv: the summary fields, its service name, extras, samples and reviews :: Expected values to be strictly deep-equal:
+0210fd99 nw-config | all | tests 5, fail 0, exit 0
+1b4c189e nw-conversation-core | all | tests 8, fail 1, exit 1
+   ✗ conversation core: only the customer of the conversation can answer :: The validation function is expected to return "true". Received false
+d9633a7e nw-conversations-admin | all | tests 37, fail 1, exit 1
+   ✗ F4 lists every seeded summary in ascending ID order :: Expected values to be strictly deep-equal:
+780a20a4 nw-conversations-customer | all | tests 30, fail 0, exit 0
+6daa6a80 nw-customer-notifications | all | tests 5, fail 2, exit 1
+   ✗ Customer bell lists real owned reminders without marking them read :: 'tokenFor: "an" is not a demo account of FRONTEND.md §3'
+   ✗ Customer bell single read is concurrent-safe, durable and private :: 'tokenFor: "an" is not a demo account of FRONTEND.md §3'
+f2d791bb nw-gallery-gateway-expiry-boundary | all | tests 4, fail 1, exit 1
+   ✗ a pending gateway attempt is expired at its deadline exactly, and after it, not before :: Expected values to be strictly equal:
+b004b5f1 nw-integration-po36-admin-customer | all | tests 9, fail 1, exit 1
+   ✗ after an invalidation a new Admin proposal, accepted again, can be booked :: Expected values to be strictly equal:
+1b4c189e nw-jobs-core | all | tests 5, fail 1, exit 1
+   ✗ jobs core: createJobsForBooking on a booked booking also creates the jobs :: 'Chỉ chọn nhân viên khi booking đang chờ cọc.'
+1b4c189e nw-seed | all | tests 8, fail 1, exit 1
+   ✗ seed: staff jobs, preview photos with their files, and reminders exist :: Expected values to be strictly deep-equal:
+0210fd99 nw-skeleton | all | tests 17, fail 5, exit 1
+   ✗ skeleton: an unexpected error gets 500 INTERNAL with no stack trace and no internal detail :: the error is logged on the server
+   ✗ skeleton: a valid token reaches a protected route and req.user comes from the token :: Expected values to be strictly equal:
+   ✗ skeleton: the wrong role gets 403 FORBIDDEN and the right role gets through :: Expected values to be strictly equal:
+   ✗ skeleton: requireRole takes several roles; superadmin is not an admin :: thao
+   ✗ skeleton: the role comes from the token, never from the request :: Expected values to be strictly equal:
+2d23955f nw-staff-jobs | all | tests 34, fail 3, exit 1
+   ✗ F8 Tuấn lists his jobs only: dated jobs earliest first, then edit jobs by booking code :: Expected values to be strictly deep-equal:
+   ✗ F8 Mai sees only her make-up jobs; a staff member with no job gets an empty list :: Expected values to be strictly deep-equal:
+   ✗ PO34 the hold ends by itself at the latest expiresAt, by the app’s clock, with no write :: Expected values to be strictly deep-equal:
+1b4c189e nw-states | all | tests 6, fail 0, exit 0

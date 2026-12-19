@@ -244,11 +244,11 @@ test('create checks accepted times against current opening hours and resource ho
   ok(await admin('POST', '', creation), 201);
 });
 
-test('list returns the five seeded bookings in descending order with full detail', async () => {
+test('list returns the six seeded bookings in descending order with full detail', async () => {
   const { bookings } = ok(await admin('GET', ''));
   assert.deepEqual(
     bookings.map((b) => b.code),
-    ['GS-1024', 'GS-1023', 'GS-1022', 'GS-1021', 'GS-1020'],
+    ['GS-1024', 'GS-1023', 'GS-1022', 'GS-1021', 'GS-1020', 'GS-1019'],
   );
   for (const booking of bookings)
     assert.deepEqual(ok(await admin('GET', '/' + booking.code)).booking, booking);

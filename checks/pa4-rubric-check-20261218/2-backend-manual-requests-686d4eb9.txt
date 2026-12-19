@@ -1,0 +1,77 @@
+== R5 table
+OK   Linh saves ten (the first pair, to reach the table state) → 200
+OK   customer2 PUT GS-1020 selection → 403 FORBIDDEN Bạn không có quyền thực hiện thao tác này.
+OK   Tuấn PUT GS-1020 selection → 403 FORBIDDEN Bạn không có quyền thực hiện thao tác này.
+OK   Linh PUT GS-1024 selection → 409 INVALID_STATUS Chỉ chọn ảnh khi booking đang ở trạng thái Đã đặt lịch.
+OK   An PUT GS-1022 selection (70% paid) → 409 INVALID_STATUS Bạn đã thanh toán 70%, danh sách ảnh đã khóa.
+OK   An GET GS-1022 gallery keeps the paid choice → 200
+== R6 sequence
+OK   Linh 70% on GS-1020 before the choice → 409 INVALID_STATUS Chưa thể thanh toán phần còn lại ở bước này.
+OK   Linh receive GS-1020 before the 70% → 409 INVALID_STATUS Bạn cần thanh toán 70% trước khi nhận ảnh.
+OK   Linh receive GS-1024 (waiting for deposit) → 409 INVALID_STATUS Booking này không thể nhận ảnh.
+OK   Tuấn edit job GS-1020 Đang làm → 409 INVALID_STATUS Chỉ bắt đầu chỉnh ảnh khi khách đã lưu ảnh chọn và trả đủ 70%.
+OK   Thảo final link GS-1020 → 409 INVALID_STATUS Chỉ gắn link khi khách đã trả đủ và việc chỉnh ảnh đã hoàn thành.
+OK   Linh saves three photos → 200
+OK   Linh 70% on GS-1020 after the choice → 201
+OK   Tuấn shoot job GS-1020 back to Đang làm while paying → 409 INVALID_STATUS Khách đang thanh toán 70%. Bạn có thể cập nhật việc chụp sau 21:25 ngày 17/12/2026.
+OK   Linh receive GS-1020 while paying → 409 INVALID_STATUS Bạn cần thanh toán 70% trước khi nhận ảnh.
+== S4
+OK   customer2 POST deposit GS-1024 → 403 FORBIDDEN Bạn không có quyền thực hiện thao tác này.
+OK   customer2 PUT GS-1024 selection → 403 FORBIDDEN Bạn không có quyền thực hiện thao tác này.
+OK   customer2 GET conv-linh-1024 → 403 FORBIDDEN Bạn không có quyền thực hiện thao tác này.
+OK   customer2 GET Linh's preview → 404 NOT_FOUND Không tìm thấy ảnh này.
+OK   customer2 GET /api/bookings only their own → 200
+OK   staff3 PATCH job-GS-1024-shoot → 404 NOT_FOUND Không tìm thấy việc này.
+OK   staff3 PATCH job-GS-1020-shoot → 403 FORBIDDEN Bạn không có quyền thực hiện thao tác này.
+OK   staff3 upload to job-GS-1020-shoot (the curl line) → 403 FORBIDDEN Bạn không có quyền thực hiện thao tác này.
+OK   staff3 GET /api/staff/jobs only their own → 200
+OK   Linh POST /api/admin/bookings → 403 FORBIDDEN Bạn không có quyền thực hiện thao tác này.
+OK   Linh PATCH GS-1024 schedule → 403 FORBIDDEN Bạn không có quyền thực hiện thao tác này.
+OK   Linh POST GS-1024 cancel → 403 FORBIDDEN Bạn không có quyền thực hiện thao tác này.
+OK   Linh PUT GS-1020 final link → 403 FORBIDDEN Bạn không có quyền thực hiện thao tác này.
+OK   Thảo POST /api/admin/accounts → 403 FORBIDDEN Bạn không có quyền thực hiện thao tác này.
+OK   Thảo PUT /api/admin/settings → 403 FORBIDDEN Bạn không có quyền thực hiện thao tác này.
+OK   no token GET preview → 401 UNAUTHENTICATED Bạn cần đăng nhập.
+     after: GS-1020 final_link=null; GS-1024 Chờ cọc 30%
+OK   S4 afterwards: lead 24, admin accounts thao@gradstudio.test khoi@gradstudio.test, UPLOAD_DIR unchanged true
+== S5
+OK   Tuấn 2 097 153 bytes → 413 FILE_TOO_LARGE Ảnh tối đa 2 MB.
+OK   Tuấn HTML named photo.jpg as image/jpeg → 400 VALIDATION_FAILED Dữ liệu chưa hợp lệ.
+OK   after the two refusals: 15 files, GS-1020 12 previews
+OK   Tuấn real JPEG named ../../index.js as text/html → 201
+OK   stored as 48c8eb49-d486-4a59-a445-2420cba4fd90.jpg (image/jpeg) inside UPLOAD_DIR
+OK   read-back 200 image/jpeg 51139 bytes, private, no-store, nosniff
+OK   Tuấn exactly 2 097 152 bytes → 201
+OK   Tuấn photo + note=hello → 400 VALIDATION_FAILED Dữ liệu chưa hợp lệ.
+OK   Tuấn two photo files → 400 VALIDATION_FAILED Dữ liệu chưa hợp lệ.
+OK   Mai to her makeup job → 403 FORBIDDEN Chỉ người được giao việc chụp ảnh mới đăng được ảnh xem trước.
+OK   staff3 to job-GS-1020-shoot → 403 FORBIDDEN Bạn không có quyền thực hiện thao tác này.
+OK   Tuấn to job-GS-1022-shoot (70% paid) → 409 INVALID_STATUS Khách đã trả đủ 70%, không thêm ảnh xem trước được nữa.
+OK   no token to job-GS-1020-shoot → 401 UNAUTHENTICATED Bạn cần đăng nhập.
+OK   UPLOAD_DIR: 15 seed files + 2 new
+== R9
+     9 http pairs in R9
+OK   thao PATCH /api/admin/bookings/GS-1023/schedule → 200
+OK   an GET /api/reminders → 200
+OK   thao PATCH /api/admin/bookings/GS-1023/schedule → 200
+OK   an GET /api/reminders → 200
+     APP_NOW=2026-10-24T13:00 npm run reminders → {"sent":0,"failed":0}
+     APP_NOW=2026-10-25T09:59 npm run reminders → {"sent":0,"failed":0}
+     APP_NOW=2026-10-25T10:00 npm run reminders → {"sent":1,"failed":0}
+OK   Mailpit: 1 message(s) an@gradstudio.test "Nhắc lịch booking GS-1023"
+OK   mail body names the booking, the times and the place
+OK   an GET /api/reminders → 200
+OK   rem-4 emailStatus Đã gửi
+     APP_NOW=2026-10-25T10:00 again → {"sent":0,"failed":0}
+OK   Mailpit still 1
+OK   thao PATCH /api/admin/bookings/GS-1023/schedule → 200
+OK   an GET /api/reminders → 200
+OK   thao POST /api/admin/bookings/GS-1023/cancel → 200
+OK   an GET /api/reminders → 200
+     APP_NOW=2026-10-24T13:00 npm run reminders → {"sent":0,"failed":0}
+OK   Mailpit after the cancelled deadline: 0
+== S2, S3
+OK   S2 start without JWT_SECRET (no .env read): exit 1; The server cannot start: Missing environment variable JWT_SECRET. Copy server/.env.example to server/.env and fill it in.
+OK   S3 GET with Origin attacker → 200, Access-Control-Allow-Origin null
+OK   S3 OPTIONS with Origin attacker → 200, Access-Control-Allow-Origin null
+TOTAL DIFF 0

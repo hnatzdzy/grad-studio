@@ -133,9 +133,11 @@ describe('staff jobs', () => {
       assert.deepEqual(
         res.body.jobs.map((j) => j.jobId),
         [
+          'job-GS-1019-shoot',
           'job-GS-1020-shoot',
           'job-GS-1022-shoot',
           'job-GS-1024-shoot',
+          'job-GS-1019-edit',
           'job-GS-1020-edit',
           'job-GS-1022-edit',
           'job-GS-1024-edit',
@@ -144,8 +146,37 @@ describe('staff jobs', () => {
       for (const job of res.body.jobs) {
         assert.deepEqual(Object.keys(job).sort(), LIST_FIELDS, job.jobId);
       }
-      // The contract example, field by field.
+      // The contract example, field by field. GS-1019 is completed: both its jobs are read-only.
+      const completed = {
+        bookingCode: 'GS-1019',
+        status: 'Hoàn thành',
+        bookingStatus: 'Hoàn thành',
+        customerName: 'Phúc',
+        shootType: 'Chân dung CV',
+        package: 'Chân dung CV',
+        extras: ['Trang điểm'],
+        readOnly: true,
+        allowedStatuses: [],
+      };
       assert.deepEqual(res.body.jobs[0], {
+        ...completed,
+        jobId: 'job-GS-1019-shoot',
+        type: 'shoot',
+        start: '2026-10-10T09:00:00+07:00',
+        end: '2026-10-10T10:00:00+07:00',
+        rooms: PHONG_B,
+        notice: PAID_LOCK,
+      });
+      assert.deepEqual(res.body.jobs[4], {
+        ...completed,
+        jobId: 'job-GS-1019-edit',
+        type: 'edit',
+        start: null,
+        end: null,
+        rooms: [],
+        notice: FINAL_LINK_LOCK,
+      });
+      assert.deepEqual(res.body.jobs[1], {
         jobId: 'job-GS-1020-shoot',
         bookingCode: 'GS-1020',
         type: 'shoot',
@@ -162,7 +193,7 @@ describe('staff jobs', () => {
         notice: null,
         allowedStatuses: ['Chưa bắt đầu', 'Đang làm'],
       });
-      assert.deepEqual(res.body.jobs[1], {
+      assert.deepEqual(res.body.jobs[2], {
         jobId: 'job-GS-1022-shoot',
         bookingCode: 'GS-1022',
         type: 'shoot',
@@ -179,7 +210,7 @@ describe('staff jobs', () => {
         notice: PAID_LOCK,
         allowedStatuses: [],
       });
-      const edit = res.body.jobs[3];
+      const edit = res.body.jobs[5];
       assert.equal(edit.start, null);
       assert.equal(edit.end, null);
       assert.deepEqual(edit.rooms, []);
@@ -191,7 +222,7 @@ describe('staff jobs', () => {
       assert.equal(res.status, 200, res.text);
       assert.deepEqual(
         res.body.jobs.map((j) => j.jobId),
-        ['job-GS-1020-makeup', 'job-GS-1022-makeup', 'job-GS-1024-makeup'],
+        ['job-GS-1019-makeup', 'job-GS-1020-makeup', 'job-GS-1022-makeup', 'job-GS-1024-makeup'],
       );
       const none = await list(tokenFor('staff3'));
       assert.equal(none.status, 200, none.text);

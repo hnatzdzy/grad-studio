@@ -9,6 +9,15 @@ const NOW = '2026-10-23T14:00:00+07:00';
 const PATH = '/api/bookings/GS-1022/review';
 const INPUT = { rating: 5, text: '  Ảnh đẹp, giao đúng hẹn.  ' };
 const PUBLIC_KEYS = ['authorName', 'createdAt', 'rating', 'reviewId', 'serviceId', 'text'];
+// Phúc's review of the completed GS-1019, the one review of the fresh seed (reviews.md).
+const SEEDED = {
+  reviewId: 'rvw-seed-gs-1019',
+  serviceId: 'svc-chan-dung',
+  authorName: 'Phúc',
+  rating: 5,
+  text: 'Ảnh CV đẹp, trang điểm nhẹ nhàng và giao ảnh đúng hẹn.',
+  createdAt: '2026-10-13T09:10:00+07:00',
+};
 
 describe('B5 booking reviews', () => {
   let db;
@@ -210,24 +219,32 @@ describe('B5 booking reviews', () => {
       assert.equal(res.status, 409, res.text);
       assert.equal(res.body.error.code, 'REVIEW_EXISTS');
     }
-    assert.equal((await db.query('SELECT count(*)::int n FROM booking_reviews')).rows[0].n, 1);
+    const rows = await db.query('SELECT booking_code FROM booking_reviews ORDER BY booking_code');
+    assert.deepEqual(
+      rows.rows.map((r) => r.booking_code),
+      ['GS-1019', 'GS-1022'],
+    );
     assert.deepEqual((await read()).body.review, results.find((r) => r.status === 201).body.review);
   });
 
   test('B5 public output excludes private data and catalogue quotes, preserves plain text, and filters services', async () => {
-    const empty = await server.request('GET', '/api/reviews');
-    assert.equal(empty.status, 200, empty.text);
-    assert.deepEqual(empty.body, { reviews: [] });
+    const before = await server.request('GET', '/api/reviews');
+    assert.equal(before.status, 200, before.text);
+    assert.deepEqual(before.body, { reviews: [SEEDED] });
     await complete();
     const review = await created({ rating: 4, text: '<script>alert("review")</script>' });
     const { bookingCode: _private, ...expected } = review;
-    for (const query of ['', '?serviceId=svc-tot-nghiep']) {
+    for (const [query, reviews] of [
+      ['', [expected, SEEDED]],
+      ['?serviceId=svc-tot-nghiep', [expected]],
+      ['?serviceId=svc-chan-dung', [SEEDED]],
+    ]) {
       const res = await server.request('GET', `/api/reviews${query}`);
       assert.equal(res.status, 200, res.text);
-      assert.deepEqual(res.body, { reviews: [expected] });
-      assert.deepEqual(Object.keys(res.body.reviews[0]).sort(), PUBLIC_KEYS);
+      assert.deepEqual(res.body, { reviews });
+      for (const r of res.body.reviews) assert.deepEqual(Object.keys(r).sort(), PUBLIC_KEYS);
     }
-    assert.deepEqual((await server.request('GET', '/api/reviews?serviceId=svc-chan-dung')).body, {
+    assert.deepEqual((await server.request('GET', '/api/reviews?serviceId=svc-ky-yeu-lop')).body, {
       reviews: [],
     });
     const missing = await server.request('GET', '/api/reviews?serviceId=svc-not-found');
@@ -326,7 +343,7 @@ describe('B5 booking reviews', () => {
         error: { code: 'INTERNAL', message: 'Có lỗi xảy ra, vui lòng thử lại.' },
       });
       assert.deepEqual((await read()).body, { canReview: true, review: null });
-      assert.deepEqual((await server.request('GET', '/api/reviews')).body, { reviews: [] });
+      assert.deepEqual((await server.request('GET', '/api/reviews')).body, { reviews: [SEEDED] });
     } finally {
       await db.query(
         'DROP TRIGGER reject_review_for_test ON booking_reviews; DROP FUNCTION reject_review_for_test()',
@@ -351,7 +368,7 @@ describe('B5 booking reviews', () => {
     assert.equal(list.status, 200, list.text);
     assert.deepEqual(
       list.body.reviews.map((r) => r.reviewId),
-      [first.reviewId, second.reviewId].sort(),
+      [...[first.reviewId, second.reviewId].sort(), SEEDED.reviewId],
     );
     await db.query('UPDATE booking_reviews SET created_at = $1 WHERE id = $2', [
       '2026-10-24T14:00:00+07:00',

@@ -110,7 +110,7 @@ describe('S5 preview upload', () => {
   beforeEach(async () => {
     await rm(uploadDir, { recursive: true, force: true });
     await mkdir(uploadDir, { recursive: true });
-    // The seed copies the 15 seeded previews into UPLOAD_DIR.
+    // The seed copies the 19 seeded previews into UPLOAD_DIR.
     await seed(db, { uploadDir });
     await setBookingState(db, 'GS-1024', 'Đã đặt lịch');
   });

@@ -216,6 +216,8 @@ Each resource file ends with a `## Changes` section. Once front-end code calls a
 
 ## Changes
 
+- 2026-12-18 (recorded late): three additions to the endpoint table had no line here, although each resource file says what changed: on 2026-12-09 (`1d35cec5`) `PUT /api/admin/notifications/{id}/read` of `notifications-admin.md`; on 2026-12-11 (`339bee9d`) `GET /api/customer/notifications`, `PUT /api/customer/notifications/{id}/read` and `PUT /api/customer/notifications/read` of `notifications-customer.md`; on 2026-12-13 (`69a5ec7c`) the four studio Calendar routes of `calendar-invitations.md`, replaced on 2026-12-14 as the line below says. No endpoint changes now.
+
 - 2026-12-14: Replace the studio Google Calendar invitation routes with customer-owned calendar sync (`calendar-sync.md`).
 - 2026-12-15: Add `POST /api/calendar/connection/confirm`; the Calendar callback no longer connects by itself (`calendar-sync.md`).
 
