@@ -1,0 +1,14 @@
+# run 1 on dc46c1bb, wall 184s
+# tests 810
+# pass 810
+# fail 0
+# skipped 0
+# todo 0
+# duration_ms 189904.237375
+# run 2 on dc46c1bb, wall 184s
+# tests 810
+# pass 810
+# fail 0
+# skipped 0
+# todo 0
+# duration_ms 190924.6705

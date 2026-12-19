@@ -1,0 +1,90 @@
+== docs/api, default
+README.md                    exit=0 ready=0.5s 2/2 examples answered as written; 0 FAIL line(s)
+admin.md                     exit=0 ready=0.4s 14/14 examples answered as written; 0 FAIL line(s)
+auth.md                      exit=0 ready=0.4s 11/11 examples answered as written; 0 FAIL line(s)
+availability.md              exit=0 ready=0.3s 11/11 examples answered as written; 0 FAIL line(s)
+bookings-admin.md            exit=0 ready=0.4s 12/12 examples answered as written; 0 FAIL line(s)
+bookings-customer.md         exit=0 ready=0.5s 9/9 examples answered as written; 0 FAIL line(s)
+calendar-sync.md             exit=0 ready=-0.0s 8/8 examples answered as written; 0 FAIL line(s)
+catalogue.md                 exit=0 ready=0.5s 4/4 examples answered as written; 0 FAIL line(s)
+conversations-admin.md       exit=0 ready=0.4s 8/8 examples answered as written; 0 FAIL line(s)
+conversations-customer.md    exit=0 ready=0.3s 19/19 examples answered as written; 0 FAIL line(s)
+gallery.md                   exit=0 ready=0.3s 18/18 examples answered as written; 0 FAIL line(s)
+google-login.md              exit=0 ready=0.3s 2/2 examples answered as written; 0 FAIL line(s)
+notifications-admin.md       exit=0 ready=0.4s 4/4 examples answered as written; 0 FAIL line(s)
+notifications-customer.md    exit=0 ready=0.3s 5/5 examples answered as written; 0 FAIL line(s)
+payment-receipts.md          exit=0 ready=0.6s 4/4 examples answered as written; 0 FAIL line(s)
+payments.md                  exit=0 ready=0.4s 8/8 examples answered as written; 0 FAIL line(s)
+reminders.md                 exit=0 ready=0.5s 3/3 examples answered as written; 0 FAIL line(s)
+reviews.md                   exit=0 ready=0.5s 22/22 examples answered as written; 0 FAIL line(s)
+staff-jobs.md                exit=0 ready=0.5s 52/52 examples answered as written; 0 FAIL line(s)
+FILES pass=19 fail=0
+== docs/api, --strict-values
+README.md                    exit=0 ready=0.5s 2/2 examples answered as written; 0 FAIL line(s)
+admin.md                     exit=0 ready=0.5s 14/14 examples answered as written; 0 FAIL line(s)
+auth.md                      exit=0 ready=0.7s 11/11 examples answered as written; 0 FAIL line(s)
+availability.md              exit=0 ready=-0.2s 11/11 examples answered as written; 0 FAIL line(s)
+bookings-admin.md            exit=0 ready=0.4s 12/12 examples answered as written; 0 FAIL line(s)
+bookings-customer.md         exit=0 ready=0.6s 9/9 examples answered as written; 0 FAIL line(s)
+calendar-sync.md             exit=0 ready=0.5s 8/8 examples answered as written; 0 FAIL line(s)
+catalogue.md                 exit=0 ready=0.3s 4/4 examples answered as written; 0 FAIL line(s)
+conversations-admin.md       exit=0 ready=0.5s 8/8 examples answered as written; 0 FAIL line(s)
+conversations-customer.md    exit=0 ready=0.5s 19/19 examples answered as written; 0 FAIL line(s)
+gallery.md                   exit=1 ready=0.6s 17/18 examples answered as written; 1 FAIL line(s)
+    FAIL  gallery.md:444  GET /api/previews/ph-GS-1020-001 → 200 (8 ms)
+google-login.md              exit=0 ready=0.5s 2/2 examples answered as written; 0 FAIL line(s)
+notifications-admin.md       exit=0 ready=0.7s 4/4 examples answered as written; 0 FAIL line(s)
+notifications-customer.md    exit=0 ready=0.3s 5/5 examples answered as written; 0 FAIL line(s)
+payment-receipts.md          exit=0 ready=0.5s 4/4 examples answered as written; 0 FAIL line(s)
+payments.md                  exit=0 ready=0.4s 8/8 examples answered as written; 0 FAIL line(s)
+reminders.md                 exit=0 ready=0.5s 3/3 examples answered as written; 0 FAIL line(s)
+reviews.md                   exit=0 ready=0.6s 22/22 examples answered as written; 0 FAIL line(s)
+staff-jobs.md                exit=0 ready=0.4s 52/52 examples answered as written; 0 FAIL line(s)
+FILES pass=18 fail=1
+== BACKEND.md section 5, default
+R1: exit 0; 0 FAIL line(s); 3/3 examples answered as written; 0 FAIL line(s)
+R2: exit 0; 0 FAIL line(s); 5/5 examples answered as written; 0 FAIL line(s)
+R3: exit 0; 0 FAIL line(s); 3/3 examples answered as written; 0 FAIL line(s)
+R4: exit 0; 0 FAIL line(s); 3/3 examples answered as written; 0 FAIL line(s)
+R5: exit 0; 0 FAIL line(s); 8/8 examples answered as written; 0 FAIL line(s)
+R6: exit 0; 0 FAIL line(s); 12/12 examples answered as written; 0 FAIL line(s)
+R7: exit 0; 0 FAIL line(s); 6/6 examples answered as written; 0 FAIL line(s)
+R8: exit 0; 0 FAIL line(s); 4/4 examples answered as written; 0 FAIL line(s)
+R9: exit 0; 0 FAIL line(s); 9/9 examples answered as written; 0 FAIL line(s)
+S1: exit 0; 0 FAIL line(s); 5/5 examples answered as written; 0 FAIL line(s)
+S2: exit 0; 0 FAIL line(s); 0/0 examples answered as written; 0 FAIL line(s)
+S3: exit 0; 0 FAIL line(s); 1/1 examples answered as written; 0 FAIL line(s)
+S4: exit 0; 0 FAIL line(s); 17/17 examples answered as written; 0 FAIL line(s)
+S5: exit 0; 0 FAIL line(s); 4/4 examples answered as written; 0 FAIL line(s)
+== BACKEND.md section 5, --strict-values
+R1: exit 0; 0 FAIL line(s); 3/3 examples answered as written; 0 FAIL line(s)
+R2: exit 0; 0 FAIL line(s); 5/5 examples answered as written; 0 FAIL line(s)
+R3: exit 0; 0 FAIL line(s); 3/3 examples answered as written; 0 FAIL line(s)
+R4: exit 0; 0 FAIL line(s); 3/3 examples answered as written; 0 FAIL line(s)
+R5: exit 0; 0 FAIL line(s); 8/8 examples answered as written; 0 FAIL line(s)
+R6: exit 0; 0 FAIL line(s); 12/12 examples answered as written; 0 FAIL line(s)
+R7: exit 0; 0 FAIL line(s); 6/6 examples answered as written; 0 FAIL line(s)
+R8: exit 0; 0 FAIL line(s); 4/4 examples answered as written; 0 FAIL line(s)
+R9: exit 1; 1 FAIL line(s); 8/9 examples answered as written; 1 FAIL line(s)
+S1: exit 0; 0 FAIL line(s); 5/5 examples answered as written; 0 FAIL line(s)
+S2: exit 0; 0 FAIL line(s); 0/0 examples answered as written; 0 FAIL line(s)
+S3: exit 0; 0 FAIL line(s); 1/1 examples answered as written; 0 FAIL line(s)
+S4: exit 0; 0 FAIL line(s); 17/17 examples answered as written; 0 FAIL line(s)
+S5: exit 1; 1 FAIL line(s); 3/4 examples answered as written; 1 FAIL line(s)
+== JWT and seed twice
+P4 seed twice: 35 tables, 225 rows; differences: none
+P4 users whose hash contains demo1234 or is not bcrypt: 0
+P3 server ready: true in 43 ms
+P3 Linh token payload keys: sub, role, iat, exp; role=customer
+P3 genuine token GET /api/bookings → 200
+P3 edited payload (role admin), signature kept: GET /api/admin/bookings → 401 UNAUTHENTICATED
+P3 edited payload (role admin), signature kept: GET /api/auth/me → 401 UNAUTHENTICATED
+P3 edited payload (role superadmin), signature kept: GET /api/admin/bookings → 401 UNAUTHENTICATED
+P3 edited payload (role superadmin), signature kept: GET /api/auth/me → 401 UNAUTHENTICATED
+P3 edited payload (exp +1 year), signature kept: GET /api/admin/bookings → 401 UNAUTHENTICATED
+P3 edited payload (exp +1 year), signature kept: GET /api/auth/me → 401 UNAUTHENTICATED
+P3 edited payload (sub of Thảo), signature kept: GET /api/admin/bookings → 401 UNAUTHENTICATED
+P3 edited payload (sub of Thảo), signature kept: GET /api/auth/me → 401 UNAUTHENTICATED
+P3 register with role "admin" → 400 VALIDATION_FAILED {"fields":{"role":"Trường này không được hỗ trợ."}}
+P3 stored rows for that e-mail: none
+P3 register without role → 201, stored role customer

@@ -1,6 +1,6 @@
 # Rubric check of the hand-in candidate (17–18 December 2026)
 
-Run by Claude Code (Claude Opus 5.5) for Vy; Vy has not repeated any of it. Brief `docs/brief/entries/pa4/2026-12-17T23-14-vy-pre-v7.md` (step 3), after the request of 17 December to check rubric points 1–5 on a clean copy.
+Run by Claude Code (Claude Opus 5.5) for Vy; Vy has not repeated any of it. The last run, on the final revision `dc46c1bb`, is at the end. Brief `docs/brief/entries/pa4/2026-12-17T23-14-vy-pre-v7.md` (step 3), after the request of 17 December to check rubric points 1–5 on a clean copy.
 
 ## Setup
 
@@ -57,3 +57,17 @@ Rubric criterion 7 gives `npm test` five minutes on one CPU and 1 GB. The measur
 - **The change** (`1b7661dc`): the seed of bookings, conversations, catalogue and payments inserts each table with one multi-row, parameterised statement (`server/db/seed/bulk.js`); `gallery.js` and the others are unchanged. One seed now takes a median of **68 ms**.
 - **Same data.** `seeddump.mjs` seeds an empty database and dumps every row of every table and every sequence, with the serial ids in their order: before and after the change the dumps are **identical** (34 tables, 195 rows, 65 782 bytes). The tests are unchanged: `seed.test.js` still checks that a seeded database seeded again ends in the state of an empty one.
 - **Server tests after the change**, two runs one after the other in the rubric's setup, no other work on the laptop (`7-server-tests-batched-seed.txt`): **797/797** each time, 0 skipped, 0 todo, **203 s and 180 s** by wall clock (208.5 s and 187.3 s by Node); before: 232–235 s.
+
+## Final revision `dc46c1bb` (19 December 2026)
+
+`dc46c1bb` merges Hằng's GS-1019 gallery (`647ef7d6`, `570a12d9`, `6dcd0e97`, `9738d861`) into the branch with Vy's GS-1019 reminder and the faster seed. The same setup, a new clean copy of `dc46c1bb` with `client/`:
+
+| Check | Log | Result |
+| --- | --- | --- |
+| Server tests, twice | `7-server-tests-final.txt` | **810/810** each time (797 + Hằng's 13), 0 skipped, 0 todo, **184 s and 184 s** by wall clock (189.9 s and 190.9 s by Node) |
+| Every `docs/api/` file | `2-contract-backend-jwt-seed-final.txt` | **19/19** by default; strict 18/19, only `gallery.md:444` (the JPEG body; line 443 before Hằng's GS-1019 item) |
+| BACKEND.md §5 | same | **14/14 checks, 80/80 examples** by default; strict 12/14, R9 (the read after `npm run reminders`) and S5 (the JPEG body), as on `5cc01140` |
+| JWT | same | edited payloads 401, `role: "admin"` on sign-up 400 and nothing stored, as above |
+| Seed twice | same | 35 tables, **225 rows** (22 of them the migration registry, excluded from the comparison), no difference; no plain-text password |
+| `## Changes` since PA#3 | `1-changes-audit-final.txt` (run on the records commit after `dc46c1bb`) | 66 changes, 57 with a line in the same commit, the same 9 without as above; the two new ones (Hằng's `gallery.md` and `staff-jobs.md` in `647ef7d6`) have theirs |
+| Not weakened | [`../pa4-not-weakened-20261217/replay-first-versions-on-dc46c1bb.txt`](../pa4-not-weakened-20261217/README.md) | the same 22 files and 68 failing tests as on `5cc01140`; no new failure |

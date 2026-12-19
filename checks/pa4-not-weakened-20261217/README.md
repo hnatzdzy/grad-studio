@@ -65,6 +65,10 @@ The difference from the run above is exactly the tests that count or list seed r
 
 Weakened (group (d)): still none.
 
+## Run again on `dc46c1bb` (19 December 2026), the final seed
+
+On 19 December the seed gained the reminder `rem-9019` of GS-1019 (Vy: `5343ae1e` contract, `f5cbb4dc` red test, `06a7080d` seed) and the GS-1019 gallery, four previews and a locked choice of three (Hằng: `647ef7d6` contract, `570a12d9` red tests, `6dcd0e97` seed), merged in `dc46c1bb`. The same replay on a clean copy of `dc46c1bb` is in `replay-first-versions-on-dc46c1bb.txt`: 33 changed files, **22 with failures, 68 failing tests, the same tests as on `5cc01140`**. The one more changed file is `S5-upload` (a comment, 15 → 19 previews); its first form passes 13/13. The first form of `seed` still fails in the same test, now at its preview count (15) before it reaches the reminder list; that test is in the *Group (f)* table below. Hằng's new `R5-R6-gs1019-completed-gallery.test.js` has not changed since its first commit.
+
 ## Groups (b) and (e), 18 December 2026
 
 The rubric's exception for a changed assertion needs a `## Changes` line in the contract and an AI-LOG entry showing that the rule changed.
@@ -80,7 +84,7 @@ The rubric's exception for a changed assertion needs a `## Changes` line in the 
 
 The review of #109 pointed out that the seed-dependent failures above are not a rule change, and that `staff-jobs.md` itself says "No rule, field or error changes". Correct. The rubric's exception reads "unless `## Changes` in the contract and an AI-LOG.md entry show that **the rule itself** changed". A new row in the seed is not a changed rule, so the exception does not apply to these nine tests. What can be shown instead is that each changed assertion still requires one exact answer. The seed change is recorded where the rubric looks: a dated `## Changes` line (`ec13256c`), the red tests before the seed (`9b726a02`, ten failures on the old seed), the AI-LOG entry of 18 December.
 
-Nine tests of the first form fail only because the seed has GS-1019, Phúc's `Hoàn thành` booking (`ec13256c`, `9b726a02`, `5cc01140`):
+Nine tests of the first form fail only because the seed has GS-1019, Phúc's `Hoàn thành` booking (`ec13256c`, `9b726a02`, `5cc01140`); a tenth, already in group (b), also counts GS-1019's previews and reminder (19 December):
 
 | Test (file, first commit) | The first form expected | The final form expects | Still verified |
 | --- | --- | --- | --- |
@@ -92,8 +96,11 @@ Nine tests of the first form fail only because the seed has GS-1019, Phúc's `Ho
 | `list returns the … seeded bookings …` (`bookings-admin`, `5ddacdc9`) | 5 codes, newest first | 6, with `GS-1019` last | order, and each list item equals its detail |
 | `F4 lists every seeded summary …` (`conversations-admin`, `d9633a7e`) | the ten conversation ids | eleven, with `conv-phuc-1019` | ascending order, every summary field |
 | `F8 Tuấn lists his jobs only …` and `F8 Mai sees only her make-up jobs …` (`staff-jobs`, `2d23955f`) | six jobs for Tuấn, three make-up jobs for Mai | eight and four; the two read-only jobs of GS-1019 are compared field by field | order, role scope, `staff3` sees none, every field of each job |
+| `seed: staff jobs, preview photos with their files, and reminders exist` (`seed`, `1b4c189e`), also group (b) | 15 previews; reminders GS-1022 `Chưa gửi`, GS-1020 `Đã gửi` | 19 previews, exactly 4, 12 and 3 for GS-1019, GS-1020 and GS-1022 (Hằng, `570a12d9`); reminders GS-1022 `Đã gửi` (group (b), `f197ac1c`), GS-1020, and GS-1019 `Đã gửi` (Vy, `f5cbb4dc`) | the jobs of GS-1020, every stored file in `UPLOAD_DIR`, the exact reminder list; the count per booking is new |
 
-Not covered by the new forms: nothing is dropped; no assertion is removed or loosened, and none is skipped. The risk that remains: a marker who reads the exception to the letter finds nine first-form tests that fail on the final seed, with no rule change behind them. Claim and basis for row 7 are in the SAR.
+The seed test was already in the replay of 17 December for its GS-1022 reminder (group (b)); the two seed additions of 19 December add group (f) reasons to the same test, not a new failing test.
+
+Not covered by the new forms: nothing is dropped; no assertion is removed or loosened, and none is skipped. The risk that remains: a marker who reads the exception to the letter finds nine first-form tests, and the seed reasons of a tenth, that fail on the final seed with no rule change behind them. Claim and basis for row 7 are in the SAR.
 
 ## Deleted test file: `calendar-invitations.test.js`
 
