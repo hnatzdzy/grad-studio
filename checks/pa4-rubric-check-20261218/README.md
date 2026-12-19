@@ -48,3 +48,12 @@ In each late case the change itself was committed before the code it describes; 
 ## R9 case B (18 December 2026)
 
 The check of R9 had case B start "on a fresh seed", but the markers seed again only before each check, not inside one. Case B now continues from case A (`314c4fe2`). `r9b.mjs` → `2-r9-case-b-after-a.txt` runs A then B twice on `HEAD`, once with A's `npm run reminders` commands and once with its HTTP pairs only: both give the 27 October move 200, a pending `rem-5`, the cancellation 200, only the GS-1022 reminder left, and no mail at the cancelled reminder's time. The course checker passes R9 9/9 by default; in strict mode only the read after A's `npm run reminders` differs, because the checker does not run `sh` blocks.
+
+## Time of `npm test` (19 December 2026)
+
+Rubric criterion 7 gives `npm test` five minutes on one CPU and 1 GB. The measures above (230.8 s, then 235 s) left little room, and a run during other work on the laptop took 300 s.
+
+- **Where the time goes.** `perfile.sh` → `7-time-per-file-before.txt` runs each of the 80 test files alone, as `npm test` does: no file is out of line (the slowest, `R2-PO36-customer-endpoints.test.js`, takes 19.8 s; the next ones 15.7, 15.2 and 12.5 s). The cost is the reseed: the tests seed again before almost every test (797 tests), and one seed took a median of **186 ms** (`seedtime.mjs`), most of it round trips of one `INSERT` per row (`seedprof.mjs`: bookings 52 ms, conversations 44 ms, gallery 29 ms, catalogue 22 ms).
+- **The change** (`1b7661dc`): the seed of bookings, conversations, catalogue and payments inserts each table with one multi-row, parameterised statement (`server/db/seed/bulk.js`); `gallery.js` and the others are unchanged. One seed now takes a median of **68 ms**.
+- **Same data.** `seeddump.mjs` seeds an empty database and dumps every row of every table and every sequence, with the serial ids in their order: before and after the change the dumps are **identical** (34 tables, 195 rows, 65 782 bytes). The tests are unchanged: `seed.test.js` still checks that a seeded database seeded again ends in the state of an empty one.
+- **Server tests after the change**, two runs one after the other in the rubric's setup, no other work on the laptop (`7-server-tests-batched-seed.txt`): **797/797** each time, 0 skipped, 0 todo, **203 s and 180 s** by wall clock (208.5 s and 187.3 s by Node); before: 232–235 s.
