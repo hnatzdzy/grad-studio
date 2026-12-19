@@ -1,6 +1,6 @@
 # Not weakened — every test file as first committed, run against the final code (17 December 2026)
 
-The rubric (criterion 7) runs each test file as it was when first committed against the final code: a test that passes now only because its assertion was changed, removed or skipped counts as weakened, unless `## Changes` in the contract and an AI-LOG entry show that the rule itself changed. Brief `docs/brief/entries/pa4/2026-12-17T23-14-vy-pre-v7.md`. Run and classified by Claude Code (Claude Opus 5.5) for Vy; Vy has not checked it yet.
+The rubric (criterion 7) runs each test file as it was when first committed against the final code: a test that passes now only because its assertion was changed, removed or skipped counts as weakened, unless `## Changes` in the contract and an AI-LOG entry show that the rule itself changed. Brief `docs/brief/entries/pa4/2026-12-17T23-14-vy-pre-v7.md`. Run and classified by Claude Code (Claude Opus 5.5) for Vy; Vy read this record on 18 December and has not rerun the replay herself.
 
 ## How it ran
 
@@ -53,7 +53,7 @@ The rubric (criterion 7) runs each test file as it was when first committed agai
 
 On 18 December the seed gained GS-1019, a completed booking with Phúc's review, so G1 shows a public review on a fresh seed. The contract change came first (`ec13256c`, a dated `## Changes` line in `reviews.md`, `staff-jobs.md`, `bookings-admin.md` and `conversations-admin.md`), then the tests (`9b726a02`, red on the old seed: 10 failures), then the seed (`5cc01140`). The same replay on a clean copy of `5cc01140` is in `replay-first-versions-on-5cc01140.txt`: 32 changed files, 22 with failures, 68 failing tests.
 
-The difference from the run above is exactly the tests that count or list seed rows, all group (a) (contract `ec13256c`, AI-LOG of this work):
+The difference from the run above is exactly the tests that count or list seed rows. They were first filed here under group (a), the rule changed; that was wrong, because no rule changed: the seed gained data. They are group (f), set out under *Group (f)* below.
 
 | File (first commit) | Changed in | Why the first form fails now |
 | --- | --- | --- |
@@ -75,3 +75,31 @@ The rubric's exception for a changed assertion needs a `## Changes` line in the 
   - `conversation-core` (first commit `1b4c189e`) expected `404` when another customer answers Linh's proposal. `conversations-customer.md` at that same commit already said: "whether that thread exists (404), then whether it is hers (403)". Vy's `f197ac1c` changed it to `403` with the contract's message, and added the other refusals of that contract to the same test; [AI-LOG](../../docs/ai-log/entries/pa4/2026-12-04T23-03-vy-v2-review-fixes.md).
 
   In both, the first form fails now only because the server answers what the contract has always said. Neither change loosens the test: each still requires one exact answer, now the contract's, and `conversation-core` also checks the message and three more refusals.
+
+## Group (f), the seed gained data, and the tests it changed (19 December 2026)
+
+The review of #109 pointed out that the seed-dependent failures above are not a rule change, and that `staff-jobs.md` itself says "No rule, field or error changes". Correct. The rubric's exception reads "unless `## Changes` in the contract and an AI-LOG.md entry show that **the rule itself** changed". A new row in the seed is not a changed rule, so the exception does not apply to these nine tests. What can be shown instead is that each changed assertion still requires one exact answer. The seed change is recorded where the rubric looks: a dated `## Changes` line (`ec13256c`), the red tests before the seed (`9b726a02`, ten failures on the old seed), the AI-LOG entry of 18 December.
+
+Nine tests of the first form fail only because the seed has GS-1019, Phúc's `Hoàn thành` booking (`ec13256c`, `9b726a02`, `5cc01140`):
+
+| Test (file, first commit) | The first form expected | The final form expects | Still verified |
+| --- | --- | --- | --- |
+| `B5 simultaneous submissions commit exactly one row` (`B5-reviews`, `07b072bf`) | `booking_reviews` has 1 row | the booked codes are exactly `GS-1019` and `GS-1022` | exactly one new row for the booking, the other seeded |
+| `B5 public output excludes private data …` | `GET /api/reviews` answers `[]` before the review | answers Phúc's review alone; with An's, both, in order; `?serviceId=svc-chan-dung` answers Phúc's; `svc-ky-yeu-lop` answers `[]` | six public keys only, no private field, filter by stored service, 404 for an unknown service |
+| `B5 an actual insert failure …` | the public list stays `[]` | the public list stays `[Phúc's review]` | nothing published by the failed insert |
+| `R2 two concurrent creates …` (`R2-agreement`, `5ddacdc9`) | 6 bookings after one creation | 7 | one booking and one refusal; the count is exact |
+| `R2 a conversation that already has a booking …` | 5, then 6 | 6, then 7 | the 409 message and an exact count |
+| `list returns the … seeded bookings …` (`bookings-admin`, `5ddacdc9`) | 5 codes, newest first | 6, with `GS-1019` last | order, and each list item equals its detail |
+| `F4 lists every seeded summary …` (`conversations-admin`, `d9633a7e`) | the ten conversation ids | eleven, with `conv-phuc-1019` | ascending order, every summary field |
+| `F8 Tuấn lists his jobs only …` and `F8 Mai sees only her make-up jobs …` (`staff-jobs`, `2d23955f`) | six jobs for Tuấn, three make-up jobs for Mai | eight and four; the two read-only jobs of GS-1019 are compared field by field | order, role scope, `staff3` sees none, every field of each job |
+
+Not covered by the new forms: nothing is dropped; no assertion is removed or loosened, and none is skipped. The risk that remains: a marker who reads the exception to the letter finds nine first-form tests that fail on the final seed, with no rule change behind them. Claim and basis for row 7 are in the SAR.
+
+## Deleted test file: `calendar-invitations.test.js`
+
+`server/test/calendar-invitations.test.js` (first commit `5a4093d3`, 13 December, Vy; 496 lines, 18 tests, changed in `b41ff4c4`, `74fe32f0`, `0ecb6bd0`, `112a214c`) was deleted in `aa471b0b` (14 December 23:19), the only deletion of a test file in the history. The rule changed: the studio invitation flow was replaced by customer-owned Google Calendar sync, at Vy's request.
+
+- Contract: `docs/api/calendar-sync.md` `## Changes`, 2026-12-14, "Replace the studio invitation contract with customer-owned Google Calendar sync, at Vy's request (PR #96)"; `calendar-invitations.md` was removed the same day, and `docs/api/README.md` lists the new routes.
+- AI-LOG: [`2026-12-15T08-30-vy-calendar-auto-sync.md`](../../docs/ai-log/entries/pa4/2026-12-15T08-30-vy-calendar-auto-sync.md) records the failing tests `aa471b0b`, their correction `1b4587cd`, the server and the contract; the invitation work is in [`2026-12-13T01-19-vy-google-calendar-invitations.md`](../../docs/ai-log/entries/pa4/2026-12-13T01-19-vy-google-calendar-invitations.md) and its follow-ups.
+- Replacement: `aa471b0b` adds, in the same commit, `calendar-sync.test.js` (26 tests) and `calendar-sync-upgrade.test.js`; several tests are the invitation tests restated for the customer flow, for example "Invitation text keeps the outer bounds of overlapping and multi-day milestones" became "Event text keeps the outer bounds of overlapping and multi-day milestones", and "no event on a failed, late or clash deposit" and the retry, rollback and cancellation cases remain.
+- The replacement tests were red when added (the replay above runs them in their first form on the final code and finds 25 of 26 failing, for the rule changes of `calendar-sync.md` of 15 December).
