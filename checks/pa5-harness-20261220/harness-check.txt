@@ -1,0 +1,7 @@
+1. ids named in HARNESS.md: 99
+   commits a fresh clone has: 99
+   not found: 0 
+   commits not reachable from origin, tags or HEAD: 0 
+   other objects: 0 
+2. commits that changed AGENTS.md: 22; timeline rows: 21
+   commits without a row: 0 
