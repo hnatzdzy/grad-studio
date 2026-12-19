@@ -54,3 +54,4 @@
     - CI on this branch (not pushed);
     - the How-to-run commands as a sequence (each is the one CI or `BACKEND.md` uses);
     - the paragraph of `HARNESS.md` §7, which waits for Vy's approval.
+- **Update (2026-12-20 00:58), Vy checked:** Vy ran both scripts herself, `harness-check.mjs` and `secret-scan.mjs`, in `vy-pa5`, with the commands Claude Code gave her. The line above that says she did not run them again no longer holds. She did not send the output, so the results recorded here and in `checks/pa5-harness-20261220/` are still the ones Claude Code ran.
