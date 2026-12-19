@@ -188,7 +188,15 @@ describe('seed', () => {
       { id: 'job-GS-1020-shoot', status: 'Hoàn thành' },
     ]);
     const previews = await db.query('SELECT file_name FROM previews ORDER BY id');
-    assert.equal(previews.rowCount, 15);
+    assert.equal(previews.rowCount, 19);
+    const perBooking = await db.query(
+      'SELECT booking_code, count(*)::int AS n FROM previews GROUP BY booking_code ORDER BY booking_code',
+    );
+    assert.deepEqual(perBooking.rows, [
+      { booking_code: 'GS-1019', n: 4 },
+      { booking_code: 'GS-1020', n: 12 },
+      { booking_code: 'GS-1022', n: 3 },
+    ]);
     const files = await readdir(uploadDir);
     for (const { file_name: name } of previews.rows) assert.ok(files.includes(name), name);
     const reminders = await db.query(
