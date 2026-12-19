@@ -430,6 +430,8 @@ Content-Type: application/json
 
 ## Changes
 
+- 2026-12-19: Seed data only. GS-1019 now has four previews and a choice of three, all `Đã xong` ([gallery.md](gallery.md#examples)), so `GET /api/admin/bookings/GS-1019` and its item in `GET /api/admin/bookings` answer `progress.previewsUploaded` `true` and `progress.editing` `{"done":3,"total":3}` instead of `null` and `null`. No rule, field, error or `http` example changes.
+
 - 2026-12-18 (recorded late): on 2026-12-04 the shared staff assignment was fixed to the moment of creation: once a booking no longer waits for its deposit, its staff and jobs can no longer be chosen again (test `f197ac1c`, code `2cc659e8`; `jobs core: createJobsForBooking is refused once the booking no longer waits for its deposit`). No endpoint changes staff after `POST /api/admin/bookings`, so no request, answer or example changes; this line was missing then.
 
 - 2026-12-18: The seed adds GS-1019, Phúc's CV shoot of 10/10/2026 (make-up Mai, shoot Tuấn in Phòng B), `Hoàn thành` with both payments, the final link and one booking review, so the public reviews of G1 are not empty on a fresh seed (Vy, PA#4 rubric criterion 3). `GET /api/admin/bookings` lists it after GS-1020. No rule, field or error changes.

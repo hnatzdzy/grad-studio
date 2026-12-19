@@ -239,7 +239,7 @@ The examples below use GS-1020 for the list, detail and permissions, the PO 26 t
 - reading an uploaded photo back with `GET /api/previews/{photoId}` and comparing bytes (`server/test/S5-upload.test.js`);
 - a job list in `empty` mode, and `?mode=error` (mock only).
 
-Tuấn's jobs, earliest start first, then his edit jobs by booking code. GS-1019 is completed, so both its jobs are read-only. GS-1020's shoot is done and nothing locks it, because no remaining payment exists; GS-1022's shoot is locked because the remaining is paid:
+Tuấn's jobs, earliest start first, then his edit jobs by booking code. GS-1019 is completed, so both its jobs are read-only; in their detail the shoot job lists its four previews and the edit job its locked choice of three, all `Đã xong` ([gallery.md](gallery.md#examples)), which this list does not carry. GS-1020's shoot is done and nothing locks it, because no remaining payment exists; GS-1022's shoot is locked because the remaining is paid:
 
 ```http
 GET /api/staff/jobs HTTP/1.1
@@ -1171,6 +1171,8 @@ No rule of this contract is waiting for a decision. Where each one comes from:
 Still to implement, none of it done by this contract: the four staff handlers and the multipart upload (Hằng; the mock's body limit must allow 2 MiB); the preview store and the 12 real previews of GS-1020 (Hằng); the choice record shared with `gallery.md` (Hằng); `readyForRemaining` reading that record instead of `photosChosen` (Vy, see `gallery.md`).
 
 ## Changes
+
+- 2026-12-19: Seed data only. The detail of `job-GS-1019-edit`, `Hoàn thành` since the seed added GS-1019 on 2026-12-18, had no saved choice, so it showed a finished edit of 0 photos, and `job-GS-1019-shoot` had no previews. The seed now gives GS-1019 four previews and a locked choice of three, all `Đã xong`, with `editing.counts` `{ "total": 3, "pending": 0, "inProgress": 0, "done": 3 }` and no report or hand-off ([gallery.md](gallery.md#examples)). The example of Tuấn's job list is unchanged, because a list item carries no previews, choice or counts. No rule, field, permission, error, schema or `http` example changes.
 
 - 2026-12-18: The seed adds GS-1019, Phúc's CV shoot of 10/10/2026 (make-up Mai, shoot Tuấn in Phòng B), `Hoàn thành` with both payments, the final link and one booking review, so the public reviews of G1 are not empty on a fresh seed (Vy, PA#4 rubric criterion 3). Tuấn's list starts with the two read-only jobs of GS-1019, and Mai's make-up jobs include `job-GS-1019-makeup`. No rule, field or error changes.
 
