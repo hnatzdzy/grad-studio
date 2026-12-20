@@ -73,32 +73,38 @@
   },
   {
     "id": "d027ba2852f0ce1d8f1b29ab8fd21de4e9f0a740",
-    "line": 9619,
+    "line": 9620,
     "kind": "recorded mistake",
     "reason": "Went wrong of that entry: the assistant completed the 8 known characters of #96's SHA instead of reading them"
   },
   {
     "id": "5c391460",
-    "line": 9636,
+    "line": 9637,
     "kind": "local commit, never pushed",
     "reason": "The entry calls it a local commit of a brief written after the work, caught by Vy before any push"
   },
   {
     "id": "f3f92f60",
-    "line": 9764,
+    "line": 9765,
     "kind": "local commit, never pushed",
     "reason": "Codex committed a brief locally and never pushed it"
   },
   {
     "id": "b47d80b2",
-    "line": 9831,
+    "line": 9832,
     "kind": "local commit, never pushed",
     "reason": "One of two fixes committed before the brief; Vy chose to redo them in order"
   },
   {
     "id": "97a2d278",
-    "line": 9831,
+    "line": 9832,
     "kind": "local commit, never pushed",
     "reason": "One of two fixes committed before the brief; Vy chose to redo them in order"
+  },
+  {
+    "id": "9446da8b",
+    "line": 9713,
+    "kind": "temporary tree",
+    "reason": "The V6 integration tree of 15 December: a local git merge of #101 and #96 onto #100 (7376cd7d), local commit b030bd37, never pushed (checks/pa4-v6-20261215/README.md). The entry says the V6 results were on this tree, not on the hand-in; a fresh clone does not have it"
   }
 ]
