@@ -32,29 +32,29 @@ Every point of the 5-point line, with where it is:
 
 ## Row 9 — AI-LOG.md (10)
 
-[`ai-log-check.mjs`](ai-log-check.mjs) reads the `## PA#4` part of the root `AI-LOG.md`. Output: [`ai-log-check.txt`](ai-log-check.txt).
+[`ai-log-check.mjs`](ai-log-check.mjs) reads the `## PA#4` part of the root `AI-LOG.md`. Output: [`ai-log-check.txt`](ai-log-check.txt). **Run it on a fresh clone of GitHub**, not on a working copy: a working copy keeps local objects (trees from `git merge-tree`, unpushed commits) that a fresh clone lacks. The first run, on 19 December, was on a working copy and missed `9446da8b`; Hằng's review of #110 caught it on a fresh clone. The numbers below are from a fresh clone of GitHub with this branch fetched in, at `22c91dfc` (20 December, after the rebuild).
 
 | Count | Result |
 | --- | --- |
-| Entries | 255 (`AI-LOG.md:4046–10278`) |
+| Entries | 257 (from `AI-LOG.md:4046`) |
 | Without a Tool line / without a Request line | 0 / 0 |
 | Changed only "none" | 0 |
 | Rejected only "none" | 14 |
-| Went wrong with a real item (not "nothing"/"none") | 107 |
-| An unfilled placeholder and no Update line | 0 |
-| Distinct ids named | 726: 684 commits that a fresh clone has, 25 blobs or trees, and 17 absent from a fresh clone |
+| Went wrong with a real item (not "nothing"/"none") | 108 |
+| An unfilled placeholder and no Update line | 1, the entry of 20 December 11:27 for this review, until Vy fills its lines |
+| Distinct ids named | 752: 709 commits that a fresh clone has, 24 blobs or trees that it has, and 19 absent from it |
 | Ids absent from a fresh clone and not explained | **0** |
 
-The 17 absent ids are listed in [`explained-ids.json`](explained-ids.json), each with its `AI-LOG.md` line and the sentence that says what it is:
+The 19 absent ids are listed in [`explained-ids.json`](explained-ids.json), each with its `AI-LOG.md` line and the sentence that says what it is:
 
 - two are not git ids (a PNG CRC and the JPEG magic bytes);
-- ten are temporary trees, blobs or a synthetic commit from `git merge-tree` trials;
+- eleven are temporary trees, blobs or a synthetic commit from `git merge-tree` trials and the V6 integration tree `9446da8b`;
 - one is the made-up SHA that its own entry records as a mistake;
-- four are local commits the entries say were never pushed.
+- five are local commits the entries say were never pushed (`b030bd37` is the V6 integration commit).
 
 The script fails if any of them stops being named on its line.
 
-The 25 blobs and trees exist in this repository. Whether a fresh clone has each of them was not checked, because they are not commit ids.
+The 24 blobs and trees counted above exist in the fresh clone.
 
 **Mistakes of the assistant, with what caught them and what was said** (the 9–10 line asks for two):
 

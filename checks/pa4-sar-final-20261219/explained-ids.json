@@ -106,5 +106,11 @@
     "line": 9713,
     "kind": "temporary tree",
     "reason": "The V6 integration tree of 15 December: a local git merge of #101 and #96 onto #100 (7376cd7d), local commit b030bd37, never pushed (checks/pa4-v6-20261215/README.md). The entry says the V6 results were on this tree, not on the hand-in; a fresh clone does not have it"
+  },
+  {
+    "id": "b030bd37",
+    "line": 10338,
+    "kind": "local commit, never pushed",
+    "reason": "The local merge commit whose tree is the V6 integration tree 9446da8b (checks/pa4-v6-20261215/README.md); named in the entry that explains that tree"
   }
 ]
