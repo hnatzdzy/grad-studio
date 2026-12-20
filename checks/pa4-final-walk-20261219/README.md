@@ -52,7 +52,12 @@ No code, test, contract or seed was changed for this walk.
 
 The full database read is in [`db-after-walk.txt`](db-after-walk.txt). It copies no link, password, token or gateway reference.
 
-GS-1024 stopped at `Đã đặt lịch`: its shoot job is `Đang làm`, so the 70% is not open yet. The full end of the flow was walked on GS-1025.
+GS-1024 stays at `Đã đặt lịch`, and its state changed at two moments:
+
+- **At 21:44,** when Claude Code read the database after Linh saved 30 photos, its shoot job was `Đang làm`. The screen said "Studio chưa cập nhật buổi chụp đã xong", and the 70% could not be paid yet.
+- **In the final read** ([`db-after-walk.txt`](db-after-walk.txt), taken after the restart checks), the shoot job is `Hoàn thành`. A 70% attempt, `pay-6`, was created through VNPay at 21:45 (1 260 000 đ) and is still `Chờ thanh toán`: it was neither paid nor cancelled.
+
+The full end of the flow was walked on GS-1025. (Corrected on 20 December 2026 after Hằng's review of #110; the first version described only the 21:44 state.)
 
 ## Restart and secret change (step 4)
 
