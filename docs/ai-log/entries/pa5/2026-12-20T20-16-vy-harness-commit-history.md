@@ -28,4 +28,4 @@
     - The 31 ids of SAR row 6: 0 not on GitHub.
     - `npm run check` exit 0 before each commit.
     - `logs:check` still reports `AI-LOG.md` and `brief.md` out of date, left for the one rebuild at the end of PA#5.
-  - **Vy checked:** _(Vy)_
+  - **Vy checked:** Vy opened `checks/pa5-harness-20261220/SAR-draft.md` and read row 6.
