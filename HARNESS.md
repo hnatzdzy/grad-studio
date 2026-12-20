@@ -117,6 +117,8 @@ Expected: every gate passes except two known failures, which section 2 explains:
 | 2026-12-15 | 37642a5 | The exception now expires at 22:00 on 23 December instead of 16 December | The PA#4 hand-in moved to 23 December; agreed by the three members |
 | 2026-12-20 | fdffc3f | Cut from 3753 to 495 words: stack, commands, conventions and a never list about GradStudio; two never lines added (no schema change outside a migration, no gateway call outside its sandbox); the former sections moved word for word to `FRONTEND.md`, `BACKEND.md`, `docs/team/KE-HOACH.md` and `docs/ai-log/README.md` | PA#5 rubric, criterion 1: a rules file read in two minutes; AI-LOG entry of the PA#5 dossier task (20/12) |
 
+**How the rules file changed how we commit.** In PA#2, 32 of the 67 harness commits also changed the pages: each carried the AI-LOG lines of its own change. Two of them also carried an `AGENTS.md` change (`08c5b7f`, `30814ad`). The PA#2 rubric asked only for the rules file first, then a commit per page and one for the responsive pass. `909518a` (21/11) added "One commit per part" and "Commit before each request to the assistant" to the rules file. From PA#3 on (after 11/11), 22 of 708 harness commits also change code, the first on 22/11, and none of them changes the rules file or a gate configuration ([count](checks/pa5-harness-20261220/commit-mix-check.txt)).
+
 ## 5. Self-review
 
 Five incidents from PA#3 and PA#4 where an assistant got something wrong in GradStudio. Incidents 2–5 were caught by automated gates.
