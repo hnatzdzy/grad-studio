@@ -47,7 +47,7 @@ Every command runs from the repository root (section 3). "Red" names a CI run, a
 
 Contract targets: CI runs `node checks/run-mock-contract.mjs --base http://localhost:3001` on a freshly started PA#3 mock. It copies every current shared resource byte-for-byte and substitutes only the explicit PA#3 payment contract and endpoint table; the unchanged course checker still checks every example. PA#4 Express contracts stay in the flat `docs/api/` files and run per file on a fresh seed. Passing the mock gate does not claim that Express implements every resource. The retained customer booking `mode=error` example remains a separately reported Express failure.
 
-Final run on the `final` tag: `checks/gates-final.txt`. CI history: `checks/ci-runs.png`.
+Final run: [`checks/gates-final.txt`](checks/gates-final.txt), every command of section 3 on a fresh clone of `vy/pa5` at `75ad1ba5`, on Linux (`node:22` and PostgreSQL 17 in Docker). The commits after it add only `SELF_ASSESSMENT_REPORT.md`, that file, the screenshot, AI-LOG entry files and the rebuilt logs, which no gate formats, lints, tests or builds. CI history: [`checks/ci-runs.png`](checks/ci-runs.png), the Actions page filtered to `actor:liberosis121 event:pull_request`. It shows PA#3 runs of 2 December and PA#4 runs up to 17 December. `yen/f4-conversations-admin` is red in CI #566 and #571 (8 December, server tests) and green in #581 the same evening. `yen/r9-reminder-mail` is red in #573 and green in #588.
 
 ## 3. How to run them
 
@@ -87,7 +87,9 @@ npm run logs:check
 Expected: every gate passes except two known failures, which section 2 explains:
 
 - **PA#4 Express contracts** report one failure, the JPEG body of `gallery.md:444` (`gallery.md:443` before Hằng's GS-1019 item). The example shows no body; status 200 and `image/jpeg` match. The log below explains it.
-- **On Windows only**, `node --test checks/*.test.mjs` reports 1 failure: `null !== 'SIGTERM'` in *checker crashes, signals, missing or malformed JSON remain failures and later files run* (`checks/contract-execution.test.mjs:10`). Windows has no POSIX signals. On Linux, as in CI, the 7 tests pass. The output on the `final` tag is in `checks/gates-final.txt`.
+- **On Windows only**, `node --test checks/*.test.mjs` reports 1 failure: `null !== 'SIGTERM'` in *checker crashes, signals, missing or malformed JSON remain failures and later files run* (`checks/contract-execution.test.mjs:10`). Windows has no POSIX signals. On Linux, as in CI, the 7 tests pass.
+
+The output of this run is in `checks/gates-final.txt` (section 2, last paragraph).
 
 ## 4. Rules file timeline
 
