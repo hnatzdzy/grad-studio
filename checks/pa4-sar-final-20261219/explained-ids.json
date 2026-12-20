@@ -1,0 +1,116 @@
+[
+  {
+    "id": "907753de",
+    "line": 5166,
+    "kind": "not a git id",
+    "reason": "The CRC of the IHDR chunk of the PNG that makePng builds in a test"
+  },
+  {
+    "id": "ffd8ffe0",
+    "line": 5946,
+    "kind": "not a git id",
+    "reason": "The first four bytes (magic) of a JPEG answer"
+  },
+  {
+    "id": "80960d6",
+    "line": 6061,
+    "kind": "temporary tree",
+    "reason": "Tree written by git merge-tree for a trial merge; no ref or commit"
+  },
+  {
+    "id": "f01b071",
+    "line": 7656,
+    "kind": "temporary tree",
+    "reason": "Tree written by git merge-tree --write-tree; the entry says no merge, stage, commit or push"
+  },
+  {
+    "id": "6b78244",
+    "line": 7762,
+    "kind": "blob of an untracked file",
+    "reason": "The entry calls it a test blob of an audit file that was never committed"
+  },
+  {
+    "id": "f4d1d18",
+    "line": 7762,
+    "kind": "blob of an untracked file",
+    "reason": "The entry calls it a test blob of an audit file that was never committed"
+  },
+  {
+    "id": "ecef7c2",
+    "line": 8161,
+    "kind": "temporary tree",
+    "reason": "Tree of HEAD + #77 from a trial merge; no ref"
+  },
+  {
+    "id": "5338dfb",
+    "line": 8162,
+    "kind": "commit with no ref",
+    "reason": "The entry calls it a synthetic commit with no ref, made only to test a merge"
+  },
+  {
+    "id": "60906d6",
+    "line": 8163,
+    "kind": "temporary tree",
+    "reason": "Tree of a trial merge with #86; no ref"
+  },
+  {
+    "id": "91f37b7",
+    "line": 8264,
+    "kind": "temporary tree",
+    "reason": "Trial tree from git merge-tree, exported outside the repository"
+  },
+  {
+    "id": "ac05f62",
+    "line": 8893,
+    "kind": "temporary tree",
+    "reason": "Tree from git merge-tree --write-tree of 1a01e62 and ff3bdf2"
+  },
+  {
+    "id": "70d783f",
+    "line": 8965,
+    "kind": "temporary tree",
+    "reason": "The entry says: a tree object only, no ref or commit"
+  },
+  {
+    "id": "d027ba2852f0ce1d8f1b29ab8fd21de4e9f0a740",
+    "line": 9620,
+    "kind": "recorded mistake",
+    "reason": "Went wrong of that entry: the assistant completed the 8 known characters of #96's SHA instead of reading them"
+  },
+  {
+    "id": "5c391460",
+    "line": 9637,
+    "kind": "local commit, never pushed",
+    "reason": "The entry calls it a local commit of a brief written after the work, caught by Vy before any push"
+  },
+  {
+    "id": "f3f92f60",
+    "line": 9765,
+    "kind": "local commit, never pushed",
+    "reason": "Codex committed a brief locally and never pushed it"
+  },
+  {
+    "id": "b47d80b2",
+    "line": 9832,
+    "kind": "local commit, never pushed",
+    "reason": "One of two fixes committed before the brief; Vy chose to redo them in order"
+  },
+  {
+    "id": "97a2d278",
+    "line": 9832,
+    "kind": "local commit, never pushed",
+    "reason": "One of two fixes committed before the brief; Vy chose to redo them in order"
+  },
+  {
+    "id": "9446da8b",
+    "line": 9713,
+    "kind": "temporary tree",
+    "reason": "The V6 integration tree of 15 December: a local git merge of #101 and #96 onto #100 (7376cd7d), local commit b030bd37, never pushed (checks/pa4-v6-20261215/README.md). The entry says the V6 results were on this tree, not on the hand-in; a fresh clone does not have it"
+  },
+  {
+    "id": "b030bd37",
+    "line": 10338,
+    "kind": "local commit, never pushed",
+    "reason": "The local merge commit whose tree is the V6 integration tree 9446da8b (checks/pa4-v6-20261215/README.md); named in the entry that explains that tree"
+  }
+]

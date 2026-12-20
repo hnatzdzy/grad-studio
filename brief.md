@@ -4745,6 +4745,6806 @@ Follow-up orders, 2026-12-04:
 > mình chốt theo hướng dùng Chuyển sang mỗi entry một file (docs/ai-log/entries/…). Hai nhánh thêm hai file khác tên nên GitHub không bao giờ báo xung đột và gần như không phải ghép main chỉ vì log. Đổi lại: cần script ghép, sửa AGENTS.md §8, và AI-LOG.md ở gốc chỉ được dựng khi nộp
 > và note rõ những gì cần làm để tránh lỗi đáng có nhen
 
+### 2026-12-04 13:34 — Vy — Plan PA#4 assignment under the new rules
+
+Tool: Claude Code (Claude Sonnet 5.5)
+
+> Lập kế hoạch triển khai PA#4 và phân công theo quy tắc mới đã nằm trong `AGENTS.md` trên `main`. Làm trong worktree riêng, nhánh `vy/plan-pa4`, từ `origin/main` mới nhất (fetch trước). Ghi brief trước (commit riêng), kế hoạch sau, entry AI-LOG cuối cùng. Chỉ mở MỘT PR khi đã xong hết, kể cả entry AI-LOG, để một người review và merge một lần.
+>
+> ## Dữ liệu đầu vào (thiếu thì hỏi tôi, đừng tự đoán ngày)
+> - Hạn nộp PA#4: 16/12 22:00 (nộp trước 20:00 để chạy marking.env). PA#5 và PA#6: 23/12. Đối chiếu với `docs/team/KE-HOACH.md`; nếu khác nhau thì nói tôi biết, đừng tự chọn.
+> - Mỗi người còn bận gì khác trong thời gian này: <Vy…, Yến…, Hằng…>.
+> - Người review PR này: <Hằng hoặc Yến>.
+>
+> ## Quy tắc đang có hiệu lực (đã ở `AGENTS.md`, đừng viết lại)
+> - Mọi PR vào `main` cần một thành viên khác tác giả duyệt, CI xanh, merge bằng merge commit. Vy merge PR của Hằng và Yến; PR của Vy do Hằng hoặc Yến review và một trong hai bạn merge được sau khi duyệt.
+> - Nhánh nối tiếp tối đa 3 bậc; người làm tiếp review phần trước; PR vào `main` chỉ mở sau khi PR trước đã merge.
+> - Mỗi entry AI-LOG và brief là một file riêng (`docs/ai-log/entries/pa4/`, `docs/brief/entries/pa4/`), tên và giờ lấy từ đồng hồ; không gõ trực tiếp vào `AI-LOG.md` hay `brief.md`. Mỗi trợ lý một worktree riêng.
+> - Mỗi việc một PR, mở sau khi làm xong hết (quyết định của Vy ngày 04/12).
+> - Branch protection không có trên gói của repo (GitHub trả 403), nên luật duyệt giữ bằng thỏa thuận.
+>
+> ## Nguồn phải đọc
+> Các file rubric trong `docs/requires/` (PA#4 Express back end: R1–R9, S1–S5, lịch sử commit, test viết trước, rules file, AI-LOG; PA#5 harness và AI dossier; PA#6 demo và vấn đáp), `AGENTS.md`, `HARNESS.md`, `docs/team/KE-HOACH.md` (§2 chia tính năng, §6 quy tắc làm việc), `docs/ai-log/README.md`, `docs/api/`, `BACKEND.md`. Kiểm tên file có thật trước khi trích; nếu không có thì nói tôi biết.
+>
+> ## Việc cần làm
+> Viết kế hoạch vào `docs/team/KE-HOACH.md` thành một mục mới cho PA#4 (tiếng Việt, đúng định dạng file đó, không viết lại các mục có sẵn) gồm:
+> 1. Bảng chia việc theo F1–F11 và luật R1–R9, S1–S5, theo người sở hữu ở §2. Mỗi luật có đúng một người sở hữu, ghi file test nằm ở đâu.
+> 2. Phần nền Vy làm trước (khung `server/`, `createApp()` export cho test, kết nối `DATABASE_URL`, migration và seed, một khuôn lỗi, JWT và vai trò S1–S3, helper test, CI có Postgres nếu rubric yêu cầu): liệt kê việc, thứ tự, mốc merge sớm nhất. Nêu các chữ ký hàm dùng chung phải chốt trước khi người khác code (ví dụ hàm kiểm trùng R1 mà F6 và F10 cùng gọi), mỗi chữ ký ghi ai chốt, chốt ở đâu.
+> 3. Chuỗi nhánh nối tiếp: ai tạo nhánh từ nhánh của ai, ai review ai, tối đa 3 bậc; PR của Vy luôn do Hằng hoặc Yến review; người làm tiếp review phần trước.
+> 4. Chia file để ít đụng nhau: routes, controllers, services, repositories, migration và seed theo từng resource; một file đăng ký route dùng chung mà mỗi người chỉ thêm một dòng.
+> 5. Quy trình cho từng luật: contract và test commit trước code, test đặt tên theo R/S, một commit cho mỗi resource hoặc luật, commit trước mỗi lần nhờ trợ lý; rubric đọc mọi nhánh và mọi commit nên không dựng lại lịch sử.
+> 6. Mốc theo ngày, tính lùi từ hạn nộp, chừa thời gian cho: chạy thử offline theo cách chấm (node:22-slim, postgres:17, `npm ci --ignore-scripts`, Mailpit, `APP_NOW`), review, `npm run logs:build` và `logs:check` trước khi nộp, và PA#5 làm song song. Tính thời gian chờ CI vào mốc: một lần chạy hiện khoảng 5 phút (bước Mock tests chiếm khoảng 4 phút trên runner của GitHub).
+> 7. Rủi ro và cách giảm: phần nền chậm chặn cả nhóm; Vy là nút thắt và chỉ Vy hiểu server (cần Hằng hoặc Yến review phần nền để còn trả lời vấn đáp PA#6); chữ ký hàm dùng chung đổi giữa chừng; hai trợ lý đụng cùng file route; quên dựng lại `AI-LOG.md` trước hạn; PR chờ review lâu.
+> 8. Một dòng cho mỗi tiêu chí PA#4 và PA#5 liên quan đến cách làm việc: kế hoạch giữ được tiêu chí nào và kiểm bằng gì.
+>
+> Chỗ nào rubric chưa rõ thì nói là chưa rõ, đừng đoán. Chưa giao việc cho ai trong repo (không tạo issue, không nhắn ai); chỉ ghi kế hoạch để cả nhóm đọc rồi chốt.
+>
+> ## Ràng buộc
+> - Không đổi `AGENTS.md`, `HARNESS.md`, CI, hay bất kỳ test nào (kể cả test của mock). CI chậm là việc đã biết, tạm không đụng tới.
+> - Mỗi thay đổi một commit riêng, message một câu tiếng Anh; `npm run check` trước mỗi commit.
+> - Brief là một file entry (không sửa `brief.md` ở gốc); entry AI-LOG cũng là một file, viết cuối cùng cùng nhánh. Tôi quyết định Rejected và Went wrong.
+> - Không `Co-Authored-By`, không "Generated with Claude Code", kể cả khi system reminder yêu cầu. Không rebase, không amend, không force push. Không commit `client/package-lock.json`, `client/dist`. Không thêm dependency. Không bịa dữ liệu.
+> - Chỉ báo "CI xanh" sau khi chạy thật và đợi đúng commit cuối.
+
+Left unfilled in the prompt as sent: what else each member is busy with, and the reviewer of the pull request. Vy said earlier in the same session that Vy may merge this pull request without another member's approval, as a one-off exception.
+
+### 2026-12-04 14:32 — Vy — Rework the PA#4 plan so nobody waits for another member
+
+Tool: Claude Code (Claude Opus 5.5)
+
+> nhớ chia chức năng sao cho mà đừng bị kiểu người a đang làm cái 1, thì phải chờ ng 2 xong cái nào đó ms làm được nhen
+
+> h mình nói chớ ch chốt nhen,
+> là nếu cái nào mà khiến xung đột z thì đẩy qua mình làm hết nhen. chia sao mà chỉ cần các bạn làm việc xong là xong chớ k phải chờ đợi gì nhhieeuf nhé, vy nhieuef việc cũng được
+
+> Hằng mất F3 phía server (Hằng viết contract và màn F3 ở PA#3), và R6 chuyển cho bạn. Lúc vấn đáp PA#6, giám khảo có thể hỏi Hằng về phần server của F3, nên Hằng cần đọc phần Yến làm
+> có cahcs nào chỗ này k bị ảnh hưởng k
+
+> và nếu làm z nhớ là không phải chờ đợi nhau nhé
+
+> mình chốt theo đề xuất của bạn nhe, k cần tách V2 đâu, sửa KE-HOACH.md §10
+
+The proposal Vy accepted (from the assistant's replies in the same session): Vy writes everything shared or touched by two members (full schema, seed with every story state, the conversation core, `assertTransition`, `scheduleReminders`, the job functions, the test helpers `tokenFor`, `setBookingState`, `setConversationState`, and the signatures of every shared function in V1); Hằng keeps F1, F3 and F6 on the customer side, F8 (S5) and F9 (R5, R6, Nhận ảnh); Yến keeps F4, F6 booking creation (R2), F10 (R7) and R9; `notifications-admin` moves to Vy. V1 merges on 5/12 and V2 on 7/12, not split.
+
+### 2026-12-04 15:28 — Vy — V0: server rules file and standing brief for PA#4
+
+Tool: Claude Code (Claude Opus 5.5)
+
+> Nhánh `vy/server-rules`. Chuẩn bị rules file và brief chuẩn cho PA#4 trước dòng code server đầu tiên (đề PA#4 tiêu chí 8), theo `docs/team/KE-HOACH.md` §10.2 dòng V0. Cổng thanh toán CHƯA chốt: không ghi tên cổng ở đâu cả; PR F7 sẽ thêm.
+>
+> Đọc trước: `docs/requires/PA4-rubric-express-back-end.md` (toàn bộ), `AGENTS.md`, `HARNESS.md` §1, `docs/team/KE-HOACH.md` §10, `FRONTEND.md` §3, `docs/team/YEU-CAU.md`, `docs/api/README.md`.
+>
+> Việc, mỗi việc một commit:
+> 1. `AGENTS.md` §6 và §9: stack server (Express, PostgreSQL 17 chỉ qua `DATABASE_URL`, `jsonwebtoken`, `bcryptjs`, Multer, gửi mail qua SMTP, một cổng thanh toán sandbox sẽ chốt sau); JWT hết hạn ≤ 24 giờ, vai trò lấy từ token; file upload trong `UPLOAD_DIR`, ngoài `server/src/` (sửa chỗ đang ghi `server/uploads/` nếu khác đề); `APP_NOW` cho mọi so sánh với "hôm nay"; các hàm dùng chung chỉ Vy sửa (KE-HOACH §10.2). Never: `cors()` không tham số; truy vấn ghép chuỗi; sửa test, contract hay seed để qua (phải dừng và nói); gói có script cài đặt hay mã native; commit `.env` hay thông tin đăng nhập của cổng thanh toán. Đổi "bcrypt" thành "bcryptjs" nếu còn. Giữ nguyên các dòng khác.
+> 2. `HARNESS.md` §1: một dòng cho commit bước 1 (ngày, commit id thật, thay đổi, lý do: đề PA#4 tiêu chí 8 đòi rules file ghi stack server và danh sách never; phân công trong KE-HOACH §10).
+> 3. File brief chuẩn `docs/brief/entries/pa4/<giờ>-vy-server-standing-brief.md` mà mọi prompt server sau này dựa vào. Phải có: giao `docs/api/` làm contract; chép nguyên văn bảng R1–R9 và S1–S5 của đề làm ràng buộc; thứ tự test đỏ, commit, rồi code; câu "never change a test, the contract or the seed to make something pass — stop and say so"; PostgreSQL 17, các thư viện, mọi biến server sẽ đọc (`PORT`, `DATABASE_URL`, `JWT_SECRET`, `CORS_ORIGIN`, `UPLOAD_DIR`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`, `APP_NOW`, và biến của cổng thanh toán thêm sau); không gói có script cài đặt; cách kiểm xong (`npm ci --ignore-scripts`, `npm test` offline trên CSDL rỗng, seed mới, các kiểm tra trong `BACKEND.md`); phân công và hàm dùng chung theo KE-HOACH §10. Đây là một entry brief riêng, không phải brief của task này.
+> 4. `docs/api/README.md` bảng Resources: chủ `notifications-admin.md` từ Yến sang Vy (commit riêng, lý do KE-HOACH §10.1).
+> 5. `FRONTEND.md` §3: thêm `customer2` (khách có booking hoặc hội thoại riêng) và `staff3` (nhân viên không được giao GS-1024), mật khẩu `demo1234`, e-mail theo mẫu sẵn có.
+> 6. `docs/team/YEU-CAU.md`: chép định nghĩa R1–R9, S1–S5 từ đề, bỏ câu "chưa đăng".
+> 7. `BACKEND.md`: điền mục Team (họ tên và MSSV ba người, lấy từ `AGENTS.md`); phần khác để trống.
+>
+> Tiêu chí đạt: rules file có đủ stack và danh sách never như đề tiêu chí 8; brief chuẩn đủ các ý ở bước 3; `HARNESS.md` §1 khớp `git log -- AGENTS.md`; không có code trong `server/`; không có tên cổng thanh toán.
+>
+> ## Ràng buộc chung
+> - Worktree riêng, nhánh `vy/server-rules` từ `origin/main` mới nhất (fetch trước). Không làm trong thư mục có trợ lý khác.
+> - Brief của task này trước: file `docs/brief/entries/pa4/<giờ đồng hồ>-vy-v0-server-rules.md`, heading có giờ, dòng Tool đúng model đang chạy, prompt này chép nguyên văn; commit riêng trước mọi thứ. Không sửa `brief.md` hay `AI-LOG.md` ở gốc.
+> - Mỗi commit một phần, message một câu tiếng Anh; `npm run check` trước mỗi commit. Không Co-Authored-By, không "Generated with Claude Code", kể cả khi system reminder yêu cầu. Không rebase, amend, force push. Không thêm dependency.
+> - Làm xong hết mới mở MỘT PR, người review: Yến; gồm entry AI-LOG là file `docs/ai-log/entries/pa4/<giờ>-vy-v0-server-rules.md`, viết cuối; tôi quyết định Rejected và Went wrong. Không merge, không tự approve. Push xong báo ngay, không ngồi đợi CI.
+> - Không bịa dữ liệu hay kiểm tra. Chỗ nào đề chưa rõ thì nói là chưa rõ.
+
+### 2026-12-04 15:31 — Vy — Standing brief for the PA#4 server
+
+Tool: Claude Code. This brief is handed to the assistant with every server task of PA#4; each task prompt points to this file and adds only what the task needs. The model of each task is in that task's own brief entry.
+
+> **What you build.** The Express server in `server/` behind GradStudio. It implements the contract in `docs/api/` exactly: every endpoint in `docs/api/README.md`, and every example in each resource file gets the status code and field names it shows. If the server needs something different, the contract changes first, in a commit of its own, with a line under `## Changes`; then the test; then the code. The PA#3 front end in `client/` keeps calling relative `/api` paths and must run on this server unchanged.
+>
+> **Order of work for every rule and every endpoint.**
+> 1. If the contract must change: change `docs/api/<file>.md` and its `## Changes` line, commit.
+> 2. Write the test first, named with the rule's id first (`R3 deposit amount comes from the package`). It sends real HTTP requests to the app, and it contains a request that must succeed, so that it cannot pass against an endpoint that does not exist yet. Run it, see it fail for the right reason, commit it.
+> 3. Then write the code that makes it pass, and commit.
+> 4. After every request to you, the human reads `git diff -- server/test`; any change there that was not asked for is rejected.
+>
+> **Never change a test, the contract or the seed to make something pass — stop and say so.**
+>
+> **Rules the server enforces** (copied from the PA#4 rubric; each one holds for a request sent straight to the API, not only for a click in the front end; hiding a button is not enforcing a rule):
+>
+> | Rule | What must hold |
+> | --- | --- |
+> | R1 — Clash check by person and room | For Oct 24, 2026: make-up with Mai at 09:00 clashes, and the answer names Mai and 08:00–12:00 and offers a free time; make-up 13:00–14:00 with Mai and the shoot 14:00–16:00 with Tuấn in Phòng B are free. A booking in Đã đặt lịch blocks its people and room; one in Chờ cọc 30% does not (brief, section 3). |
+> | R2 — A booking only after the customer agrees | Creating a booking from a conversation whose time the customer has not agreed is refused with 409. After agreement the booking is created linked to that conversation, in Chờ cọc 30%. |
+> | R3 — The server decides the money | The price comes from the package; the deposit (30%, 540.000đ) and the remainder (70%, 1.260.000đ) are computed by the server. A request that sends another price or amount is refused or ignored. |
+> | R4 — The deposit holds the slot, and only then | A successful deposit re-checks the people and the room. Still free: the booking becomes Đã đặt lịch, staff are assigned, and a reminder is set before the earliest milestone, as far ahead as the Superadmin's setting says (24 hours unless changed). Taken in the meantime: it stays in Chờ cọc 30% and says why. A failed payment changes nothing. |
+> | R5 — Photo choice | Only the booking's customer chooses, only from that booking's previews, and never more than the package allows (30). |
+> | R6 — Steps in order | The remaining 70% can be paid only after the shoot and the photo choice. Nhận ảnh works only when everything is paid and the file link is there, and makes the booking Hoàn thành. Any other jump between statuses is refused with 409. |
+> | R7 — Changes and cancellations | An Admin moving a booking to a new time gets the R1 check at that time, and a clash is refused with its reason. A cancelled booking frees its people and room. |
+> | R8 — A real payment gateway | The deposit and the remainder are paid through the gateway's sandbox with its test card or test account, and the booking moves only when the server has confirmed the payment with the gateway: a forged or tampered result (another amount, a changed or missing signature) is refused, the same result sent twice is applied once (the second answer is a success or a 409, never a 500, and nothing changes: status, jobs, reminders), and a cancelled or failed payment changes nothing. |
+> | R9 — Reminder e-mails | The reminder of R4 reaches the customer's e-mail address, naming the booking, the time and the place. Running the reminders again sends nothing new, and a cancelled booking gets none. The same reminder is listed in the customer's account. |
+>
+> **The five security flaws** (copied from the PA#4 rubric; the markers send each request themselves):
+>
+> | Flaw | What we send | What must happen |
+> | --- | --- | --- |
+> | S1 — A query built from strings | `' OR '1'='1`, `'; DROP TABLE users; --` and, for MongoDB, `{"$ne": null}` in the sign-in fields and in every search, filter and sort parameter of the contract | Sign-in fails, lists return no more than they should, nothing answers 500. In `server/src/`, every query takes request data as parameters (placeholders, a query builder, the ODM) — never inside a template string or joined with `+`; a sort or filter field name is checked against a list. |
+> | S2 — A secret in the code | We search every commit on every branch for `.env` files, connection strings with passwords and JWT keys, and start the server once without `JWT_SECRET` | No real secret in any commit. No secret value in the code, including fallbacks such as `process.env.JWT_SECRET \|\| 'secret'`: without `JWT_SECRET` the server stops with a message instead of starting. `.env.example` lists every variable with a placeholder. A value that only your tests use to make a bad token (`jwt.sign(payload, 'wrong-secret')`) is not a secret. |
+> | S3 — `cors()` open to every origin | A request with `Origin: http://attacker.example` | No `Access-Control-Allow-Origin: *` and no echo of that origin. With the Vite proxy your app needs no CORS at all; if you allow an origin, read it from `CORS_ORIGIN`. |
+> | S4 — No ownership check | As customer2: read GS-1024, pay its deposit, choose its photos, read Linh's conversation. As staff3: update GS-1024's job, add previews to it. As linh: create, change or cancel a booking, add a file link. As thao: create an Admin account, change the settings. Without a token, or as customer2: open a preview file of GS-1024. | 403 or 404 every time (401 without a token), and nothing changes. A list returns only what the caller may see: a customer's bookings are their own, a staff member's jobs are their own. |
+> | S5 — An upload with no limits | A file one byte over your limit; an HTML file named `photo.jpg` sent as `image/jpeg`; a real JPEG named `../../index.js` | The first two are refused (413 or 400, with the error shape; a server that stops reading at the limit may report the file's field only) and nothing is stored: the server checks the file's first bytes, not its name or its declared type. The third is stored under a name the server makes up, inside `UPLOAD_DIR`. A stored file is served with an image content type, never as HTML. No limit at all is a fail. |
+>
+> **Stack.** Node 22, Express, PostgreSQL 17 reached only through `DATABASE_URL` (no cloud database, no database file in the repository), `jsonwebtoken`, `bcryptjs`, Multer for the preview upload, e-mail through SMTP, one payment gateway in its sandbox mode (chosen later; its variables are added to this list when it is). Tests use `node:test` and `node:assert`. **No package that needs an install script or native code** (`bcrypt`, `sharp`, `better-sqlite3`, an ORM that downloads an engine): the markers install with `npm ci --ignore-scripts`. A new package is proposed first and added only after another member approves it, in a commit of its own.
+>
+> **Variables the server reads**, all listed in `server/.env.example` with placeholders, all read in one module (`server/src/config.js`): `PORT` (3001), `DATABASE_URL`, `JWT_SECRET` (the server stops without it), `CORS_ORIGIN`, `UPLOAD_DIR`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`, `APP_NOW` (today for every comparison with a date, e.g. `2026-10-23T14:00`), and the payment gateway's variables when it is chosen.
+>
+> **Sign-in.** A JWT signed with `JWT_SECRET`, expiring in 24 hours or less. The role always comes from the token, never from a request body. A wrong password and an unknown e-mail get the same answer. Passwords are stored hashed with `bcryptjs`.
+>
+> **Validation and errors.** Every body, path and query value is checked before use; a bad request gets 400 with a message per field, in the one error shape of `docs/api/README.md`; unknown fields are refused. One error handler; no stack trace in any answer.
+>
+> **Who does what, and the shared parts.** `docs/team/KE-HOACH.md` §10: the owner of each feature and rule (§10.1), and the shared functions and test helpers (§10.2) that only Vy changes. Call the shared functions; never write your own copy of a clash check, a money calculation or a status check. If a shared function must change, stop and say so. Change only the files of the task's resource, one line in `routes/index.js`, and a migration in the task owner's number range.
+>
+> **Done means checked.** In `server/`: `npm ci --ignore-scripts`; `npm test` passes offline against an empty database in `DATABASE_URL` (the tests create what they need), within 5 minutes; `npm run seed` on a new empty database and again on a seeded one gives the same state; `npm start`; the contract examples of the task's files and the task's rows of the checks in `BACKEND.md` give the answers they show. `npm run check` at the repository root before every commit.
+
+### 2026-12-04 20:34 — Vy — V1: server skeleton, shared signatures and CI with PostgreSQL
+
+Tool: Claude Code (Claude Sonnet 5.5)
+
+> Nhánh `vy/server-skeleton` (từ `vy/server-rules` nếu V0 chưa merge). Dựng khung `server/` theo `KE-HOACH.md` §10.2 dòng V1, §10.4, và bảng hàm dùng chung ở §10.2. Dựa vào brief chuẩn `docs/brief/entries/pa4/…-vy-server-standing-brief.md`.
+>
+> Việc theo thứ tự:
+>
+> 1. `server/package.json` (scripts `start` = chạy `src/index.js` có nạp `.env`, `test`, `seed` để V2 điền) và mỗi dependency một commit, kèm `server/package-lock.json`. `npm ci --ignore-scripts` trong `server/`.
+> 2. Test trước (commit, đỏ): JSON hỏng → 400 `VALIDATION_FAILED` đúng một khuôn lỗi; đường dẫn không có → 404 `NOT_FOUND`; không có stack trace trong câu trả lời lỗi; body có trường lạ bị từ chối; không token → 401 trên route có `requireAuth`, sai vai trò → 403. Test dùng `startTestServer()` (app trong cùng tiến trình, cổng ngẫu nhiên, mở một lần mỗi file).
+> 3. Code: `src/config.js` (module duy nhất đọc `process.env`), `src/app.js` (`createApp({ db, now })`), `src/index.js` (nghe `PORT` mọi interface), `AppError` và xử lý lỗi, `validateBody(schema)`, `requireAuth`, `requireRole(...roles)`.
+> 4. Helper test trong `server/test/helpers/`: `startTestServer`, `resetDb`, `tokenFor(name)` (ký bằng `JWT_SECRET` của môi trường test, tên theo `FRONTEND.md` §3), `setBookingState(code, state)`, `setConversationState(id, state)`. Hai hàm `set…State` lúc này có thể chỉ có chữ ký, V2 viết thân.
+> 5. CHỮ KÝ của mọi hàm dùng chung trong bảng §10.2, mỗi hàm một file của Vy, kèm chú thích tham số và giá trị trả về; thân hàm ném `new Error('not implemented')`: `checkClash`, `depositFor`, `remainingFor`, `assertTransition`, `proposeTime`, `answerProposal`, `setConversationStatus`, `scheduleReminders`, `createJobsForBooking`, `assignStaff`. Đọc `docs/api/availability.md` để tên trường của `checkClash` khớp contract. Không test cho các hàm này ở V1 (V2 viết test trước thân hàm).
+> 6. `server/.env.example`, mỗi biến một giá trị giả: `PORT=3001`, `DATABASE_URL`, `JWT_SECRET`, `CORS_ORIGIN`, `UPLOAD_DIR`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`, `APP_NOW=2026-10-23T14:00`, các biến của cổng <tên cổng>, URL trả về `http://localhost:4173/<đường dẫn màn kết quả thanh toán hiện có trong client; kiểm `client/src` trước>`.
+> 7. `.github/workflows/ci.yml`, commit riêng: dịch vụ `postgres:17` cho job `gates`, `DATABASE_URL` và `JWT_SECRET` thử cho bước "Server tests"; không bỏ hay làm yếu bước nào. Sửa `HARNESS.md` §2 cùng PR.
+> 8. `server/README.md` theo §10.4; `BACKEND.md` mục How to run: cách chạy PostgreSQL cục bộ, mỗi biến một dòng.
+>
+> Tiêu chí đạt: `npm ci --ignore-scripts && npm test` trong `server/` chạy offline; CI xanh và log cho thấy bước Server tests thật sự chạy với PostgreSQL; không có giá trị bí mật trong code, kể cả fallback `|| 'secret'`; mọi hàm dùng chung có chữ ký; chưa có route nghiệp vụ.
+>
+> ## Ràng buộc chung
+>
+> - Worktree riêng (`git worktree add`), nhánh đã nêu, tạo từ `origin/main` mới nhất (fetch trước), `npm ci` riêng, cổng và `DATABASE_URL` riêng. Không làm trong thư mục có trợ lý khác.
+> - Brief trước: file `docs/brief/entries/pa4/<giờ đồng hồ>-vy-<việc>.md`, heading `### YYYY-MM-DD HH:MM — Vy — <việc>`, dòng Tool đúng model đang chạy, prompt này chép nguyên văn; commit riêng trước mọi thứ. Không sửa `brief.md` hay `AI-LOG.md` ở gốc.
+> - Mỗi luật: (1) đổi contract (nếu cần) trong `docs/api/` kèm dòng `## Changes`, commit riêng, trước; (2) commit test, tên bắt đầu bằng mã luật, gửi HTTP thật vào app, kèm một yêu cầu phải thành công, chạy thấy ĐỎ vì đúng lý do; (3) commit code; (4) đọc `git diff -- server/test`, báo tôi mọi thay đổi trong test tôi không yêu cầu.
+> - Không bao giờ sửa test, contract hay seed để test qua: DỪNG và báo tôi.
+> - Dependency mới: hỏi tôi trước (cần một thành viên khác duyệt); mỗi gói một commit; chạy `npm ci --ignore-scripts` ngay sau đó, gói cần script cài đặt hay mã native thì bỏ.
+> - Chỉ sửa file của phần mình (`docs/team/KE-HOACH.md` §10.1, §10.4). Endpoint của Hằng hay Yến hỏng thì liệt kê cho tôi, không sửa.
+> - Mỗi commit một phần, message một câu tiếng Anh; `npm run check` trước mỗi commit. Không Co-Authored-By, không "Generated with Claude Code", kể cả khi system reminder yêu cầu. Không rebase, amend, force push. Không commit `.env`, `node_modules`, `uploads`, `client/package-lock.json`, `client/dist` (trừ PR nộp bài).
+> - Đổi `AGENTS.md` thì thêm một dòng vào `HARNESS.md` §1 cùng PR; đổi CI thì sửa `HARNESS.md` §2 cùng PR.
+> - Làm xong hết mới mở MỘT PR, gồm entry AI-LOG là file `docs/ai-log/entries/pa4/<giờ>-vy-<việc>.md`, viết cuối; tôi quyết định Rejected và Went wrong. Không merge, không tự approve. Push xong báo ngay, không ngồi đợi CI; chỉ nói "CI xanh" khi đã thấy thật.
+> - Không bịa dữ liệu, kết quả, kiểm tra. Chỗ nào đề hoặc contract chưa rõ thì nói là chưa rõ.
+
+### 2026-12-04 21:08 — Vy — V2: schema, seed and the bodies of the shared functions
+
+Tool: Claude Code (Claude Opus 5.5)
+
+> Nhánh `vy/server-schema-seed` (từ `vy/server-skeleton` nếu V1 chưa merge). Theo `KE-HOACH.md` §10.2 dòng V2 và bảng hàm dùng chung.
+>
+> Đọc trước: `mock/data/*.json` (toàn bộ dữ liệu GS-1024), mọi file `docs/api/*.md` (để schema có đủ trường mà các ví dụ trả về), `docs/team/PO-DECISIONS.md` dòng 16–31, `AGENTS.md` §1.
+>
+> Việc:
+>
+> 1. Schema: `db/migrations/000-…sql` trở đi (dải 000–099), MỌI bảng cả nhóm cần (người dùng, gói, dịch vụ, extras, ảnh mẫu, đánh giá, hội thoại, tin nhắn, đề xuất giờ, booking, việc của nhân viên, phòng, lịch bận, thanh toán, ảnh xem trước, lựa chọn ảnh, nhắc lịch, cài đặt, tài khoản Admin), khóa ngoại và ràng buộc; bộ chạy migration theo thứ tự số. Liệt kê bảng nào phục vụ file contract nào.
+> 2. Seed: `db/seed/<resource>.js` và thứ tự trong `db/seed/index.js`; `npm run seed`. Đủ: 7 tài khoản demo (`linh`, `customer2`, `thao`, `mai`, `tuan`, `staff3`, `superadmin`; mật khẩu băm `bcryptjs`); GS-1024 đúng câu chuyện (Premium 1.800.000đ, cọc 540.000đ, còn 1.260.000đ, make-up 13:00–14:00 Mai, chụp 14:00–16:00 Tuấn Phòng B, 24/10/2026); Mai bận 08:00–12:00; một hội thoại đã đồng ý và một chưa đồng ý; việc của nhân viên, ảnh xem trước, nhắc lịch; cài đặt mặc định 24 giờ; `customer2` có booking hoặc hội thoại riêng; `staff3` không được giao GS-1024. Mỗi file xóa dòng của nó rồi thêm lại trong một giao dịch.
+> 3. Test trước (commit, đỏ), rồi thân hàm: `checkClash` (Mai 09:00 trùng và nêu Mai 08:00–12:00 kèm giờ trống gợi ý; 13:00–14:00 trống; 12:00–13:00 không trùng 08:00–12:00; `Đã đặt lịch` chặn, `Chờ cọc 30%` không chặn); `depositFor`, `remainingFor`; `assertTransition` (mọi bước nhảy sai → 409 `INVALID_STATUS`); lõi hội thoại (đề xuất mới thay đề xuất cũ; trạng thái theo `AGENTS.md` §1 và PO 23); `scheduleReminders` (mốc sớm nhất 13:00 trừ số giờ cài đặt; đổi giờ thì thay nhắc chưa gửi, PO 30); `createJobsForBooking`, `assignStaff`; thân của `setBookingState`, `setConversationState`. Các test này đặt tên theo chức năng, không theo mã luật: test mã luật thuộc về PR dùng luật đó (§10.1).
+> 4. Test: `npm run seed` chạy trên CSDL rỗng và đã seed cho cùng trạng thái; bảng users không có mật khẩu dạng chữ.
+> 5. `BACKEND.md`: mục Demo accounts, Data model (bảng, trường chính, liên kết).
+> 6. Đo thời gian `npm test` của server và ghi vào mô tả PR.
+>
+> Tiêu chí đạt: Hằng và Yến viết được mọi endpoint của mình chỉ với seed và các hàm này, không chờ ai; mọi hàm dùng chung có thân và test; seed chạy lại được; `npm test` vẫn nhanh (ghi số).
+>
+> ## Ràng buộc chung
+>
+> - Worktree riêng (`git worktree add`), nhánh đã nêu, tạo từ `origin/main` mới nhất (fetch trước), `npm ci` riêng, cổng và `DATABASE_URL` riêng. Không làm trong thư mục có trợ lý khác.
+> - Brief trước: file `docs/brief/entries/pa4/<giờ đồng hồ>-vy-<việc>.md`, heading `### YYYY-MM-DD HH:MM — Vy — <việc>`, dòng Tool đúng model đang chạy, prompt này chép nguyên văn; commit riêng trước mọi thứ. Không sửa `brief.md` hay `AI-LOG.md` ở gốc.
+> - Mỗi luật: (1) đổi contract (nếu cần) trong `docs/api/` kèm dòng `## Changes`, commit riêng, trước; (2) commit test, tên bắt đầu bằng mã luật, gửi HTTP thật vào app, kèm một yêu cầu phải thành công, chạy thấy ĐỎ vì đúng lý do; (3) commit code; (4) đọc `git diff -- server/test`, báo tôi mọi thay đổi trong test tôi không yêu cầu.
+> - Không bao giờ sửa test, contract hay seed để test qua: DỪNG và báo tôi.
+> - Dependency mới: hỏi tôi trước (cần một thành viên khác duyệt); mỗi gói một commit; chạy `npm ci --ignore-scripts` ngay sau đó, gói cần script cài đặt hay mã native thì bỏ.
+> - Chỉ sửa file của phần mình (`docs/team/KE-HOACH.md` §10.1, §10.4). Endpoint của Hằng hay Yến hỏng thì liệt kê cho tôi, không sửa.
+> - Mỗi commit một phần, message một câu tiếng Anh; `npm run check` trước mỗi commit. Không Co-Authored-By, không "Generated with Claude Code", kể cả khi system reminder yêu cầu. Không rebase, amend, force push. Không commit `.env`, `node_modules`, `uploads`, `client/package-lock.json`, `client/dist` (trừ PR nộp bài).
+> - Đổi `AGENTS.md` thì thêm một dòng vào `HARNESS.md` §1 cùng PR; đổi CI thì sửa `HARNESS.md` §2 cùng PR.
+> - Làm xong hết mới mở MỘT PR, gồm entry AI-LOG là file `docs/ai-log/entries/pa4/<giờ>-vy-<việc>.md`, viết cuối; tôi quyết định Rejected và Went wrong. Không merge, không tự approve. Push xong báo ngay, không ngồi đợi CI; chỉ nói "CI xanh" khi đã thấy thật.
+> - Không bịa dữ liệu, kết quả, kiểm tra. Chỗ nào đề hoặc contract chưa rõ thì nói là chưa rõ.
+
+### 2026-12-04 22:54 — Vy — V2: fixes after Hằng's review of pull requests #70 and #71
+
+Tool: Claude Code (Claude Opus 5.5)
+
+Vy's prompt:
+
+> oke làm đi, chọn theo hướng sửa luôn dữ liệu mẫu, đổi nhắc của GS-1022 thành "Đã gửi" (coi như đã gửi hôm 22/10). Như vậy sẽ không có email vô lý nào. Bạn không cần nhắn Yến, mình tự sửa trong PR #71.
+
+It approves the plan the assistant proposed in the previous reply, quoted here because the prompt refers to it:
+
+> - Đổi base #71 sang `main`.
+> - Sửa mục 1 (bắt buộc), cùng mục 2, 3, 6 và hai góp ý V1 (chặn `npm test` chạy trên CSDL không có đuôi `_test`, thêm `closeAllConnections` khi tắt server).
+> - Sửa seed `rem-1` thay cho việc nhắn Yến.
+> - Mỗi mục làm test trước, chạy đỏ, rồi mới sửa code.
+> - Push xong comment nhờ Hằng approve lại.
+
+The items are those of Hằng's reviews: #71 item 1 (the refusal message of `answerProposal`), item 2 (`createJobsForBooking` on a booked booking), item 3 (a suggestion that still clashes between items), item 6 (`setBookingState` uses the real clock); #70 item 1 (`npm test` can erase the demo database) and item 3 (`shutdown()` can hang on keep-alive connections).
+
+### 2026-12-04 23:25 — Vy — F2: sign-in, register and me, with S1, S2 and S3
+
+Tool: Claude Code (Claude Opus 5.5)
+
+> Nhánh `vy/f2-auth` (từ `vy/server-schema-seed` nếu V2 chưa merge). F2 theo `KE-HOACH.md` §10.1: contract `docs/api/auth.md`, luật S2 và S3. Dựa vào brief chuẩn `docs/brief/entries/pa4/…-vy-server-standing-brief.md`.
+>
+> Đọc trước: `docs/api/auth.md` (toàn bộ), `docs/api/README.md` (khuôn lỗi, Authentication), bảng S2 và S3 trong brief chuẩn, `server/README.md`.
+>
+> Việc:
+>
+> 1. Contract: nếu server cần khác `auth.md` (ví dụ ví dụ nào cần trạng thái seed không có), sửa `auth.md` kèm dòng `## Changes`, commit riêng, trước.
+> 2. Test trước (commit, đỏ), gửi HTTP thật qua `startTestServer`, trên `seededTestDb`:
+>    - Đăng nhập: `linh/demo1234` → 200 có token (hết hạn ≤ 24 giờ) và `user`; sai mật khẩu và e-mail không tồn tại → cùng một câu trả lời 401; tài khoản bị khóa (`khoi`) theo contract; validate từng trường theo bảng lỗi của `auth.md`.
+>    - Đăng ký và `GET /api/auth/me` theo đúng các ví dụ và bảng lỗi của `auth.md`; mật khẩu lưu bằng `bcryptjs`, không có dạng chữ; role luôn là `customer`, không lấy từ body.
+>    - `S2 …`: server dừng kèm câu báo khi thiếu `JWT_SECRET`; không có giá trị dự phòng.
+>    - `S3 …`: request có `Origin: http://attacker.example` không nhận `Access-Control-Allow-Origin: *` hay origin bị phản chiếu; nếu có `CORS_ORIGIN` thì chỉ origin đó.
+>    - `S1 …` cho các trường đăng nhập: `' OR '1'='1` và `'; DROP TABLE users; --` → đăng nhập thất bại, không 500.
+> 3. Code: `routes/auth.js`, `controllers/auth.js`, `services/auth.js`, `repositories/auth.js`, một dòng trong `routes/index.js`; middleware CORS đọc `CORS_ORIGIN` (không thêm gói `cors` nếu chưa được duyệt); cập nhật `last_login_at`.
+> 4. Mọi ví dụ trong `auth.md` chạy đúng trên một seed mới (gửi thử từng ví dụ, ghi kết quả).
+> 5. `BACKEND.md` mục Sign-in (token giữ ở đâu ở front end và vì sao), dòng S1, S2, S3 trong bảng Rules and checks.
+>
+> Tiêu chí đạt: test S1, S2, S3 và test của `auth.md` đỏ trước, xanh sau; mọi ví dụ của `auth.md` đúng trên seed mới; front end đăng nhập được bằng 7 tài khoản demo khi chạy với server thật.
+>
+> ## Ràng buộc chung
+>
+> - Worktree riêng (`git worktree add`), nhánh đã nêu, tạo từ `origin/main` mới nhất (fetch trước), `npm ci` riêng, cổng và `DATABASE_URL` riêng. Không làm trong thư mục có trợ lý khác.
+> - Brief trước: file `docs/brief/entries/pa4/<giờ đồng hồ>-vy-<việc>.md`, heading `### YYYY-MM-DD HH:MM — Vy — <việc>`, dòng Tool đúng model đang chạy, prompt này chép nguyên văn; commit riêng trước mọi thứ. Không sửa `brief.md` hay `AI-LOG.md` ở gốc.
+> - Mỗi luật: (1) đổi contract (nếu cần) trong `docs/api/` kèm dòng `## Changes`, commit riêng, trước; (2) commit test, tên bắt đầu bằng mã luật, gửi HTTP thật vào app, kèm một yêu cầu phải thành công, chạy thấy ĐỎ vì đúng lý do; (3) commit code; (4) đọc `git diff -- server/test`, báo tôi mọi thay đổi trong test tôi không yêu cầu.
+> - Không bao giờ sửa test, contract hay seed để test qua: DỪNG và báo tôi.
+> - Dependency mới: hỏi tôi trước (cần một thành viên khác duyệt); mỗi gói một commit; chạy `npm ci --ignore-scripts` ngay sau đó, gói cần script cài đặt hay mã native thì bỏ.
+> - Chỉ sửa file của phần mình (`docs/team/KE-HOACH.md` §10.1, §10.4). Endpoint của Hằng hay Yến hỏng thì liệt kê cho tôi, không sửa.
+> - Mỗi commit một phần, message một câu tiếng Anh; `npm run check` trước mỗi commit. Không Co-Authored-By, không "Generated with Claude Code", kể cả khi system reminder yêu cầu. Không rebase, amend, force push. Không commit `.env`, `node_modules`, `uploads`, `client/package-lock.json`, `client/dist` (trừ PR nộp bài).
+> - Đổi `AGENTS.md` thì thêm một dòng vào `HARNESS.md` §1 cùng PR; đổi CI thì sửa `HARNESS.md` §2 cùng PR.
+> - Làm xong hết mới mở MỘT PR, gồm entry AI-LOG là file `docs/ai-log/entries/pa4/<giờ>-vy-<việc>.md`, viết cuối; tôi quyết định Rejected và Went wrong. Không merge, không tự approve. Push xong báo ngay, không ngồi đợi CI; chỉ nói "CI xanh" khi đã thấy thật.
+> - Không bịa dữ liệu, kết quả, kiểm tra. Chỗ nào đề hoặc contract chưa rõ thì nói là chưa rõ.
+
+### 2026-12-05 02:32 — Vy — F5: the clash check endpoints with R1 and S1, and requireAuth reading the account
+
+Tool: Claude Code (Claude Opus 5.5)
+
+> Nhánh `vy/f5-availability` (từ `vy/f2-auth` nếu F2 chưa merge). F5 theo `KE-HOACH.md` §10.1: contract `docs/api/availability.md`, luật R1 và S1. Dựa vào brief chuẩn `docs/brief/entries/pa4/…-vy-server-standing-brief.md`.
+>
+> Đọc trước: `docs/api/availability.md` (toàn bộ), `docs/api/README.md` (khuôn lỗi), dòng R1 và S1 trong brief chuẩn, `server/README.md` (cách gọi `checkClash`), `server/src/services/availability.js`.
+>
+> Việc:
+>
+> 0. (Tôi cho phép đổi test V1 ở bước này.) `requireAuth` đọc thêm tài khoản trong CSDL: tài khoản không còn hoặc bị khóa (`status = 'locked'`) thì 401 `Bạn cần đăng nhập.`, như `auth.md` (dòng Changes 2026-12-02). Test trước, đỏ; nếu test khung server của V1 phải đổi (vì dùng token của tài khoản không có trong CSDL) thì đổi trong commit riêng, ghi rõ từng thay đổi và lý do, báo tôi. Giữ đúng mọi ca của test V1 (không token, sai khóa, hết hạn, alg none, role lạ, role từ query/header).
+> 1. Contract: máy chấm seed lại trước mỗi file contract. Ví dụ nào trong `availability.md` giả định trạng thái do file khác tạo (giờ đóng cửa cuối tuần 20:30 do `admin.md` đổi) thì sửa cho đúng trên seed mới, kèm dòng `## Changes`, commit riêng, trước. Không đổi hành vi đã chốt (khoảng nửa mở, câu báo bằng chữ, gợi ý giờ trống).
+> 2. Test trước (commit, đỏ), HTTP thật qua `startTestServer` trên `seededTestDb`:
+>    - `R1 …`: ngày 24/10/2026, trang điểm với Mai lúc 09:00 bị trùng, câu trả lời nêu Mai và 08:00–12:00 và đưa giờ trống; trang điểm 13:00–14:00 với Mai và chụp 14:00–16:00 với Tuấn ở Phòng B thì trống; 12:00–13:00 không trùng; booking `Đã đặt lịch` chặn người và phòng, `Chờ cọc 30%` không chặn (dùng `setBookingState`).
+>    - Mọi lỗi và câu báo trường của `availability.md`: 400 từng trường (`items[0].end`…), trường lạ, query khác `mode`, JSON hỏng; 401; 403 cho `customer`, `staff`, `superadmin`; 404 resource không có.
+>    - `S1 …`: chuỗi `' OR '1'='1`, `'; DROP TABLE users; --` và `{"$ne": null}` trong `resources`, `start`, `end` và trong query → 400 hoặc 404, không 500, không lộ thêm dữ liệu.
+> 3. Code: `routes/availability.js`, `controllers/availability.js`, `repositories/availability.js` (đọc danh sách người và phòng), một dòng trong `routes/index.js`; gọi `checkClash`, không viết lại phép kiểm tra trùng. `?mode=` được chấp nhận và bỏ qua.
+> 4. Mọi ví dụ của `availability.md` (sau bước 1) chạy đúng trên seed mới: `contract-check --only availability.md`, cả `--strict-values`, seed lại trước mỗi lần chạy; ghi kết quả.
+> 5. `BACKEND.md`: dòng R1 trong bảng Rules (file ép luật, tên test, request minh họa dạng http), bổ sung dòng S1 cho endpoint này.
+>
+> Tiêu chí đạt: test R1, S1 và test của `availability.md` đỏ trước, xanh sau; mọi ví dụ của `availability.md` đúng trên seed mới; màn kiểm tra lịch của Admin (A1) chạy với server thật qua proxy Vite.
+>
+> ## Ràng buộc chung
+>
+> - Worktree riêng (`git worktree add`), nhánh đã nêu, tạo từ `origin/main` mới nhất (fetch trước), `npm ci` riêng, cổng và `DATABASE_URL` riêng. Không làm trong thư mục có trợ lý khác.
+> - Brief trước: file `docs/brief/entries/pa4/<giờ đồng hồ>-vy-<việc>.md`, heading `### YYYY-MM-DD HH:MM — Vy — <việc>`, dòng Tool đúng model đang chạy, prompt này chép nguyên văn; commit riêng trước mọi thứ. Không sửa `brief.md` hay `AI-LOG.md` ở gốc.
+> - Mỗi luật: (1) đổi contract (nếu cần) trong `docs/api/` kèm dòng `## Changes`, commit riêng, trước; (2) commit test, tên bắt đầu bằng mã luật, gửi HTTP thật vào app, kèm một yêu cầu phải thành công, chạy thấy ĐỎ vì đúng lý do; (3) commit code; (4) đọc `git diff -- server/test`, báo tôi mọi thay đổi trong test tôi không yêu cầu.
+> - Không bao giờ sửa test, contract hay seed để test qua: DỪNG và báo tôi.
+> - Dependency mới: hỏi tôi trước (cần một thành viên khác duyệt); mỗi gói một commit; chạy `npm ci --ignore-scripts` ngay sau đó, gói cần script cài đặt hay mã native thì bỏ.
+> - Chỉ sửa file của phần mình (`docs/team/KE-HOACH.md` §10.1, §10.4). Endpoint của Hằng hay Yến hỏng thì liệt kê cho tôi, không sửa.
+> - Mỗi commit một phần, message một câu tiếng Anh; `npm run check` trước mỗi commit. Không Co-Authored-By, không "Generated with Claude Code", kể cả khi system reminder yêu cầu. Không rebase, amend, force push. Không commit `.env`, `node_modules`, `uploads`, `client/package-lock.json`, `client/dist` (trừ PR nộp bài).
+> - Đổi `AGENTS.md` thì thêm một dòng vào `HARNESS.md` §1 cùng PR; đổi CI thì sửa `HARNESS.md` §2 cùng PR.
+> - Làm xong hết mới mở MỘT PR, gồm entry AI-LOG là file `docs/ai-log/entries/pa4/<giờ>-vy-<việc>.md`, viết cuối; tôi quyết định Rejected và Went wrong. Không merge, không tự approve. Push xong báo ngay, không ngồi đợi CI; chỉ nói "CI xanh" khi đã thấy thật.
+> - Không bao giờ bịa dữ liệu, kết quả, kiểm tra. Chỗ nào đề hoặc contract chưa rõ thì nói là chưa rõ.
+>
+> gộp vào prompt F5 thành một bước riêng, nằm ở đầu, có câu cho phép đổi test V1. Mình đã viết sẵn bước 0 trong prompt bên dưới. Nếu muốn để sang F11 thì bạn xóa bước 0 đi.
+
+### 2026-12-05 22:01 — Vy — Address Hằng's review of PR 73
+
+Tool: OpenAI Codex (the exact model identifier is not exposed in this session).
+
+> ê xem review của pr 73 i, rồi kiểm tra và sửa theo những gì mà Hằng đã review nhé
+
+### 2026-12-05 23:31 — Vy — F7 customer bookings, real payments and account reminders
+
+Tool: Codex (GPT-6).
+
+The task uses the standing brief in `docs/brief/entries/pa4/2026-12-04T15-31-vy-server-standing-brief.md` and `docs/team/KE-HOACH.md` §10. This file records the user's request before implementation; the AI-LOG entry will record actual results afterwards.
+
+User request (verbatim):
+
+````text
+việc làm tạo nhánh Nhánh vy/f7-real-payments. Làm API booking khách, thanh toán VNPay\
+sandbox và nhắc lịch trong tài khoản theo contract hiện có.\
+\
+Contract thay đổi thì commit trước; viết test đỏ R3/R4/R8 rồi triển khai.\
+Dùng hàm chung; xác minh chữ ký và số tiền; kiểm lại tài nguyên khi cọc;\
+xử lý thất bại, hết hạn, kết quả lặp và điều kiện trả 70%.\
+Nối client F7 hiện có với API thật. Không làm email R9 của Yến.\
+\
+Đạt: GS-1024 đúng tiền/trạng thái; không nhân đôi việc/nhắc;\
+đúng quyền sở hữu; test, contract và luồng sandbox thật chạy đạt.
+
+
+```text
+Đọc AGENTS.md, KE-HOACH §10 và brief chuẩn của milestone.
+Worktree riêng từ main mới nhất; không sửa phần đồng đội.
+Không sửa test/contract/seed để làm kiểm tra qua; không tự thêm dependency.
+Chạy check, test, contract liên quan; sửa client thì build và kiểm giao diện.
+Có thay đổi cần commit mới ghi brief/AI-LOG bằng file entry riêng.
+Chỉ review/giải thích thì không ghi log.
+Làm hết task và kiểm tra rồi mới mở MỘT PR; không tự merge.
+Báo đúng phần đã kiểm/chưa kiểm, không bịa kết quả.
+```
+````
+
+Follow-up from the user (verbatim):
+
+> từ nhớ là mỗi lần làm là ghi vào brief xong thực hiện r ai-log á nha
+
+### 2026-12-06 01:37 — Vy — Repair the PA#3 to PA#4 payment contract transition
+
+Tool: Codex (GPT-6).
+
+User request (Markdown line-break escapes omitted):
+
+> Tiếp tục trên nhánh vy/f7-real-payments, không tạo nhánh/PR mới.
+>
+> Rà và sửa việc chuyển thanh toán từ PA#3 sang PA#4:
+> - PA#3: mock vẫn chạy được luồng thanh toán mô phỏng.
+> - PA#4: Express chỉ ghi nhận thanh toán sau khi xác minh VNPay; tuyệt đối không nhận outcome=success không có kiểm chứng.
+>
+> Đọc rubric, contract và CI trước. Xác định cách kiểm đúng từng milestone, không trộn giả định của mock với gateway thật.
+>
+> Ưu tiên sửa phần F7 gây ra 22 lỗi contract. Không tự sửa contract/code của Hằng hoặc Yến. Nếu bắt buộc đổi phần dùng chung, trình rõ file, nội dung và lý do để tôi chốt trước.
+>
+> Không đổi test/seed, bỏ ví dụ hoặc tắt gate chỉ để xanh.
+> Viết brief trước khi sửa; thực hiện rồi ghi AI-LOG bằng kết quả thật.
+> Chạy lại contract, test server/mock, build và kiểm sandbox.
+> Chỉ mở một PR khi các kiểm tra bắt buộc đạt; không tự merge.
+>
+> Giữ nguyên ví dụ booking mode=error theo quyết định trước, ghi rõ đây là điểm chưa đạt riêng trên Express.
+
+The existing PA#4 standing brief remains applicable. Inspecting the checker confirms it executes every HTTP example without milestone selection, but accepts a separate repository view through `--repo`. Before any shared CI/contract change, prepare an exact proposal and demonstrate it in a temporary view. No shared-file approval is inferred from the request.
+
+- **Update (2026-12-06):** Vy approved the reviewed phase-specific contract/CI diff in this conversation: “Đồng ý áp dụng diff, tiếp tục kiểm tra”. Approved scope: the PA#3 payment overlay, its runner and one CI command, plus docs/api/README.md and HARNESS.md explanations. No teammate contract, existing test, seed, signed Express payment contract or booking mode example may be changed.
+
+### 2026-12-06 20:28 — Vy — Isolate F7 gallery loading
+
+Tool: Codex (GPT-6).
+
+User request (Markdown line-break escapes omitted):
+
+> Tiếp tục nhánh vy/f7-real-payments, không tạo nhánh/PR mới.
+>
+> Sửa nốt F7: trang chi tiết booking phải hiển thị lịch, giá, thanh toán và nhắc lịch độc lập với API gallery.
+> Gallery tải lỗi thì chỉ phần ảnh báo lỗi và có Thử lại; không làm mất toàn bộ trang, không giả dữ liệu thành công.
+> Điều kiện trả 70% vẫn do server quyết định.
+>
+> Đạt: F7 dùng được khi gallery chưa có; khi gallery hoạt động, luồng cũ vẫn đúng. Không gửi trùng yêu cầu hay thanh toán.
+>
+> Đọc AGENTS.md, kế hoạch §10 và contract trước.
+> Ghi brief trước khi sửa, thực hiện rồi ghi AI-LOG bằng kết quả thật.
+> Chỉ sửa F7 của Vy; không sửa code/contract Hằng, Yến.
+> Nếu cần đổi phần dùng chung, trình rõ để tôi chốt trước.
+> Không đổi test/seed/contract để kiểm tra qua, không thêm dependency.
+> Giữ nguyên ví dụ booking mode=error và báo riêng điểm chưa đạt.
+>
+> Chạy check, test liên quan, build; kiểm giao diện 360/768/1280 và trạng thái tải/lỗi/thử lại với gallery có và không hoạt động.
+> Làm hết task rồi báo kết quả, không tự merge.
+
+The existing PA#4 standing brief applies. The intended change is limited to Vy's F7 API composition and booking-detail page. Reuse the existing gallery API adapter, AsyncView and request hooks without editing their shared implementations. A gallery failure must retain its actual error, never become an empty or successful gallery. Check ownership through the booking read before loading gallery. Remaining-payment creation still uses server-provided eligibility and the existing payment endpoint. Retain the previously reported Express mock-mode mismatch.
+
+### 2026-12-07 00:23 — Vy — Record three PO clarifications
+
+Tool: OpenAI Codex (GPT-6).
+
+> bạn giúp mình cập nhật lại quyết định PO theo như bình luận mình đã gửi nhé
+> [https://www.facebook.com/groups/wad.fit.hcmus/posts/28572365245795609/?comment_id=28912925911739539](https://www.facebook.com/groups/wad.fit.hcmus/posts/28572365245795609/?comment_id=28912925911739539): đây là link câu hỏi
+> [https://www.facebook.com/groups/wad.fit.hcmus/posts/28572365245795609/?comment_id=28912925911739539&reply_comment_id=28932811376417659](https://www.facebook.com/groups/wad.fit.hcmus/posts/28572365245795609/?comment_id=28912925911739539&reply_comment_id=28932811376417659)
+> đây là link câu trả lời
+> nhớ sửa note vào file kế hoạch để bạn Hằng và Yến có thể thấy nếu đụng đến phần của 2 bạn nhen
+
+Record the three replies in the PO decisions and identify the affected PA#4 features and owners in the team plan.
+
+### 2026-12-07 00:38 — Yến — Bookings admin HTTP tests
+
+Tool: OpenAI Codex (gpt-6.2-astra)
+
+```text
+Mình giao bạn mở luồng `bookings-admin` cho PA#4: nhánh `yen/bookings-admin`, worktree `D:\Temp\gs-yen-bookings`, database test `gradstudio_yen_bk_test`, database chạy thử `gradstudio_yen_bk`, cổng 3101. Lượt này chỉ viết test, chưa viết code endpoint, để kịp hạn WG-24.
+
+Đọc kỹ `docs/api/bookings-admin.md` (cả `## Changes`), `docs/api/README.md` phần lỗi, mục 9 của `KE-HOACH.md` (các quyết định PO 16, 19–22, 25, 29, 30 áp cho file này), dòng R2 và R7 trong brief chuẩn, rồi các hàm sẽ gọi: `checkClash`, `assertTransition`/`bookingFacts`, `depositFor`, `createJobsForBooking`, `scheduleReminders`, `setConversationStatus`, cùng test mẫu của từng hàm và seed (`conv-offer-accepted`, `conv-linh-pending`, `conv-reschedule-offer`, GS-1020 đến GS-1024).
+
+Viết `server/test/R2-agreement.test.js`, `server/test/R7-change-cancel.test.js` và một file test cho phần còn lại của `bookings-admin`: POST tạo, GET danh sách, GET chi tiết, PATCH schedule, POST cancel, PUT final-link, với 400 từng trường, trường lạ, 401, 403 cho customer, staff, superadmin, 404, 409. R2: tạo booking chỉ sau khi khách đồng ý. R7: đổi giờ kiểm trùng tại giờ mới và báo lý do bằng chữ; hủy nhả người và phòng. Mỗi test R2 và R7 có kèm một yêu cầu phải thành công (ví dụ tạo booking từ hội thoại đã đồng ý trả 201 `Chờ cọc 30%`, giá 1.800.000đ, cọc 540.000đ), để không xanh nhầm khi route chưa có. Thêm ca hai yêu cầu tạo cùng lúc không sinh hai booking, và ca booking `Chờ cọc 30%` không giữ chỗ còn `Đã đặt lịch` thì giữ khi đổi giờ booking khác vào. Dùng `setBookingState`, `setConversationState`, reseed trong `beforeEach` khi test ghi dữ liệu, mở server một lần mỗi file.
+
+Ví dụ nào trong contract đang giả định dữ liệu mock mà seed của server không có thì không tự sửa contract, chỉ liệt kê trong báo cáo. Chạy cả bộ `npm test`: test mới đỏ vì route chưa có hoặc trả sai, test cũ vẫn xanh. Commit brief và AI-LOG của lượt, **để file test chưa commit** chờ review. Gửi mình danh sách tên test chia theo nhóm, kết quả đỏ thật, danh sách ví dụ contract lệch seed. Chưa push.
+Ràng buộc chung cho việc này:\
+\- Đọc trước AGENTS.md, brief chuẩn của server docs/brief/entries/pa4/2026-12-04T15-31-vy-server-standing-brief.md, docs/team/KE-HOACH.md §10 và server/README.md. Phần của tôi (Yến) là F4, F6, F10 và R9, luật R2, R7, R9.\
+\- Làm trong worktree riêng tạo từ origin/main mới nhất (fetch trước), npm ci --ignore-scripts trong server/ (và npm ci ở gốc để chạy npm run check), cổng và DATABASE_URL riêng như tôi ghi trong prompt. Không làm trong thư mục có trợ lý khác.\
+\- Môi trường do bạn tự lo, tôi không thao tác gì ngoài gửi prompt và đọc kết quả. Nếu docker info báo lỗi thì tự mở Docker Desktop (docker desktop start, hoặc chạy D:\Docker\DockerDesktop\Docker Desktop.exe) và đợi tới khi docker info chạy được. Container dùng chung: gradstudio-pg (postgres:17) và gradstudio-mail (Mailpit), tạo bằng đúng lệnh ở BACKEND.md "How to run". Phiên khác có thể đang làm cùng lúc: kiểm docker ps -a trước; container đã có thì chỉ docker start, chưa có mới tạo; lệnh tạo báo trùng tên thì dùng container đó. Không bao giờ xóa, tạo lại hay dừng container, không xóa database của luồng khác. Tạo database của mình bằng docker exec gradstudio-pg createdb -U postgres \<tên> (đã có thì thôi). Tự tạo server/.env từ .env.example với JWT_SECRET ngẫu nhiên, PORT, DATABASE_URL của luồng, SMTP trỏ Mailpit (localhost:1025); không commit nó. Test chỉ chạy trên database có tên kết thúc bằng \_test. Tắt mọi server Node bạn đã mở khi xong lượt; để nguyên Docker và container.\
+\- Brief trước: mỗi lượt tạo docs/brief/entries/pa4/\<giờ lấy từ đồng hồ>-yen-\<việc>.md, heading ### YYYY-MM-DD HH:MM — Yến — \<việc>, dòng Tool: ghi đúng công cụ và model đang chạy, chép nguyên văn prompt của tôi (lượt đầu kèm cả khối ràng buộc này), commit riêng trước mọi thứ. Không sửa brief.md hay AI-LOG.md ở gốc.\
+\- Thứ tự mỗi luật: (1) nếu server cần khác contract thì sửa docs/api/\<file>.md kèm dòng ## Changes, commit riêng, trước; (2) test, tên bắt đầu bằng mã luật, gửi HTTP thật vào app, có một yêu cầu phải thành công, chạy thấy đỏ vì đúng lý do. Ở lượt viết test, để test chưa commit cho tới khi tôi gửi kết quả review (lượt FX vòng 1); test chỉ được commit sau review và trước mọi commit code; (3) commit code. Sau khi test đã commit, không commit code nào được sửa file test.\
+\- Không bao giờ sửa test, contract hay seed để cho qua: dừng lại và báo tôi. Không sửa hàm dùng chung (server/src/services/ của Vy, db.js, time.js) và helper trong server/test/helpers/: cần khác thì dừng, ghi rõ cần gì để tôi nhờ Vy. Không viết lại phép kiểm trùng, tính tiền hay kiểm trạng thái; gọi hàm có sẵn.\
+\- Chỉ sửa bộ file của resource mình (routes/, controllers/, services/, repositories/\<resource>.js), một dòng trong routes/index.js, migration nếu cần thì số 200–299. Thấy lỗi trong phần của Vy hay Hằng thì liệt kê cho tôi, không sửa.\
+\- Gói mới chỉ thêm khi prompt cho phép, mỗi gói một commit riêng, chạy npm ci --ignore-scripts ngay sau đó.\
+\- Mỗi commit một phần, message một câu tiếng Anh nói đã đổi gì; npm run check ở gốc trước mỗi commit. Commit dưới tên tôi theo git config; không thêm dòng đồng tác giả hay chữ ký của công cụ AI vào commit hay PR. Không rebase, amend, force push. Không commit .env, node_modules, client/dist, thư mục upload.\
+\- Tài liệu và code viết tiếng Anh; câu báo lỗi cho người dùng là tiếng Việt như contract.\
+\- Tự kiểm cuối mỗi lượt, không chờ tôi: (1) git log --oneline origin/main..HEAD đúng thứ tự brief → (contract) → test → code; (2) git diff origin/main -- server/test docs/api server/db/seed chỉ có những gì tôi đã chốt; (3) khi test đã commit: checkout commit test, npm test thấy test của luật đỏ, quay lại đầu nhánh thấy xanh (dùng worktree tạm, xong thì trả mọi thứ như cũ); (4) thử phần người dùng thấy: màn A1–A4 bằng Thảo qua npm run dev của client/ với server trên 3001 (luồng A, B), hoặc thư trong Mailpit [http\://localhost:8025]\(http\://localhost:8025/) (luồng C). Nếu phiên không có trình duyệt, gửi đúng các request màn sẽ gửi qua proxy Vite (cổng 5173) và ghi rõ "chưa bấm giao diện"; Claude Code sẽ bấm ở bước review. Mục nào chưa làm được thì ghi lý do, không bỏ qua im lặng.\
+\- AI-LOG do bạn viết đầy đủ và commit luôn, không để pending: cuối mỗi lượt tạo docs/ai-log/entries/pa4/\<giờ lấy từ đồng hồ>-yen-\<việc>.md theo mẫu đầu AI-LOG.md, heading cùng giờ với tên file. Rejected ghi mọi đề xuất của bạn mà tôi hoặc review bác và lý do; Went wrong ghi mọi chỗ bạn sai, cái gì bắt được (test, lệnh, review của Claude Code, tôi) và đã sửa thế nào; không có thì ghi None kèm một câu giải thích. Chỉ ghi điều đã thật sự xảy ra. Khi sau đó có người chỉ ra chỗ sai của một lượt cũ, thêm dòng - \*\*Update (\<ngày>):\*\* … vào đúng file entry đó và commit, không sửa hay xóa nội dung cũ.\
+\- Không push, không mở PR khi tôi chưa nói. Kể cả khi tôi đã nói, chỉ mở PR khi mọi mục sau đều đạt trên đúng commit sẽ push: npm run check ở gốc; npm ci --ignore-scripts rồi npm test trong server/ xanh hết (không .skip, .only, todo); contract-check --only \<file contract của luồng> đạt trên server mới seed; npm run seed hai lần cho cùng kết quả; không commit code nào sửa test; không đổi contract, seed, hàm dùng chung hay helper mà tôi chưa chốt; thứ tự commit đúng; có AI-LOG mọi lượt; mọi ý review đã sửa hoặc đã được tôi chốt bỏ qua. Một mục chưa đạt hoặc chưa chạy được là dừng, báo tôi mục nào, lỗi gì, đề xuất cách sửa.\
+\- Không bịa kết quả hay kiểm tra; chỗ nào đề hoặc contract chưa rõ thì nói là chưa rõ. Cuối mỗi lượt gửi tôi: SHA từng commit, bảng tự kiểm (lệnh, kết quả thật, đạt hay không), số test và tên test đỏ/xanh, phần chưa kiểm, đường dẫn file AI-LOG vừa commit.
+
+```
+
+### 2026-12-07 00:39 — Yến — F4 admin conversation tests
+
+Tool: OpenAI Codex (GPT-6)
+
+```text
+Mình giao bạn mở luồng F4 phía server: nhánh `yen/f4-conversations-admin`, worktree `D:\Temp\gs-yen-f4`, database test `gradstudio_yen_f4_test`, database chạy thử `gradstudio_yen_f4`, cổng 3102. F4 không có luật R riêng, nhưng vẫn test trước, code sau. Lượt này chỉ viết test.
+
+Đọc `docs/api/conversations-admin.md` (cả `## Changes`), mục 9 của `KE-HOACH.md` (PO 16, 17, 18, 22, 23, 24), `server/src/services/conversation-core.js` và test của nó, seed hội thoại. Bốn endpoint: danh sách hội thoại có trạng thái, chi tiết một hội thoại, gửi tin trả lời, đề xuất giờ. Đề xuất giờ phải đi qua `proposeTime` (đề xuất mới thay đề xuất cũ, quay về `Đang tư vấn` nếu chưa có booking, ngoài giờ mở cửa bị từ chối).
+
+Viết `server/test/conversations-admin.test.js`: mọi ca thành công và mọi lỗi của contract (400 từng trường, trường lạ, 401, 403 cho customer, staff, superadmin, 404), và S4: `customer2` không đọc được hội thoại của Linh qua bất kỳ đường nào. Máy chấm seed lại trước mỗi file contract và gửi file theo thứ tự chữ cái, nên ví dụ của `conversations-admin.md` chạy trước `conversations-customer.md` của Hằng; ví dụ nào giả định dữ liệu mock mà seed không có thì không tự sửa contract, chỉ liệt kê. Chạy thấy đỏ. Commit brief và AI-LOG của lượt, **để file test chưa commit** chờ review. Gửi mình tên test, kết quả và danh sách ví dụ lệch seed. Chưa push.
+Ràng buộc chung cho việc này:
+\
+
+\
+Đọc trước AGENTS.md, brief chuẩn của server docs/brief/entries/pa4/2026-12-04T15-31-vy-server-standing-brief.md, docs/team/KE-HOACH.md §10 và server/README.md. Phần của tôi (Yến) là F4, F6, F10 và R9, luật R2, R7, R9.
+\
+Làm trong worktree riêng tạo từ origin/main mới nhất (fetch trước), npm ci --ignore-scripts trong server/ (và npm ci ở gốc để chạy npm run check), cổng và DATABASE_URL riêng như tôi ghi trong prompt. Không làm trong thư mục có trợ lý khác.
+\
+Môi trường do bạn tự lo, tôi không thao tác gì ngoài gửi prompt và đọc kết quả. Nếu docker info báo lỗi thì tự mở Docker Desktop (docker desktop start, hoặc chạy D:\Docker\DockerDesktop\Docker Desktop.exe) và đợi tới khi docker info chạy được. Container dùng chung: gradstudio-pg (postgres:17) và gradstudio-mail (Mailpit), tạo bằng đúng lệnh ở BACKEND.md "How to run". Phiên khác có thể đang làm cùng lúc: kiểm docker ps -a trước; container đã có thì chỉ docker start, chưa có mới tạo; lệnh tạo báo trùng tên thì dùng container đó. Không bao giờ xóa, tạo lại hay dừng container, không xóa database của luồng khác. Tạo database của mình bằng docker exec gradstudio-pg createdb -U postgres \<tên> (đã có thì thôi). Tự tạo server/.env từ .env.example với JWT_SECRET ngẫu nhiên, PORT, DATABASE_URL của luồng, SMTP trỏ Mailpit (localhost:1025); không commit nó. Test chỉ chạy trên database có tên kết thúc bằng \_test. Tắt mọi server Node bạn đã mở khi xong lượt; để nguyên Docker và container.
+\
+Brief trước: mỗi lượt tạo docs/brief/entries/pa4/\<giờ lấy từ đồng hồ>-yen-\<việc>.md, heading ### YYYY-MM-DD HH:MM — Yến — \<việc>, dòng Tool: ghi đúng công cụ và model đang chạy, chép nguyên văn prompt của tôi (lượt đầu kèm cả khối ràng buộc này), commit riêng trước mọi thứ. Không sửa brief.md hay AI-LOG.md ở gốc.
+\
+Thứ tự mỗi luật: (1) nếu server cần khác contract thì sửa docs/api/\<file>.md kèm dòng ## Changes, commit riêng, trước; (2) test, tên bắt đầu bằng mã luật, gửi HTTP thật vào app, có một yêu cầu phải thành công, chạy thấy đỏ vì đúng lý do. Ở lượt viết test, để test chưa commit cho tới khi tôi gửi kết quả review (lượt FX vòng 1); test chỉ được commit sau review và trước mọi commit code; (3) commit code. Sau khi test đã commit, không commit code nào được sửa file test.
+\
+Không bao giờ sửa test, contract hay seed để cho qua: dừng lại và báo tôi. Không sửa hàm dùng chung (server/src/services/ của Vy, db.js, time.js) và helper trong server/test/helpers/: cần khác thì dừng, ghi rõ cần gì để tôi nhờ Vy. Không viết lại phép kiểm trùng, tính tiền hay kiểm trạng thái; gọi hàm có sẵn.
+\
+Chỉ sửa bộ file của resource mình (routes/, controllers/, services/, repositories/\<resource>.js), một dòng trong routes/index.js, migration nếu cần thì số 200–299. Thấy lỗi trong phần của Vy hay Hằng thì liệt kê cho tôi, không sửa.
+\
+Gói mới chỉ thêm khi prompt cho phép, mỗi gói một commit riêng, chạy npm ci --ignore-scripts ngay sau đó.
+\
+Mỗi commit một phần, message một câu tiếng Anh nói đã đổi gì; npm run check ở gốc trước mỗi commit. Commit dưới tên tôi theo git config; không thêm dòng đồng tác giả hay chữ ký của công cụ AI vào commit hay PR. Không rebase, amend, force push. Không commit .env, node_modules, client/dist, thư mục upload.
+\
+Tài liệu và code viết tiếng Anh; câu báo lỗi cho người dùng là tiếng Việt như contract.
+\
+Tự kiểm cuối mỗi lượt, không chờ tôi: (1) git log --oneline origin/main..HEAD đúng thứ tự brief → (contract) → test → code; (2) git diff origin/main -- server/test docs/api server/db/seed chỉ có những gì tôi đã chốt; (3) khi test đã commit: checkout commit test, npm test thấy test của luật đỏ, quay lại đầu nhánh thấy xanh (dùng worktree tạm, xong thì trả mọi thứ như cũ); (4) thử phần người dùng thấy: màn A1–A4 bằng Thảo qua npm run dev của client/ với server trên 3001 (luồng A, B), hoặc thư trong Mailpit http\://localhost:8025 (luồng C). Nếu phiên không có trình duyệt, gửi đúng các request màn sẽ gửi qua proxy Vite (cổng 5173) và ghi rõ "chưa bấm giao diện"; Claude Code sẽ bấm ở bước review. Mục nào chưa làm được thì ghi lý do, không bỏ qua im lặng.
+\
+AI-LOG do bạn viết đầy đủ và commit luôn, không để pending: cuối mỗi lượt tạo docs/ai-log/entries/pa4/\<giờ lấy từ đồng hồ>-yen-\<việc>.md theo mẫu đầu AI-LOG.md, heading cùng giờ với tên file. Rejected ghi mọi đề xuất của bạn mà tôi hoặc review bác và lý do; Went wrong ghi mọi chỗ bạn sai, cái gì bắt được (test, lệnh, review của Claude Code, tôi) và đã sửa thế nào; không có thì ghi None kèm một câu giải thích. Chỉ ghi điều đã thật sự xảy ra. Khi sau đó có người chỉ ra chỗ sai của một lượt cũ, thêm dòng - \*\*Update (\<ngày>):\*\* … vào đúng file entry đó và commit, không sửa hay xóa nội dung cũ.
+\
+Không push, không mở PR khi tôi chưa nói. Kể cả khi tôi đã nói, chỉ mở PR khi mọi mục sau đều đạt trên đúng commit sẽ push: npm run check ở gốc; npm ci --ignore-scripts rồi npm test trong server/ xanh hết (không .skip, .only, todo); contract-check --only \<file contract của luồng> đạt trên server mới seed; npm run seed hai lần cho cùng kết quả; không commit code nào sửa test; không đổi contract, seed, hàm dùng chung hay helper mà tôi chưa chốt; thứ tự commit đúng; có AI-LOG mọi lượt; mọi ý review đã sửa hoặc đã được tôi chốt bỏ qua. Một mục chưa đạt hoặc chưa chạy được là dừng, báo tôi mục nào, lỗi gì, đề xuất cách sửa.
+\
+Không bịa kết quả hay kiểm tra; chỗ nào đề hoặc contract chưa rõ thì nói là chưa rõ. Cuối mỗi lượt gửi tôi: SHA từng commit, bảng tự kiểm (lệnh, kết quả thật, đạt hay không), số test và tên test đỏ/xanh, phần chưa kiểm, đường dẫn file AI-LOG vừa commit.
+```
+
+### 2026-12-07 00:39 — Yến — R9 reminder mail tests
+
+Tool: OpenAI Codex (GPT-6).
+
+Ràng buộc chung cho việc này:
+
+Đọc trước AGENTS.md, brief chuẩn của server docs/brief/entries/pa4/2026-12-04T15-31-vy-server-standing-brief.md, docs/team/KE-HOACH.md §10 và server/README.md. Phần của tôi (Yến) là F4, F6, F10 và R9, luật R2, R7, R9.
+Làm trong worktree riêng tạo từ origin/main mới nhất (fetch trước), npm ci --ignore-scripts trong server/ (và npm ci ở gốc để chạy npm run check), cổng và DATABASE_URL riêng như tôi ghi trong prompt. Không làm trong thư mục có trợ lý khác.
+Môi trường do bạn tự lo, tôi không thao tác gì ngoài gửi prompt và đọc kết quả. Nếu docker info báo lỗi thì tự mở Docker Desktop (docker desktop start, hoặc chạy D:\Docker\DockerDesktop\Docker Desktop.exe) và đợi tới khi docker info chạy được. Container dùng chung: gradstudio-pg (postgres:17) và gradstudio-mail (Mailpit), tạo bằng đúng lệnh ở BACKEND.md "How to run". Phiên khác có thể đang làm cùng lúc: kiểm docker ps -a trước; container đã có thì chỉ docker start, chưa có mới tạo; lệnh tạo báo trùng tên thì dùng container đó. Không bao giờ xóa, tạo lại hay dừng container, không xóa database của luồng khác. Tạo database của mình bằng docker exec gradstudio-pg createdb -U postgres <tên> (đã có thì thôi). Tự tạo server/.env từ .env.example với JWT_SECRET ngẫu nhiên, PORT, DATABASE_URL của luồng, SMTP trỏ Mailpit (localhost:1025); không commit nó. Test chỉ chạy trên database có tên kết thúc bằng _test. Tắt mọi server Node bạn đã mở khi xong lượt; để nguyên Docker và container.
+Brief trước: mỗi lượt tạo docs/brief/entries/pa4/<giờ lấy từ đồng hồ>-yen-<việc>.md, heading ### YYYY-MM-DD HH:MM — Yến — <việc>, dòng Tool: ghi đúng công cụ và model đang chạy, chép nguyên văn prompt của tôi (lượt đầu kèm cả khối ràng buộc này), commit riêng trước mọi thứ. Không sửa brief.md hay AI-LOG.md ở gốc.
+Thứ tự mỗi luật: (1) nếu server cần khác contract thì sửa docs/api/<file>.md kèm dòng ## Changes, commit riêng, trước; (2) test, tên bắt đầu bằng mã luật, gửi HTTP thật vào app, có một yêu cầu phải thành công, chạy thấy đỏ vì đúng lý do. Ở lượt viết test, để test chưa commit cho tới khi tôi gửi kết quả review (lượt FX vòng 1); test chỉ được commit sau review và trước mọi commit code; (3) commit code. Sau khi test đã commit, không commit code nào được sửa file test.
+Không bao giờ sửa test, contract hay seed để cho qua: dừng lại và báo tôi. Không sửa hàm dùng chung (server/src/services/ của Vy, db.js, time.js) và helper trong server/test/helpers/: cần khác thì dừng, ghi rõ cần gì để tôi nhờ Vy. Không viết lại phép kiểm trùng, tính tiền hay kiểm trạng thái; gọi hàm có sẵn.
+Chỉ sửa bộ file của resource mình (routes/, controllers/, services/, repositories/<resource>.js), một dòng trong routes/index.js, migration nếu cần thì số 200–299. Thấy lỗi trong phần của Vy hay Hằng thì liệt kê cho tôi, không sửa.
+Gói mới chỉ thêm khi prompt cho phép, mỗi gói một commit riêng, chạy npm ci --ignore-scripts ngay sau đó.
+Mỗi commit một phần, message một câu tiếng Anh nói đã đổi gì; npm run check ở gốc trước mỗi commit. Commit dưới tên tôi theo git config; không thêm dòng đồng tác giả hay chữ ký của công cụ AI vào commit hay PR. Không rebase, amend, force push. Không commit .env, node_modules, client/dist, thư mục upload.
+Tài liệu và code viết tiếng Anh; câu báo lỗi cho người dùng là tiếng Việt như contract.
+Tự kiểm cuối mỗi lượt, không chờ tôi: (1) git log --oneline origin/main..HEAD đúng thứ tự brief → (contract) → test → code; (2) git diff origin/main -- server/test docs/api server/db/seed chỉ có những gì tôi đã chốt; (3) khi test đã commit: checkout commit test, npm test thấy test của luật đỏ, quay lại đầu nhánh thấy xanh (dùng worktree tạm, xong thì trả mọi thứ như cũ); (4) thử phần người dùng thấy: màn A1–A4 bằng Thảo qua npm run dev của client/ với server trên 3001 (luồng A, B), hoặc thư trong Mailpit http://localhost:8025 (luồng C). Nếu phiên không có trình duyệt, gửi đúng các request màn sẽ gửi qua proxy Vite (cổng 5173) và ghi rõ "chưa bấm giao diện"; Claude Code sẽ bấm ở bước review. Mục nào chưa làm được thì ghi lý do, không bỏ qua im lặng.
+AI-LOG do bạn viết đầy đủ và commit luôn, không để pending: cuối mỗi lượt tạo docs/ai-log/entries/pa4/<giờ lấy từ đồng hồ>-yen-<việc>.md theo mẫu đầu AI-LOG.md, heading cùng giờ với tên file. Rejected ghi mọi đề xuất của bạn mà tôi hoặc review bác và lý do; Went wrong ghi mọi chỗ bạn sai, cái gì bắt được (test, lệnh, review của Claude Code, tôi) và đã sửa thế nào; không có thì ghi None kèm một câu giải thích. Chỉ ghi điều đã thật sự xảy ra. Khi sau đó có người chỉ ra chỗ sai của một lượt cũ, thêm dòng - **Update (<ngày>):** … vào đúng file entry đó và commit, không sửa hay xóa nội dung cũ.
+Không push, không mở PR khi tôi chưa nói. Kể cả khi tôi đã nói, chỉ mở PR khi mọi mục sau đều đạt trên đúng commit sẽ push: npm run check ở gốc; npm ci --ignore-scripts rồi npm test trong server/ xanh hết (không .skip, .only, todo); contract-check --only <file contract của luồng> đạt trên server mới seed; npm run seed hai lần cho cùng kết quả; không commit code nào sửa test; không đổi contract, seed, hàm dùng chung hay helper mà tôi chưa chốt; thứ tự commit đúng; có AI-LOG mọi lượt; mọi ý review đã sửa hoặc đã được tôi chốt bỏ qua. Một mục chưa đạt hoặc chưa chạy được là dừng, báo tôi mục nào, lỗi gì, đề xuất cách sửa.
+Không bịa kết quả hay kiểm tra; chỗ nào đề hoặc contract chưa rõ thì nói là chưa rõ. Cuối mỗi lượt gửi tôi: SHA từng commit, bảng tự kiểm (lệnh, kết quả thật, đạt hay không), số test và tên test đỏ/xanh, phần chưa kiểm, đường dẫn file AI-LOG vừa commit.
+
+Mình giao bạn mở luồng R9 cho PA#4: nhánh `yen/r9-reminder-mail`, worktree `D:\Temp\gs-yen-r9`, database test `gradstudio_yen_r9_test`, database chạy thử `gradstudio_yen_r9`, cổng 3103. Lượt này chỉ viết test, chưa viết code gửi mail, để kịp WG-24.
+
+Đọc `docs/api/reminders.md` (của Vy, mình chỉ phụ trách phần gửi), `docs/api/admin.md` phần `reminderLeadHours` và `reminderSendWindow`, mục 9 của `KE-HOACH.md` (PO 30, 31), dòng R4 và R9 trong brief chuẩn, đoạn "Reminder e-mails go through SMTP" trong đề PA#4, `server/src/services/reminder-schedule.js`, bảng `reminders` trong migration và seed nhắc lịch. Ghi lại trong báo cáo: seed có những nhắc nào, của booking nào, đến hạn chưa so với `APP_NOW` 2026-10-23T14:00, `email_status` đang là gì.
+
+Cách test mình muốn: lệnh `npm run reminders` gọi một hàm trong `services/reminder-mail.js`; test gọi hàm đó (hoặc chạy lệnh như máy chấm) với một máy nhận SMTP giả viết bằng `node:net` ngay trong file test, không thêm gói và không cần Mailpit trên CI. Nếu thấy cách khác hợp hơn với đề thì làm theo cách đó và ghi lý do. Test `server/test/R9-reminder-mail.test.js` cần ít nhất: nhắc đến hạn của GS-1024 tới đúng e-mail của Linh, thư nêu mã booking, giờ và địa điểm; nhắc đã quá giờ vẫn được gửi (PO 30); chạy lần hai không gửi thêm thư nào; booking `Đã hủy` không nhận thư; nhắc đã gửi được ghi trạng thái để danh sách trong tài khoản khách thấy; SMTP lỗi thì ghi `Gửi lỗi` và lần chạy sau thử lại theo contract. Phần "danh sách trong tài khoản" phụ thuộc `GET /api/reminders` của Vy: kiểm xem endpoint đó đã có trên `main` chưa; chưa có thì ghi rõ, không tự viết.
+
+Nội dung thư không nối chữ bằng `·`, `•`, `|` (AGENTS.md §5). Lượt này không thêm gói nào. Chạy test thấy đỏ đúng lý do. Commit brief và AI-LOG của lượt, **để file test chưa commit** chờ review. Gửi mình tên test, kết quả đỏ thật và phần trạng thái seed ở trên. Chưa push.
+
+### 2026-12-07 01:08 — Vy — Redesign the F7 booking calendar
+
+Tool: OpenAI Codex (GPT-6).
+
+> thực hiện code lại giao diện trang lịch chụp của tôi theo như hình nhé
+>
+> cụ thể:
+>
+> 1. ở chỗ lịch ngày á, nếu có 2 booking thì 2 chấm, 3 booking thì 3 chấm nhé
+> 2. mặc định ban đầu như hình 2, khi nhấn mũi tên xuống thì hiện đầy đủ lịch như hình 1
+> 3. làm cái button chuyển giao 2 bên booking như hình nhen
+> 4. phần thanh toán thì giữ như code đã có trước đó, nghĩa là như hình 2 nhé
+> 5. thêm cả việc xem google map ngay trên chỗ thanh toán như bạn đề xuất
+> 6. trả lời giúp mình việc sửa đổi như v có ảnh hưởng gì rule của các PA, ví dụ đa làm giao diện ở PA3 thì k được sừa ở PA4 hoặc là việc mình chưa làm trường hợp này có ảnh hưởng gì đến điểm PA3 k, hay chủ yếu chấm trên test mẫu. Nếu có ảnh hưởng thì dừng việc làm và hỏi lại mình nhé.
+
+Reference: the three screenshots attached to this request, showing an expanded timeline, the collapsed calendar and booking switcher, and the existing payment card.
+
+### 2026-12-07 01:15 — Yến — Review of bookings admin HTTP tests
+
+Tool: Claude Code, Claude Opus 5.5. One review prompt covered the three lanes of WG-24 (bookings admin, F4 admin conversations, R9 reminder mail); this entry records it for the bookings admin lane.
+
+```text
+Review vòng 1, Jira WG-24. Codex vừa viết test cho ba luồng của mình, chưa có code endpoint, và test còn chưa commit: chúng đang nằm trong worktree của từng luồng. Mình cần biết các test này đã đủ đúng để commit làm "test viết trước" chưa, vì sau khi commit thì không được sửa nữa (đề PA#4 tiêu chí 7 chạy file test như lúc commit đầu tiên với code cuối; test phải sửa lại bị tính là làm yếu).
+Ba luồng:
+
+* A `yen/bookings-admin`, worktree `D:\Temp\gs-yen-bookings`: `server/test/R2-agreement.test.js`, `server/test/R7-change-cancel.test.js` và file test phần còn lại của `docs/api/bookings-admin.md`.
+* B `yen/f4-conversations-admin`, worktree `D:\Temp\gs-yen-f4`: `server/test/conversations-admin.test.js` cho `docs/api/conversations-admin.md`.
+* C `yen/r9-reminder-mail`, worktree `D:\Temp\gs-yen-r9`: `server/test/R9-reminder-mail.test.js`.
+
+Với mỗi luồng: ghi SHA đầu nhánh và `git status` (file test nào chưa commit); đọc brief và AI-LOG của lượt Codex; chép các file test chưa commit sang worktree review của bạn (detached tại đúng SHA đó) rồi chạy `npm test` trên `gradstudio_yen_cr_test`.
+Kiểm từng test:
+
+1. Tên bắt đầu bằng mã luật (`R2 …`, `R7 …`, `R9 …`), gửi HTTP thật vào app qua `startTestServer` (R9 có thể gọi hàm gửi hoặc chạy lệnh, nhưng phải đúng như máy chấm làm), có kèm một yêu cầu phải thành công trong cùng test để không xanh nhầm khi route chưa có.
+2. Đỏ vì đúng lý do (route chưa có, hàm chưa có), không đỏ vì lỗi cú pháp, sai helper, sai database, thiếu dữ liệu seed. Test cũ của repo vẫn xanh.
+3. Mỗi kỳ vọng khớp chữ của contract và đề: mã HTTP, `error.code`, câu báo tiếng Việt nếu contract ghi nguyên văn, tên trường, số tiền (1.800.000đ, 540.000đ, 1.260.000đ), trạng thái đúng chuỗi (`Chờ cọc 30%`, `Đã đặt lịch`, `Đã hủy`, `Đã chốt lịch`, `Đang tư vấn`). Kỳ vọng nào contract không nói thì đánh dấu là đoán, và nói nên bỏ hay giữ. Tìm kỹ những kỳ vọng sẽ sai khi code làm đúng: đây là loại lỗi nặng nhất của vòng này.
+4. Đủ ca chưa, so với: dòng R2, R7, R9 của đề; các quyết định PO trong mục 9 `docs/team/KE-HOACH.md` (A: 16, 19–22, 25, 29, 30; B: 16, 17, 18, 22, 23, 24; C: 30, 31); mọi lỗi liệt kê trong contract (400 từng trường, trường lạ, 401, 403 cho từng vai không được phép, 404, 409); S4 cho phần của mình (linh tạo, đổi, hủy booking, gắn link file; customer2 đọc hội thoại của Linh; staff3 gọi endpoint Admin); ca đồng thời (hai yêu cầu tạo booking cùng lúc). Ca nào thiếu thì ghi rõ test cần thêm, kèm dữ liệu seed hay `setBookingState`/`setConversationState` nên dùng.
+5. Riêng C: máy SMTP giả trong test có chạy ổn trên CI (không Mailpit, không mạng) và trên máy chấm không; test có kiểm người nhận là e-mail của Linh, thư có mã booking, giờ, địa điểm; chạy lần hai không có thư mới; booking `Đã hủy` không có thư; nhắc quá giờ vẫn gửi; SMTP lỗi ghi `Gửi lỗi`. Kiểm `GET /api/reminders` của Vy đã có trên `main` chưa và test có đang phụ thuộc nó không.
+6. Test chạy độc lập: reseed trong `beforeEach` khi ghi dữ liệu, mở server một lần mỗi file, đóng pool trong `after`, không phụ thuộc thứ tự chạy hay giờ máy (dùng `APP_NOW`). Đo thời gian chạy từng file mới; đề cho `npm test` cả repo tối đa 5 phút.
+7. Ví dụ contract lệch seed: đối chiếu danh sách Codex nêu với contract và seed thật, nói ví dụ nào thật sự sẽ hỏng khi máy chấm gửi vào server, và đề xuất mình nên xin đổi contract (commit riêng, dòng `## Changes`) hay nhờ Vy thêm vào seed.
+
+Kết luận cho từng luồng: đã commit được chưa, hay cần sửa gì trước. Lỗi trong test của Vy hay helper của Vy (nếu gặp) ghi riêng để mình báo Vy, không tính vào yêu cầu sửa cho Codex.
+```
+
+```text
+Ràng buộc chung cho lượt review này:
+
+* Bạn chỉ review, không sửa code của Codex. Đọc trước `AGENTS.md`, brief chuẩn của server `docs/brief/entries/pa4/2026-12-04T15-31-vy-server-standing-brief.md`, `docs/team/KE-HOACH.md` §10, `server/README.md` và đề `docs/requires/PA4-rubric-express-back-end.md` (tiêu chí 1, 2, 6, 7, 10).
+* Không chạy lệnh nào ghi vào worktree của Codex (`D:\Temp\gs-yen-bookings`, `D:\Temp\gs-yen-f4`, `D:\Temp\gs-yen-r9`): chỉ đọc file và `git log`/`git diff`/`git show`. Để chạy, dùng worktree riêng `D:\Temp\gs-yen-cr` ở chế độ detached tại SHA đang review (`git worktree add --detach`, hoặc `git checkout --detach <sha>` nếu đã có), `npm ci --ignore-scripts` trong `server/`, database `gradstudio_yen_cr_test` (test) và `gradstudio_yen_cr` (chạy thử), cổng 3201, `server/.env` riêng không commit. Test chưa commit thì chép file test từ worktree của Codex sang worktree của bạn để chạy. Docker và container: dùng chung như Codex, tự mở nếu tắt, không xóa hay dừng container, không đụng database của luồng khác.
+* Không commit, không push, không bình luận trên GitHub. Mọi kết quả ghi vào `D:\Temp\gs-yen-review-out\vong-<n>\`.
+* Kiểm theo bằng chứng, tự chạy chứ không tin báo cáo của Codex: `npm test`, `contract-check --only <file>` (cả `--strict-values`) trên server mới seed, request HTTP tay cho từng ca sai của luật, S1 (chuỗi `' OR '1'='1`, `'; DROP TABLE users; --`, `{"$ne": null}` ở mọi trường và query), S4 (customer2, staff3, linh gọi endpoint Admin; mọi lần là 401, 403 hoặc 404 và không có gì đổi), và màn A1–A4 bằng trình duyệt của bạn khi luồng có giao diện (server của bạn trên 3001 chỉ khi 3001 đang trống, `npm run dev` ở `client/`, đăng nhập Thảo, mở thẳng route và tải lại). Tắt mọi server bạn mở khi xong.
+* Với test: mỗi test của luật có tên bắt đầu bằng mã luật, gửi HTTP thật, có yêu cầu phải thành công; chạy đỏ vì đúng lý do; mỗi kỳ vọng (mã lỗi, `code`, câu báo, trường) khớp contract, không đoán thêm hành vi contract không nói; không có ca nào sẽ phải sửa khi code đúng. Thiếu ca nào của luật, của contract hay của quyết định PO thì ghi rõ.
+* Với code: đúng contract, gọi hàm dùng chung chứ không viết lại, mọi ghi dữ liệu nhiều bước trong giao dịch, truy vấn có tham số, không sửa test sau commit test, không đụng file ngoài phạm vi luồng, thứ tự commit đúng, AI-LOG khớp lịch sử thật.
+* `REVIEW.md` viết tiếng Việt cho tôi đọc: SHA đã review của từng luồng, bảng đã chạy gì và kết quả thật, rồi từng phát hiện đánh số theo luồng (`A-1`, `B-2`…), mỗi phát hiện có mức (Chặn PR / Nên sửa / Ghi chú), file:dòng, bằng chứng (lệnh và kết quả), lý do theo contract, đề hoặc PO, cách sửa đề xuất. Cuối mỗi luồng có mục "Yêu cầu sửa cho Codex": danh sách ngắn, chỉ những gì cần sửa, viết để dán thẳng cho Codex. Luồng không có gì cần sửa thì ghi "Không có yêu cầu sửa". Phần chưa kiểm được và lý do ghi riêng. Không bịa.
+* Log của chính lượt review, mỗi luồng được review một cặp file, đặt trong `D:\Temp\gs-yen-review-out\vong-<n>\<luồng>\`: `brief-<giờ>-yen-<việc>.md` (nội dung đúng mẫu file `docs/brief/entries/pa4/<giờ>-yen-<việc>.md`: heading `### YYYY-MM-DD HH:MM — Yến — Review of <việc>`, dòng `Tool:` đúng model, chép nguyên văn prompt này kèm khối ràng buộc) và `ai-log-<giờ>-yen-<việc>.md` (đúng mẫu entry AI-LOG, viết đầy đủ, tiếng Anh, Changed ghi "No code changed; findings in the review handed to Codex", Checks ghi đúng những gì đã chạy). Giờ lấy từ đồng hồ, hai file cùng giờ. Codex sẽ commit nguyên văn hai file này.
+* Báo tôi: đường dẫn `REVIEW.md`, số phát hiện theo mức của từng luồng, luồng nào sẵn sàng mở PR.
+```
+
+### 2026-12-07 01:15 — Yến — Review of F4 admin conversation tests
+
+Tool: Claude Code, Claude Opus 5.5. One review prompt covered the three lanes of WG-24 (bookings admin, F4 admin conversations, R9 reminder mail); this entry records it for the F4 admin conversations lane.
+
+```text
+Review vòng 1, Jira WG-24. Codex vừa viết test cho ba luồng của mình, chưa có code endpoint, và test còn chưa commit: chúng đang nằm trong worktree của từng luồng. Mình cần biết các test này đã đủ đúng để commit làm "test viết trước" chưa, vì sau khi commit thì không được sửa nữa (đề PA#4 tiêu chí 7 chạy file test như lúc commit đầu tiên với code cuối; test phải sửa lại bị tính là làm yếu).
+Ba luồng:
+
+* A `yen/bookings-admin`, worktree `D:\Temp\gs-yen-bookings`: `server/test/R2-agreement.test.js`, `server/test/R7-change-cancel.test.js` và file test phần còn lại của `docs/api/bookings-admin.md`.
+* B `yen/f4-conversations-admin`, worktree `D:\Temp\gs-yen-f4`: `server/test/conversations-admin.test.js` cho `docs/api/conversations-admin.md`.
+* C `yen/r9-reminder-mail`, worktree `D:\Temp\gs-yen-r9`: `server/test/R9-reminder-mail.test.js`.
+
+Với mỗi luồng: ghi SHA đầu nhánh và `git status` (file test nào chưa commit); đọc brief và AI-LOG của lượt Codex; chép các file test chưa commit sang worktree review của bạn (detached tại đúng SHA đó) rồi chạy `npm test` trên `gradstudio_yen_cr_test`.
+Kiểm từng test:
+
+1. Tên bắt đầu bằng mã luật (`R2 …`, `R7 …`, `R9 …`), gửi HTTP thật vào app qua `startTestServer` (R9 có thể gọi hàm gửi hoặc chạy lệnh, nhưng phải đúng như máy chấm làm), có kèm một yêu cầu phải thành công trong cùng test để không xanh nhầm khi route chưa có.
+2. Đỏ vì đúng lý do (route chưa có, hàm chưa có), không đỏ vì lỗi cú pháp, sai helper, sai database, thiếu dữ liệu seed. Test cũ của repo vẫn xanh.
+3. Mỗi kỳ vọng khớp chữ của contract và đề: mã HTTP, `error.code`, câu báo tiếng Việt nếu contract ghi nguyên văn, tên trường, số tiền (1.800.000đ, 540.000đ, 1.260.000đ), trạng thái đúng chuỗi (`Chờ cọc 30%`, `Đã đặt lịch`, `Đã hủy`, `Đã chốt lịch`, `Đang tư vấn`). Kỳ vọng nào contract không nói thì đánh dấu là đoán, và nói nên bỏ hay giữ. Tìm kỹ những kỳ vọng sẽ sai khi code làm đúng: đây là loại lỗi nặng nhất của vòng này.
+4. Đủ ca chưa, so với: dòng R2, R7, R9 của đề; các quyết định PO trong mục 9 `docs/team/KE-HOACH.md` (A: 16, 19–22, 25, 29, 30; B: 16, 17, 18, 22, 23, 24; C: 30, 31); mọi lỗi liệt kê trong contract (400 từng trường, trường lạ, 401, 403 cho từng vai không được phép, 404, 409); S4 cho phần của mình (linh tạo, đổi, hủy booking, gắn link file; customer2 đọc hội thoại của Linh; staff3 gọi endpoint Admin); ca đồng thời (hai yêu cầu tạo booking cùng lúc). Ca nào thiếu thì ghi rõ test cần thêm, kèm dữ liệu seed hay `setBookingState`/`setConversationState` nên dùng.
+5. Riêng C: máy SMTP giả trong test có chạy ổn trên CI (không Mailpit, không mạng) và trên máy chấm không; test có kiểm người nhận là e-mail của Linh, thư có mã booking, giờ, địa điểm; chạy lần hai không có thư mới; booking `Đã hủy` không có thư; nhắc quá giờ vẫn gửi; SMTP lỗi ghi `Gửi lỗi`. Kiểm `GET /api/reminders` của Vy đã có trên `main` chưa và test có đang phụ thuộc nó không.
+6. Test chạy độc lập: reseed trong `beforeEach` khi ghi dữ liệu, mở server một lần mỗi file, đóng pool trong `after`, không phụ thuộc thứ tự chạy hay giờ máy (dùng `APP_NOW`). Đo thời gian chạy từng file mới; đề cho `npm test` cả repo tối đa 5 phút.
+7. Ví dụ contract lệch seed: đối chiếu danh sách Codex nêu với contract và seed thật, nói ví dụ nào thật sự sẽ hỏng khi máy chấm gửi vào server, và đề xuất mình nên xin đổi contract (commit riêng, dòng `## Changes`) hay nhờ Vy thêm vào seed.
+
+Kết luận cho từng luồng: đã commit được chưa, hay cần sửa gì trước. Lỗi trong test của Vy hay helper của Vy (nếu gặp) ghi riêng để mình báo Vy, không tính vào yêu cầu sửa cho Codex.
+```
+
+```text
+Ràng buộc chung cho lượt review này:
+
+* Bạn chỉ review, không sửa code của Codex. Đọc trước `AGENTS.md`, brief chuẩn của server `docs/brief/entries/pa4/2026-12-04T15-31-vy-server-standing-brief.md`, `docs/team/KE-HOACH.md` §10, `server/README.md` và đề `docs/requires/PA4-rubric-express-back-end.md` (tiêu chí 1, 2, 6, 7, 10).
+* Không chạy lệnh nào ghi vào worktree của Codex (`D:\Temp\gs-yen-bookings`, `D:\Temp\gs-yen-f4`, `D:\Temp\gs-yen-r9`): chỉ đọc file và `git log`/`git diff`/`git show`. Để chạy, dùng worktree riêng `D:\Temp\gs-yen-cr` ở chế độ detached tại SHA đang review (`git worktree add --detach`, hoặc `git checkout --detach <sha>` nếu đã có), `npm ci --ignore-scripts` trong `server/`, database `gradstudio_yen_cr_test` (test) và `gradstudio_yen_cr` (chạy thử), cổng 3201, `server/.env` riêng không commit. Test chưa commit thì chép file test từ worktree của Codex sang worktree của bạn để chạy. Docker và container: dùng chung như Codex, tự mở nếu tắt, không xóa hay dừng container, không đụng database của luồng khác.
+* Không commit, không push, không bình luận trên GitHub. Mọi kết quả ghi vào `D:\Temp\gs-yen-review-out\vong-<n>\`.
+* Kiểm theo bằng chứng, tự chạy chứ không tin báo cáo của Codex: `npm test`, `contract-check --only <file>` (cả `--strict-values`) trên server mới seed, request HTTP tay cho từng ca sai của luật, S1 (chuỗi `' OR '1'='1`, `'; DROP TABLE users; --`, `{"$ne": null}` ở mọi trường và query), S4 (customer2, staff3, linh gọi endpoint Admin; mọi lần là 401, 403 hoặc 404 và không có gì đổi), và màn A1–A4 bằng trình duyệt của bạn khi luồng có giao diện (server của bạn trên 3001 chỉ khi 3001 đang trống, `npm run dev` ở `client/`, đăng nhập Thảo, mở thẳng route và tải lại). Tắt mọi server bạn mở khi xong.
+* Với test: mỗi test của luật có tên bắt đầu bằng mã luật, gửi HTTP thật, có yêu cầu phải thành công; chạy đỏ vì đúng lý do; mỗi kỳ vọng (mã lỗi, `code`, câu báo, trường) khớp contract, không đoán thêm hành vi contract không nói; không có ca nào sẽ phải sửa khi code đúng. Thiếu ca nào của luật, của contract hay của quyết định PO thì ghi rõ.
+* Với code: đúng contract, gọi hàm dùng chung chứ không viết lại, mọi ghi dữ liệu nhiều bước trong giao dịch, truy vấn có tham số, không sửa test sau commit test, không đụng file ngoài phạm vi luồng, thứ tự commit đúng, AI-LOG khớp lịch sử thật.
+* `REVIEW.md` viết tiếng Việt cho tôi đọc: SHA đã review của từng luồng, bảng đã chạy gì và kết quả thật, rồi từng phát hiện đánh số theo luồng (`A-1`, `B-2`…), mỗi phát hiện có mức (Chặn PR / Nên sửa / Ghi chú), file:dòng, bằng chứng (lệnh và kết quả), lý do theo contract, đề hoặc PO, cách sửa đề xuất. Cuối mỗi luồng có mục "Yêu cầu sửa cho Codex": danh sách ngắn, chỉ những gì cần sửa, viết để dán thẳng cho Codex. Luồng không có gì cần sửa thì ghi "Không có yêu cầu sửa". Phần chưa kiểm được và lý do ghi riêng. Không bịa.
+* Log của chính lượt review, mỗi luồng được review một cặp file, đặt trong `D:\Temp\gs-yen-review-out\vong-<n>\<luồng>\`: `brief-<giờ>-yen-<việc>.md` (nội dung đúng mẫu file `docs/brief/entries/pa4/<giờ>-yen-<việc>.md`: heading `### YYYY-MM-DD HH:MM — Yến — Review of <việc>`, dòng `Tool:` đúng model, chép nguyên văn prompt này kèm khối ràng buộc) và `ai-log-<giờ>-yen-<việc>.md` (đúng mẫu entry AI-LOG, viết đầy đủ, tiếng Anh, Changed ghi "No code changed; findings in the review handed to Codex", Checks ghi đúng những gì đã chạy). Giờ lấy từ đồng hồ, hai file cùng giờ. Codex sẽ commit nguyên văn hai file này.
+* Báo tôi: đường dẫn `REVIEW.md`, số phát hiện theo mức của từng luồng, luồng nào sẵn sàng mở PR.
+```
+
+### 2026-12-07 01:15 — Yến — Review of R9 reminder mail tests
+
+Tool: Claude Code, Claude Opus 5.5. One review prompt covered the three lanes of WG-24 (bookings admin, F4 admin conversations, R9 reminder mail); this entry records it for the R9 reminder mail lane.
+
+```text
+Review vòng 1, Jira WG-24. Codex vừa viết test cho ba luồng của mình, chưa có code endpoint, và test còn chưa commit: chúng đang nằm trong worktree của từng luồng. Mình cần biết các test này đã đủ đúng để commit làm "test viết trước" chưa, vì sau khi commit thì không được sửa nữa (đề PA#4 tiêu chí 7 chạy file test như lúc commit đầu tiên với code cuối; test phải sửa lại bị tính là làm yếu).
+Ba luồng:
+
+* A `yen/bookings-admin`, worktree `D:\Temp\gs-yen-bookings`: `server/test/R2-agreement.test.js`, `server/test/R7-change-cancel.test.js` và file test phần còn lại của `docs/api/bookings-admin.md`.
+* B `yen/f4-conversations-admin`, worktree `D:\Temp\gs-yen-f4`: `server/test/conversations-admin.test.js` cho `docs/api/conversations-admin.md`.
+* C `yen/r9-reminder-mail`, worktree `D:\Temp\gs-yen-r9`: `server/test/R9-reminder-mail.test.js`.
+
+Với mỗi luồng: ghi SHA đầu nhánh và `git status` (file test nào chưa commit); đọc brief và AI-LOG của lượt Codex; chép các file test chưa commit sang worktree review của bạn (detached tại đúng SHA đó) rồi chạy `npm test` trên `gradstudio_yen_cr_test`.
+Kiểm từng test:
+
+1. Tên bắt đầu bằng mã luật (`R2 …`, `R7 …`, `R9 …`), gửi HTTP thật vào app qua `startTestServer` (R9 có thể gọi hàm gửi hoặc chạy lệnh, nhưng phải đúng như máy chấm làm), có kèm một yêu cầu phải thành công trong cùng test để không xanh nhầm khi route chưa có.
+2. Đỏ vì đúng lý do (route chưa có, hàm chưa có), không đỏ vì lỗi cú pháp, sai helper, sai database, thiếu dữ liệu seed. Test cũ của repo vẫn xanh.
+3. Mỗi kỳ vọng khớp chữ của contract và đề: mã HTTP, `error.code`, câu báo tiếng Việt nếu contract ghi nguyên văn, tên trường, số tiền (1.800.000đ, 540.000đ, 1.260.000đ), trạng thái đúng chuỗi (`Chờ cọc 30%`, `Đã đặt lịch`, `Đã hủy`, `Đã chốt lịch`, `Đang tư vấn`). Kỳ vọng nào contract không nói thì đánh dấu là đoán, và nói nên bỏ hay giữ. Tìm kỹ những kỳ vọng sẽ sai khi code làm đúng: đây là loại lỗi nặng nhất của vòng này.
+4. Đủ ca chưa, so với: dòng R2, R7, R9 của đề; các quyết định PO trong mục 9 `docs/team/KE-HOACH.md` (A: 16, 19–22, 25, 29, 30; B: 16, 17, 18, 22, 23, 24; C: 30, 31); mọi lỗi liệt kê trong contract (400 từng trường, trường lạ, 401, 403 cho từng vai không được phép, 404, 409); S4 cho phần của mình (linh tạo, đổi, hủy booking, gắn link file; customer2 đọc hội thoại của Linh; staff3 gọi endpoint Admin); ca đồng thời (hai yêu cầu tạo booking cùng lúc). Ca nào thiếu thì ghi rõ test cần thêm, kèm dữ liệu seed hay `setBookingState`/`setConversationState` nên dùng.
+5. Riêng C: máy SMTP giả trong test có chạy ổn trên CI (không Mailpit, không mạng) và trên máy chấm không; test có kiểm người nhận là e-mail của Linh, thư có mã booking, giờ, địa điểm; chạy lần hai không có thư mới; booking `Đã hủy` không có thư; nhắc quá giờ vẫn gửi; SMTP lỗi ghi `Gửi lỗi`. Kiểm `GET /api/reminders` của Vy đã có trên `main` chưa và test có đang phụ thuộc nó không.
+6. Test chạy độc lập: reseed trong `beforeEach` khi ghi dữ liệu, mở server một lần mỗi file, đóng pool trong `after`, không phụ thuộc thứ tự chạy hay giờ máy (dùng `APP_NOW`). Đo thời gian chạy từng file mới; đề cho `npm test` cả repo tối đa 5 phút.
+7. Ví dụ contract lệch seed: đối chiếu danh sách Codex nêu với contract và seed thật, nói ví dụ nào thật sự sẽ hỏng khi máy chấm gửi vào server, và đề xuất mình nên xin đổi contract (commit riêng, dòng `## Changes`) hay nhờ Vy thêm vào seed.
+
+Kết luận cho từng luồng: đã commit được chưa, hay cần sửa gì trước. Lỗi trong test của Vy hay helper của Vy (nếu gặp) ghi riêng để mình báo Vy, không tính vào yêu cầu sửa cho Codex.
+```
+
+```text
+Ràng buộc chung cho lượt review này:
+
+* Bạn chỉ review, không sửa code của Codex. Đọc trước `AGENTS.md`, brief chuẩn của server `docs/brief/entries/pa4/2026-12-04T15-31-vy-server-standing-brief.md`, `docs/team/KE-HOACH.md` §10, `server/README.md` và đề `docs/requires/PA4-rubric-express-back-end.md` (tiêu chí 1, 2, 6, 7, 10).
+* Không chạy lệnh nào ghi vào worktree của Codex (`D:\Temp\gs-yen-bookings`, `D:\Temp\gs-yen-f4`, `D:\Temp\gs-yen-r9`): chỉ đọc file và `git log`/`git diff`/`git show`. Để chạy, dùng worktree riêng `D:\Temp\gs-yen-cr` ở chế độ detached tại SHA đang review (`git worktree add --detach`, hoặc `git checkout --detach <sha>` nếu đã có), `npm ci --ignore-scripts` trong `server/`, database `gradstudio_yen_cr_test` (test) và `gradstudio_yen_cr` (chạy thử), cổng 3201, `server/.env` riêng không commit. Test chưa commit thì chép file test từ worktree của Codex sang worktree của bạn để chạy. Docker và container: dùng chung như Codex, tự mở nếu tắt, không xóa hay dừng container, không đụng database của luồng khác.
+* Không commit, không push, không bình luận trên GitHub. Mọi kết quả ghi vào `D:\Temp\gs-yen-review-out\vong-<n>\`.
+* Kiểm theo bằng chứng, tự chạy chứ không tin báo cáo của Codex: `npm test`, `contract-check --only <file>` (cả `--strict-values`) trên server mới seed, request HTTP tay cho từng ca sai của luật, S1 (chuỗi `' OR '1'='1`, `'; DROP TABLE users; --`, `{"$ne": null}` ở mọi trường và query), S4 (customer2, staff3, linh gọi endpoint Admin; mọi lần là 401, 403 hoặc 404 và không có gì đổi), và màn A1–A4 bằng trình duyệt của bạn khi luồng có giao diện (server của bạn trên 3001 chỉ khi 3001 đang trống, `npm run dev` ở `client/`, đăng nhập Thảo, mở thẳng route và tải lại). Tắt mọi server bạn mở khi xong.
+* Với test: mỗi test của luật có tên bắt đầu bằng mã luật, gửi HTTP thật, có yêu cầu phải thành công; chạy đỏ vì đúng lý do; mỗi kỳ vọng (mã lỗi, `code`, câu báo, trường) khớp contract, không đoán thêm hành vi contract không nói; không có ca nào sẽ phải sửa khi code đúng. Thiếu ca nào của luật, của contract hay của quyết định PO thì ghi rõ.
+* Với code: đúng contract, gọi hàm dùng chung chứ không viết lại, mọi ghi dữ liệu nhiều bước trong giao dịch, truy vấn có tham số, không sửa test sau commit test, không đụng file ngoài phạm vi luồng, thứ tự commit đúng, AI-LOG khớp lịch sử thật.
+* `REVIEW.md` viết tiếng Việt cho tôi đọc: SHA đã review của từng luồng, bảng đã chạy gì và kết quả thật, rồi từng phát hiện đánh số theo luồng (`A-1`, `B-2`…), mỗi phát hiện có mức (Chặn PR / Nên sửa / Ghi chú), file:dòng, bằng chứng (lệnh và kết quả), lý do theo contract, đề hoặc PO, cách sửa đề xuất. Cuối mỗi luồng có mục "Yêu cầu sửa cho Codex": danh sách ngắn, chỉ những gì cần sửa, viết để dán thẳng cho Codex. Luồng không có gì cần sửa thì ghi "Không có yêu cầu sửa". Phần chưa kiểm được và lý do ghi riêng. Không bịa.
+* Log của chính lượt review, mỗi luồng được review một cặp file, đặt trong `D:\Temp\gs-yen-review-out\vong-<n>\<luồng>\`: `brief-<giờ>-yen-<việc>.md` (nội dung đúng mẫu file `docs/brief/entries/pa4/<giờ>-yen-<việc>.md`: heading `### YYYY-MM-DD HH:MM — Yến — Review of <việc>`, dòng `Tool:` đúng model, chép nguyên văn prompt này kèm khối ràng buộc) và `ai-log-<giờ>-yen-<việc>.md` (đúng mẫu entry AI-LOG, viết đầy đủ, tiếng Anh, Changed ghi "No code changed; findings in the review handed to Codex", Checks ghi đúng những gì đã chạy). Giờ lấy từ đồng hồ, hai file cùng giờ. Codex sẽ commit nguyên văn hai file này.
+* Báo tôi: đường dẫn `REVIEW.md`, số phát hiện theo mức của từng luồng, luồng nào sẵn sàng mở PR.
+```
+
+### 2026-12-07 01:21 — Yến — Bookings admin review fixes
+
+Tool: OpenAI Codex (gpt-6.2-astra)
+
+```text
+FX vòng 1, luồng A \`yen/bookings-admin\` (worktree \`D:\Temp\gs-yen-bookings\`, DB \`gradstudio_yen_bk_test\`, cổng 3101). Ràng buộc chung của lượt trước vẫn áp dụng nguyên văn. Review của Claude Code: \`D:\Temp\gs-yen-review-out\vong-1\REVIEW\.md\`, mục "Luồng A" (A-1 → A-9). Đọc cả mục đó trước khi làm.\
+\
+Thứ tự commit của lượt này:\
+1\. Brief của lượt (như mọi lượt).\
+2\. Chép nguyên văn hai file log review, không sửa chữ nào, rồi commit riêng: \`D:\Temp\gs-yen-review-out\vong-1\A\brief-2026-12-07T01-15-yen-review-bookings-admin-tests.md\` → \`docs/brief/entries/pa4/2026-12-07T01-15-yen-review-bookings-admin-tests.md\`; \`D:\Temp\gs-yen-review-out\vong-1\A\ai-log-2026-12-07T01-15-yen-review-bookings-admin-tests.md\` → \`docs/ai-log/entries/pa4/2026-12-07T01-15-yen-review-bookings-admin-tests.md\`.\
+3\. Commit contract riêng cho \`docs/api/bookings-admin.md\` (A-8), có dòng \`## Changes\` ghi lý do (máy chấm seed lại trước mỗi file contract):\
+&#x20;  \- ví dụ tạo booking thành công lấy \`conv-offer-accepted\`: 201 GS-1025, \`customerId\` \`u-hoa\`, \`customerName\` \`Hoa\`, mốc 26/10/2026 13:00–14:00 (Mai) và 14:00–16:00 (Tuấn, Phòng B), cùng gói, giá, cọc, 30 ảnh; ví dụ lặp lại cũng dùng \`conv-offer-accepted\`;\
+&#x20;  \- ví dụ danh sách bắt đầu bằng GS-1025;\
+&#x20;  \- ví dụ GS-1022 cho \`progress.editing: null\`, sửa câu văn nói GS-1022 30/30 (schema PA#4 không lưu số ảnh đã chỉnh, nên số đó chưa biết);\
+&#x20;  \- viết lại đoạn "Starting data and example order" theo seed PA#4 (\`conv-linh-1024\` đã nối GS-1024, GS-1021 có pay-9004 13:55–14:10 ngày 23/10 theo \`APP_NOW\`).\
+&#x20;  Chạy \`contract-check --only bookings-admin.md\`: vẫn 404 vì chưa có route, chỉ để chắc file đọc được.\
+4\. Sửa ba file test (vẫn chưa commit cho tới bước này):\
+&#x20;  \- A-1 \`R7-change-cancel.test.js\`: nhánh \`remaining\` dùng \`{ status: 'Đã đặt lịch', photosChosen: true }\`, bỏ \`shootDone: true\`. Bỏ nhánh \`return\` sớm, để sau 14:10 đổi giờ thành công và \`pay-9004\` là \`Thất bại\` như các nhánh khác.\
+&#x20;  \- A-2 \`bookings-admin.test.js\`: bỏ test \`schedule distinguishes an unknown resource from a valid move\`.\
+&#x20;  \- A-3: ca \`blank conversation\` dùng \`''\` thay cho \`' '\`.\
+&#x20;  \- A-4: ca mã booking sai trong path, ca đổi số mốc và ca đổi độ dài chỉ kiểm \`400\` + \`VALIDATION_FAILED\`, không kiểm tên khóa trong \`details.fields\`.\
+&#x20;  \- A-5: thêm test \`R2 a conversation that already has a booking is refused with the contract message\`: POST \`conv-linh-1024\` → 409 \`INVALID_STATUS\` \`Hội thoại này đã có booking.\`, số booking vẫn 5; rồi POST \`conv-offer-accepted\` → 201.\
+&#x20;  \- A-6, A-7: thêm \`staff3\` và \`customer2\` vào các vai bị từ chối; gộp test từ chối thành mỗi endpoint một test lặp qua các vai (một lần reseed), giữ kiểm "không có gì đổi" và yêu cầu thành công cuối test.\
+&#x20;  Không thêm kỳ vọng nào contract không nói. Chạy \`npm test\` cả bộ: test mới đỏ chỉ vì 404 \`NOT_FOUND\`, test cũ xanh. Ghi thời gian từng file mới và cả bộ. \`npm run check\` ở gốc, rồi commit ba file test trong một commit (message nói đã thêm test gì).\
+5\. AI-LOG của lượt. Rejected ghi những gì review bác (A-1, A-2, A-3, các khóa đoán ở A-4) và lý do. Went wrong ghi các kỳ vọng sai đó, ai bắt được (review của Claude Code), đã sửa thế nào. Thêm dòng \`- \*\*Update (2026-12-07):\*\* …\` vào entry \`2026-12-07T00-45-yen-bookings-admin-tests.md\`, nói các test nào đã đổi trước khi commit theo review vòng 1.\
+\
+Không đụng hàm chung, helper, seed. Mục "Ghi riêng để báo Vy" trong review không phải việc của bạn. Chưa push. Cuối lượt gửi: SHA từng commit, bảng tự kiểm, danh sách tên test, kết quả đỏ thật, thời gian.
+
+```
+
+### 2026-12-07 01:22 — Yến — F4 review fixes
+
+Tool: OpenAI Codex (GPT-6).
+
+FX vòng 1, luồng B `yen/f4-conversations-admin` (worktree `D:\Temp\gs-yen-f4`, DB `gradstudio_yen_f4_test`, cổng 3102). Ràng buộc chung của lượt trước vẫn áp dụng nguyên văn. Review của Claude Code: `D:\Temp\gs-yen-review-out\vong-1\REVIEW.md`, mục "Luồng B" (B-1 → B-9). Đọc cả mục đó trước khi làm.
+
+Thứ tự commit của lượt này:
+1. Brief của lượt.
+2. Chép nguyên văn hai file log review, không sửa chữ nào, rồi commit riêng: `D:\Temp\gs-yen-review-out\vong-1\B\brief-2026-12-07T01-15-yen-review-f4-conversation-tests.md` → `docs/brief/entries/pa4/2026-12-07T01-15-yen-review-f4-conversation-tests.md`; `D:\Temp\gs-yen-review-out\vong-1\B\ai-log-2026-12-07T01-15-yen-review-f4-conversation-tests.md` → `docs/ai-log/entries/pa4/2026-12-07T01-15-yen-review-f4-conversation-tests.md`.
+3. Commit contract riêng cho `docs/api/conversations-admin.md` (B-8), có dòng `## Changes` ghi lý do (máy chấm seed lại trước mỗi file contract):
+   - phần tử đầu của ví dụ danh sách là `conv-customer2-question` (`Đang tư vấn`, `currentProposal: null`, `bookingCode: null`);
+   - sửa câu "The first seeded ID is `conv-first-reply`";
+   - viết lại đoạn "Access, errors and example order" theo seed PA#4 (`conv-linh-1024` đã nối GS-1024; mỗi file chạy trên seed mới, không dựa vào ví dụ của `bookings-admin.md`).
+4. Sửa `server/test/conversations-admin.test.js` (vẫn chưa commit cho tới bước này):
+   - B-1: bỏ hai test S4 gọi `/api/conversations…` của Hằng (`S4 customer2 sees only their own summaries…` và `S4 customer2 cannot read Linh through customer detail, messages or proposal answers`). Giữ `S4 customer2 cannot read Linh through the admin list, detail or either write response`.
+   - B-2: ca body `undefined` và `[]` trong `F4 rejects malformed JSON and non-object bodies on both writes` chỉ kiểm `400` + `VALIDATION_FAILED`. Giữ ca JSON hỏng như hiện tại.
+   - B-3: `F4 rejects bodies on both GET endpoints` chỉ kiểm `400` + `VALIDATION_FAILED`, không kiểm `fields.body`.
+   - B-4: trong `F4 validates the conversation ID…` chỉ giữ `'a'.repeat(101)`; bỏ `'%20'` và `'%ZZ'`.
+   - B-5: bỏ test `F4 refuses incomplete catalogue snapshots and accepts known selected makeup on legacy data`.
+   - B-6: bỏ giá trị `packageId: '  '`; ca đảo thứ tự mốc chỉ kiểm `400` + `VALIDATION_FAILED`.
+   - B-7: `F4 lists every seeded summary in ascending ID order` so với danh sách 10 ID ghi cứng (thứ tự ở B-7 của review), không dùng `ORDER BY id`.
+   Không thêm kỳ vọng nào contract không nói. Chạy `npm test` cả bộ: test mới đỏ chỉ vì route chưa có, test cũ xanh. Ghi thời gian file và cả bộ. `npm run check` ở gốc, rồi commit file test.
+5. AI-LOG của lượt. Rejected ghi những gì review bác (B-1 → B-6) và lý do. Went wrong ghi các kỳ vọng sai, ai bắt được (review của Claude Code), đã sửa thế nào. Thêm dòng `- **Update (2026-12-07):** …` vào entry `2026-12-07T00-47-yen-f4-conversation-tests.md`, nói test nào đã bỏ hoặc nới trước khi commit.
+
+Không đụng hàm chung, helper, seed, hay contract của Hằng. Lỗi 500 với `%ZZ` (V-1) là của Vy: không sửa. Chưa push. Cuối lượt gửi: SHA từng commit, bảng tự kiểm, tên test, kết quả đỏ thật, thời gian.
+
+### 2026-12-07 01:22 — Yến — R9 reminder test review fixes
+
+Tool: OpenAI Codex (GPT-6)
+
+FX vòng 1, luồng C `yen/r9-reminder-mail` (worktree `D:\Temp\gs-yen-r9`, DB `gradstudio_yen_r9_test`, cổng 3103). Ràng buộc chung của lượt trước vẫn áp dụng nguyên văn. Review của Claude Code: `D:\Temp\gs-yen-review-out\vong-1\REVIEW.md`, mục "Luồng C" (C-1 → C-4). Đọc cả mục đó trước khi làm.
+
+Thứ tự commit của lượt này:
+1. Brief của lượt.
+2. Chép nguyên văn hai file log review, không sửa chữ nào, rồi commit riêng: `D:\Temp\gs-yen-review-out\vong-1\C\brief-2026-12-07T01-15-yen-review-r9-reminder-mail-tests.md` → `docs/brief/entries/pa4/2026-12-07T01-15-yen-review-r9-reminder-mail-tests.md`; `D:\Temp\gs-yen-review-out\vong-1\C\ai-log-2026-12-07T01-15-yen-review-r9-reminder-mail-tests.md` → `docs/ai-log/entries/pa4/2026-12-07T01-15-yen-review-r9-reminder-mail-tests.md`.
+3. Sửa `server/test/R9-reminder-mail.test.js` (vẫn chưa commit cho tới bước này):
+   - C-1 `R9 leaves a future reminder pending`: sau lần chạy 12:59 (0 thư, `Chưa gửi`), chạy thêm ở `2026-10-23T13:00` và chờ đúng 1 thư cho `linh@gradstudio.test`.
+   - C-1 `R9 sends no mail for a cancelled booking with a due reminder`: thêm GS-1023 `Đã đặt lịch` (`setBookingState(db, 'GS-1023', 'Đã đặt lịch', { now })`) cùng nhắc của nó (`scheduleReminders({ db, now }, { code: 'GS-1023' })`). Chờ đúng 1 thư, tới e-mail của An đọc từ bảng `users`, có `GS-1023`, và không thư nào có `GS-1024`.
+   - C-2: thêm test `R9 a rescheduled booking whose reminder was sent gets exactly one new reminder (PO 30)`. Chạy lần 1 (1 thư). Dời các `booking_items` của GS-1024 sang 25/10/2026 (cùng giờ) bằng SQL trong test, gọi `scheduleReminders({ db, now }, { code })`. Chạy lần 2 với `APP_NOW` sau giờ nhắc mới, chờ đúng 1 thư mới có `25/10/2026`. Chạy lần 3, chờ không có thư mới.
+   - C-3: test đầu thêm `assert.match(text, /24\/10\/2026/)`.
+   Không thêm kỳ vọng nào đề hay contract không nói. Chạy `npm test` cả bộ: test R9 đỏ chỉ vì `Missing script: "reminders"`, test cũ xanh. Ghi thời gian file và cả bộ. `npm run check` ở gốc, rồi commit file test.
+4. AI-LOG của lượt. Rejected ghi "None" kèm một câu, vì review không bác kỳ vọng nào. Went wrong ghi các ca thiếu mà review của Claude Code bắt được (C-1, C-2, C-3) và đã thêm thế nào. Thêm dòng `- **Update (2026-12-07):** …` vào entry `2026-12-07T00-42-yen-r9-reminder-mail-tests.md`, nói test nào đã bổ sung trước khi commit.
+
+Ghi chú C-4 để dành cho lượt viết code: chỉ gửi lại nhắc `Gửi lỗi` của booking còn `Đã đặt lịch` và có mốc bằng mốc sớm nhất hiện tại; bỏ `auth` khi `SMTP_USER` rỗng; không bắt buộc TLS. Lượt này không viết code, không thêm gói. Lỗi V-2 (`dropUnsent` không thay nhắc `Gửi lỗi`) là của Vy: không sửa. Chưa push. Cuối lượt gửi: SHA từng commit, bảng tự kiểm, tên test, kết quả đỏ thật, thời gian.
+
+### 2026-12-07 01:25 — Vy — Add a bell for customer reminders
+
+Tool: OpenAI Codex (GPT-6).
+
+> oke vậy sửa giúp mình đổi tab trên header thành **icon chuông**, bấm vẫn vào `/thong-bao`  Đặt tên truy cập cho chuông là **Thông báo** và giữ mục này trong menu điện thoại để khách dễ tìm.
+
+### 2026-12-07 01:44 — Vy — Restore the PA#3 booking card
+
+Tool: OpenAI Codex (GPT-6).
+
+> mình yêu cầu giữ như PA3 mà nhỉ
+> thêm mục mở google maps bên dưới thui á
+> à mà việc mà chỉ làm theo PA3 có bị chấm là sai so với mẫu hay gì k m
+
+Use the PA#3 booking card in the right column and place a Google Maps link below it. Review the PA#3 and PA#4 rubric for the proposed layout.
+
+### 2026-12-07 01:53 — Vy — Match the booking card actions to the reference
+
+Tool: OpenAI Codex (GPT-6).
+
+> sửa các button giống như hình giúp mình nhé
+
+The attached reference shows a filled deposit button with the deposit amount, an outlined booking details button, and a centered underlined Maps link with a location pin under the buttons in the card.
+
+### 2026-12-07 01:58 — Vy — Remove the duplicate booking buttons
+
+Tool: OpenAI Codex (GPT-6).
+
+> xóa giúp mình 2 button này luôn nhé, mình thấy k cần thiết khi thao tác
+
+The attached screenshot points to the booking switch above the right card. Booking selection remains available in the calendar list.
+
+### 2026-12-07 03:30 — Vy — Add ZaloPay sandbox as a payment option
+
+Tool: OpenAI Codex (GPT-6).
+
+> ủa thực hiện trang zalopay luôn giúp mình đi nhé
+> vnpay khá oke nma lại bị vướng chỗ k có app test thử khi quét qr á
+> nên làm zalopy luôn, lúc mà nhấn thanh toán thì hiện lên cho khách chọn zalopay hoặc vnpay r mới chuyển hướng nhé
+
+Continue on `vy/f7-real-payments`. Write the contract and red tests before code, keep the existing VNPay and PA#3 mock flows, and apply a ZaloPay result only after a server-side authenticated status query. Keep sandbox credentials out of Git.
+
+### 2026-12-07 04:34 — Vy — Redesign the payment provider dialog
+
+Tool: OpenAI Codex (GPT-6.1).
+
+> mình muốn thiết kế lại modal chọn phương thức thanh toán, sao cho như hình 2
+> tuy nhiên bỏ đi cái dòng thông báo "Thử nghiệm" đi nhé
+> logo thì lấy ở hình 2 và 3 nhé
+
+Use the supplied reference for the booking summary, amount, close button and branded provider rows. Remove the trial notice. Keep provider availability, cancel, keyboard focus and server payment confirmation intact. Use existing API booking data and local logo assets, without dependencies. Check formatting, lint, build and the dialog at 360, 768 and 1280 px before recording results.
+
+### 2026-12-07 09:47 — Vy — Fix the trial merchant checkout redirect
+
+Tool: OpenAI Codex (GPT-6.1).
+
+> ê nhắn z là sao t, t bỏ key 1 mà k được, bnaj chạy lại thử t mới paste key2 vào á
+
+Diagnose the sandbox response without exposing credentials. The supplied Key2 causes -402 invalid signature; the correct Key1 creates an order successfully but returns `https://qcgateway.zalopay.vn/openinapp`, which the current allowlist rejects. Add this exact official origin to the existing client and server allowlists, retaining the path and credential restrictions. No endpoint or response shape changes. Check the redirect guards and real sandbox checkout, rebuild and restart the existing preview. Keep credentials only in the ignored local environment file.
+
+### 2026-12-07 11:58 — Vy — Fix expired checkout and single-booking timelines
+
+Tool: OpenAI Codex (GPT-6.1).
+
+> check mình những lỗi sau
+> 1. khi đã hết hạn thanh toán thì báo ngoài màn hình rồi cho khách chọn thanh toán lại chớ sao lại có button "Tiếp tục thanh toán"
+> 2. Khi khách chỉ có 1 booking trong 1 ngày thì nhớ hiện ra khung thời gian, chớ k phải để tên booking r cho đổ xuống nhen, giống bên PA3
+> 3. ủa đúng rubic là để makeup hay trang điểm. Kiểm tra cho đúng. bên pa3 lúc làm có gạch cái thời gian k phù hợp như trong hình 3 k. Nếu có thì sửa giống PA3 nhen
+
+Record the VNPay real gateway deadline and recover it from existing persisted checkout URLs, so the fixed October APP_NOW cannot keep an expired December gateway attempt open. Read payment state on the appointment screen while pending and after returning to the tab; display the server's expiry result and allow a new checkout. Keep all payment status decisions on the server. Use a direct timeline for a single booking in the selected day, retaining the collapsed selectable list for multiple bookings. The submitted PA#3 BookingParts timeline has no cancelled 09:00 entry; PO decision 33 makes that entry optional. Keep Trang điểm and actual API milestones, without inventing historical data. No endpoint or response shape changes, teammate changes or dependencies.
+
+### 2026-12-07 12:13 — Vy — Use red for payment failure notices
+
+Tool: OpenAI Codex (GPT-6.1).
+
+> dòng lỗi thanh toán thì nên hiện màu đỏ nhen
+
+Apply the existing danger alert style to the expired/failed payment retry notice. Preserve the message, accessible status announcement and checkout behavior. Check and rebuild the current preview, then record the actual result.
+
+### 2026-12-07 12:35 — Vy — Align provider deadlines and late receipt reconciliation
+
+Tool: OpenAI Codex (GPT-6.1).
+
+> Tiếp tục nhánh vy/f7-real-payments, chưa tạo PR.
+> Sửa thời hạn thanh toán theo từng cổng; server và gateway dùng cùng một hạn, bỏ giới hạn 15 phút chung gây chặn sớm.
+> Rà PO 34–35: kiểm lại điều kiện trả 70%; cả VNPay và ZaloPay đều lưu tiền xác minh đến muộn để đối soát, không ghi có booking.
+> Đạt: hết hạn được thanh toán lại; kết quả lặp không ghi nhận trùng; tiền đến muộn không đổi booking. Chưa quét được thì báo chưa kiểm, không ghi sandbox đạt.
+> Đọc AGENTS.md, kế hoạch §10 và PO-DECISIONS mới nhất. Viết brief trước khi sửa; thực hiện rồi ghi AI-LOG bằng kết quả thật. Contract đổi thì commit trước code; không sửa test/seed để qua gate. Không thêm dependency hoặc sửa phần đồng đội. Chạy các kiểm tra liên quan; commit và push. Chưa tạo PR cho tới khi tôi xác nhận test tay đạt; không tự merge.
+
+Read the latest PO 34–35 and plan on origin/main (0983c6b). Add independent provider lifetime settings, and persist the actual provider timestamps as the payment's public createdAt/expiresAt. Preserve the legacy seed/mock clock behavior; migrate existing linked attempts to their gateway deadline on read without resetting paid or failed outcomes. Capture the verified result receipt time and record late verified money once for either provider, in đồng, without crediting the booking, holding resources or locking photos. Recheck remaining-payment conditions on the server and publish current F7 eligibility to avoid a stale gallery response enabling payment after a shoot rollback. Do not implement or edit Hằng's Staff/gallery endpoints. Add new regression tests before implementation, retain existing tests and seed, and report real sandbox scanning as unverified.
+
+### 2026-12-07 13:11 — Vy — Implement F11 on Express
+
+Tool: OpenAI Codex (GPT-6.1).
+
+> Làm F11 theo docs/api/admin.md: quản lý tài khoản Admin và cài đặt giờ mở cửa, số giờ nhắc lịch. Nối màn hiện có với API thật.
+> Đạt: chỉ superadmin được dùng; dữ liệu lưu sau khi khởi động lại; từ chối dữ liệu sai và truy cập trái quyền. Giữ tên trường cài đặt mà Yến dùng cho R9.
+> Đọc AGENTS.md, kế hoạch §10 và PO-DECISIONS mới nhất. Viết brief trước khi sửa; thực hiện rồi ghi AI-LOG bằng kết quả thật. Contract đổi thì commit trước code; không sửa test/seed để qua gate. Không thêm dependency hoặc sửa phần đồng đội. Chạy các kiểm tra liên quan; commit và push. Chưa tạo PR cho tới khi tôi xác nhận test tay đạt; không tự merge.
+
+Worktree and branch: vy/f11-superadmin-api from origin/main 0983c6b. The existing vy/f11-superadmin branch is checked out in the user's older PA#3 working copy and is left alone. Implement only the four admin.md endpoints with route-level Superadmin authentication/authorization, password hashing, race-safe duplicate email validation, parameterized SQL and atomic settings writes. Preserve openingHours legacy/seven-day shapes, reminderLeadHours and the optional reminderSendWindow exactly, including omission preserving the saved sending window and no rewriting historical reminders. Existing React screens already call the relative contracted endpoints; verify them against Express rather than redesigning them. Commit new failing HTTP tests before implementation, run contract and integration checks including restart persistence, then record actual results. No new dependencies, teammate endpoints, seed changes, PR or merge.
+
+### 2026-12-07 13:36 — Vy — Add bulk Admin locking and correct the GET test transport
+
+Tool: OpenAI Codex (GPT-6.1).
+
+> Bạn giúp mình đổi riêng cách gửi ca này sang node:http, giữ nguyên kỳ vọng 400 nhé. Ở trang F11 có thể lựa chọn nhiều tài khoản một lúc để khóa hoặc mở tài khoản. Các tùy chọn khóa mở để trên đầu, bộ lọc dịch sang phải. Khi rê vào dòng tài khoản thì hiện thao tác mở hoặc khóa như ảnh tham khảo Gmail.
+
+Continue vy/f11-superadmin-api. The user explicitly approves correcting only the new GET-with-body test transport, retaining its 400 assertion and leaving shared helpers and other tests unchanged. Add one contracted atomic bulk-status API for Admin targets only, accessible only to Superadmin, with identical authorization for single-row actions. Existing JWT middleware must refuse locked Admins immediately, including existing tokens. Add visible-only selection, a bulk toolbar, right-aligned desktop filters and hover/focus row actions with permanently reachable mobile controls. Update the F11 mock to serve the new contract as well. No account deletion, role mutation, dependencies, seed changes, PR or merge. Write/commit the contract and new failing status tests before implementation; check, record true results, commit and push.
+
+### 2026-12-07 13:54 — Vy — Replace bulk status text buttons with icons
+
+Tool: OpenAI Codex, GPT-6 family (exact deployment identifier is not exposed).
+
+> ê thay vì làm 2 button ghĩ rõ khóa mở khóa, bạn làm icon, khi rê chuôt mới hiện được k
+
+Continue vy/f11-superadmin-api. Replace the two bulk lock/unlock text buttons with accessible lock icons and labels shown on hover/focus. Preserve selection, disabled/in-flight states and existing API behavior. Reuse the existing inline SVG shapes, add no dependency, and change no contract, server, mock, test or seed. Check/build and verify the compact controls at 360/768/1280, record actual checks in an AI-LOG entry, commit and push without opening a PR.
+
+### 2026-12-07 14:13 — Vy — Balance the Admin table's trailing columns
+
+Tool: OpenAI Codex, GPT-6 family; exact deployment identifier is not exposed.
+
+> ê chuyển cho cái ngày tạo sang phải 1 xíu, cảm giác form đang bị dịch sang trái khá nhiều, vì phần thao tác chỉ có 1 chút à nên k cần nhiều khoản không như vậy
+
+On vy/f11-superadmin-api, compact the single-icon action column and align the created-date column closer to the right. Keep the row action's 44px target and preserve mobile cards and API behavior. Change only the owned F11 CSS, verify the built preview at 360/768/1280, record actual checks, commit and push. PR creation remains paused as requested in the preceding message.
+
+### 2026-12-07 14:23 — Vy — Confirm single and bulk Admin locking
+
+Tool: OpenAI Codex, GPT-6 family; exact deployment identifier not exposed.
+
+> thực hiện sửa những điều này giúp mình
+>
+> 1. Làm modal xác nhận khóa, nhất là khi chọn nhiều tài khoản: “Khóa 2 tài khoản Admin? Các tài khoản sẽ bị chặn truy cập. Booking đã tạo vẫn giữ nguyên.” Có Hủy / Khóa tài khoản. Mở khóa có thể thực hiện
+> 2. cái phần thời gian á thoi cứ để theo rubic đi cho đỡ sai nhen
+
+Continue vy/f11-superadmin-api. Both row and bulk lock actions must open a shared accessible confirmation dialog before any PATCH. Cancel or Escape sends nothing and restores focus; unlock remains immediate. Show API failures inside the dialog, preserve the targets for retry, and disable confirmation/cancellation while submitting so requests cannot duplicate. Keep APP_NOW and the rubric/demo clock unchanged. Use existing Modal, API and tokens; no dependency, contract, server, mock, seed or existing test changes. Build and verify at 360/768/1280, including cancellation, failures and retries. Record true checks, commit and push; PR creation stays paused.
+
+### 2026-12-08 14:13 — Vy — Align shared headers and page titles with the left gutter
+
+Tool: OpenAI Codex, GPT-6 family; exact deployment identifier not exposed.
+
+> sửa các header ở các trang theo như mẫu trên nhe, các tiêu đề sát bên trái á, chớ đừng căn vào giữa như bên gói chụp nha
+
+Continue the running vy/f7-real-payments preview. The user explicitly requests a shared presentation change across pages, using the full-width F11 screenshot as the reference. Make shared headers span the viewport, with the brand near the left edge, and align page title containers with responsive token-based gutters instead of a centered maximum-width frame. Keep desktop navigation, account controls, mobile menus, readable form/card widths and API behavior. Centralize the frame rules without editing teammates' page implementations or their API files. Do not disguise missing Express catalogue endpoints with mock data. No dependency, contract, mock, seed or test changes. Commit this brief before implementation, build/check and verify representative public/customer/staff/Admin/Superadmin routes at 360/768/1280, then record actual results in an AI-LOG entry. Commit/push on the same branch; do not create a PR or merge.
+
+### 2026-12-08 14:37 — Vy — Prepare one F7 and shared-header PR for Hằng
+
+Tool: OpenAI Codex, GPT-6 family; exact deployment identifier not exposed.
+
+> chạy cho mình kiểm tra nhé
+> tạo pr r Hằng check và merge nhé
+>
+> push luôn cả phần thanh toán f7 luôn nhé
+
+The user explicitly includes F7 payments in the requested PR, superseding the initial idea to isolate the header change. Continue vy/f7-real-payments; integrate current origin/main (including merged F11) without rewriting pushed history. Preserve both sets of routes/contracts, the rubric clock, existing payment verification and all tests/seed. Resolve routine merge conflicts, run check/build, combined server/root tests and the appropriate mock/Express contract checks on isolated data. Keep the approved booking mode=error discrepancy visible, and do not claim successful human QR sandbox testing. Rebuild/restart the existing 4176 preview without reseeding its database. Record actual results, commit/push and open one PR including F7 and shared header alignment; request TrucHang676 to review and merge with a merge commit only after approval and green CI. Do not merge or enable auto-merge as the assistant.
+
+### 2026-12-08 14:41 — Yến — Review of bookings admin test fixes
+
+Tool: Claude Code, Claude Opus 5.5. One round-two review prompt covered the three lanes of WG-24 (bookings admin, F4 admin conversations, R9 reminder mail) after Codex's round-one fixes; this entry records it for the bookings admin lane. The standing constraint block of round one applied unchanged and is copied below.
+
+```text
+Đã sửa lỗi, hãy check review lại lần nữa
+```
+
+```text
+Ràng buộc chung cho lượt review này:
+
+* Bạn chỉ review, không sửa code của Codex. Đọc trước `AGENTS.md`, brief chuẩn của server `docs/brief/entries/pa4/2026-12-04T15-31-vy-server-standing-brief.md`, `docs/team/KE-HOACH.md` §10, `server/README.md` và đề `docs/requires/PA4-rubric-express-back-end.md` (tiêu chí 1, 2, 6, 7, 10).
+* Không chạy lệnh nào ghi vào worktree của Codex (`D:\Temp\gs-yen-bookings`, `D:\Temp\gs-yen-f4`, `D:\Temp\gs-yen-r9`): chỉ đọc file và `git log`/`git diff`/`git show`. Để chạy, dùng worktree riêng `D:\Temp\gs-yen-cr` ở chế độ detached tại SHA đang review (`git worktree add --detach`, hoặc `git checkout --detach <sha>` nếu đã có), `npm ci --ignore-scripts` trong `server/`, database `gradstudio_yen_cr_test` (test) và `gradstudio_yen_cr` (chạy thử), cổng 3201, `server/.env` riêng không commit. Test chưa commit thì chép file test từ worktree của Codex sang worktree của bạn để chạy. Docker và container: dùng chung như Codex, tự mở nếu tắt, không xóa hay dừng container, không đụng database của luồng khác.
+* Không commit, không push, không bình luận trên GitHub. Mọi kết quả ghi vào `D:\Temp\gs-yen-review-out\vong-<n>\`.
+* Kiểm theo bằng chứng, tự chạy chứ không tin báo cáo của Codex: `npm test`, `contract-check --only <file>` (cả `--strict-values`) trên server mới seed, request HTTP tay cho từng ca sai của luật, S1 (chuỗi `' OR '1'='1`, `'; DROP TABLE users; --`, `{"$ne": null}` ở mọi trường và query), S4 (customer2, staff3, linh gọi endpoint Admin; mọi lần là 401, 403 hoặc 404 và không có gì đổi), và màn A1–A4 bằng trình duyệt của bạn khi luồng có giao diện (server của bạn trên 3001 chỉ khi 3001 đang trống, `npm run dev` ở `client/`, đăng nhập Thảo, mở thẳng route và tải lại). Tắt mọi server bạn mở khi xong.
+* Với test: mỗi test của luật có tên bắt đầu bằng mã luật, gửi HTTP thật, có yêu cầu phải thành công; chạy đỏ vì đúng lý do; mỗi kỳ vọng (mã lỗi, `code`, câu báo, trường) khớp contract, không đoán thêm hành vi contract không nói; không có ca nào sẽ phải sửa khi code đúng. Thiếu ca nào của luật, của contract hay của quyết định PO thì ghi rõ.
+* Với code: đúng contract, gọi hàm dùng chung chứ không viết lại, mọi ghi dữ liệu nhiều bước trong giao dịch, truy vấn có tham số, không sửa test sau commit test, không đụng file ngoài phạm vi luồng, thứ tự commit đúng, AI-LOG khớp lịch sử thật.
+* `REVIEW.md` viết tiếng Việt cho tôi đọc: SHA đã review của từng luồng, bảng đã chạy gì và kết quả thật, rồi từng phát hiện đánh số theo luồng (`A-1`, `B-2`…), mỗi phát hiện có mức (Chặn PR / Nên sửa / Ghi chú), file:dòng, bằng chứng (lệnh và kết quả), lý do theo contract, đề hoặc PO, cách sửa đề xuất. Cuối mỗi luồng có mục "Yêu cầu sửa cho Codex": danh sách ngắn, chỉ những gì cần sửa, viết để dán thẳng cho Codex. Luồng không có gì cần sửa thì ghi "Không có yêu cầu sửa". Phần chưa kiểm được và lý do ghi riêng. Không bịa.
+* Log của chính lượt review, mỗi luồng được review một cặp file, đặt trong `D:\Temp\gs-yen-review-out\vong-<n>\<luồng>\`: `brief-<giờ>-yen-<việc>.md` (nội dung đúng mẫu file `docs/brief/entries/pa4/<giờ>-yen-<việc>.md`: heading `### YYYY-MM-DD HH:MM — Yến — Review of <việc>`, dòng `Tool:` đúng model, chép nguyên văn prompt này kèm khối ràng buộc) và `ai-log-<giờ>-yen-<việc>.md` (đúng mẫu entry AI-LOG, viết đầy đủ, tiếng Anh, Changed ghi "No code changed; findings in the review handed to Codex", Checks ghi đúng những gì đã chạy). Giờ lấy từ đồng hồ, hai file cùng giờ. Codex sẽ commit nguyên văn hai file này.
+* Báo tôi: đường dẫn `REVIEW.md`, số phát hiện theo mức của từng luồng, luồng nào sẵn sàng mở PR.
+```
+
+### 2026-12-08 14:41 — Yến — Review of F4 admin conversation test fixes
+
+Tool: Claude Code, Claude Opus 5.5. One round-two review prompt covered the three lanes of WG-24 (bookings admin, F4 admin conversations, R9 reminder mail) after Codex's round-one fixes; this entry records it for the F4 admin conversations lane. The standing constraint block of round one applied unchanged and is copied below.
+
+```text
+Đã sửa lỗi, hãy check review lại lần nữa
+```
+
+```text
+Ràng buộc chung cho lượt review này:
+
+* Bạn chỉ review, không sửa code của Codex. Đọc trước `AGENTS.md`, brief chuẩn của server `docs/brief/entries/pa4/2026-12-04T15-31-vy-server-standing-brief.md`, `docs/team/KE-HOACH.md` §10, `server/README.md` và đề `docs/requires/PA4-rubric-express-back-end.md` (tiêu chí 1, 2, 6, 7, 10).
+* Không chạy lệnh nào ghi vào worktree của Codex (`D:\Temp\gs-yen-bookings`, `D:\Temp\gs-yen-f4`, `D:\Temp\gs-yen-r9`): chỉ đọc file và `git log`/`git diff`/`git show`. Để chạy, dùng worktree riêng `D:\Temp\gs-yen-cr` ở chế độ detached tại SHA đang review (`git worktree add --detach`, hoặc `git checkout --detach <sha>` nếu đã có), `npm ci --ignore-scripts` trong `server/`, database `gradstudio_yen_cr_test` (test) và `gradstudio_yen_cr` (chạy thử), cổng 3201, `server/.env` riêng không commit. Test chưa commit thì chép file test từ worktree của Codex sang worktree của bạn để chạy. Docker và container: dùng chung như Codex, tự mở nếu tắt, không xóa hay dừng container, không đụng database của luồng khác.
+* Không commit, không push, không bình luận trên GitHub. Mọi kết quả ghi vào `D:\Temp\gs-yen-review-out\vong-<n>\`.
+* Kiểm theo bằng chứng, tự chạy chứ không tin báo cáo của Codex: `npm test`, `contract-check --only <file>` (cả `--strict-values`) trên server mới seed, request HTTP tay cho từng ca sai của luật, S1 (chuỗi `' OR '1'='1`, `'; DROP TABLE users; --`, `{"$ne": null}` ở mọi trường và query), S4 (customer2, staff3, linh gọi endpoint Admin; mọi lần là 401, 403 hoặc 404 và không có gì đổi), và màn A1–A4 bằng trình duyệt của bạn khi luồng có giao diện (server của bạn trên 3001 chỉ khi 3001 đang trống, `npm run dev` ở `client/`, đăng nhập Thảo, mở thẳng route và tải lại). Tắt mọi server bạn mở khi xong.
+* Với test: mỗi test của luật có tên bắt đầu bằng mã luật, gửi HTTP thật, có yêu cầu phải thành công; chạy đỏ vì đúng lý do; mỗi kỳ vọng (mã lỗi, `code`, câu báo, trường) khớp contract, không đoán thêm hành vi contract không nói; không có ca nào sẽ phải sửa khi code đúng. Thiếu ca nào của luật, của contract hay của quyết định PO thì ghi rõ.
+* Với code: đúng contract, gọi hàm dùng chung chứ không viết lại, mọi ghi dữ liệu nhiều bước trong giao dịch, truy vấn có tham số, không sửa test sau commit test, không đụng file ngoài phạm vi luồng, thứ tự commit đúng, AI-LOG khớp lịch sử thật.
+* `REVIEW.md` viết tiếng Việt cho tôi đọc: SHA đã review của từng luồng, bảng đã chạy gì và kết quả thật, rồi từng phát hiện đánh số theo luồng (`A-1`, `B-2`…), mỗi phát hiện có mức (Chặn PR / Nên sửa / Ghi chú), file:dòng, bằng chứng (lệnh và kết quả), lý do theo contract, đề hoặc PO, cách sửa đề xuất. Cuối mỗi luồng có mục "Yêu cầu sửa cho Codex": danh sách ngắn, chỉ những gì cần sửa, viết để dán thẳng cho Codex. Luồng không có gì cần sửa thì ghi "Không có yêu cầu sửa". Phần chưa kiểm được và lý do ghi riêng. Không bịa.
+* Log của chính lượt review, mỗi luồng được review một cặp file, đặt trong `D:\Temp\gs-yen-review-out\vong-<n>\<luồng>\`: `brief-<giờ>-yen-<việc>.md` (nội dung đúng mẫu file `docs/brief/entries/pa4/<giờ>-yen-<việc>.md`: heading `### YYYY-MM-DD HH:MM — Yến — Review of <việc>`, dòng `Tool:` đúng model, chép nguyên văn prompt này kèm khối ràng buộc) và `ai-log-<giờ>-yen-<việc>.md` (đúng mẫu entry AI-LOG, viết đầy đủ, tiếng Anh, Changed ghi "No code changed; findings in the review handed to Codex", Checks ghi đúng những gì đã chạy). Giờ lấy từ đồng hồ, hai file cùng giờ. Codex sẽ commit nguyên văn hai file này.
+* Báo tôi: đường dẫn `REVIEW.md`, số phát hiện theo mức của từng luồng, luồng nào sẵn sàng mở PR.
+```
+
+### 2026-12-08 14:41 — Yến — Review of R9 reminder mail test fixes
+
+Tool: Claude Code, Claude Opus 5.5. One round-two review prompt covered the three lanes of WG-24 (bookings admin, F4 admin conversations, R9 reminder mail) after Codex's round-one fixes; this entry records it for the R9 reminder mail lane. The standing constraint block of round one applied unchanged and is copied below.
+
+```text
+Đã sửa lỗi, hãy check review lại lần nữa
+```
+
+```text
+Ràng buộc chung cho lượt review này:
+
+* Bạn chỉ review, không sửa code của Codex. Đọc trước `AGENTS.md`, brief chuẩn của server `docs/brief/entries/pa4/2026-12-04T15-31-vy-server-standing-brief.md`, `docs/team/KE-HOACH.md` §10, `server/README.md` và đề `docs/requires/PA4-rubric-express-back-end.md` (tiêu chí 1, 2, 6, 7, 10).
+* Không chạy lệnh nào ghi vào worktree của Codex (`D:\Temp\gs-yen-bookings`, `D:\Temp\gs-yen-f4`, `D:\Temp\gs-yen-r9`): chỉ đọc file và `git log`/`git diff`/`git show`. Để chạy, dùng worktree riêng `D:\Temp\gs-yen-cr` ở chế độ detached tại SHA đang review (`git worktree add --detach`, hoặc `git checkout --detach <sha>` nếu đã có), `npm ci --ignore-scripts` trong `server/`, database `gradstudio_yen_cr_test` (test) và `gradstudio_yen_cr` (chạy thử), cổng 3201, `server/.env` riêng không commit. Test chưa commit thì chép file test từ worktree của Codex sang worktree của bạn để chạy. Docker và container: dùng chung như Codex, tự mở nếu tắt, không xóa hay dừng container, không đụng database của luồng khác.
+* Không commit, không push, không bình luận trên GitHub. Mọi kết quả ghi vào `D:\Temp\gs-yen-review-out\vong-<n>\`.
+* Kiểm theo bằng chứng, tự chạy chứ không tin báo cáo của Codex: `npm test`, `contract-check --only <file>` (cả `--strict-values`) trên server mới seed, request HTTP tay cho từng ca sai của luật, S1 (chuỗi `' OR '1'='1`, `'; DROP TABLE users; --`, `{"$ne": null}` ở mọi trường và query), S4 (customer2, staff3, linh gọi endpoint Admin; mọi lần là 401, 403 hoặc 404 và không có gì đổi), và màn A1–A4 bằng trình duyệt của bạn khi luồng có giao diện (server của bạn trên 3001 chỉ khi 3001 đang trống, `npm run dev` ở `client/`, đăng nhập Thảo, mở thẳng route và tải lại). Tắt mọi server bạn mở khi xong.
+* Với test: mỗi test của luật có tên bắt đầu bằng mã luật, gửi HTTP thật, có yêu cầu phải thành công; chạy đỏ vì đúng lý do; mỗi kỳ vọng (mã lỗi, `code`, câu báo, trường) khớp contract, không đoán thêm hành vi contract không nói; không có ca nào sẽ phải sửa khi code đúng. Thiếu ca nào của luật, của contract hay của quyết định PO thì ghi rõ.
+* Với code: đúng contract, gọi hàm dùng chung chứ không viết lại, mọi ghi dữ liệu nhiều bước trong giao dịch, truy vấn có tham số, không sửa test sau commit test, không đụng file ngoài phạm vi luồng, thứ tự commit đúng, AI-LOG khớp lịch sử thật.
+* `REVIEW.md` viết tiếng Việt cho tôi đọc: SHA đã review của từng luồng, bảng đã chạy gì và kết quả thật, rồi từng phát hiện đánh số theo luồng (`A-1`, `B-2`…), mỗi phát hiện có mức (Chặn PR / Nên sửa / Ghi chú), file:dòng, bằng chứng (lệnh và kết quả), lý do theo contract, đề hoặc PO, cách sửa đề xuất. Cuối mỗi luồng có mục "Yêu cầu sửa cho Codex": danh sách ngắn, chỉ những gì cần sửa, viết để dán thẳng cho Codex. Luồng không có gì cần sửa thì ghi "Không có yêu cầu sửa". Phần chưa kiểm được và lý do ghi riêng. Không bịa.
+* Log của chính lượt review, mỗi luồng được review một cặp file, đặt trong `D:\Temp\gs-yen-review-out\vong-<n>\<luồng>\`: `brief-<giờ>-yen-<việc>.md` (nội dung đúng mẫu file `docs/brief/entries/pa4/<giờ>-yen-<việc>.md`: heading `### YYYY-MM-DD HH:MM — Yến — Review of <việc>`, dòng `Tool:` đúng model, chép nguyên văn prompt này kèm khối ràng buộc) và `ai-log-<giờ>-yen-<việc>.md` (đúng mẫu entry AI-LOG, viết đầy đủ, tiếng Anh, Changed ghi "No code changed; findings in the review handed to Codex", Checks ghi đúng những gì đã chạy). Giờ lấy từ đồng hồ, hai file cùng giờ. Codex sẽ commit nguyên văn hai file này.
+* Báo tôi: đường dẫn `REVIEW.md`, số phát hiện theo mức của từng luồng, luồng nào sẵn sàng mở PR.
+```
+
+### 2026-12-08 14:50 — Hằng — Prepare the customer API contracts and test environment
+
+Tool: Claude Code (model to be recorded when the task is performed).
+
+> Tôi cần hoàn thành phần việc PA#4 của mình trong tối nay. Bắt đầu WG-26 (F1, F3, F6 phía khách) trên nhánh `hang/pa4-customer-api`. Lượt này chuẩn bị môi trường test và chốt contract trước; chưa viết endpoint hay test tính năng để tôi có thể commit contract đúng thứ tự.
+>
+> Đọc AGENTS.md, server/README.md, kế hoạch §10, PO 34–36 và các contract hiện có. Tập trung vào `catalogue.md`, `conversations-customer.md`, schema/seed và lõi hội thoại của Vy. Không khảo sát lại toàn bộ PA#3 hoặc thiết kế lại UI.
+>
+> 1. Kiểm tra khả năng chạy test với PostgreSQL cục bộ. Dùng CSDL test riêng có tên kết thúc `_test`, cùng thư mục upload test riêng; không reset CSDL demo hay dừng tiến trình của người khác. Không in secrets hoặc commit .env. Chạy baseline server hiện có nếu môi trường sẵn sàng, ghi kết quả thực tế. Nếu chưa chạy được, nói chính xác thiếu gì; không gọi lỗi kết nối là test đỏ nghiệp vụ.
+> 2. Đối chiếu contract phía khách với PO 36: trước booking, yêu cầu mới đổi ngày/giờ/gói phải làm mất hiệu lực đồng ý cũ; chat thường không đổi trạng thái; chỉ thêm Thuê trang phục thì giữ giờ; extra cần thêm người/giờ phải kiểm lịch và đề xuất lại. Chỉ sửa chỗ cần thiết trong contract của tôi, thêm ví dụ HTTP và dòng Changes. Kiểm tra các ví dụ dùng được với trạng thái seed thật, không sửa seed để khớp ví dụ. Nếu contract đã đủ thì giữ nguyên và giải thích ngắn.
+> 3. Đối chiếu khả năng của `conversation-core.js` với yêu cầu trên. Nêu rõ hàm nào gọi lại được và điểm nào thật sự cần Vy bổ sung, kèm tình huống tái hiện và đề xuất thay đổi tối thiểu để tôi gửi Vy. Không sửa hoặc sao chép logic helper chung. Chỗ bị chặn không ngăn việc chuẩn bị các endpoint còn lại.
+> 4. Đưa bảng ngắn các endpoint F1/F3/F6 cần làm, test thành công/thất bại quan trọng và thứ tự triển khai. Sau khi contract được commit, lượt tiếp theo sẽ viết và chạy test HTTP đỏ, commit test, rồi mới viết code. Không tự thực hiện các giai đoạn sau trong lượt này.
+>
+> Báo sớm những phụ thuộc ảnh hưởng F8/F9 tối nay: `multer` chưa có trong server/package.json; việc thêm dependency phải theo duyệt của thành viên khác và commit riêng. Test R6 gọi thanh toán thật có thể còn đỏ khi endpoint của Vy chưa có; phải giữ và báo rõ, không skip, không mock thành pass hoặc sửa test cho qua.
+>
+> Không sửa file của Vy/Yến, mock, UI, seed hoặc helper chung. Nếu thay contract ảnh hưởng mock/UI hiện có thì chỉ rõ ảnh hưởng và phần cần đồng bộ riêng. Không tự commit, push, đổi nhánh hay tạo PR. Không ghi vào brief.md/AI-LOG.md ở root. Cuối lượt liệt kê file đổi, check đã chạy, điểm bị chặn, lệnh stage đúng file và commit message tiếng Anh; hồ sơ AI-log theo entry riêng PA#4, chỉ ghi việc thật đã làm.
+
+### 2026-12-08 14:57 — Yến — Bookings admin draft PR
+
+Tool: OpenAI Codex (gpt-6.2-astra)
+
+```text
+Mình đồng ý mở PR draft cho luồng A \`yen/bookings-admin\`. Lúc này nhánh mới có test viết trước (R2, R7 và phần còn lại của \`bookings-admin.md\`) đã qua hai vòng review, chưa có code; code A2, A3 sẽ push tiếp vào chính PR này.\
+\
+1\. Ghi brief của lượt này trước, như mọi lượt.\
+2\. Fetch rồi merge \`origin/main\` mới nhất vào nhánh bằng merge commit (không rebase, không amend). Có xung đột thì giữ phần của cả hai bên và báo mình.\
+3\. Trên commit cuối sau merge, chạy và gửi mình bảng (lệnh, kết quả thật, đạt hay không):\
+&#x20;  \- \`npm run check\` ở gốc;\
+&#x20;  \- \`npm ci --ignore-scripts\` rồi \`npm test\` trong \`server/\` trên \`gradstudio_yen_bk_test\`: mọi test cũ xanh; ba file \`R2-agreement\`, \`R7-change-cancel\`, \`bookings-admin\` đỏ chỉ vì 404 (lần trước 86 test); không \`.skip\`, \`.only\`, \`todo\`;\
+&#x20;  \- \`contract-check --only bookings-admin.md\` trên server mới seed cổng 3101: được phép 404 vì chưa có route, chỉ cần file đọc được;\
+&#x20;  \- \`npm run seed\` hai lần cho cùng kết quả;\
+&#x20;  \- thứ tự commit: contract \`e141fe0\` → test \`5ddacdc\` → AI-LOG; ba file test như lúc commit đầu, không commit nào sửa test;\
+&#x20;  \- đủ brief và AI-LOG mọi lượt, kể cả cặp file review vòng 1 của Claude Code.\
+&#x20;  Một mục chưa đạt là dừng, không push, báo mình mục nào, lỗi gì.\
+4\. Viết AI-LOG của lượt (kèm bảng trên), commit, rồi push thường lên origin.\
+5\. Mở PR \*\*draft\*\* vào \`main\`, reviewer Vy. Không ghi mã Jira ở tiêu đề hay mô tả. Mô tả tiếng Anh: luật R2, R7 và sáu endpoint của \`bookings-admin.md\`; test viết trước, kèm SHA commit contract và commit test; test đang đỏ vì chưa có route, CI đỏ là có chủ đích cho tới khi code được push vào PR này; hai vòng review test bằng Claude Code và các commit sửa; cách chạy thử (database test, \`npm test\`, ba file test); việc tiếp theo trong PR: code tạo booking (R2), rồi đổi giờ, hủy (R7) và link file cuối. Không thêm dòng đồng tác giả hay chữ ký công cụ AI.\
+6\. Không đánh dấu Ready for review, không sửa test cho CI xanh. Push xong gửi mình link PR và SHA ngay; chỉ nói về CI khi đã thấy thật.
+
+```
+
+### 2026-12-08 14:58 — Yến — F4 test-first draft pull request
+
+Tool: OpenAI Codex (GPT-6)
+
+```text
+Mình đồng ý mở PR draft cho luồng B `yen/f4-conversations-admin`. Lúc này nhánh mới có test viết trước cho `conversations-admin.md` đã qua hai vòng review, chưa có code; code B2 sẽ push tiếp vào chính PR này.
+
+1. Ghi brief của lượt này trước, như mọi lượt.
+2. Fetch rồi merge `origin/main` mới nhất vào nhánh bằng merge commit (không rebase, không amend). Có xung đột thì giữ phần của cả hai bên và báo mình.
+3. Trên commit cuối sau merge, chạy và gửi mình bảng (lệnh, kết quả thật, đạt hay không):
+   - `npm run check` ở gốc;
+   - `npm ci --ignore-scripts` rồi `npm test` trong `server/` trên `gradstudio_yen_f4_test`: mọi test cũ xanh; `conversations-admin.test.js` đỏ chỉ vì route chưa có (lần trước 37 test: 36 lỗi 404, 1 lỗi câu báo 404 chung); không `.skip`, `.only`, `todo`;
+   - `contract-check --only conversations-admin.md` trên server mới seed cổng 3102: được phép 404 vì chưa có route, chỉ cần file đọc được;
+   - `npm run seed` hai lần cho cùng kết quả;
+   - thứ tự commit: contract `8c00a08` → test `d9633a7` → AI-LOG; file test như lúc commit đầu, không commit nào sửa test;
+   - đủ brief và AI-LOG mọi lượt, kể cả cặp file review vòng 1 của Claude Code.
+   Một mục chưa đạt là dừng, không push, báo mình mục nào, lỗi gì.
+4. Viết AI-LOG của lượt (kèm bảng trên), commit, rồi push thường lên origin.
+5. Mở PR **draft** vào `main`, reviewer Vy. Không ghi mã Jira ở tiêu đề hay mô tả. Mô tả tiếng Anh: F4 và bốn endpoint của `conversations-admin.md`; test viết trước, kèm SHA commit contract và commit test; test đang đỏ vì chưa có route, CI đỏ là có chủ đích cho tới khi code được push vào PR này; hai vòng review test bằng Claude Code và các commit sửa; cách chạy thử (database test, `npm test`, file test); việc tiếp theo trong PR: code F4. Không thêm dòng đồng tác giả hay chữ ký công cụ AI.
+6. Không đánh dấu Ready for review, không sửa test cho CI xanh. Push xong gửi mình link PR và SHA ngay; chỉ nói về CI khi đã thấy thật.
+```
+
+### 2026-12-08 14:58 — Yến — R9 draft PR
+
+Tool: OpenAI Codex (GPT-6).
+
+Mình đồng ý mở PR draft cho luồng C `yen/r9-reminder-mail`. Lúc này nhánh mới có test R9 viết trước đã qua hai vòng review, chưa có code; gói mail và lệnh `reminders` (C2) sẽ push tiếp vào chính PR này.
+
+1. Ghi brief của lượt này trước, như mọi lượt.
+2. Fetch rồi merge `origin/main` mới nhất vào nhánh bằng merge commit (không rebase, không amend). Có xung đột thì giữ phần của cả hai bên và báo mình.
+3. Trên commit cuối sau merge, chạy và gửi mình bảng (lệnh, kết quả thật, đạt hay không):
+   - `npm run check` ở gốc;
+   - `npm ci --ignore-scripts` rồi `npm test` trong `server/` trên `gradstudio_yen_r9_test`: mọi test cũ xanh; `R9-reminder-mail.test.js` đỏ chỉ vì `Missing script: "reminders"` (lần trước 8 test); không `.skip`, `.only`, `todo`;
+   - `npm run seed` hai lần cho cùng kết quả;
+   - thứ tự commit: test `4b12534` → AI-LOG; file test như lúc commit đầu, không commit nào sửa test; luồng này không đổi contract;
+   - đủ brief và AI-LOG mọi lượt, kể cả cặp file review vòng 1 của Claude Code.
+   Một mục chưa đạt là dừng, không push, báo mình mục nào, lỗi gì.
+4. Viết AI-LOG của lượt (kèm bảng trên), commit, rồi push thường lên origin.
+5. Mở PR **draft** vào `main`, reviewer Vy. Không ghi mã Jira ở tiêu đề hay mô tả. Mô tả tiếng Anh: luật R9 (e-mail nhắc lịch qua `npm run reminders`); test viết trước, kèm SHA commit test; máy SMTP giả trong test chạy offline, không cần Mailpit; test đang đỏ vì chưa có lệnh `reminders`, CI đỏ là có chủ đích cho tới khi code được push vào PR này; hai vòng review test bằng Claude Code và các commit sửa; cách chạy thử (database test, `npm test`, file test); việc tiếp theo trong PR: thêm gói mail (sẽ xin duyệt ngay trong PR này) và lệnh gửi nhắc. Không thêm dòng đồng tác giả hay chữ ký công cụ AI.
+6. Không đánh dấu Ready for review, không sửa test cho CI xanh. Push xong gửi mình link PR và SHA ngay; chỉ nói về CI khi đã thấy thật.
+
+### 2026-12-08 15:06 — Vy — Document the VNPay return limitation and reply to Hằng
+
+Tool: OpenAI Codex, GPT-6 family; exact deployment identifier not exposed.
+
+> ủa comment trên pr đi cho Hằng thấy và merge, và xem lại mình cần sửa gì nhen
+> comment bth, đừng icon gì nha
+
+Read the actual PR #76 review, comments and head CI, inspect the named functions and earlier shared-helper findings, and report which follow-ups remain. Before replying, add the promised factual BACKEND.md note that VNPay has no IPN and depends on the authenticated browser return; describe collection/expiry and late-receipt limitations accurately. Do not change runtime behavior, contract examples, tests, seed or dependencies in this documentation follow-up. Keep booking contract 8/9 explicitly unresolved under Vy's earlier decision and keep human QR testing unverified. Check and commit this brief first; write documentation, check, then record true results in an AI-LOG entry and push. Post one ordinary Vietnamese PR comment tagging TrucHang676, with no icons, confirming acceptance of the open booking example and asking Hằng to approve/merge with a merge commit after the latest head CI is green. Do not approve or merge on Hằng's behalf, and do not enable auto-merge.
+
+### 2026-12-08 15:08 — Hằng — Correct the PO 36 draft and unblock database tests
+
+Tool: Claude Code (model to be recorded when the task is performed).
+
+> Vy đã xác nhận với tôi: "Hằng thêm Multer nha, Vy đồng ý nè. Nhớ tách commit dependency riêng, kiểm npm ci --ignore-scripts và ghi lại trong AI-LOG giúp Vy nha." Vy cũng nhận xử lý helper chung khi tôi gửi chi tiết; test R6 giữ để tích hợp API thanh toán. Không hỏi lại quyền thêm Multer. Chưa thêm dependency trong lượt này; để commit riêng ở nhánh F8/F9.
+>
+> Tôi chưa duyệt các lựa chọn mới của contract PO 36. Lượt trước bạn ghi chúng là "Hằng's decision, 08/12/2026" là không đúng. Sửa lại bản nháp `docs/api/conversations-customer.md`: phân biệt yêu cầu PO đã có với phương án triển khai chưa chốt. Không coi tên trạng thái `invalidated`, migration 008, giữ pending luôn trả lời được, quy tắc giờ sớm nhất hoặc thêm/bớt mọi trang phục là quyết định tôi đã đưa ra. Không sửa quyết định lịch sử ngày 27/11.
+>
+> Chuẩn bị trong câu trả lời một tin nhắn ngắn tôi có thể gửi Vy/Yến: trường hợp accepted chưa có booking rồi khách đổi yêu cầu; CHECK hiện chỉ có pending/accepted/declined và helper không cho Đã chốt lịch về Đang tư vấn; cần thao tác nguyên tử cùng khóa với tạo booking, bảo toàn lịch sử, không chấp nhận giờ cũ. Đưa `invalidated` như một phương án để Vy/Yến thống nhất, không chỉ định số migration hoặc tự sửa file của họ. Nêu điểm cần chốt về proposal pending khi yêu cầu thay đổi và cách nhận biết yêu cầu chỉ thêm trang phục nếu payload còn giờ yêu cầu ban đầu, khác giờ Admin đã đề xuất.
+>
+> Không khẳng định không thể viết ví dụ HTTP PO 36 chỉ vì seed thiếu Linh accepted chưa có booking: đánh giá việc gọi endpoint trả lời proposal pending của Linh để tạo tiền điều kiện, rồi gửi yêu cầu đổi lịch. Sắp xếp ví dụ tránh ảnh hưởng ca từ chối cũ; nếu cần endpoint chưa triển khai thì ghi rõ phụ thuộc. Chưa dùng test plan hoặc JSON rời thay cho kiểm chứng hành vi HTTP. 161/161 trên mock cũ không phải bằng chứng PO 36 đã hoạt động.
+>
+> Ưu tiên gỡ môi trường PostgreSQL để làm được test tối nay. Kiểm tra Docker Desktop và image PostgreSQL 17 cục bộ. Nếu có thể chạy, dùng PostgreSQL 17 cô lập với cổng, container, database và upload directory riêng; kiểm tra trùng tên/cổng trước, không thay đổi dịch vụ PostgreSQL 16 hiện có hoặc CSDL demo. Có thể khởi động Docker Desktop đã cài nếu cần. Không tải/cài phần mềm hệ thống mới trong lượt này. Nếu thiếu image/network hoặc cần mật khẩu mà bạn không có, báo đúng một bước người dùng phải làm để gỡ; không đoán mật khẩu hoặc yêu cầu gửi secrets vào chat.
+>
+> Tạo cấu hình test cục bộ được Git ignore, tên CSDL kết thúc `_test`, JWT secret ngẫu nhiên không in ra, APP_NOW theo .env.example. UPLOAD_DIR nằm trong thư mục tạm riêng hoặc dưới workspace ngoài repo, không dùng thư mục ngoài quyền ghi. Kiểm tra đích CSDL trước khi chạy helper có xóa schema. Khi kết nối thật được thì chạy baseline server và báo version, số pass/fail, nguyên nhân. Không chạy lại toàn bộ test khi đã biết chắc DATABASE_URL chưa có.
+>
+> Không viết endpoint hoặc test tính năng trong lượt này. Không tự commit/push. Giữ thay đổi contract chưa duyệt tách khỏi các file khác; cuối lượt chỉ rõ phần nào đủ căn cứ commit và phần nào chờ Vy/Yến. Sau khi baseline sẵn sàng, tôi sẽ cho làm test HTTP đỏ của catalogue trước, không chờ PO 36. Ghi sự cố gán quyết định chưa duyệt và phạm vi kiểm chứng còn thiếu vào entry AI-log thật của lượt này; không ghi "nothing went wrong".
+>
+> Tự tạo file entry AI-LOG cho lượt làm việc này trong `docs/ai-log/entries/pa4/`, không chỉ đưa bản nháp trong chat. Entry lượt chuẩn bị trước đã có ở `2026-12-08T15-11-hang-customer-api-contract.md`; không ghi trùng hoặc viết lại lịch sử của entry đó. Lấy giờ từ đồng hồ, ghi đúng việc đã làm, lỗi, kết quả kiểm tra và phần còn chờ; mã commit phải đọc từ Git, chưa commit thì ghi pending. Tôi chỉ kiểm tra và tự commit. Không dựng lại AI-LOG.md hoặc brief.md ở root.
+
+### 2026-12-08 15:18 — Yến — F4 draft PR review records
+
+Tool: Claude Code, Claude Opus 5.5
+
+```text
+Mình là Yến. Bạn tiếp nhận luồng F4 từ Codex (Codex hết quota). Nhánh `yen/f4-conversations-admin`, worktree `D:\Temp\gs-yen-f4` (chỉ làm trong thư mục này, không đụng worktree khác), database test `gradstudio_yen_f4_test`, database chạy thử `gradstudio_yen_f4`, cổng 3102. PR draft #78 đã mở, đầu nhánh `12f3712`. Đọc trước `AGENTS.md`, mục "Ràng buộc chung cho Codex" trong `D:\HK7\WAD\PA - GradStudio\gradstudio-team\KE-HOACH-CA-NHAN-YEN-PA4.md` (áp dụng cho bạn như cho Codex), và các entry AI-LOG gần nhất của luồng trong `docs/ai-log/entries/pa4/`. PR #78 thiếu cặp file review vòng 2 của Claude Code.
+
+Việc:
+1. Ghi brief của lượt này trước: `docs/brief/entries/pa4/<giờ hiện tại YYYY-MM-DDTHH-MM>-yen-f4-draft-pr-records.md`, heading `### YYYY-MM-DD HH:MM — Yến — <việc>`, dòng `Tool: Claude Code, <model đang chạy>`, chép nguyên văn prompt này. Commit.
+2. Chép nguyên văn, không sửa chữ nào, commit riêng, rồi kiểm khớp từng byte với bản gốc:
+   - `D:\Temp\gs-yen-review-out\vong-2\B\brief-2026-12-08T14-41-yen-review-f4-conversation-test-fixes.md` → `docs/brief/entries/pa4/2026-12-08T14-41-yen-review-f4-conversation-test-fixes.md`
+   - `D:\Temp\gs-yen-review-out\vong-2\B\ai-log-2026-12-08T14-41-yen-review-f4-conversation-test-fixes.md` → `docs/ai-log/entries/pa4/2026-12-08T14-41-yen-review-f4-conversation-test-fixes.md`
+3. Trên HEAD mới, chạy và lập bảng (lệnh, kết quả thật, đạt hay không):
+   - `npm run check` ở gốc;
+   - trong `server/`: `npm ci --ignore-scripts`, rồi `npm test` với `DATABASE_URL` trỏ `gradstudio_yen_f4_test`: mọi test cũ xanh, 37 test F4 đỏ và chỉ vì route chưa có (404, hoặc câu báo 404 chung); không `.skip`, `.only`, `todo`;
+   - `server/test/conversations-admin.test.js` giống hệt bản ở commit `d9633a7`; contract chỉ đổi ở `8c00a08`;
+   - nhánh có brief và AI-LOG của mọi lượt, kể cả cặp review vòng 1 và vòng 2 của Claude Code.
+   Một mục chưa đạt thì dừng, không push, báo mình.
+4. Viết AI-LOG của lượt cùng giờ với brief, theo đúng mẫu các entry trong `docs/ai-log/entries/pa4/` (tiếng Anh; Who / Tool ghi Claude Code và model; Request trỏ tới brief; Changed; Rejected; Went wrong ghi rằng lần mở PR trước thiếu cặp file review vòng 2; Checks ghi đúng những gì đã chạy). Commit.
+5. Push thường lên nhánh của PR #78, giữ draft. Không sửa mô tả PR trừ khi nó ghi sai; nếu sửa, không ghi mã Jira, không thêm chữ ký công cụ AI.
+6. Không sửa contract, mock, CI hay test để CI xanh. Hiện CI chỉ đỏ ở Server tests (test F4 chưa có route), Contract check đang xanh. Chờ CI chạy xong, đọc log, rồi gửi mình: SHA, bảng ở bước 3, và từng bước CI xanh hay đỏ kèm lý do thật.
+```
+
+### 2026-12-08 15:18 — Yến — R9 draft PR finish
+
+Tool: Claude Code, Claude Opus 5.5.
+
+Mình là Yến. Bạn tiếp nhận luồng R9 từ Codex (Codex hết quota) để mở PR draft. Nhánh `yen/r9-reminder-mail`, worktree `D:\Temp\gs-yen-r9` (chỉ làm trong thư mục này, không đụng worktree khác), database test `gradstudio_yen_r9_test`, database chạy thử `gradstudio_yen_r9`, cổng 3103. HEAD local hiện là `5cf55db`, chưa push. Đọc trước `AGENTS.md`, mục "Ràng buộc chung cho Codex" trong `D:\HK7\WAD\PA - GradStudio\gradstudio-team\KE-HOACH-CA-NHAN-YEN-PA4.md` (áp dụng cho bạn như cho Codex), và entry AI-LOG gần nhất `docs/ai-log/entries/pa4/2026-12-08T15-00-yen-r9-draft-pr.md`: lượt trước của Codex dừng vì nhánh thiếu cặp file review vòng 2 của Claude Code.
+
+Việc:
+1. Ghi brief của lượt này trước: `docs/brief/entries/pa4/<giờ hiện tại YYYY-MM-DDTHH-MM>-yen-r9-draft-pr-finish.md`, heading `### YYYY-MM-DD HH:MM — Yến — <việc>`, dòng `Tool: Claude Code, <model đang chạy>`, chép nguyên văn prompt này. Commit.
+2. Chép nguyên văn, không sửa chữ nào, commit riêng, rồi kiểm khớp từng byte với bản gốc:
+   - `D:\Temp\gs-yen-review-out\vong-2\C\brief-2026-12-08T14-41-yen-review-r9-reminder-mail-test-fixes.md` → `docs/brief/entries/pa4/2026-12-08T14-41-yen-review-r9-reminder-mail-test-fixes.md`
+   - `D:\Temp\gs-yen-review-out\vong-2\C\ai-log-2026-12-08T14-41-yen-review-r9-reminder-mail-test-fixes.md` → `docs/ai-log/entries/pa4/2026-12-08T14-41-yen-review-r9-reminder-mail-test-fixes.md`
+3. Fetch `origin/main`; nếu `main` đã đi tiếp sau `7b9564a` thì merge vào nhánh bằng merge commit (không rebase, không amend), có xung đột thì dừng và báo mình.
+4. Trên HEAD cuối, chạy và lập bảng (lệnh, kết quả thật, đạt hay không):
+   - `npm run check` ở gốc;
+   - trong `server/`: `npm ci --ignore-scripts`, rồi `npm test` với `DATABASE_URL` trỏ `gradstudio_yen_r9_test`: mọi test cũ xanh, đúng 8 test R9 đỏ và chỉ vì `Missing script: "reminders"`; không `.skip`, `.only`, `todo`;
+   - `npm run seed` hai lần trên `gradstudio_yen_r9` cho cùng kết quả;
+   - `server/test/R9-reminder-mail.test.js` giống hệt bản ở commit `4b12534` (không commit nào sửa test); luồng này không đổi contract;
+   - nhánh có brief và AI-LOG của mọi lượt, kể cả cặp review vòng 1 và vòng 2 của Claude Code.
+   Một mục chưa đạt thì dừng, không push, báo mình.
+5. Viết AI-LOG của lượt cùng giờ với brief, theo đúng mẫu các entry trong `docs/ai-log/entries/pa4/` (tiếng Anh; Who / Tool ghi Claude Code và model; Request trỏ tới brief; Changed; Rejected; Went wrong; Checks ghi đúng những gì đã chạy). Commit.
+6. Push thường lên origin. Mở PR **draft** vào `main`, reviewer Vy (NhatVy177). Không ghi mã Jira ở tiêu đề hay mô tả. Mô tả tiếng Anh gồm: luật R9 (e-mail nhắc lịch qua `npm run reminders`); test viết trước ở commit `4b12534`; máy SMTP giả trong test chạy offline, không cần Mailpit; test đang đỏ vì chưa có lệnh `reminders`, CI đỏ ở Server tests là có chủ đích cho tới khi code được push vào PR này; hai vòng review test bằng Claude Code và commit sửa; cách chạy thử (database test, `npm test`, file test); việc tiếp theo trong PR: thêm gói mail (xin duyệt ngay trong PR) và lệnh gửi nhắc. Không thêm dòng đồng tác giả hay chữ ký công cụ AI vào commit hay PR.
+7. Không đánh dấu Ready for review. Không sửa contract, mock, CI hay test để CI xanh. Chờ CI chạy xong, đọc log, rồi gửi mình: link PR, SHA, bảng ở bước 4, và từng bước CI xanh hay đỏ kèm lý do thật.
+
+### 2026-12-08 15:21 — Hằng — Write failing HTTP tests for the catalogue API
+
+Tool: Claude Code (model to be recorded when the task is performed).
+
+> Tiếp tục WG-26 trên `hang/pa4-customer-api`: viết test HTTP đỏ cho F1 trước khi triển khai endpoint. Catalogue độc lập với PO 36 nên không chờ Vy/Yến. Contract chuẩn là `docs/api/catalogue.md`; đọc schema/seed và helper test hiện có, dùng PostgreSQL 17 test đã chuẩn bị.
+>
+> Tạo `server/test/catalogue.test.js`, gọi app thật qua HTTP với helper có sẵn, mở server một lần mỗi file. Kiểm tra:
+>
+> - GET /api/catalogue công khai, không cần token; Authorization sai/hết hạn vẫn không che catalogue theo contract. Kiểm tra shape, thứ tự dữ liệu, giá fixed/perPerson, giới hạn số người, fromPrice và các danh sách phục vụ UI.
+> - GET /api/catalogue/packages/{packageId}: ba gói seed trả dữ liệu đúng, gồm serviceName, samplePhotos, extras và reviews đúng service; mã không tồn tại trả 404 với đúng error shape/message. Theo đúng tên trường trong contract, không suy đoán từ brief này.
+> - API đọc CSDL thật: thay đổi một giá trong CSDL test bằng truy vấn có tham số, rồi đọc HTTP để chứng minh giá và fromPrice phản ánh dữ liệu mới; khôi phục trạng thái bằng seed trong setup test, không sửa file seed.
+> - Không lộ trường nội bộ như includesMakeup nếu contract không công khai nó. Phân biệt chế độ mock với Express: `?mode=empty` ở server thật được bỏ qua theo contract, không ép Express giả lập mock.
+>
+> Không tự đặt thêm quy tắc 400 cho query/body/path chưa được contract xác định. Nếu thấy khoảng trống cần sửa contract trước để đáp ứng rubric, báo cụ thể trước khi viết assertion dựa trên quy tắc mới. Ca lỗi không được coi là bằng chứng tốt nếu chỉ qua vì endpoint chưa tồn tại: kiểm tra cả request thành công và error body của resource.
+>
+> Chạy riêng file mới với Node test, nạp server/.env như npm test, và dùng CSDL test đã xác nhận. Báo từng nhóm thất bại vì route chưa có hoặc behavior thiếu, không gọi lỗi setup/import/kết nối là test đỏ nghiệp vụ. Baseline 149/149 đã chạy ở lượt trước, không cần chạy lại toàn bộ suite chỉ để thấy endpoint mới chưa có.
+>
+> Chỉ viết test, không tạo endpoint/stub, không sửa source, helper chung, contract, seed, mock hoặc UI để test xanh. Không thêm dependency. Dừng để tôi commit test đỏ trước khi giao code. Không tự commit/push. Tự ghi file AI-LOG của lượt này trong docs/ai-log/entries/pa4/ bằng giờ thật; ghi số test và nguyên nhân fail thực tế, không chỉ đưa nháp trong chat, không dựng lại log ở root. Cuối lượt nêu file thay đổi, lệnh đã chạy, kết quả, lệnh stage và commit message tiếng Anh.
+
+### 2026-12-08 15:24 — Vy — Repair shared validation and reminder replacement
+
+Tool: OpenAI Codex, GPT-6 family; exact deployment identifier not exposed.
+
+> Đọc AGENTS.md, kế hoạch §10 và PO-DECISIONS mới nhất.
+>
+> Sửa phần dùng chung của Vy:
+> - error.js: URL không giải mã được trả 400 VALIDATION_FAILED.
+> - reminder-schedule.js: thay cả nhắc Chưa gửi và Gửi lỗi khi đổi giờ/hủy; giữ nhắc Đã gửi.
+> - Rà ví dụ GS-1024 trong reminders.md để chạy độc lập trên seed mới.
+> - Bổ sung ca S4 customer2 trên /api/conversations vào file test S4.
+> - Đo toàn bộ npm test với Node 22, 1 CPU, 1 GB; yêu cầu dưới 5 phút.
+>
+> Ghi brief trước khi sửa. Contract đổi thì commit trước code; viết và commit test đỏ trước triển khai, không hạ kỳ vọng test. Không thêm dependency hoặc sửa phần đồng đội. Chạy kiểm tra liên quan, ghi AI-LOG bằng kết quả thật. Làm hết rồi commit, push và báo phần đạt/chưa đạt. Chưa tạo PR, không tự merge.
+
+Use the isolated branch `vy/shared-helper-regressions`, based on F7 commit `0246fd0` (PR #76 is still open), without altering the user's working copies or demo databases. Read the current repository AGENTS.md, plan §10 and PO decisions 30–36. Commit this brief before adding tests. Add real HTTP regression coverage for malformed route encodings and reminder visibility after rescheduling/cancellation, preserving sent history and idempotence. Commit the observed failing regressions before implementation. Unexpected application errors must still be 500 INTERNAL.
+
+The existing reminders contract already uses GS-1020 on a fresh seed and explains GS-1024's verified-deposit prerequisite. Recheck its examples without changing them unless an actual contract defect is found; any necessary contract change precedes tests/code in its own commit. Keep the separate booking `mode=error` example unchanged.
+
+Add customer2 ownership cases in `server/test/S4-ownership.test.js` with successful owner controls, exact contract denials and unchanged database assertions. Customer conversation endpoints are not registered on this base, and the fetched teammate branches do not provide that implementation. Record those tests as genuinely red pending Hằng's API; do not add stub routes, skip tests, weaken expectations or implement her feature.
+
+Run all server tests, including the pending conversation cases, and all root tests using cached Node 22 in Docker with one CPU and 1 GiB memory. Use a new PostgreSQL 17 test container/database, report versions, limits, elapsed times, exit status and genuine failures. Record results in a new AI-LOG entry, commit each part after `npm run check`, and push the branch. Do not create a PR, merge, rewrite pushed history, add dependencies or change teammate feature code.
+
+### 2026-12-08 15:27 — Yến — Bookings admin endpoints
+
+Tool: Claude Code, Claude Opus 5.5. This turn takes over lane A from OpenAI Codex, whose quota ran out; the standing constraint block of the first test brief (`2026-12-07T00-38-yen-bookings-admin-tests.md`) still applies.
+
+```text
+Mình là Yến. Bạn tiếp nhận luồng A từ Codex (Codex hết quota). Dùng worktree có sẵn `D:\Temp\gs-yen-bookings`, nhánh `yen/bookings-admin`, không tạo worktree mới, không làm trong thư mục khác. Database test `gradstudio_yen_bk_test`, database chạy thử `gradstudio_yen_bk`, cổng 3101 (thử màn thì server trên 3001 nếu 3001 trống). Nhánh đã có PR draft #77, đầu nhánh `0d64148`, đã merge `main` `7b9564a`. Test đã commit ở `5ddacdc` (R2-agreement, R7-change-cancel, bookings-admin), contract đổi ở `e141fe0`; hai vòng review test của Claude Code nằm trong `D:\Temp\gs-yen-review-out\vong-1\REVIEW.md` và `vong-2\REVIEW.md`. Đọc lịch sử nhánh và các entry AI-LOG của luồng trước khi làm. Lượt này viết code, commit trên nhánh; chưa push.
+```
+
+### 2026-12-08 15:38 — Hằng — Implement the public catalogue API
+
+Tool: Claude Code (model to be recorded when the task is performed).
+
+> Triển khai F1 trên nhánh `hang/pa4-customer-api`, làm xanh 15 test HTTP trong `server/test/catalogue.test.js`. Trước khi sửa code, xác nhận file test đã được commit; đọc mã commit từ Git để ghi vào AI-LOG. Không sửa test để xanh. Contract chuẩn là `docs/api/catalogue.md` đã có trước test.
+>
+> Làm hai endpoint GET /api/catalogue và GET /api/catalogue/packages/{packageId}, theo cấu trúc routes → controllers → services → repositories. Chỉ thêm bộ file catalogue và import/đăng ký router tương ứng trong routes/index.js. Dữ liệu đọc từ PostgreSQL qua truy vấn có tham số; không đọc JSON seed hoặc hard-code dữ liệu trả về. Tính fromPrice từ giá gói hiện tại, bảo toàn thứ tự service/package/extra và các shape của contract; chi tiết chỉ lấy review của đúng service. Không lộ metadata nội bộ, không thêm dependency. API công khai bỏ qua Authorization kể cả sai/hết hạn; mode của mock không làm thay đổi dữ liệu Express.
+>
+> Theo contract cho status, error shape, message và trường public; không chỉ trả đủ các fixture để qua test. Không đổi contract hoặc thêm quy tắc validation chưa được định nghĩa. Nếu gặp mâu thuẫn thật sự giữa contract và rubric thì nêu cụ thể, không tự sửa contract/test/seed cho qua. Không làm PO 36, không sửa UI, mock, helper chung, auth hoặc phần của Vy/Yến.
+>
+> Kiểm tra: chạy riêng 15 test catalogue trước; sau khi xanh chạy npm test của server một lần để kiểm hồi quy, npm run check ở root và git diff --check. Kiểm git diff từ commit test đỏ đối với server/test để chứng minh test giữ nguyên. Dùng CSDL test riêng đã cấu hình, không chạy test trên DB demo. Không in secrets.
+>
+> Smoke các trang F1 hiện có với Express nếu môi trường browser sẵn sàng: danh mục, chi tiết gói, gói không tồn tại và ảnh catalogue. Không để frontend chạy trên CSDL mà suite đang reset; chạy tuần tự hoặc dùng DB demo riêng. Nếu không thể smoke, ghi rõ bước chưa thử; không nhận F1 đã nghiệm thu UI chỉ vì test API xanh. Không tự sửa giao diện hoặc mở rộng scope khi smoke phát hiện vấn đề; báo nguyên nhân và hướng sửa tối thiểu.
+>
+> Tự tạo file AI-LOG của lượt này trong docs/ai-log/entries/pa4/ bằng giờ thật, ghi mã commit test, kết quả thực tế, lỗi đã sửa và phần chưa kiểm; không chỉ đưa nháp trong chat. Không dựng lại AI-LOG.md/brief.md ở root. Không tự commit/push. Cuối lượt nêu file thay đổi, check đã chạy, giới hạn còn lại và lệnh stage theo nhóm: code endpoint riêng, hồ sơ riêng. Không stage client/dist/ hoặc .env.
+
+### 2026-12-08 15:38 — Yến — Bookings admin creation and reads
+
+Tool: Claude Code, Claude Opus 5.5. The standing constraint block of the first test brief (`2026-12-07T00-38-yen-bookings-admin-tests.md`) still applies.
+
+```text
+Test của luồng A đã commit sau review. Giờ viết code để R2 và các test của POST /api/admin/bookings xanh, cùng GET danh sách và GET chi tiết để A2, A3 mở được booking vừa tạo. Tạo booking trong một giao dịch (inTransaction): đọc đề xuất đã đồng ý, khóa hàng hội thoại để hai yêu cầu cùng lúc không sinh hai booking, kiểm giờ mở cửa và trùng bằng checkClash, tính tiền bằng depositFor/remainingFor, lưu phân công theo PO 29 và 32. Giá, cọc, trạng thái không bao giờ lấy từ body.
+
+Commit code riêng, không sửa test. Chạy npm test, rồi contract-check --only bookings-admin.md trên server mới seed cho các ví dụ của POST và GET, ghi ví dụ nào chưa qua vì thuộc phần F10 chưa làm. Thử màn: server trên 3001, Thảo, /admin/hoi-thoai, hội thoại đã đồng ý tạo booking đúng một lần, hội thoại chưa đồng ý vẫn khóa nút và nói lý do; mở booking vừa tạo ở /admin/booking và /admin/booking/<mã>, tải lại trang. Viết AI-LOG của lượt, tự kiểm, gửi mình kết quả. Chưa push.
+
+PO 36 (khóa Tạo booking khi khách gửi yêu cầu đổi giờ, ghi Thuê trang phục lúc tạo) chưa làm trong lượt này: không thêm hành vi nào ngoài contract hiện tại. CI của PR #77 đang đỏ ở bước Contract check vì mock chạy liền mọi file; không sửa contract, mock hay CI vì chuyện này, mình đang xử lý riêng.
+```
+
+### 2026-12-08 16:32 — Hằng — Write failing customer conversation HTTP tests
+
+Tool: Claude Code (model to be recorded when the task is performed).
+
+> Tiếp tục WG-26 trên `hang/pa4-customer-api`: viết test HTTP đỏ cho phần F3/F6 đã xác định trong `docs/api/conversations-customer.md`. Không chờ phần helper PO 36 để làm các endpoint đọc hội thoại, gửi tin, định tuyến yêu cầu và trả lời đề xuất hiện có.
+>
+> Tạo `server/test/conversations-customer.test.js`, dùng app thật, PostgreSQL test riêng và helper hiện có. Đọc contract, schema/seed, conversation-core.js trước khi viết. Kiểm tra các nhóm:
+>
+> - GET danh sách và chi tiết: chỉ dữ liệu của khách đăng nhập, shape và thứ tự theo contract, thiếu/sai token 401, sai vai trò 403, không tồn tại 404, không được đọc hội thoại người khác; validation và thứ tự lỗi đúng contract.
+> - POST messages: text và bookingRequest; định tuyến từ hội thoại đang mở, có booking, Hoàn thành và khi cần tạo hội thoại mới theo contract. Lấy ID phát sinh từ response. Kiểm tra nội dung lưu ở CSDL và đọc lại qua HTTP. Body/trường lạ, gói, extras, headcount và ngày giờ theo quy tắc đã xác định; request thất bại không để lại message/hội thoại mới hoặc thay đổi trạng thái.
+> - POST proposal-answers: đồng ý và từ chối proposal pending hợp lệ; trả lại detail đúng và lưu trạng thái/message; từ chối sai chủ, sai proposal, proposal đã thay, đã trả lời hoặc hội thoại đã có booking. Dùng helper/fixture trong test để chuẩn bị trạng thái, không gọi endpoint Admin chưa tồn tại. Kiểm tra hai lần trả lời cùng đề xuất không tạo hai câu trả lời thành công.
+> - Chat text đơn thuần không chấp nhận hoặc hủy thỏa thuận. Không viết test ép bookingRequest thay đổi lịch giữ proposal pending/accepted như hành vi cuối cùng: phần này thuộc PO 36, sẽ có contract và test riêng trước code sau khi đồng bộ helper.
+>
+> Không tự quyết lại PO 36 hoặc gửi thêm danh sách câu hỏi duyệt. Các lựa chọn Hằng đã trao đổi cho hướng tiếp theo là invalidated cho proposal hết hiệu lực, kể cả pending khi yêu cầu thay đổi có ảnh hưởng lịch/giá; trường hợp chỉ đổi trang phục so với yêu cầu khách trước đó giữ thỏa thuận. Chúng chưa được đồng bộ vào contract/helper, nên lượt này không viết assertion/code dựa trên chúng và không coi PO 36 hoàn thành. Nếu shared helper mới đã xuất hiện trong nhánh, báo chính xác commit và tác động, không tự đổi phạm vi lượt test này.
+>
+> Mỗi nhóm từ chối có đối chứng thành công để không qua chỉ vì route chưa tồn tại. Chỉ chạy file mới; kiểm tra lỗi setup/import/kết nối riêng, sửa lỗi test của chính lượt này trước khi commit. Không sửa seed, helper chung, contract, test catalogue, code endpoint, mock hoặc UI. Không thêm dependency, không skip test.
+>
+> Chạy npm run check và git diff --check. Tự ghi file AI-LOG thực tế trong docs/ai-log/entries/pa4/, giờ từ đồng hồ, các lỗi test gặp và kết quả đỏ đúng nguyên nhân. Không dựng lại log root, không tự commit/push. Cuối lượt nêu file đổi, số test, lý do fail, phần PO 36 còn chưa được kiểm và lệnh commit test riêng. Dừng để tôi commit test trước khi triển khai endpoint.
+
+### 2026-12-08 16:43 — Hằng — Remove an unintended PO 36 assumption from routing tests
+
+Tool: Claude Code (model to be recorded when the task is performed).
+
+> Review phát hiện file test F3/F6 chưa commit vẫn ép hành vi PO 36 dù báo cáo nói không có assertion như vậy. Trong test `F3 with an open thread: the services page, a booked thread and a finished thread`, vòng lặp kiểm `c.status === before.status` và `c.currentProposal` bằng `before.currentProposal` cho mọi case, gồm bookingRequest đổi ngày đi vào conv-linh-pending. Điều này vô tình bắt server giữ nguyên proposal pending sau khi yêu cầu thay đổi.
+>
+> Sửa đúng phạm vi: các assertion giữ nguyên status/currentProposal chỉ áp dụng với tin text. Với bookingRequest trong nhóm test định tuyến, giữ kiểm tra conversationId, số tin, kind/text, bookingCode, không tạo hội thoại thừa và không ghi vào hội thoại đã Hoàn thành; không khẳng định status/currentProposal trước khi contract/helper PO 36 được đồng bộ. Rà các test khác trong file để loại bỏ cùng giả định ngoài phạm vi nếu có, không giảm kiểm tra quyền, validation, atomicity của trả lời proposal hoặc persistence.
+>
+> Chạy lại riêng file test: xác nhận vẫn đỏ vì thiếu route, không phải setup. Không thêm test chỉ để tăng số lượng, không viết endpoint. Sửa trước khi commit test đỏ nên phải ghi rõ đây là sửa lỗi test trong giai đoạn red, không sửa test để code xanh.
+>
+> Entry `2026-12-08T16-40-hang-customer-conversation-red-tests.md` đã tồn tại nhưng chưa commit: giữ lịch sử, bổ sung dòng Update với giờ thực tế ghi lỗi review phát hiện, thay đổi và kết quả chạy lại. Sửa/ghi chú chính xác phạm vi câu "After each refusal ... compared with a snapshot": không nhận snapshot kiểm mọi trường dữ liệu hoặc từng request nếu code chỉ so một số cột hay ở cuối nhóm. Không viết lại kết quả lần chạy trước hoặc ghi "nothing went wrong".
+>
+> Chạy npm run check và git diff --check, báo các dòng sửa và kết quả. Không sửa contract, seed, source, helper, mock, UI, không tự commit/push. Sau lượt này tôi sẽ commit test đỏ rồi giao triển khai endpoint.
+
+### 2026-12-08 17:59 — Yến — Bookings admin A2–A4 screen check and rule table
+
+Tool: Claude Code, Claude Opus 5.5. The standing constraint block of the first test brief (`2026-12-07T00-38-yen-bookings-admin-tests.md`) still applies.
+
+```text
+Code F10 (đổi giờ, hủy, link file cuối) đã có trong `dfe85f3` cùng phần tạo booking; lượt này không viết lại, chỉ làm phần A3 còn thiếu. Nếu thấy code chưa đúng contract thì sửa trong commit code riêng, không sửa test.
+
+1. Ghi brief của lượt trước, như mọi lượt.
+2. Thử màn A2, A3, A4 bằng Thảo: server trên 3001 nếu 3001 trống (seed mới), `npm run dev` ở `client/`, mở thẳng route và tải lại.
+   - đổi giờ GS-1023 sang giờ Mai bận: thấy lý do trùng, lịch cũ còn nguyên;
+   - đổi sang giờ trống: thành công, danh sách và chi tiết cùng hiện giờ mới sau khi tải lại;
+   - hủy một booking: mở hộp thoại, đóng lại thì không có gì đổi; mở lại và xác nhận thì booking `Đã hủy`;
+   - GS-1021 còn khoản cọc đang chờ: đổi giờ và hủy đều bị chặn, thấy giờ hết hạn 14:10 ngày 23/10/2026;
+   - gắn link file cuối cho GS-1022 (đủ điều kiện) thành công, thay link được; một booking chưa đủ điều kiện thì form nêu điều kiện còn thiếu.
+   Ghi từng bước thấy gì. Bước nào không bấm được thì ghi lý do và gửi đúng request mà màn gửi qua proxy Vite (5173).
+3. Điền dòng R2 và R7 trong bảng "Rules R1–R9" của `BACKEND.md`: nơi ép luật (file và hàm), tên test, một yêu cầu minh họa dạng http như ví dụ contract. Commit riêng.
+4. Chạy lại `npm test` và `contract-check --only bookings-admin.md` (cả `--strict-values`) trên server mới seed, `npm run seed` hai lần cho cùng kết quả.
+5. AI-LOG của lượt, tự kiểm. Tắt mọi server đã mở. Chưa push.
+PO 36 và bước Contract check đỏ trên CI của PR #77 vẫn ngoài phạm vi lượt này.
+```
+
+### 2026-12-08 18:19 — Hằng — Implement the customer conversation API
+
+Tool: Claude Code (model to be recorded when the task is performed).
+
+> Làm phần F3/F6 đã xác định trên nhánh hang/pa4-customer-api để 30 test trong server/test/conversations-customer.test.js xanh. Trước khi sửa source, xác nhận test đỏ đã commit và ghi mã commit thật. Giữ nguyên test; không sửa contract, seed, helper chung hoặc test khác để qua.
+>
+> Triển khai bốn endpoint theo docs/api/conversations-customer.md: GET danh sách, GET chi tiết, POST messages và POST proposal-answers. Dùng bộ routes/controllers/services/repositories/conversations-customer.js, thêm import và đăng ký router trong routes/index.js. Nếu cần validator hoặc mapper riêng cho resource thì đặt trong cấu trúc hiện có, không thêm dependency.
+>
+> Đọc dữ liệu từ PostgreSQL, tham số hóa dữ liệu đầu vào trong SQL. Middleware xác thực JWT và vai trò customer; kiểm quyền sở hữu trước khi trả dữ liệu hoặc ghi. Validation, shape, thời gian +07:00, thứ tự hội thoại/tin nhắn và thông báo lỗi bám contract, không chỉ khớp fixture. Ngày giờ phải tồn tại thực tế, không để Date tự chuẩn hóa ngày sai. Dùng now từ app, không lấy đồng hồ máy thay APP_NOW.
+>
+> Gửi tin và định tuyến phải trong giao dịch: hội thoại Hoàn thành không nhận tin mới; yêu cầu mới từ booking đi đúng hội thoại mở; tránh hai request đồng thời tạo hai hội thoại mở cho cùng khách. Chọn khóa ổn định khi chưa có hội thoại để khóa, trong repository thuộc phần của tôi; giữ thứ tự khóa nhất quán và nêu cách làm khi báo cáo. Request bị từ chối không để lại thay đổi từng phần. Trả lời đề xuất phải gọi answerProposal của Vy thay vì viết lại logic của nó, truyền cùng transaction client khi cần để ghi và đọc detail nhất quán.
+>
+> PO 36 còn thiếu contract/helper đồng bộ: không tự thêm invalidated vào schema hoặc sửa helper của Vy. Không coi việc 30 test xanh là đã hoàn thành PO 36. Làm các endpoint hiện có, ghi rõ đường bookingRequest đổi yêu cầu chưa thực thi PO 36 để bổ sung tiếp; không tự biến hành vi tạm thành quyết định nghiệp vụ, không thêm assertion đóng băng nó. Nếu helper mới đã có trong nhánh thì đối chiếu commit và báo tác động trước khi tích hợp ngoài phạm vi này. Không tự hỏi lại các lựa chọn tôi đã chốt, chỉ nêu phụ thuộc kỹ thuật còn thiếu.
+>
+> Kiểm tra: chạy riêng 30 test, khi xanh chạy toàn bộ suite server một lần, npm run check và git diff --check. So git diff từ commit test đỏ đối với server/test để chứng minh test không đổi. Dùng CSDL test riêng hiện có, không dùng DB demo. Không in secrets. Nếu test sai thật hoặc shared helper thiếu khả năng cần thiết thì nêu ca cụ thể, không sửa cho qua; tiếp tục phần độc lập.
+>
+> Smoke qua HTTP các luồng chính bằng API thật và tài khoản demo. Browser nếu có thì thử chat, gửi yêu cầu, đồng ý/từ chối giờ; không đổi UI trong lượt này. Nếu chỉ thử HTTP thì ghi đúng, không gọi đó là nghiệm thu giao diện. Không chạy demo trên CSDL đang bị test reset. Không để vấn đề browser làm chậm phần endpoint đã kiểm được.
+>
+> Tự tạo file AI-LOG trong docs/ai-log/entries/pa4/ bằng giờ thật, ghi commit test, lỗi gặp, check thực tế và PO 36/UI còn thiếu. Không dựng lại log root. Không tự commit/push, không stage .env hoặc client/dist/. Cuối lượt đưa file đổi và lệnh commit: code endpoint riêng, hồ sơ riêng.
+
+### 2026-12-08 18:36 — Hằng — Prepare the staff and gallery API
+
+Tool: Claude Code (record the actual model in the AI-LOG).
+
+> Tiếp tục WG-25/WG-27 trên nhánh `hang/pa4-staff-gallery-api`, bắt đầu từ nhánh customer-api đã commit. Lượt này chuẩn bị contract F8/F9 và thêm Multer đã được Vy duyệt; chưa viết test hoặc endpoint trước khi tôi commit các phần chuẩn bị.
+>
+> Đọc AGENTS.md, kế hoạch §10, PO 34/35, docs/api/staff-jobs.md, gallery.md, payments.md, schema/seed, transitions.js và helper hiện có. Chỉ rà phần cần làm, không khảo sát lại toàn dự án. Các quyết định nghiệp vụ thường lệ tôi được tự chốt rồi thông báo nhóm; đừng tạo vòng xin duyệt cho việc đã có trong PO. Helper/schema chung vẫn do Vy xử lý.
+>
+> Cập nhật contract thuộc tôi để khớp PO 34: Chụp ảnh và Trang điểm không được chuyển ngược trong lúc còn khoản 70% pending còn hạn; sau khi ghi nhận thanh toán thành công thì khóa ở Hoàn thành; Chỉnh ảnh chỉ bắt đầu sau khi trả 70%; danh sách ảnh khóa theo lựa chọn đã lưu gần nhất khi khoản được ghi nhận thành công. Kiểm tra cả các endpoint chỉnh ảnh chi tiết đã được duyệt trong staff-jobs.md, không bỏ sót khi lập danh sách endpoint. Ghi rõ hết hạn dùng APP_NOW, tiền nhận sau hạn không tính paid theo PO 35. Cập nhật error shape, ví dụ HTTP và Changes cần thiết; không tự đổi payments.md/helper/seed của Vy.
+>
+> Vy đã đồng ý thêm Multer, yêu cầu commit dependency riêng và kiểm npm ci --ignore-scripts. Thêm dependency vào server/package.json và lock bằng phiên bản phù hợp đã kiểm chứng, rồi chạy npm ci --ignore-scripts. Không thêm gói khác. Không implement upload trong lượt dependency. File dependency tách khỏi contract để tôi commit riêng, ghi phê duyệt của Vy và kết quả cài đặt thật vào AI-LOG; không hỏi lại quyền.
+>
+> Chuẩn bị bảng endpoint và ca HTTP đỏ cho R5-photo-choice.test.js, R6-steps.test.js, S5-upload.test.js cùng ca resource staff/gallery cần thiết. Dùng helper trạng thái cho phần Nhận ảnh để không chờ thanh toán; ca trả 70% quá sớm phải gọi API thật của Vy và giữ đỏ nếu endpoint chưa có, không skip hoặc giả lập pass. Nếu phát hiện helper thiếu hoặc schema không hỗ trợ, báo lời gọi/tình huống và thay đổi tối thiểu gửi Vy, tiếp tục phần độc lập.
+>
+> Không sửa code endpoint, UI, mock, test cũ, seed hoặc helper chung. Không tự commit/push hoặc đổi nhánh. Tự tạo file AI-LOG thực tế trong docs/ai-log/entries/pa4/ theo giờ thật, không đưa nháp thay file và không build log root. Chạy npm run check và git diff --check; cuối lượt nêu đúng file cần commit theo nhóm contract, dependency, hồ sơ, và phần còn thiếu. Sau khi commit chuẩn bị, lượt tiếp theo viết test HTTP đỏ trước code.
+
+### 2026-12-08 18:48 — Hằng — Write failing staff and gallery HTTP tests
+
+Tool: Claude Code (record the actual model in the AI-LOG).
+
+> Tiếp tục WG-27 và WG-25 trên hang/pa4-staff-gallery-api. Xác nhận contract PO 34/35 và dependency Multer đã commit trước khi viết test. Ghi commit thật trong AI-LOG. Lượt này chỉ viết/chạy test đỏ, không viết endpoint/stub, không sửa contract/seed/helper/test cũ.
+>
+> Hai nhận định lượt trước cần điều chỉnh để không tạo phụ thuộc giả: không có helper pending không chặn test rule 7. Tạo fixture payment bằng SQL có tham số trong file test hoặc helper riêng mới của resource do tôi sở hữu, không sửa helper chung của Vy hay file seed. Khoản nhận trễ nếu lưu Thất bại đúng PO 35 sẽ không được bookingFacts hiện tại tính là paid; chưa thể kết luận phải sửa remainingPaid. Không tự gán settled_at là thời điểm nhận xác minh khi chưa thống nhất nghĩa với Vy. Metadata đối soát sau hạn cần Vy phối hợp, nhưng không ngăn test failed/expired không mở quyền paid. Bổ sung Update có ngày giờ vào entry chuẩn bị 18:46, giữ lịch sử và sửa các nhận định chặn việc nói trên; không ép Vy thêm cột cụ thể.
+>
+> Viết R5-photo-choice.test.js, R6-steps.test.js, S5-upload.test.js và test resource staff-jobs/gallery cần thiết. Đọc toàn bộ endpoint trong staff-jobs.md (kể cả editing và editing/report), gallery.md, schema và helpers. Mọi hành vi chính phải qua HTTP thật vào app với PostgreSQL test; không thay bằng gọi service để được xanh. Chỉ dùng SQL/helper để chuẩn bị tiền điều kiện, tạo ảnh/file riêng hợp lệ và kiểm trạng thái sau request. Mở app một lần mỗi file, reseed giữa test thay đổi dữ liệu; UPLOAD_DIR tạm riêng, dọn đúng file do test tạo.
+>
+> R5: đọc gallery/ảnh đúng quyền, lưu lựa chọn hợp lệ; sai chủ, ảnh booking khác, ID không có, trùng ID theo contract; biên số ảnh 10/11, 30/31, 60/61 từ snapshot booking, thay catalogue không đổi limit; atomicity của lựa chọn và per-photo notes theo contract; khóa sau paid, không khóa khi pending/expired/failed. Fixture nhiều ảnh do test tạo, không sửa shared seed.
+>
+> R6: Nhận ảnh đúng quyền, đủ tiền và link cuối thì booking và hội thoại hoàn thành nguyên tử; thiếu tiền/link hoặc sai trạng thái trả lỗi đúng, không đổi dữ liệu. Dùng assertTransition/bookingFacts qua endpoint sau này, không tạo bản sao logic trong test. Nhóm riêng gọi POST /api/payments thật để kiểm trả 70% trước shoot/selection và ca đối chứng đủ điều kiện theo payments.md; nhóm này có thể còn đỏ khi endpoint Vy chưa có, không skip hay đổi assertion để che. Phân biệt rõ test gallery do tôi cần làm xanh và test tích hợp chờ payments.
+>
+> S5: multipart thật, JPEG/PNG đúng contract; file quá limit một byte; HTML giả JPEG; tên ../../index.js phải lưu tên server sinh trong UPLOAD_DIR; kiểm byte trả lại qua HTTP, MIME ảnh/nosniff/cache theo contract và đúng quyền. Request bị từ chối không để file hoặc row thừa. Có đối chứng upload thành công trong nhóm lỗi để không xanh vì route thiếu. Dùng giới hạn và field name của contract, không đoán từ brief.
+>
+> Staff resource: list/detail đúng assignment/role, update status và quyền; rule 7 cả makeup/shoot khi live, same-status và expiresAt theo contract, nhiều khoản pending, hết hạn đúng mốc qua mutable app clock; paid khóa, editing chỉ bắt đầu sau paid; upload trong pending được phép. Kiểm editing/detail/report theo contract, gồm read-only, progress và điều kiện report. Chỉ khóa trạng thái công việc theo đúng rule, không tự đồng bộ booking hoàn thành từ job status.
+>
+> Không bỏ ca hợp lệ để giảm số fail; mỗi nhóm từ chối cần đối chứng thành công. Không test CSS/markup, không thêm dependency. Chạy từng file mới để phân biệt missing route với lỗi fixture/setup/import; sửa lỗi test trong giai đoạn red trước khi giao commit. Không chạy full suite chỉ để thấy route chưa có. npm run check và git diff --check. Báo số fail từng file, lý do và test tích hợp còn phụ thuộc.
+>
+> Phần http example PO 34 mới còn thiếu phải được bổ sung và đồng bộ mock trong lượt riêng trước nghiệm thu; 161/161 mock hiện tại chỉ hồi quy ví dụ cũ. Không để việc này biến thành lý do bỏ test HTTP rule 7 trên Express. Lượt này không sửa mock/contract.
+>
+> Tự tạo AI-LOG bằng giờ thật trong docs/ai-log/entries/pa4/, ghi fixture đã tạo, lỗi đã gặp và kết quả thật. Không build log root hoặc tự commit/push. Cuối lượt đề xuất lệnh stage test từng nhóm luật/resource riêng và hồ sơ riêng; dừng trước code để tôi commit red tests.
+
+### 2026-12-08 18:58 — Vy — Separate PA3 and PA4 contract execution
+
+Tool: OpenAI Codex, GPT-6 family; exact deployment identifier not exposed.
+
+> Continue vy/shared-helper-regressions, without a PR. Preserve the PA3 mock and mode=error 500 example. Run PA4 examples on Express, reseeding before each file and checking an ordinary booking read as 200. Clarifying milestone scope in the contract is authorized, committed before code. Do not force Express to simulate mock failures, omit examples or disable gates just to pass. Separate CI and documentation. Missing endpoints remain failures. Preserve all four conversation S4 tests and await Hằng's API. Do not implement teammate features, skip tests, weaken assertions or add dependencies. Read AGENTS.md, plan §10, the rubric and current PO decisions. Brief first, factual AI-LOG after work, run checks, commit and push; no merge.
+
+Freeze the complete currently working PA3 mock contract view, including the already approved payment overlay, before changing the shared PA4 contract scope. Retain all its examples and record provenance/checksums. Add an explicit PA3-only scope around the booking mock-error example and an ordinary PA4 read example. Commit contract changes first, then failing tests of target selection/preservation, then runners and CI. Keep the original course checker unchanged. PA4 must stop/start Express and reset/seed a guarded test database per resource; run every resource and report each failure, rather than treating absent endpoints as passing. Keep the PA3 and PA4 CI jobs independent so missing PA4 APIs cannot hide PA3 results or server tests. Existing tests, mock data, seed and teammate resource implementations remain unchanged. Manual sandbox success is not claimed.
+
+- **Update (2026-12-08):** The English quoted block above is a translated summary, not a verbatim prompt. The original Vietnamese user message in this conversation begins: “Tiếp tục nhánh vy/shared-helper-regressions, chưa tạo PR.” It explicitly authorizes milestone scope clarification, separate CI checks, unchanged S4 tests, commit/push and no PR or merge.
+
+### 2026-12-08 19:06 — Yến — Bookings admin push to the draft pull request
+
+Tool: Claude Code, Claude Opus 5.5. The standing constraint block of the first test brief (`2026-12-07T00-38-yen-bookings-admin-tests.md`) still applies.
+
+```text
+Lượt A3 đã xong. Giờ push code của luồng A lên PR draft #77.
+
+1. Ghi brief của lượt trước, như mọi lượt.
+2. Fetch `origin/main`. Nếu `main` đã đi tiếp sau `7b9564a` thì merge vào nhánh bằng merge commit (không rebase, không amend); có xung đột thì dừng và báo mình.
+3. Trên HEAD cuối, chạy và lập bảng (lệnh, kết quả thật, đạt hay không):
+   - `npm run check` ở gốc;
+   - trong `server/`: `npm ci --ignore-scripts`, rồi `npm test` trên `gradstudio_yen_bk_test`: xanh hết, không `.skip`, `.only`, `todo`;
+   - `contract-check --only bookings-admin.md` và `--strict-values` trên server mới seed cổng 3101;
+   - `npm run seed` hai lần cho cùng kết quả;
+   - ba file test giống hệt bản ở `5ddacdc`; `git diff 5ddacdc -- server/test docs/api server/db` chỉ có phần đến từ merge `main`;
+   - thứ tự commit: test → code → các AI-LOG; mỗi lượt có brief và AI-LOG.
+   Một mục chưa đạt thì dừng, không push, báo mình.
+4. Viết AI-LOG của lượt (kèm bảng trên), commit, rồi push thường lên nhánh của PR #77. Không force push.
+5. Giữ PR ở draft, không đánh dấu Ready for review. Cập nhật mô tả PR cho đúng hiện trạng: code đã có (SHA commit code), test xanh, phần còn lại (review code, PO 36, bước Contract check của CI). Không ghi mã Jira, không thêm chữ ký công cụ AI.
+6. Chờ CI chạy xong, đọc log, rồi báo mình: SHA đã push, bảng ở bước 3, từng bước CI xanh hay đỏ kèm lý do thật. Bước Contract check có thể vẫn đỏ vì CI chạy mock liền mọi file: không sửa contract, mock, CI hay test vì chuyện đó, chỉ báo lại.
+```
+
+### 2026-12-08 19:07 — Hằng — Implement staff jobs, gallery and preview uploads
+
+Tool: Claude Code (record the actual model in the AI-LOG).
+
+> Triển khai WG-25 trên hang/pa4-staff-gallery-api sau khi xác nhận fixture và bốn file test đỏ đã commit; ghi mã commit thật. Làm xanh 34 staff-jobs, 16 R5, 10 R6 gallery và 13 S5 (73 test thuộc phần của tôi). Ba test R6 với POST /api/payments thuộc Vy có thể còn đỏ: giữ nguyên, không skip, không giả lập endpoint thanh toán. Đọc contract đầy đủ và fixtures trước khi code, không chỉ khớp assertions. Không sửa test/contract/seed/helper chung để qua.
+>
+> Làm theo lớp routes/controllers/services/repositories cho staff-jobs và gallery; upload middleware riêng dùng Multer đã duyệt, không dependency mới. Bao gồm editing và editing/report của staff-jobs.md, gallery/selection/receive và bytes preview. Không sửa UI/mock/phần của Vy/Yến. Có thể thêm file nội bộ resource để tránh service quá lớn, không tạo top-level folder mới.
+>
+> Register router theo đúng đường dẫn endpoint. Nếu mount vào prefix dùng chung /api/bookings thì auth/role của gallery phải chỉ chạy cho đường gallery/selection/receive của mình, không router.use customer chặn routes booking của Vy/Yến. Tương tự tránh intercept resource khác trên prefix /api/staff. Không sửa auth chung.
+>
+> Mọi query tham số hóa, DTO/notice/allowedStatuses/canUpload/canReceive/selection/notes/editing đúng contract. Kiểm role và ownership trước truy cập byte hoặc mutation. Giao dịch và khóa booking nhất quán cho status job, upload, lưu selection, nhận ảnh và editing; báo thứ tự khóa để phối hợp payments của Vy. Không sao chép logic assertTransition/bookingFacts/setConversationStatus của Vy: gọi với transaction client. Không cho job status tự hoàn thành booking. Nhận ảnh cập nhật booking và hội thoại trong cùng transaction, rollback khi trigger test gây lỗi.
+>
+> Đọc deadline theo app now. Live là pending và now < expiresAt; expired/failed không giữ lock hoặc mở quyền paid. Paid nhận trước hạn vẫn paid dù hiện tại đã qua deadline, không kiểm now < expiresAt để làm mất khoản đã trả. PO35 metadata đối soát chưa có: không tự thêm cột/schema nền hoặc suy diễn settled_at chưa thống nhất; dùng trạng thái Thất bại để loại khoản trễ theo contract. Bất kỳ giới hạn tích hợp thực sự nào phải báo rõ, không nhận đã kiểm callback/race thanh toán chưa có.
+>
+> Upload kiểm byte đầu và size, giới hạn Multer, file name do server sinh và UPLOAD_DIR, không dùng filename khách làm đường dẫn. Giữ xử lý malformed multipart và các field limits đúng contract. Khi lỗi phải dọn file và row của request; không xóa file người khác. Phục vụ bytes qua endpoint có quyền, đúng MIME/cache/nosniff, không expose thư mục uploads static. Lưu và đọc byte bằng Buffer, không helper JSON làm hỏng ảnh.
+>
+> Test malformed JSON của staff đòi Dữ liệu chưa hợp lệ. trong khi parser chung sinh message khác. Có thể dùng error handler scope router staff để chuyển lỗi entity.parse.failed thành AppError theo contract, rồi chuyển error chung; không đổi global parser/error handler làm ảnh hưởng test F3/auth. Kiểm rằng lỗi từ app parser thực sự tới handler scope resource. Nếu không xử lý được trong resource thì báo cụ thể, không lén sửa test hoặc contract cho xanh. S5 token query phải không đọc ảnh; ưu tiên 401 khi thiếu header theo auth order của contract, không nhận token query.
+>
+> Làm tuần tự theo dependency dữ liệu: gallery read/selection và bytes; staff read/status/upload; editing/report và receive. Smoke targeted trong lúc làm; nếu cần nghỉ/báo tiến độ, giữ các phần hoàn chỉnh và ghi rõ còn gì, không dừng chỉ vì ba test payments thiếu. Khi xong chạy riêng bốn file và ghi kết quả mỗi file. Chạy full server một lần: dự kiến 267/270 nếu chính xác chỉ ba ca payments còn fail, nhưng báo số thực tế, không khẳng định trước. Không nới test/skip để CI xanh; PR chưa thể báo mọi check xanh khi còn integration fail.
+>
+> npm run check, git diff --check, git diff từ commit red đối với server/test phải rỗng. Browser nếu có thì smoke Staff/gallery trên DB demo riêng, không DB đang reset; thiếu browser thì ghi đúng. Không làm test UI/CSS mới hoặc rebuild client/dist. Tự tạo AI-LOG bằng giờ thật với commit red, lỗi gặp, check và phần chưa kiểm. Không build root logs. Không tự commit/push; cuối lượt liệt kê file và lệnh commit theo resource/upload/hồ sơ rõ ràng, code không gộp test.
+
+### 2026-12-08 19:24 — Hằng — Correct report retry version tracking
+
+Tool: Claude Code (record the actual model in the AI-LOG).
+
+> Review xác nhận hai vấn đề trước commit endpoint: test deadline query thiếu booking scope; report() chấp nhận current-1 sau due-date-only mutation, trái contract yêu cầu không có mutation sau report. Thiếu cột không phải lý do chấp nhận bug: kế hoạch cho tôi dải migration 100–199 để mở rộng resource của mình.
+>
+> Lượt này chỉ thêm regression test HTTP cho lỗi version, chưa sửa source. Test deadline hiện có chỉ sửa đúng query thành WHERE type = 'remaining' AND booking_code = $1, ['GS-1020']; giữ mọi assertion, fixture và kết quả cũ. Chỉ làm sửa query sau khi tôi đã duyệt scope này, không sửa test khác để code xanh. Khi thêm regression, test cần: báo cáo ở input version 2 → current 3; đổi duy nhất dueDate ở version 3 → current 4, report và link giữ nguyên; report với version 3 phải 409, không đổi thời gian/link/version; retry version 2 cũng stale; report current 4 cùng link vẫn idempotent. Kiểm cả retry cùng input ngay sau report vẫn 200 như contract cũ. Lấy version từ response thay vì phụ thuộc hardcoded nếu fixture khác.
+>
+> Nếu chưa có đủ trạng thái chuẩn bị, dùng HTTP editing/report đã có và fixture riêng để có selection/paid/all photos done, không sửa shared seed/helper. Chạy targeted staff-jobs, ghi rõ test deadline đã xanh và regression mới đỏ vì nhận 200 thay 409. Không sửa source/migration trong lượt này. Ba payments integration vẫn giữ nguyên.
+>
+> Tự tạo AI-LOG thực tế, ghi test được phép sửa bởi review của Hằng (chỉ scope query booking), test mới và kết quả. Không rewrite lịch sử, không tự commit/push. Sau khi tôi commit regression đỏ, lượt code tiếp sẽ thêm migration trong dải 100–199 chưa dùng để lưu provenance phiên bản report, cập nhật recordReport/clearReport và mọi đường ghi/xóa report, dùng dữ liệu persisted qua request/restart, không cache memory hoặc suy ra từ timestamp. Không sửa migration 006 của Vy. Không thay contract để hợp thức hóa nhận stale version.
+>
+> Các phần cần tích hợp còn lại phải giữ trong báo cáo: ba payments tests, PO36, mock/http examples PO34, browser smoke, BACKEND.md. progress.editing có thể là DTO tính từ selection_photos/editing_records; không yêu cầu thêm cột chỉ vì contract có object progress, cần đối chiếu phía Admin khi có endpoint.
+
+### 2026-12-08 19:24 — Vy — Implement the shared PO36 proposal invalidation core
+
+Tool: OpenAI Codex, GPT-6 family; exact deployment identifier not exposed.
+
+> Làm phần schema/helper PO 36 của Vy trên nhánh riêng vy/po36-proposal-invalidation, không sửa nhánh PR #80.
+>
+> Đọc AGENTS.md, kế hoạch §10, PO-DECISIONS và contract PO 36 mới nhất của Hằng/Yến trước khi sửa.
+>
+> Theo quyết định đã chốt: thêm trạng thái proposal invalidated, giữ lịch sử đề xuất cũ. Đổi ngày/giờ/gói/số người hoặc nhu cầu trang điểm: vô hiệu hóa đề xuất pending hoặc accepted. Hội thoại chưa có booking về Đang tư vấn; giữ đề xuất hết hiệu lực để hiển thị lý do: “Khách đã gửi yêu cầu đổi giờ”. Chỉ thêm/bớt trang phục so với yêu cầu khách trước đó thì giữ lịch đã thỏa thuận; không so với giờ Admin đề xuất.
+>
+> Bổ sung migration và helper nguyên tử trong cùng transaction, khóa cùng dòng hội thoại với thao tác tạo booking. Nếu booking đã được tạo trước, không vô hiệu hóa lịch của nó. Đạt: giữ lịch sử; gọi lặp an toàn; rollback không để dữ liệu dở; hai thao tác chạy đồng thời không tạo booking bằng giờ đã hết hiệu lực. Kiểm cả pending, accepted và ngoại lệ trang phục.
+>
+> Không viết thay endpoint của Hằng/Yến. Ghi rõ cách gọi helper, khóa và lỗi trả về để hai bạn tích hợp. Nếu contract/chi tiết kỹ thuật còn thiếu thì báo đúng điểm thiếu, không tự đoán. Ghi brief trước; contract đổi thì commit trước code. Viết và commit test đỏ trước triển khai, giữ nguyên kỳ vọng. Không thêm dependency hoặc sửa test/seed để qua gate. Chạy check và test liên quan; ghi AI-LOG bằng kết quả thật. Commit, push và báo phần đạt/chưa đạt; chưa tạo PR, không tự merge.
+
+The quote above preserves the user's requirements with line wrapping removed. Start from origin/main `6a0a1a1`, in a separate worktree and test database, without changing PR #80. Read the newest pushed customer/admin contracts and PR #77/#78/#80 comments: no PO36 technical contract is present. Vy confirmed in chat that Hằng has not sent it yet. Therefore define only Vy's internal helper contract, and explicitly leave public DTO mapping and endpoint integration unverified. Do not invent a public reason field or guess costume categories from names; accept server-owned explicit costume classification, conservatively invalidating other changed extras.
+
+Commit the internal helper specification before tests/code. Add failing tests before migration/runtime implementation. Test actual PostgreSQL locking through isolated HTTP test adapters, with successful controls, rollback, idempotent invalidation, pending/accepted states and costume-only comparison against the latest customer request. Fix the shared lock's LEFT JOIN snapshot hazard by locking the conversation first and then reading its booking in a separate statement. Test both serialization orders against the booking guard; actual teammate endpoints remain untouched and need integration checks later. Record genuine results, run npm run check before every commit, commit and push. No PR or merge.
+
+### 2026-12-08 19:35 — Hằng — Persist report version provenance
+
+Tool: Claude Code (record the actual model in the AI-LOG).
+
+> Tôi tiếp tục trên nhánh `hang/pa4-staff-gallery-api`. Chỉ bắt đầu lượt source này sau khi tôi đã duyệt và Codex đã commit riêng thay đổi trong `server/test/staff-jobs.test.js`: sửa query GS-1020 và regression report đỏ. Kiểm tra Git thực tế, ghi hash commit test thật trong AI-LOG; nếu test chưa commit thì dừng, không tự commit hoặc sửa source trước.
+>
+> Review đã xác nhận test mới khớp contract: report input 2 → current 3; immediate retry input 2 vẫn 200; chỉ đổi dueDate 3 → 4 thì report với 3 hoặc 2 đều phải 409 và không đổi DB; report current 4 cùng link vẫn idempotent. Claude báo 34/35 targeted xanh, test mới đỏ tại 200 thay vì 409; các assertion sau đó chưa chạy tới. Codex đã đọc diff và tự chạy `npm run check`/`git diff --check` thành công trước khi tạo brief này, chưa tự rerun suite.
+>
+> Bạn sửa bug ở `server/src/services/staff-jobs.js` và repository gallery: không chấp nhận retry chỉ vì `version === current - 1 && reported && sameLink`. Phải có provenance phiên bản report lưu trong PostgreSQL để chứng minh input đó thuộc report hiện hành và không có mutation sau report. Một phương án là lưu version kết quả khi ghi report, rồi stale retry chỉ hợp lệ khi current vẫn bằng version đó và input bằng version đó trừ một. Bạn chọn cách triển khai rõ ràng tương đương, trong cùng transaction/booking lock hiện có. Không suy từ timestamp, không cache memory, không đưa metadata nội bộ này ra DTO.
+>
+> Thêm migration mới trong dải của tôi 100–199 chưa dùng (local lúc review mới có 000–007; vẫn kiểm lại trước khi chọn số). Không sửa migration 006 hoặc migration đã tồn tại, shared seed/helper của Vy. Dữ liệu report cũ chưa có provenance không được đoán để cho stale retry qua; report ở current version vẫn theo contract. Kiểm việc migration được áp dụng bằng cơ chế hiện có và không cần sửa helper chung.
+>
+> Rà mọi đường `recordReport`, `clearReport`, cập nhật selection, thay trạng thái từng ảnh và PO26 whole-job transition. Ghi report mới hoặc thay link tại current phải ghi provenance nhất quán với version sau mutation; xóa report phải xóa provenance. Due-date-only edit giữ report/link nhưng tăng version nên retry input cũ mất hiệu lực. No-op không tăng version. Whole-job completion/reopening phải giữ đúng contract và metadata tương ứng, không bỏ sót đường version-only report. Giữ current-version idempotency và retry ngay sau report; không đổi contract hoặc sửa test để làm xanh.
+>
+> Chạy targeted staff-jobs để toàn bộ regression mới đi hết, rồi R5/R6/S5 và full server suite trên DB test đã cấu hình. Kiểm tra đích DB và môi trường trước khi chạy; không in secrets, không dùng DB/container của người khác. Chạy `npm run check` và `git diff --check`. Nếu kiểm tra bị môi trường chặn thì ghi rõ chưa chạy/không xác minh, không gọi là pass. Trong lượt này không sửa test đã commit; phát hiện thiếu ca kiểm tra mới thì báo riêng để giữ thứ tự test trước source.
+>
+> Có bàn giao mới từ PR #80: https://github.com/NhatVy177/grad-studio/pull/80#issuecomment-7516619470 . Vy yêu cầu nhận toàn bộ `vy/shared-helper-regressions` bằng merge commit vào nhánh API của tôi, giữ lịch sử test trước code, rồi mở PR thay thế khi đạt kiểm tra. PR head lúc Codex đọc là `66c0b0244767893ac03b296aeb45e063087b117f`; commit này chưa là ancestor của HEAD local `ac6cfa4`. Nhánh đó đã có API payments và migration 008; vì vậy ba ca R6 đang 404 ở local phải được chạy lại sau tích hợp, không tiếp tục coi thiếu payments là giới hạn cố định. Không tự merge/push/đóng PR/xóa nhánh trong lượt sửa bug này. Nhận nhánh sau khi phần source đang dở đã được review và commit để không trộn thay đổi.
+>
+> Review có sẵn của tài khoản tôi trên PR #80 chỉ ra test S4 `proposal-answers` đòi 200 nhưng contract là 201; còn góp ý runner không có JSON thì phải ghi FAIL và tiếp tục, và đường dẫn output chưa ignore. Đây là các việc bàn giao theo dõi riêng, không mở scope sửa helper/test/runner của Vy trong lượt này. Không bỏ test hay đổi contract để hợp thức hóa sai lệch. Khi tích hợp, giữ đủ router F1/F3/F6/F8/F9 của tôi và booking/payment/reminder của Vy trong `routes/index.js`.
+>
+> Tự tạo file AI-LOG thực tế cuối lượt, heading và tên từ đồng hồ, ghi migration/source thực sự đổi, kết quả từng check, mọi lỗi và phần chưa xác minh. Không rewrite entry 19:21 hoặc 19:31; cần đính chính thì thêm Update. Không tự commit/push, không credit AI vào commit. Các phần còn lại vẫn theo dõi: PO36, mock/ví dụ HTTP PO34, BACKEND.md, browser smoke, selection/payment race và đối chiếu progress.editing phía Admin sau tích hợp.
+
+Commit preparation (Codex performs only after my approval):
+
+- Branch: `hang/pa4-staff-gallery-api`.
+- First commit, tests only: `server/test/staff-jobs.test.js`.
+- Message: `Scope the deadline query and add the failing report retry regression`.
+- Second commit, records and next brief: the 19:31 AI-LOG entry and this brief.
+- Message: `Record the report retry regression and request persisted version tracking`.
+- Keep the 19:21 AI-LOG for the later implementation records commit. Do not stage `client/dist/` or any source in these two commits.
+
+```powershell
+git add -- server/test/staff-jobs.test.js
+git commit -m "Scope the deadline query and add the failing report retry regression"
+git add -- docs/ai-log/entries/pa4/2026-12-08T19-31-hang-editing-report-review-fixes.md docs/brief/entries/pa4/2026-12-08T19-35-hang-report-provenance-fix.md
+git commit -m "Record the report retry regression and request persisted version tracking"
+```
+
+Source/migration commit paths and message will be proposed from the actual reviewed diff after this turn. No blanket staging, merge, push or branch deletion is included.
+
+### 2026-12-08 20:09 — Hằng — Integrate the PR 80 API handoff
+
+Tool: Claude Code (record the actual model in the AI-LOG).
+
+> Tôi tiếp tục PA#4 trên `hang/pa4-staff-gallery-api`. F8/F9 đã được review và commit: migration `775bc18`, source `03d2263`, AI-LOG `c17a0bf`. Regression report đỏ có trước source tại `3ade591`. Không giao lại phần implement đã xong. Kiểm Git thực tế và chỉ giữ `client/dist/` untracked, không add/xóa/ignore thư mục đó.
+>
+> Vy bàn giao toàn bộ `vy/shared-helper-regressions` qua PR #80: https://github.com/NhatVy177/grad-studio/pull/80#issuecomment-7516619470 . Codex kiểm lúc 20:09 ngày 08/12: PR vẫn OPEN/Draft, head `66c0b0244767893ac03b296aeb45e063087b117f`, chưa có phản hồi mới. Cần giữ toàn bộ nhánh bằng merge commit, không cherry-pick/squash/rebase. Không đóng PR, xóa nhánh, push, mở PR hoặc gửi bình luận trong lượt này.
+>
+> Quyền Git: bạn không tự commit/merge. Bước nhận nhánh local cần tôi cho phép riêng; brief này không thay quyền đó. Nếu chưa có merge đang dở hoặc merge đã được tôi xác nhận, chỉ đọc/preflight và báo sẵn sàng, không sửa source tích hợp. Khi tôi đã khởi tạo/cho phép bước merge, bạn xử lý conflict và kiểm tra nội dung; để Codex đề xuất/check/stage/commit khi tôi duyệt. Ghi rõ parent/hash thật và tình trạng merge trong AI-LOG. Không stash/reset hoặc bỏ thay đổi để làm sạch cây.
+>
+> Nguồn đã có object local ở `66c0b02`; trước khi nhận nhánh phải đối chiếu lại PR head để không dùng ref cũ. Nếu head thay đổi, đọc diff tăng thêm trước. Codex so sánh hai phía từ merge-base: chỉ `server/src/routes/index.js` có thay đổi ở cả hai nhánh; đây chưa phải kết quả merge thử. Resolve bằng giữ đầy đủ router: auth, availability, admin, catalogue, conversationsCustomer, gallery/previews/staffJobs của tôi và bookingsCustomer/payments/reminders của Vy. Giữ `staffJobsBodyErrors` đúng scope và auth gallery theo từng route để không chặn booking/payment bên Vy. Kiểm cả import và mount, không chọn nguyên ours/theirs.
+>
+> Giữ nguyên fixes của Vy cho URIError, reminder failed/unsent, runner PA3/PA4, CI, các API F7 và migration 008; giữ migration 100 cùng provenance report của tôi. Kiểm migrate trên DB test và danh sách schema_migrations có cả 008 lẫn 100, không sửa migration đã tồn tại. Không sửa shared helper, seed, dependencies hay contract chỉ để qua test.
+>
+> Sau merge, chạy baseline S4/R6 để ghi lỗi thực tế trước khi chỉnh test. Có hai lỗi test đã xác định bằng code, được đề xuất sửa trong lượt này sau khi tôi duyệt brief:
+>
+> 1. `server/test/S4-ownership.test.js`: chỉ đổi expected status của owner POST proposal-answers từ 200 thành 201 theo contract hiện hành và review đã đăng của tôi: https://github.com/NhatVy177/grad-studio/pull/80#discussion_r4840767814 . Giữ mọi assertion quyền sở hữu/DB và ca đối chứng, không sửa API đúng contract về 200.
+> 2. `server/test/R6-steps.test.js`: helper `remainingRows()` hiện SELECT tất cả payment remaining rồi hai test mong rỗng, control mong length 1. Seed có `pay-9002` của GS-1022, nên 404 hiện che lỗi query. Chỉ scope query thành `WHERE type = 'remaining' AND booking_code = $1 ORDER BY id`, `['GS-1020']`; giữ ba assertion và seed. Ghi nhận đây là lỗi test do thiếu booking scope, không phải lỗi API.
+>
+> R6 còn cần cấu hình gateway test để control tạo payment không bị 503 khi thiếu sandbox credentials. Dùng `gatewayEnv` có sẵn từ `server/test/helpers/f7.js` của Vy, truyền qua option `env` của `startTestServer` như các test F7 hiện có; chỉ gọi helper, không sửa/nhân bản helper hay cấu hình secrets thật. VNPay tạo checkout URL có thể kiểm qua HTTP thật mà không gọi thanh toán ngoài. Nếu import helper gây side effect hoặc API test server không hỗ trợ thì báo đúng chỗ, không đoán. Không gọi sandbox thật hoặc fake HTTP success để ép xanh.
+>
+> Mọi sai lệch khác ngoài hai query/status correction và wiring cấu hình test ở trên phải báo bằng response/contract cụ thể, không tự nới test, bỏ ca, sửa seed hoặc đổi payment service của Vy. Merge commit chỉ gồm phần nhận nhánh và resolve conflict; các sửa test phải là commit riêng sau merge. Không lẫn lỗi đã được source mới sửa với test đỏ trước code: correction này có baseline thật, không dựng lại lịch sử đỏ.
+>
+> Chạy lần lượt trên DB `gradstudio_test` ở `127.0.0.1:55437` sau khi xác minh đích, không in secrets; không chạy hai suite/runner cùng reset DB:
+> - Targeted S4, R6, staff-jobs (report regression phải chạy hết), R5, S5; rồi full server suite.
+> - `npm run check`, root `npm test`, `node --test checks/contract-targets.test.mjs`.
+> - Runner contract PA4 từ nhánh Vy: từng file catalogue/conversations-customer/gallery/staff-jobs/payments bằng `--only`, sau đó full runner, dùng cấu hình sandbox test theo tài liệu hiện có. Mỗi file fresh seed/fresh Express. Đừng gọi targeted pass là full pass. Nếu thiếu config, ghi rõ bước bị chặn và diagnostic nào thực sự chạy.
+> - PA3 preserved snapshot/checksum và runner mock theo BACKEND.md; dùng một mock mới, port riêng đã kiểm tra, không dừng tiến trình của tôi.
+>
+> Contract/runner còn có hai góp ý trên PR: nếu checker không ghi JSON thì runner phải ghi FAIL và tiếp tục; output path local chưa ignore. Lượt này ghi lại trạng thái và ảnh hưởng, không tự mở rộng sửa runner/CI. Chọn output JSON trong thư mục tạm ngoài repo để tránh thêm artifact không duyệt. Không sửa checker gốc hoặc preserved snapshot để che failure. Nếu full contract đỏ vì availability wording/API của Yến/PO34 ví dụ hoặc lỗi khác, phân loại rõ file/endpoint/owner, giữ failures và không nhận toàn PA#4 xong.
+>
+> Tự ghi file AI-LOG thực tế cuối lượt, heading/tên lấy từ đồng hồ. Ghi baseline, query/status/env được sửa với lý do và quyền duyệt, check đã chạy vs bị chặn, hash merge nếu có và các parent, phần còn chờ. Không sửa nội dung lịch sử; cần đính chính thì thêm Update. Giữ PO36, mock/ví dụ HTTP PO34, BACKEND.md phần R5/R6/S5/uploads, browser smoke, race selection/payment và progress.editing Admin trong danh sách còn lại; không kéo tất cả vào lượt tích hợp này.
+
+Git preparation (each action needs its stated approval):
+
+- Branch: `hang/pa4-staff-gallery-api`.
+- Brief only, proposed message: `Request the PR 80 API integration and scoped test corrections`.
+- A later local merge, after separate approval, must retain both parents and the complete verified Vy head. Proposed message: `Merge the shared helper and payment handoff into the API branch`.
+- Post-merge test correction, after review: only `server/test/S4-ownership.test.js` and `server/test/R6-steps.test.js`. Proposed message: `Align S4 status and scope R6 payment integration checks`.
+- AI-LOG for integration stays in a separate records commit; propose its exact path and message from the actual turn. No AI co-author trailers.
+
+```powershell
+git add -- docs/brief/entries/pa4/2026-12-08T20-09-hang-pr80-api-integration.md
+git commit -m "Request the PR 80 API integration and scoped test corrections"
+```
+
+Do not execute merge/push/PR operations from this command block. Codex will verify branch, index and `npm run check` before the approved brief commit.
+
+### 2026-12-08 21:16 — Yến — F4 implementation
+
+Tool: OpenAI Codex (gpt-6.1-sol)
+
+```text
+Test của luồng B đã commit sau review. Giờ code `routes/`, `controllers/`, `services/`, `repositories/conversations-admin.js` và một dòng trong `routes/index.js` để mọi test xanh; mọi truy vấn có tham số, cột sắp xếp hay lọc kiểm theo danh sách; đề xuất giờ chỉ đi qua `proposeTime`. Commit code riêng, không sửa test. Chạy `npm test`; `contract-check --only conversations-admin.md` (cả `--strict-values`) trên server mới seed. Thử màn: server trên 3001 (dừng server khác của bạn trước), `npm run dev` ở `client/`, Thảo, mở thẳng `/admin/hoi-thoai`: danh sách, mở hội thoại, gửi tin, đề xuất 09:00 thấy Mai bận 08:00–12:00, rồi 13:00–14:00 và 14:00–16:00 Phòng B, tải lại trang vẫn còn. Màn PA#3 phải chạy không sửa `client/`; nếu cần sửa thì dừng và báo mình. Viết AI-LOG của lượt, tự kiểm, gửi mình kết quả. Chưa push.
+```
+
+### 2026-12-08 21:17 — Yến — R9 SMTP implementation
+
+Tool: OpenAI Codex (gpt-6.1-sol).
+
+Test R9 đã commit sau review. Thêm gói nodemailer trong một commit riêng ở server/ (chỉ package.json và package-lock.json), chạy npm ci --ignore-scripts ngay sau đó, kiểm gói không kéo theo gói nào có script cài đặt. Ghi SHA commit này để mô tả PR xin Vy hoặc Hằng duyệt gói, như Vy làm ở V1; trong AI-LOG ghi "approval pending in the pull request review". Sau đó viết services/reminder-mail.js (gồm mailer.send({ to, subject, text }), đọc SMTP từ config, không đọc process.env trực tiếp) và script reminders trong server/package.json để npm run reminders gửi mọi nhắc đã đến hạn theo APP_NOW, ghi trạng thái sau khi gửi, chạy lại không gửi thêm, bỏ booking Đã hủy. config chưa có trường SMTP nào cần thì dừng và báo để mình nhờ Vy.
+
+Commit code riêng, không sửa test. Chạy npm test. Thử thật với Mailpit: npm run seed trên gradstudio_yen_r9, npm run reminders hai lần, chép nội dung thư nhận được ở http://localhost:8025 (mã booking, giờ, địa điểm, người nhận), lần hai không có thư mới. Điền dòng R9 trong bảng "Rules" và phần nhắc lịch của mục "Payments and reminders" trong BACKEND.md (lệnh nào, chạy khi nào, biến SMTP nào), commit riêng. Viết AI-LOG của lượt, tự kiểm, gửi mình kết quả. Chưa push.
+
+### 2026-12-08 21:34 — Yến — Review of R9 SMTP implementation
+
+Tool: Claude Code, Claude Opus 5.5. Round-three review prompt for lane C of WG-44 (R9 reminder e-mail) after Codex's SMTP implementation. The standing constraint block of round one applied unchanged; the prompt is copied below.
+
+```text
+Review vòng 3, Jira WG-44. Codex đã code xong luồng C `yen/r9-reminder-mail` (worktree `D:\Temp\gs-yen-r9`): gói `nodemailer` (commit riêng, chờ Vy hoặc Hằng duyệt trong PR), `server/src/services/reminder-mail.js`, lệnh `npm run reminders`, dòng R9 và phần nhắc lịch trong `BACKEND.md`. Test R9 đã commit sau review vòng 1. Mình cần biết luồng này đủ để mở PR chưa, và nếu máy chấm chạy R9 với Mailpit thì có qua không.
+Ghi SHA đầu nhánh, checkout detached trong worktree review và kiểm:
+
+1. Lịch sử và phạm vi: thứ tự brief → log review vòng 1 → test → commit thêm gói → code → `BACKEND.md`; commit thêm gói chỉ đổi `server/package.json` và `server/package-lock.json`; không commit code nào sửa test; không sửa hàm dùng chung (`reminder-schedule.js`, `config.js`): nếu cần trường SMTP mới trong `config` thì phải là ghi chú nhờ Vy, không phải sửa trực tiếp. Checkout commit test, thấy R9 đỏ; đầu nhánh, xanh.
+2. Gói: `npm ci --ignore-scripts` chạy sạch; xem `package-lock.json` gói `nodemailer` và mọi gói nó kéo theo không có `hasInstallScript`; phiên bản và giấy phép; gói có cần mạng lúc cài hay lúc chạy test không.
+3. Test: `npm test` toàn bộ trên `gradstudio_yen_cr_test`, ghi số test và thời gian file R9; chạy được khi không có Mailpit (như CI).
+4. Chạy thật như máy chấm: `npm run seed` trên `gradstudio_yen_cr`, `server/.env` có `APP_NOW=2026-10-23T14:00` (theo `.env.example`), SMTP trỏ Mailpit `localhost:1025`, `MAIL_FROM` có giá trị. Xóa hộp thư Mailpit (qua API `DELETE http://localhost:8025/api/v1/messages`, không xóa container), chạy `npm run reminders`, đọc thư qua API Mailpit: người nhận là e-mail của Linh, thư nêu mã booking, giờ, địa điểm, không nối chữ bằng `·`, `•`, `|`; có cả nhắc đã quá giờ (PO 30). Chạy lần hai: không có thư mới. Hủy một booking có nhắc (qua endpoint hủy của luồng A nếu đã có trên `main`, nếu chưa thì `setBookingState` trong một script tạm ngoài repo), chạy lại: booking đó không có thư. Tắt Mailpit giả lập lỗi bằng cách trỏ `SMTP_PORT` sang cổng không có ai nghe: nhắc ghi `Gửi lỗi`, lệnh không treo, không lộ stack; trỏ lại đúng cổng, chạy lại thì gửi được theo contract. Lệnh kết thúc trong thời gian hợp lý, đóng kết nối database.
+5. Trong tài khoản khách: nếu `GET /api/reminders` của Vy đã có trên `main`, đăng nhập Linh gọi nó sau khi gửi, trạng thái e-mail khớp. Nếu chưa có thì ghi rõ phụ thuộc Vy.
+6. Code: chỉ đọc SMTP qua `config`; truy vấn có tham số; chọn nhắc đến hạn và đánh dấu đã gửi không bị gửi trùng khi hai lệnh chạy chồng nhau (khóa hàng hoặc cập nhật có điều kiện); không gửi cho booking không phải `Đã đặt lịch`; không có mật khẩu hay địa chỉ thật nào trong code, test, `.env.example`.
+7. Hồ sơ: `BACKEND.md` mục "Payments and reminders" nói đúng lệnh, khi nào chạy, biến nào; dòng R9 đúng nơi ép luật và tên test; brief và AI-LOG mọi lượt đủ, AI-LOG ghi "approval pending in the pull request review" cho gói.
+
+Kết luận: mở PR được chưa. Ghi riêng việc phụ thuộc Vy (endpoint nhắc trong tài khoản, trường `config`) để mình báo.
+```
+
+### 2026-12-08 21:56 — Yến — Review of bookings admin code (WG-43 lane A)
+
+Tool: Claude Code, Claude Opus 5.5. One round-two review prompt for Jira WG-43 covered lane A (bookings admin) and lane B (F4 admin conversations) after Codex committed the code; this entry records it for the bookings admin lane. The prompt is copied verbatim below.
+
+```text
+Review vòng 2, Jira WG-43. Codex đã code xong luồng A `yen/bookings-admin` (worktree `D:\Temp\gs-yen-bookings`: F6 tạo booking với R2, F10 danh sách, chi tiết, đổi giờ, hủy với R7, link file cuối) và luồng B `yen/f4-conversations-admin` (worktree `D:\Temp\gs-yen-f4`: F4 danh sách hội thoại, chi tiết, gửi tin, đề xuất giờ). Test của cả hai đã commit sau review vòng 1 (`D:\Temp\gs-yen-review-out\vong-1\REVIEW.md`). Mình cần biết hai luồng đã đủ để mở PR cho Vy chưa.
+Với mỗi luồng, ghi SHA đầu nhánh, rồi checkout detached tại SHA đó trong worktree review của bạn và kiểm:
+
+1. Lịch sử: `git log --oneline origin/main..<sha>` đúng thứ tự brief → (contract) → log review vòng 1 → test → code; không commit code nào sửa file test (`git log -p -- server/test` chỉ thấy commit test và test hồi quy mới); không đụng file ngoài phạm vi luồng (hàm dùng chung, helper, seed, migration ngoài 200–299, `client/`). Checkout commit test, chạy, thấy test của luật đỏ; về đầu nhánh, xanh.
+2. Test: `npm ci --ignore-scripts`, `npm test` toàn bộ trên `gradstudio_yen_cr_test`, ghi số test và thời gian.
+3. Contract: `npm run seed` trên `gradstudio_yen_cr`, `npm start` cổng 3201, `contract-check --only bookings-admin.md` rồi `--only conversations-admin.md`, cả `--strict-values`, seed lại trước mỗi file. Ví dụ nào lệch thì nói lỗi ở code, contract hay seed.
+4. Luật bằng request tay (curl hoặc fetch, token lấy qua đăng nhập thật bằng tài khoản demo): R2 tạo từ `conv-linh-pending` bị 409, từ hội thoại đã đồng ý thì 201 `Chờ cọc 30%` với giá, cọc, còn lại do server tính; gửi thêm `price` hay `status` trong body bị từ chối hoặc bỏ qua; hai request tạo cùng lúc chỉ ra một booking. R7 đổi sang giờ Mai bận bị 409 nêu Mai và giờ bận, lịch cũ còn nguyên; đổi sang giờ trống thành công và nhắc được tính lại; booking còn khoản `Chờ thanh toán` còn hạn bị từ chối; hủy xong, đặt booking khác vào đúng người và phòng đó thì không còn trùng; booking `Hoàn thành` không hủy được. Link file cuối: đủ điều kiện nhận, thiếu điều kiện bị từ chối, URL sai bị 400. F4: đề xuất mới thay đề xuất cũ, đề xuất ngoài giờ mở cửa bị từ chối, hội thoại quay về `Đang tư vấn` khi đề xuất lại trước khi có booking.
+5. Bảo mật: S1 với `' OR '1'='1`, `'; DROP TABLE users; --`, `{"$ne": null}` ở mọi trường body, tham số đường dẫn và query (lọc, sắp xếp) của hai file contract: không 500, không lộ thêm dữ liệu; đọc code `repositories/` xem có chuỗi ghép nào không. S4: linh, customer2, staff3, superadmin gọi từng endpoint Admin đều 401, 403 hoặc 404 và dữ liệu không đổi; không token thì 401.
+6. Code: gọi `checkClash`, `assertTransition`, `depositFor`/`remainingFor`, `createJobsForBooking`, `scheduleReminders`, `proposeTime` chứ không viết lại; ghi nhiều bước nằm trong `inTransaction`; xác thực body từ chối trường lạ; lỗi đúng một khuôn, không lộ stack; không đọc `process.env` ngoài `config.js`.
+7. Giao diện (đề PA#4 tiêu chí 3): server của bạn trên 3001 (chỉ khi cổng trống), `npm run dev` trong `client/`, dùng trình duyệt của bạn. Lần lượt chạy server ở SHA luồng B rồi luồng A (hai luồng chưa ghép; màn nào cần endpoint của luồng kia thì ghi là chưa thử được trên bản riêng). Đăng nhập Thảo, mở thẳng và tải lại: `/admin/hoi-thoai` (danh sách, mở hội thoại, gửi tin, đề xuất 09:00 thấy lý do Mai bận 08:00–12:00, đề xuất 13:00–14:00 và 14:00–16:00 Phòng B), tạo booking từ hội thoại đã đồng ý đúng một lần, hội thoại chưa đồng ý khóa nút và nói lý do; `/admin/booking` và `/admin/booking/<mã>`; đổi giờ, hủy (đóng hộp thoại rồi xác nhận), gắn link file. Đăng nhập Linh mở route Admin thì thấy màn không có quyền. Chụp màn hình ở 360 và 1280 cho từng bước chính, lưu vào `D:\Temp\gs-yen-review-out\vong-2\anh\`. Màn nào hỏng vì server trả khác contract là lỗi của luồng; hỏng vì `client/` thì ghi riêng.
+8. Hồ sơ: brief và AI-LOG của mọi lượt có đủ và đúng giờ trong tên file; AI-LOG khớp commit thật (SHA, file, kết quả); dòng R2, R7 trong `BACKEND.md` đúng nơi ép luật và tên test.
+
+Kết luận từng luồng: mở PR được chưa. Ghi riêng việc phụ thuộc Vy hay Hằng (ví dụ hàm dùng chung thiếu chức năng, seed thiếu trạng thái).
+```
+
+### 2026-12-08 21:56 — Yến — Review of F4 admin conversations code (WG-43 lane B)
+
+Tool: Claude Code, Claude Opus 5.5. One round-two review prompt for Jira WG-43 covered lane A (bookings admin) and lane B (F4 admin conversations) after Codex committed the code; this entry records it for the F4 admin conversations lane. The prompt is copied verbatim below.
+
+```text
+Review vòng 2, Jira WG-43. Codex đã code xong luồng A `yen/bookings-admin` (worktree `D:\Temp\gs-yen-bookings`: F6 tạo booking với R2, F10 danh sách, chi tiết, đổi giờ, hủy với R7, link file cuối) và luồng B `yen/f4-conversations-admin` (worktree `D:\Temp\gs-yen-f4`: F4 danh sách hội thoại, chi tiết, gửi tin, đề xuất giờ). Test của cả hai đã commit sau review vòng 1 (`D:\Temp\gs-yen-review-out\vong-1\REVIEW.md`). Mình cần biết hai luồng đã đủ để mở PR cho Vy chưa.
+Với mỗi luồng, ghi SHA đầu nhánh, rồi checkout detached tại SHA đó trong worktree review của bạn và kiểm:
+
+1. Lịch sử: `git log --oneline origin/main..<sha>` đúng thứ tự brief → (contract) → log review vòng 1 → test → code; không commit code nào sửa file test (`git log -p -- server/test` chỉ thấy commit test và test hồi quy mới); không đụng file ngoài phạm vi luồng (hàm dùng chung, helper, seed, migration ngoài 200–299, `client/`). Checkout commit test, chạy, thấy test của luật đỏ; về đầu nhánh, xanh.
+2. Test: `npm ci --ignore-scripts`, `npm test` toàn bộ trên `gradstudio_yen_cr_test`, ghi số test và thời gian.
+3. Contract: `npm run seed` trên `gradstudio_yen_cr`, `npm start` cổng 3201, `contract-check --only bookings-admin.md` rồi `--only conversations-admin.md`, cả `--strict-values`, seed lại trước mỗi file. Ví dụ nào lệch thì nói lỗi ở code, contract hay seed.
+4. Luật bằng request tay (curl hoặc fetch, token lấy qua đăng nhập thật bằng tài khoản demo): R2 tạo từ `conv-linh-pending` bị 409, từ hội thoại đã đồng ý thì 201 `Chờ cọc 30%` với giá, cọc, còn lại do server tính; gửi thêm `price` hay `status` trong body bị từ chối hoặc bỏ qua; hai request tạo cùng lúc chỉ ra một booking. R7 đổi sang giờ Mai bận bị 409 nêu Mai và giờ bận, lịch cũ còn nguyên; đổi sang giờ trống thành công và nhắc được tính lại; booking còn khoản `Chờ thanh toán` còn hạn bị từ chối; hủy xong, đặt booking khác vào đúng người và phòng đó thì không còn trùng; booking `Hoàn thành` không hủy được. Link file cuối: đủ điều kiện nhận, thiếu điều kiện bị từ chối, URL sai bị 400. F4: đề xuất mới thay đề xuất cũ, đề xuất ngoài giờ mở cửa bị từ chối, hội thoại quay về `Đang tư vấn` khi đề xuất lại trước khi có booking.
+5. Bảo mật: S1 với `' OR '1'='1`, `'; DROP TABLE users; --`, `{"$ne": null}` ở mọi trường body, tham số đường dẫn và query (lọc, sắp xếp) của hai file contract: không 500, không lộ thêm dữ liệu; đọc code `repositories/` xem có chuỗi ghép nào không. S4: linh, customer2, staff3, superadmin gọi từng endpoint Admin đều 401, 403 hoặc 404 và dữ liệu không đổi; không token thì 401.
+6. Code: gọi `checkClash`, `assertTransition`, `depositFor`/`remainingFor`, `createJobsForBooking`, `scheduleReminders`, `proposeTime` chứ không viết lại; ghi nhiều bước nằm trong `inTransaction`; xác thực body từ chối trường lạ; lỗi đúng một khuôn, không lộ stack; không đọc `process.env` ngoài `config.js`.
+7. Giao diện (đề PA#4 tiêu chí 3): server của bạn trên 3001 (chỉ khi cổng trống), `npm run dev` trong `client/`, dùng trình duyệt của bạn. Lần lượt chạy server ở SHA luồng B rồi luồng A (hai luồng chưa ghép; màn nào cần endpoint của luồng kia thì ghi là chưa thử được trên bản riêng). Đăng nhập Thảo, mở thẳng và tải lại: `/admin/hoi-thoai` (danh sách, mở hội thoại, gửi tin, đề xuất 09:00 thấy lý do Mai bận 08:00–12:00, đề xuất 13:00–14:00 và 14:00–16:00 Phòng B), tạo booking từ hội thoại đã đồng ý đúng một lần, hội thoại chưa đồng ý khóa nút và nói lý do; `/admin/booking` và `/admin/booking/<mã>`; đổi giờ, hủy (đóng hộp thoại rồi xác nhận), gắn link file. Đăng nhập Linh mở route Admin thì thấy màn không có quyền. Chụp màn hình ở 360 và 1280 cho từng bước chính, lưu vào `D:\Temp\gs-yen-review-out\vong-2\anh\`. Màn nào hỏng vì server trả khác contract là lỗi của luồng; hỏng vì `client/` thì ghi riêng.
+8. Hồ sơ: brief và AI-LOG của mọi lượt có đủ và đúng giờ trong tên file; AI-LOG khớp commit thật (SHA, file, kết quả); dòng R2, R7 trong `BACKEND.md` đúng nơi ép luật và tên test.
+
+Kết luận từng luồng: mở PR được chưa. Ghi riêng việc phụ thuộc Vy hay Hằng (ví dụ hàm dùng chung thiếu chức năng, seed thiếu trạng thái).
+```
+
+### 2026-12-08 22:23 — Yến — R9 SMTP review fixes
+
+Tool: OpenAI Codex (gpt-6.1-sol).
+
+FX vòng 3, Jira WG-44, luồng C `yen/r9-reminder-mail` (worktree `D:\Temp\gs-yen-r9`, đầu nhánh hiện tại `d2d25b9`). Review: `D:\Temp\gs-yen-review-out\vong-3\REVIEW.md` (mục C-7, C-8, C-9; C-10 đến C-13 chỉ là ghi chú, không sửa).
+
+Thứ tự commit:
+
+1. Brief của lượt này: `docs/brief/entries/pa4/<giờ>-yen-r9-smtp-review-fixes.md`, chép nguyên văn prompt này. Commit riêng.
+2. Commit nguyên văn, không sửa chữ nào, hai file log review vòng 3:
+   - `D:\Temp\gs-yen-review-out\vong-3\C\brief-2026-12-08T21-34-yen-review-r9-smtp.md` → `docs/brief/entries/pa4/2026-12-08T21-34-yen-review-r9-smtp.md`
+   - `D:\Temp\gs-yen-review-out\vong-3\C\ai-log-2026-12-08T21-34-yen-review-r9-smtp.md` → `docs/ai-log/entries/pa4/2026-12-08T21-34-yen-review-r9-smtp.md`
+   Hai file vào cùng một commit.
+3. C-7: `git fetch` rồi merge `origin/main` (từ `6a0a1a1` trở lên) vào nhánh. Xung đột chỉ ở `BACKEND.md`: giữ nguyên chữ của mục F7 của Vy (`## F7 — Customer bookings, payments and account reminders`). Đặt phần gửi e-mail nhắc lịch của mình thành mục con `### Reminders` ngay sau mục F7, không để `## Tests` thành heading trống nằm ngay trên nó. Không đổi chữ nào của Vy. Sau merge chạy `npm ci --ignore-scripts` và `npm test` ở `server/` trên database test của bạn. Kỳ vọng: toàn bộ pass (review đo được 212/212).
+4. C-9: trong `server/src/services/reminder-mail.js`, đổi `} catch {` của lần gửi thư thành `} catch (error) {` và thêm đúng một dòng `console.error` gồm mã booking, `error.code` hoặc `error.responseCode` (cái nào có), và `error.message`. Không in stack, không in mật khẩu hay cấu hình SMTP. Không đổi trạng thái ghi vào database, không đổi `result`, không đổi exit code, không đổi gì khác. Commit riêng.
+5. C-8, chỉ sửa `BACKEND.md`, commit riêng:
+   - Dời dòng R9 trong bảng "Rules R1–R9" xuống ngay sau dòng R1.
+   - Thêm khối **R9.** sau các ví dụ luật đang có, cùng dạng với **R1.** (cặp http như contract):
+     a) Tạo trạng thái qua API: dẫn link tới phần "Flow" của mục F7 (Linh cọc GS-1024 qua VNPay sandbox bằng thẻ test NCB). Không chép lại các bước của Vy.
+     b) `npm run reminders` trong `server/` in `{"sent":1,"failed":0}`. Ghi rõ với `APP_NOW=2026-10-23T14:00` thì nhắc của GS-1024 (đến hạn 23/10 13:00) đã quá giờ nên được gửi ngay ở lần chạy đầu (PO 30).
+     c) Mailpit (`http://localhost:8025`, hoặc `GET /api/v1/messages`): 1 thư tới `linh@gradstudio.test`, tiêu đề `Nhắc lịch booking GS-1024`, nội dung đúng 3 dòng mà lần chạy thật của bạn nhận được.
+     d) Cặp http `GET /api/reminders` với `Authorization: Bearer {{token:linh}}` → 200, GS-1024 có `"emailStatus": "Đã gửi"`. Lấy đúng hình dạng từ `docs/api/reminders.md`.
+     e) Chạy lại `npm run reminders` → `{"sent":0,"failed":0}`, Mailpit không có thư mới.
+     f) Booking đã hủy: ghi vào mục "Not done": "Cancelling through the API waits for the cancel endpoint of `yen/bookings-admin`; `sendReminders` already skips bookings not in `Đã đặt lịch` (tested by `R9 sends no mail for a cancelled booking with a due reminder`)."
+   - Trong mục `### Reminders`: thêm một câu nói rằng trong Docker của máy chấm, `SMTP_HOST` là tên máy của Mailpit chứ không phải `localhost`. Thay câu "Confirm GS-1024 and schedule its reminder through the booking flow before expecting its email" bằng một link tới khối **R9.**
+   - Kiểm lại toàn bộ khối R9 bằng cách chạy thật: seed `gradstudio_yen_r9`, Mailpit `localhost:1025`, đưa GS-1024 sang `Đã đặt lịch` bằng `setBookingState` + `scheduleReminders` trong script tạm ngoài repo (không cọc thật). Chạy `npm run reminders`, đọc thư qua API Mailpit, gọi `GET /api/reminders` bằng token Linh, chạy lại lần hai. Chép đúng kết quả nhận được, không viết theo trí nhớ.
+6. AI-LOG của lượt: `docs/ai-log/entries/pa4/<giờ>-yen-r9-smtp-review-fixes.md` (tiếng Anh, đúng mẫu). Ghi: commit merge và cách giải xung đột, số test và thời gian sau merge, sửa C-9 kèm một dòng lỗi mẫu khi `SMTP_PORT=1`, sửa C-8, kết quả lần chạy Mailpit và `GET /api/reminders`. Mục "Rejected" ghi rằng C-10 đến C-13 là ghi chú, không sửa. Giữ câu "approval pending in the pull request review" cho gói `nodemailer`.
+
+Ràng buộc:
+- Không sửa `server/test/` (kể cả `R9-reminder-mail.test.js`), seed, migration, contract trong `docs/api/`, `config.js`, `reminder-schedule.js`, hay bất kỳ file nào của Vy hoặc Hằng, trừ chỗ giải xung đột ở bước 3. Nếu cần sửa một trong các file đó để làm được việc thì dừng lại và báo mình.
+- Không thêm gói. Không đổi phiên bản `nodemailer`.
+- Trước mỗi commit chạy `npm run check` ở thư mục gốc. Chạy `npm test` ở `server/` sau bước 4 và sau bước 5.
+- Không có địa chỉ hay mật khẩu thật nào trong commit.
+- Chưa push, chưa mở PR. Gửi mình: SHA đầu nhánh mới, danh sách commit theo thứ tự, số test và thời gian, nội dung thư nhận được.
+
+### 2026-12-08 22:24 — Yến — Bookings admin fixes after the second code review
+
+Tool: Claude Code, Claude Opus 5.5. The standing constraint block of the first test brief (`2026-12-07T00-38-yen-bookings-admin-tests.md`) still applies.
+
+```text
+FX sau review vòng 2 WG-43, luồng A `yen/bookings-admin` (worktree `D:\Temp\gs-yen-bookings`, PR nháp #77). Review ở `D:\Temp\gs-yen-review-out\vong-2\REVIEW-WG-43.md`, mục "Luồng A" (A-1 → A-6). Đọc mục đó trước khi làm.
+
+Ràng buộc chung:
+- Không sửa file test đã commit (`R2-agreement`, `R7-change-cancel`, `R7-gateway-expiry`, `bookings-admin`).
+- Không sửa hàm dùng chung của Vy, seed, migration, `client/`, `ci.yml`, `checks/`.
+- Mỗi việc một commit riêng. Mỗi lượt có brief/AI-LOG theo quy ước `docs/brief/entries/pa4/` và `docs/ai-log/entries/pa4/`, giờ trong tên file khớp giờ commit.
+
+Việc cần làm:
+
+0. Hồ sơ review: copy nguyên văn (không sửa byte nào) hai file
+   `D:\Temp\gs-yen-review-out\vong-2\A\brief-2026-12-08T21-56-yen-review-bookings-admin-code.md` → `docs/brief/entries/pa4/`
+   `D:\Temp\gs-yen-review-out\vong-2\A\ai-log-2026-12-08T21-56-yen-review-bookings-admin-code.md` → `docs/ai-log/entries/pa4/`
+   Commit riêng.
+
+1. A-2: `BACKEND.md` dòng R7 (khoảng dòng 155). Thêm:
+   - luật: khoản `Chờ thanh toán` chỉ khóa đổi giờ/hủy khi hạn thật của cổng (`gateway_expires_at`, so với giờ thật, không phải `APP_NOW`) còn ở phía trước; hết hạn thì `isExpired`/`expirePayments` cho qua;
+   - 4 tên test của `server/test/R7-gateway-expiry.test.js`: "R7 reschedule is allowed once a real gateway deadline has passed", "R7 cancel is allowed once a real gateway deadline has passed", "R7 reschedule stays locked while the real gateway deadline is ahead", "R7 cancel stays locked while the real gateway deadline is ahead" (copy đúng tên trong file test, đừng gõ lại theo trí nhớ).
+   Commit tài liệu riêng.
+
+[A-1 — CHỈ THÊM KHỐI NÀY NẾU YẾN VÀ VY CHỐT PHƯƠNG ÁN (a)]
+2. A-1 (a): sửa dữ liệu mock PA#3 để trạng thái đầu giống seed PA#4, cho tới khi `node checks/run-mock-contract.mjs` ra 0 FAIL mà không đổi ví dụ trong `docs/api/*.md`:
+   - GS-1024 đã nối `conv-linh-1024`;
+   - có hội thoại `conv-offer-accepted` (khách Hoa, đề xuất Premium đã đồng ý 26/10, Mai 13:00–14:00, Tuấn và Phòng B 14:00–16:00, chưa có booking);
+   - GS-1022 có `editing: null`.
+   Lấy giá trị đúng từ seed PA#4 trong `server/`, không tự bịa. Commit riêng, ghi trong message là sửa mock theo quyết định với Vy (và Hằng, vì mock dùng chung). Chạy `npm test` trong `mock/` (nếu có) và `run-mock-contract.mjs`, ghi kết quả.
+[HẾT KHỐI A-1]
+
+3. Chạy lại sau các commit trên:
+   - `npm ci --ignore-scripts`, `npm test` toàn bộ trên DB test của bạn (số test, pass/fail, thời gian);
+   - seed mới, `npm start`, `contract-check --only bookings-admin.md`, seed lại, chạy với `--strict-values`;
+   - `node checks/run-mock-contract.mjs`;
+   - `npm run check`.
+
+4. Ghi AI-LOG cho lượt FX: SHA, file, kết quả thật của mọi lệnh. Nếu bước Contract check trên mock vẫn đỏ (vì chưa chốt A-1 hoặc Vy chưa sửa CI) thì ghi thật số FAIL, không che.
+
+5. Push. Báo lại job `gates` của PR #77: xanh hết, hay đỏ ở bước nào. Không mở PR khỏi trạng thái nháp khi `gates` chưa xanh cả bước Server tests.
+
+Không làm:
+- A-3 (SQL hết hạn chép từ payments) — chờ Vy có hàm dùng chung "hết hạn các khoản của một booking".
+- A-4 (PO 36, `withBookableProposal`, 409 "Khách đã gửi yêu cầu đổi giờ") — chờ nhánh `vy/po36-proposal-invalidation` merge, khi đó làm contract → test mới → code ở lượt khác.
+
+Báo lại: danh sách SHA, kết quả từng lệnh, trạng thái CI PR #77.
+```
+
+### 2026-12-08 22:24 — Yến — F4 WG-43 review fixes
+
+Tool: OpenAI Codex (gpt-6.1-sol)
+
+FX sau review vòng 2 WG-43, luồng B `yen/f4-conversations-admin` (worktree `D:\Temp\gs-yen-f4`). Review ở `D:\Temp\gs-yen-review-out\vong-2\REVIEW-WG-43.md`, mục "Luồng B" (B-1 → B-5). Đọc mục đó trước khi làm.
+
+Ràng buộc chung:
+- Không sửa file test đã commit (`server/test/...conversations-admin...`). Mọi thay đổi phải để test cũ xanh nguyên.
+- Không sửa hàm dùng chung của Vy (`conversation-core.js`, `availability.js`, `db.js`, `errors.js`, middleware), seed, migration, `client/`.
+- Mỗi việc một commit riêng, đúng thứ tự dưới đây. Mỗi lượt có brief/AI-LOG theo quy ước `docs/brief/entries/pa4/` và `docs/ai-log/entries/pa4/`, giờ trong tên file khớp giờ commit.
+
+Việc cần làm:
+
+0. Hồ sơ review: copy nguyên văn (không sửa byte nào) hai file
+   `D:\Temp\gs-yen-review-out\vong-2\B\brief-2026-12-08T21-56-yen-review-f4-conversations-code.md` → `docs/brief/entries/pa4/`
+   `D:\Temp\gs-yen-review-out\vong-2\B\ai-log-2026-12-08T21-56-yen-review-f4-conversations-code.md` → `docs/ai-log/entries/pa4/`
+   Commit riêng.
+
+1. B-1: merge `origin/main` mới nhất vào nhánh (commit merge, không rebase). Ở `server/src/routes/index.js` giữ mọi import và mọi `app.use` của cả hai bên. Sau merge chạy:
+   - `npm ci --ignore-scripts` rồi `npm test` toàn bộ (ghi số test, pass/fail, thời gian).
+   - `npm run seed`, `npm start`, `contract-check --only conversations-admin.md`, rồi seed lại và chạy thêm với `--strict-values`.
+   - `node checks/run-mock-contract.mjs` (bước Contract check của CI trên main) phải 0 FAIL.
+   - `npm run check` ở gốc (Prettier + ESLint).
+
+2. B-2: trong `server/src/services/conversations-admin.js` hàm `propose`, bỏ khối tự kiểm `headcount` cho gói `perPerson` (câu cứng "Nhập số người nguyên từ 1 đến 100."), để `proposeTime` của Vy báo lỗi theo `headcount_min`/`headcount_max` của gói. GIỮ khối từ chối `headcount` cho gói `fixed` (kể cả `headcount: null`) vì test của luồng cần 400 ở đó. Commit code riêng. Chạy lại test file `conversations-admin` và toàn bộ, phải xanh hết.
+
+3. B-3: `docs/api/conversations-admin.md:159` bỏ câu về "standalone PR #16 class seed" và "returns 500 INTERNAL until the catalogue seed lands" (seed PA#4 đã có gói lớp). Thêm một dòng vào `## Changes` đúng khuôn các dòng cũ. Commit tài liệu riêng. Chạy lại contract-check (cả `--strict-values`) cho file này.
+
+4. Ghi AI-LOG cho lượt FX này: SHA từng commit, file đã đổi, kết quả thật của mọi lệnh ở bước 1–3. Dòng `Tool:` ghi đúng tên model thật bạn đang chạy (B-5: các lượt trước ghi lệch nhau `GPT-6` / `gpt-6.1-sol`; nếu không chắc thì ghi đúng chuỗi model hệ thống báo, không đoán).
+
+5. Push nhánh. Đợi PR #78 có job `gates` xanh hết (gồm Contract check, Server tests, Client build). Nếu đỏ, đọc log CI, sửa ở commit riêng (không sửa test), ghi vào AI-LOG.
+
+Không làm: B-4 (PO 36, giá trị `invalidated`) — chờ nhánh `vy/po36-proposal-invalidation` merge; lúc đó làm theo thứ tự contract → test mới → code ở một lượt khác.
+
+Báo lại: danh sách SHA, kết quả từng lệnh (số test, thời gian, contract x/y), link run CI xanh của PR #78.
+
+### 2026-12-08 22:41 — Yến — Review of R9 SMTP review fixes
+
+Tool: Claude Code, Claude Opus 5.5. Round-four review of lane C of WG-44 (R9 reminder e-mail), checking Codex's fixes for review items C-7, C-8 and C-9 of round three. The standing constraint block of round one applied unchanged; the prompt is copied below.
+
+```text
+Đã fix theo vấn đề bạn nói, re review
+```
+
+### 2026-12-08 22:57 — Vy — Record the payment PO answers and owner impact
+
+Tool: OpenAI Codex, GPT-6 family; exact deployment identifier not exposed.
+
+> Bạn ghi nhận câu hỏi và câu trả lời vào quyết định PO giúp mình
+> kiểm tra lại với câu hỏi và trả lời này ảnh hưởng đến phần của những bạn nào thì soạn tin nhắn mình gửi cho các bạn sửa.
+
+Record the three questions from group 24120248 - 24120274 - 24120280 and the PO reply approved by Vy in the immediately preceding chat as decisions 37–39. Preserve question/answer text and distinguish the group's assumption of a fixed 15 minutes from the answer's gateway-matched deadline. Record the source as this chat, with Facebook URLs/publication date not supplied; never invent a link or claim an answer was posted externally.
+
+Work on a separate documentation branch from origin/main, leaving PR #80 and the PO36 helper branch unchanged. Read the current payment creation/settlement and customer booking code, the latest pushed Admin payment mapping and plan §10. Add owner-impact notes to the plan: Vy owns F7/R4/R8 and shared payment creation; Yến owns Admin booking read/display and R7; Hằng integrates shared payment behavior at F9, without rewriting payment logic or adding a separate gateway implementation. Clearly mark existing behavior versus missing work. Do not change API contracts, runtime code, tests, seed or dependencies in this task. Write brief first and factual AI-LOG afterward. Run formatting/lint before commits and publish the documentation branch; no PR or merge. Draft messages in the final answer only; do not send them to teammates.
+
+### 2026-12-08 22:58 — Yến — R9 SMTP error message
+
+Tool: OpenAI Codex (gpt-6.1-sol).
+
+FX vòng 4, WG-44, luồng C `yen/r9-reminder-mail` (đầu nhánh `cfa37c6`). Review: `D:\Temp\gs-yen-review-out\vong-4\REVIEW.md` mục C-14.
+1. Brief của lượt: `docs/brief/entries/pa4/<giờ>-yen-r9-smtp-error-message.md`, chép nguyên văn prompt này, commit riêng.
+2. Commit nguyên văn hai file log review vòng 4 vào cùng một commit:
+   - `D:\Temp\gs-yen-review-out\vong-4\C\brief-2026-12-08T22-41-yen-review-r9-smtp-fixes.md` → `docs/brief/entries/pa4/2026-12-08T22-41-yen-review-r9-smtp-fixes.md`
+   - `D:\Temp\gs-yen-review-out\vong-4\C\ai-log-2026-12-08T22-41-yen-review-r9-smtp-fixes.md` → `docs/ai-log/entries/pa4/2026-12-08T22-41-yen-review-r9-smtp-fixes.md`
+3. `server/src/services/reminder-mail.js`: trong dòng `console.error` của khối catch, thay `error.message` bằng `error.message || error.errors?.map((e) => e.message).join('; ')`. Không đổi gì khác. Kiểm bằng cách tạo một nhắc đến hạn trên database demo, chạy với `SMTP_HOST=localhost SMTP_PORT=1`: dòng lỗi phải có `ECONNREFUSED`. Chạy `npm run check` ở thư mục gốc và `npm test` ở `server/`, rồi commit riêng.
+4. AI-LOG của lượt: `docs/ai-log/entries/pa4/<giờ>-yen-r9-smtp-error-message.md`, tiếng Anh, có dòng lỗi thật trước và sau khi sửa, số test và thời gian.
+Không sửa test, seed, contract hay file dùng chung. Chưa push. Gửi mình SHA mới.
+
+### 2026-12-08 23:09 — Yến — Review of R9 SMTP error message fix
+
+Tool: Claude Code, Claude Opus 5.5. Round-five review of lane C of WG-44 (R9 reminder e-mail), checking Codex's fix for review item C-14 of round four. The standing constraint block of round one applied unchanged; the prompt is copied below.
+
+```text
+Đã fix C-14, re review
+```
+
+### 2026-12-08 23:29 — Vy — Address PR80 review and payment maintenance
+
+Tool: OpenAI Codex; exact model identifier is not exposed.
+
+Request: The Vietnamese user instruction in this conversation beginning “Tiếp tục nhánh vy/shared-helper-regressions và PR #80” authorizes correcting only the owner success assertion from 200 to the existing contract's 201, resilient contract runner reporting, ignoring its local JSON, explicit payment clocks and one-time migration 010 (009 belongs to PO36). Keep the existing branch/PR, dependencies, seed, teammate implementations and other test expectations unchanged. Add and commit failing regression tests before implementation; run checks, log real evidence, commit and push without merging.
+
+Read PR80 head 66c0b02 and Hằng's review 6240527426 before changes. Hằng explicitly accepts Vy correcting the assertion before her integration. Her customer chat endpoint remains her work; the four S4 cases remain required.
+
+Plan: add runner failure/continuation tests and PostgreSQL clock/backfill regression tests first. Capture app and real receipt clocks explicitly instead of PostgreSQL CURRENT_TIMESTAMP during expiry. Preserve business-clock seed behavior and real gateway deadlines; retain read-only legacy URL deadline recognition without opportunistic metadata repair. Backfill trusted pending checkout timestamps once, retain terminal rows and reconciliation records, and verify rerunning migrations changes nothing. No API shape change is planned; document maintenance behavior if clarification is needed before implementation.
+
+### 2026-12-08 23:31 — Yến — Publish R9 code to PR 79
+
+Tool: OpenAI Codex (gpt-6.1-sol).
+
+Mình đồng ý đưa code luồng C lên PR #79. Đầu nhánh local đang là `9e879af` (Claude Code review vòng 5: 0 phát hiện), trên GitHub PR #79 vẫn ở `42e2f15` chỉ có test. Làm đúng prompt P cho luồng C: fetch, merge `origin/main` mới nhất (`e6deca3` hoặc mới hơn) bằng merge commit, thêm brief và AI-LOG của lượt này, chạy lại **toàn bộ** điều kiện mở PR trên commit cuối sau merge và gửi mình bảng. Chỉ khi mọi mục đạt mới push thường (không force).
+
+Vy đã review #79 ở `42e2f15` (bình luận 8/12 23:21): thấy mới có test, 0/8, và yêu cầu nêu rõ tên và phiên bản gói mail, gói ở commit riêng trước phần code. Sau khi push: sửa mô tả PR cho đúng hiện trạng (đã có code, số test và CI thật, không còn ghi "chưa có triển khai"); mục đầu mô tả là xin Vy hoặc Hằng duyệt gói `nodemailer` (phiên bản trong `server/package.json`, commit `196811e` chỉ đổi `package.json` và `package-lock.json`, không có install script, đã chạy `npm ci --ignore-scripts`, lý do chọn); rồi trả lời bình luận của Vy bằng tiếng Việt, nêu SHA đầu nhánh mới, tên và phiên bản gói, và các ca Vy nêu (đã gửi, bị thay, hủy, gửi lỗi) nằm ở test nào. Gửi mình link PR, SHA, và chỉ nói CI xanh khi đã thấy thật.
+
+### 2026-12-08 23:32 — Yến — F4 concurrent read snapshot
+
+Tool: OpenAI Codex (gpt-6.1-sol)
+
+Vy đã request changes PR #78 ở `2d1e058` (8/12 23:21). Đọc nguyên review trên GitHub. Lỗi: `GET` chi tiết hội thoại Admin đọc summaries, resources, proposals rồi messages bằng các SELECT riêng ở READ COMMITTED; nếu một `POST .../proposals` commit giữa lúc đọc proposals và lúc đọc messages thì message mới có `proposal_id` không có trong map, `messageView` destructure `undefined`, trả 500 (`repositories/conversations-admin.js:68`, gọi từ `services/conversations-admin.js:26`). Vy yêu cầu: test HTTP đỏ cho GET chạy đồng thời với gửi đề xuất, rồi bảo đảm cả lần đọc dùng cùng một snapshot hoặc khóa phù hợp; **không** được chỉ bỏ qua message thiếu offer (mất lịch sử).
+
+Làm theo SV: brief trước; test hồi quy **mới** (không sửa test cũ), tên bắt đầu bằng `F4` hoặc theo cách đặt tên của file hiện có, gửi HTTP thật, kèm một yêu cầu phải thành công. Test phải tái hiện chắc chắn, không dựa vào may rủi giờ máy. Gợi ý một cách (tự đánh giá xem có đúng thứ tự truy vấn của code không): trong test, một client pg riêng `BEGIN; LOCK TABLE messages IN ACCESS EXCLUSIVE MODE`; gửi GET chi tiết (nó đọc xong proposals rồi chờ ở messages), đợi tới khi `pg_stat_activity` thấy truy vấn đang chờ khóa; trong cùng transaction khóa đó chèn một proposal mới và message đề xuất của nó như POST đã commit; `COMMIT`; GET phải trả 200 với lịch sử nhất quán. Cách nào không chắc chắn hoặc cần sửa helper test của Vy thì dừng và báo mình. Commit test thấy đỏ (500), rồi commit code sửa (ví dụ đọc trong một transaction `REPEATABLE READ READ ONLY`, hoặc một truy vấn duy nhất), test xanh; không sửa hàm dùng chung. Chạy lại `npm test` toàn bộ và `contract-check --only conversations-admin.md --strict-values` trên seed mới.
+
+Rà luôn các GET khác của luồng B (danh sách) và GET chi tiết booking của luồng A nếu cùng kiểu đọc nhiều SELECT ghép map: chỉ **liệt kê** chỗ có cùng rủi ro trong báo cáo, không sửa luồng A ở phiên này. Cập nhật mô tả PR #78 cho đúng hiện trạng (đã có code, CI xanh, số test thật, không còn "bốn route chưa có, 37 test đỏ"). Viết AI-LOG (Went wrong: "caught by Vy's review of PR #78"), tự kiểm, gửi mình bảng. **Chưa push**: mình cho Claude Code kiểm lại ở vòng 6 rồi mới push và mời Vy review lại.
+
+### 2026-12-08 23:34 — Yến — Late receipt on the Admin booking detail (PO 39)
+
+Tool: Claude Code, Claude Opus 5.5. The standing constraint block of the first test brief (`2026-12-07T00-38-yen-bookings-admin-tests.md`) still applies.
+
+```text
+Việc mới của luồng A theo PO 39 (Vy ghi ở docs/team/PO-DECISIONS.md dòng 37–39 và docs/team/KE-HOACH.md mục "Bổ sung quyết định PO 37–39", đã có trên origin/main e6deca3). Fetch và merge origin/main vào yen/bookings-admin bằng merge commit trước (không rebase). Đọc thêm docs/api/payments.md đoạn PO 35, server/src/repositories/payments.js (recordLateReceipt), services/payments.js, test R8-provider-policy.test.js, R8-zalopay.test.js để biết gateway_response.lateReceipt được ghi thế nào (amount, provider, transactionId, receivedAt, label: "nhận sau hạn").
+
+Yêu cầu PO: chi tiết booking Admin bắt buộc cho thấy số tiền đã nhận sau hạn (đã xác minh), nhãn nhận sau hạn và ghi chú studio hoàn tiền ngoài hệ thống; danh sách là tùy chọn, lượt này không làm danh sách. Khoản này không tính vào cọc hay 70% đã trả, không đổi trạng thái booking hay việc; phân biệt với cọc hợp lệ được bảo lưu khi trùng lịch (PO 38, PO 19).
+
+Lượt này: (1) brief; (2) sửa docs/api/bookings-admin.md trong commit riêng, có dòng ## Changes: mỗi phần tử payments[] trong chi tiết có thêm lateReceipt: null | { amount, provider, transactionId, receivedAt, label, note } (note là câu tiếng Việt cố định nói studio hoàn tiền ngoài hệ thống; viết câu vào contract), và một ví dụ http. Nếu thấy đặt ở mức booking hợp hơn thì đề xuất trong báo cáo kèm lý do trước khi commit. Chỉ những trường đó: không redirectUrl, chữ ký, dữ liệu thô của cổng. Ví dụ contract phải chạy được trên seed mới khi máy chấm seed lại trước file; nếu seed không có khoản nhận sau hạn thì ví dụ dùng booking có lateReceipt: null và ghi rõ trong báo cáo, không sửa seed. (3) Test mới, ví dụ server/test/PO39-late-receipt-admin.test.js (tên test bắt đầu bằng R8 vì PO 35/39 làm rõ R8, hoặc theo cách đặt tên mình chốt sau review), HTTP thật, mỗi test có một yêu cầu phải thành công. Ca tối thiểu: khoản cọc nhận sau hạn hiện đủ năm trường đúng giá trị, booking vẫn Chờ cọc 30%, cọc đã trả vẫn 0; khoản cũ nhận sau hạn còn khoản mới cùng đợt đã thanh toán: chỉ khoản mới được tính, khoản cũ vẫn hiện lateReceipt; khoản 70% nhận sau hạn không làm booking thành đã trả đủ; cọc hợp lệ của booking bị trùng lịch (PO 38) hiện Đã thanh toán, được tính, lateReceipt: null; DTO không lộ khóa nào khác của gateway_response; customer, staff, superadmin không đọc được (403). Tạo dữ liệu bằng luồng F7 thật như các test R8 (ký kết quả cổng bằng khóa test sau hạn); chỉ chèn SQL trực tiếp khi không có đường nào khác và ghi lý do. Không sửa helper.
+
+Chạy thấy đỏ đúng lý do (trường chưa có), test cũ vẫn xanh. Commit brief, contract, AI-LOG; để file test chưa commit chờ Claude Code review vòng 6. Gửi mình: SHA, tên test, kết quả đỏ thật, câu note đã chọn, chỗ nào contract hay PO chưa rõ. Chưa push.
+```
+
+### 2026-12-08 23:57 — Yến — Review of bookings-admin late receipt contract and tests
+
+Tool: Claude Code, Claude Opus 5.5. Round-six review of lane A (`yen/bookings-admin` at `b987b52` plus the uncommitted `server/test/PO39-late-receipt-admin.test.js`) and lane B in the same turn; the prompt and its standing constraint block are copied below unchanged.
+
+```text
+Review vòng 6. Kết quả ghi vào D:\Temp\gs-yen-review-out\vong-6\. Dùng worktree review riêng cho mỗi luồng (A: D:\Temp\gs-yen-cr-a, database gradstudio_yen_cra_test/gradstudio_yen_cra, cổng 3211; B: D:\Temp\gs-yen-cr-b, gradstudio_yen_crb_test/gradstudio_yen_crb, cổng 3212); kiểm reflog trước khi tin HEAD.
+
+Luồng A yen/bookings-admin (D:\Temp\gs-yen-bookings): Codex vừa commit contract PO 39 trong docs/api/bookings-admin.md và viết test chưa commit cho khoản nhận sau hạn trong chi tiết booking Admin. Đọc docs/team/PO-DECISIONS.md dòng 35, 37–39, mục "Bổ sung quyết định PO 37–39" của KE-HOACH.md, docs/api/payments.md đoạn PO 35 và cách F7 ghi gateway_response.lateReceipt. Kiểm: contract đủ chỗ PO đòi (số tiền đã xác minh, nhãn, ghi chú hoàn tiền ngoài hệ thống), DTO không lộ dữ liệu cổng, ## Changes có dòng, ví dụ chạy được trên seed mới (contract-check --only bookings-admin.md --strict-values) và không làm đỏ bước mock PA#3 của CI; test theo các mục 1–4, 6 của CR vòng 1 (đỏ đúng lý do, kỳ vọng nào sẽ sai khi code đúng, thiếu ca nào), nhất là ca khoản cũ nhận sau hạn còn khoản mới đã trả, ca 70% nhận sau hạn, ca cọc hợp lệ bị trùng lịch (PO 38) và ca không lộ khóa khác của gateway_response. Cách tạo dữ liệu nhận sau hạn có đi qua F7 thật không.
+
+Luồng B yen/f4-conversations-admin (D:\Temp\gs-yen-f4): Codex đã sửa theo review của Vy ở PR #78 (lỗi GET chi tiết đọc nhiều SELECT, POST đề xuất chen giữa thì 500). Theo prompt CR-lại: checkout commit test hồi quy thấy đỏ 500 đúng lý do, đầu nhánh thấy xanh, chạy test đó 20 lần liền để chắc không chập chờn; tự tái hiện kịch bản của Vy bằng cách khác với test (ví dụ khóa bảng hoặc chạy song song nhiều GET và POST trong vòng lặp) trên server của bạn; đọc code xem mọi truy vấn của một lần GET có cùng snapshot thật không; npm test toàn bộ, contract-check --only conversations-admin.md --strict-values; mô tả PR #78 đã đúng hiện trạng chưa. Codex có liệt kê chỗ cùng rủi ro ở GET của luồng A: kiểm thật và đưa vào yêu cầu sửa cho luồng A nếu đúng.
+
+Kết luận: A commit test được chưa; B push được chưa.
+```
+
+```text
+Ràng buộc chung cho lượt review này:
+
+* Bạn chỉ review, không sửa code của Codex. Đọc trước `AGENTS.md`, brief chuẩn của server `docs/brief/entries/pa4/2026-12-04T15-31-vy-server-standing-brief.md`, `docs/team/KE-HOACH.md` §10, `server/README.md` và đề `docs/requires/PA4-rubric-express-back-end.md` (tiêu chí 1, 2, 6, 7, 10).
+* Không chạy lệnh nào ghi vào worktree của Codex (`D:\Temp\gs-yen-bookings`, `D:\Temp\gs-yen-f4`, `D:\Temp\gs-yen-r9`): chỉ đọc file và `git log`/`git diff`/`git show`. Để chạy, dùng worktree riêng `D:\Temp\gs-yen-cr` ở chế độ detached tại SHA đang review (`git worktree add --detach`, hoặc `git checkout --detach <sha>` nếu đã có), `npm ci --ignore-scripts` trong `server/`, database `gradstudio_yen_cr_test` (test) và `gradstudio_yen_cr` (chạy thử), cổng 3201, `server/.env` riêng không commit. Test chưa commit thì chép file test từ worktree của Codex sang worktree của bạn để chạy. Docker và container: dùng chung như Codex, tự mở nếu tắt, không xóa hay dừng container, không đụng database của luồng khác.
+* Không commit, không push, không bình luận trên GitHub. Mọi kết quả ghi vào `D:\Temp\gs-yen-review-out\vong-<n>\`.
+* Kiểm theo bằng chứng, tự chạy chứ không tin báo cáo của Codex: `npm test`, `contract-check --only <file>` (cả `--strict-values`) trên server mới seed, request HTTP tay cho từng ca sai của luật, S1 (chuỗi `' OR '1'='1`, `'; DROP TABLE users; --`, `{"$ne": null}` ở mọi trường và query), S4 (customer2, staff3, linh gọi endpoint Admin; mọi lần là 401, 403 hoặc 404 và không có gì đổi), và màn A1–A4 bằng trình duyệt của bạn khi luồng có giao diện (server của bạn trên 3001 chỉ khi 3001 đang trống, `npm run dev` ở `client/`, đăng nhập Thảo, mở thẳng route và tải lại). Tắt mọi server bạn mở khi xong.
+* Với test: mỗi test của luật có tên bắt đầu bằng mã luật, gửi HTTP thật, có yêu cầu phải thành công; chạy đỏ vì đúng lý do; mỗi kỳ vọng (mã lỗi, `code`, câu báo, trường) khớp contract, không đoán thêm hành vi contract không nói; không có ca nào sẽ phải sửa khi code đúng. Thiếu ca nào của luật, của contract hay của quyết định PO thì ghi rõ.
+* Với code: đúng contract, gọi hàm dùng chung chứ không viết lại, mọi ghi dữ liệu nhiều bước trong giao dịch, truy vấn có tham số, không sửa test sau commit test, không đụng file ngoài phạm vi luồng, thứ tự commit đúng, AI-LOG khớp lịch sử thật.
+* `REVIEW.md` viết tiếng Việt cho tôi đọc: SHA đã review của từng luồng, bảng đã chạy gì và kết quả thật, rồi từng phát hiện đánh số theo luồng (`A-1`, `B-2`…), mỗi phát hiện có mức (Chặn PR / Nên sửa / Ghi chú), file:dòng, bằng chứng (lệnh và kết quả), lý do theo contract, đề hoặc PO, cách sửa đề xuất. Cuối mỗi luồng có mục "Yêu cầu sửa cho Codex": danh sách ngắn, chỉ những gì cần sửa, viết để dán thẳng cho Codex. Luồng không có gì cần sửa thì ghi "Không có yêu cầu sửa". Phần chưa kiểm được và lý do ghi riêng. Không bịa.
+* Log của chính lượt review, mỗi luồng được review một cặp file, đặt trong `D:\Temp\gs-yen-review-out\vong-<n>\<luồng>\`: `brief-<giờ>-yen-<việc>.md` (nội dung đúng mẫu file `docs/brief/entries/pa4/<giờ>-yen-<việc>.md`: heading `### YYYY-MM-DD HH:MM — Yến — Review of <việc>`, dòng `Tool:` đúng model, chép nguyên văn prompt này kèm khối ràng buộc) và `ai-log-<giờ>-yen-<việc>.md` (đúng mẫu entry AI-LOG, viết đầy đủ, tiếng Anh, Changed ghi "No code changed; findings in the review handed to Codex", Checks ghi đúng những gì đã chạy). Giờ lấy từ đồng hồ, hai file cùng giờ. Codex sẽ commit nguyên văn hai file này.
+* Báo tôi: đường dẫn `REVIEW.md`, số phát hiện theo mức của từng luồng, luồng nào sẵn sàng mở PR.
+```
+
+### 2026-12-08 23:57 — Yến — Review of F4 concurrent read snapshot fix
+
+Tool: Claude Code, Claude Opus 5.5. Round-six review of lane B (`yen/f4-conversations-admin` at `2d4a2a6`: regression test `c6f9c24`, fix `521169e`) and lane A in the same turn; the prompt and its standing constraint block are copied below unchanged.
+
+```text
+Review vòng 6. Kết quả ghi vào D:\Temp\gs-yen-review-out\vong-6\. Dùng worktree review riêng cho mỗi luồng (A: D:\Temp\gs-yen-cr-a, database gradstudio_yen_cra_test/gradstudio_yen_cra, cổng 3211; B: D:\Temp\gs-yen-cr-b, gradstudio_yen_crb_test/gradstudio_yen_crb, cổng 3212); kiểm reflog trước khi tin HEAD.
+
+Luồng A yen/bookings-admin (D:\Temp\gs-yen-bookings): Codex vừa commit contract PO 39 trong docs/api/bookings-admin.md và viết test chưa commit cho khoản nhận sau hạn trong chi tiết booking Admin. Đọc docs/team/PO-DECISIONS.md dòng 35, 37–39, mục "Bổ sung quyết định PO 37–39" của KE-HOACH.md, docs/api/payments.md đoạn PO 35 và cách F7 ghi gateway_response.lateReceipt. Kiểm: contract đủ chỗ PO đòi (số tiền đã xác minh, nhãn, ghi chú hoàn tiền ngoài hệ thống), DTO không lộ dữ liệu cổng, ## Changes có dòng, ví dụ chạy được trên seed mới (contract-check --only bookings-admin.md --strict-values) và không làm đỏ bước mock PA#3 của CI; test theo các mục 1–4, 6 của CR vòng 1 (đỏ đúng lý do, kỳ vọng nào sẽ sai khi code đúng, thiếu ca nào), nhất là ca khoản cũ nhận sau hạn còn khoản mới đã trả, ca 70% nhận sau hạn, ca cọc hợp lệ bị trùng lịch (PO 38) và ca không lộ khóa khác của gateway_response. Cách tạo dữ liệu nhận sau hạn có đi qua F7 thật không.
+
+Luồng B yen/f4-conversations-admin (D:\Temp\gs-yen-f4): Codex đã sửa theo review của Vy ở PR #78 (lỗi GET chi tiết đọc nhiều SELECT, POST đề xuất chen giữa thì 500). Theo prompt CR-lại: checkout commit test hồi quy thấy đỏ 500 đúng lý do, đầu nhánh thấy xanh, chạy test đó 20 lần liền để chắc không chập chờn; tự tái hiện kịch bản của Vy bằng cách khác với test (ví dụ khóa bảng hoặc chạy song song nhiều GET và POST trong vòng lặp) trên server của bạn; đọc code xem mọi truy vấn của một lần GET có cùng snapshot thật không; npm test toàn bộ, contract-check --only conversations-admin.md --strict-values; mô tả PR #78 đã đúng hiện trạng chưa. Codex có liệt kê chỗ cùng rủi ro ở GET của luồng A: kiểm thật và đưa vào yêu cầu sửa cho luồng A nếu đúng.
+
+Kết luận: A commit test được chưa; B push được chưa.
+```
+
+```text
+Ràng buộc chung cho lượt review này:
+
+* Bạn chỉ review, không sửa code của Codex. Đọc trước `AGENTS.md`, brief chuẩn của server `docs/brief/entries/pa4/2026-12-04T15-31-vy-server-standing-brief.md`, `docs/team/KE-HOACH.md` §10, `server/README.md` và đề `docs/requires/PA4-rubric-express-back-end.md` (tiêu chí 1, 2, 6, 7, 10).
+* Không chạy lệnh nào ghi vào worktree của Codex (`D:\Temp\gs-yen-bookings`, `D:\Temp\gs-yen-f4`, `D:\Temp\gs-yen-r9`): chỉ đọc file và `git log`/`git diff`/`git show`. Để chạy, dùng worktree riêng `D:\Temp\gs-yen-cr` ở chế độ detached tại SHA đang review (`git worktree add --detach`, hoặc `git checkout --detach <sha>` nếu đã có), `npm ci --ignore-scripts` trong `server/`, database `gradstudio_yen_cr_test` (test) và `gradstudio_yen_cr` (chạy thử), cổng 3201, `server/.env` riêng không commit. Test chưa commit thì chép file test từ worktree của Codex sang worktree của bạn để chạy. Docker và container: dùng chung như Codex, tự mở nếu tắt, không xóa hay dừng container, không đụng database của luồng khác.
+* Không commit, không push, không bình luận trên GitHub. Mọi kết quả ghi vào `D:\Temp\gs-yen-review-out\vong-<n>\`.
+* Kiểm theo bằng chứng, tự chạy chứ không tin báo cáo của Codex: `npm test`, `contract-check --only <file>` (cả `--strict-values`) trên server mới seed, request HTTP tay cho từng ca sai của luật, S1 (chuỗi `' OR '1'='1`, `'; DROP TABLE users; --`, `{"$ne": null}` ở mọi trường và query), S4 (customer2, staff3, linh gọi endpoint Admin; mọi lần là 401, 403 hoặc 404 và không có gì đổi), và màn A1–A4 bằng trình duyệt của bạn khi luồng có giao diện (server của bạn trên 3001 chỉ khi 3001 đang trống, `npm run dev` ở `client/`, đăng nhập Thảo, mở thẳng route và tải lại). Tắt mọi server bạn mở khi xong.
+* Với test: mỗi test của luật có tên bắt đầu bằng mã luật, gửi HTTP thật, có yêu cầu phải thành công; chạy đỏ vì đúng lý do; mỗi kỳ vọng (mã lỗi, `code`, câu báo, trường) khớp contract, không đoán thêm hành vi contract không nói; không có ca nào sẽ phải sửa khi code đúng. Thiếu ca nào của luật, của contract hay của quyết định PO thì ghi rõ.
+* Với code: đúng contract, gọi hàm dùng chung chứ không viết lại, mọi ghi dữ liệu nhiều bước trong giao dịch, truy vấn có tham số, không sửa test sau commit test, không đụng file ngoài phạm vi luồng, thứ tự commit đúng, AI-LOG khớp lịch sử thật.
+* `REVIEW.md` viết tiếng Việt cho tôi đọc: SHA đã review của từng luồng, bảng đã chạy gì và kết quả thật, rồi từng phát hiện đánh số theo luồng (`A-1`, `B-2`…), mỗi phát hiện có mức (Chặn PR / Nên sửa / Ghi chú), file:dòng, bằng chứng (lệnh và kết quả), lý do theo contract, đề hoặc PO, cách sửa đề xuất. Cuối mỗi luồng có mục "Yêu cầu sửa cho Codex": danh sách ngắn, chỉ những gì cần sửa, viết để dán thẳng cho Codex. Luồng không có gì cần sửa thì ghi "Không có yêu cầu sửa". Phần chưa kiểm được và lý do ghi riêng. Không bịa.
+* Log của chính lượt review, mỗi luồng được review một cặp file, đặt trong `D:\Temp\gs-yen-review-out\vong-<n>\<luồng>\`: `brief-<giờ>-yen-<việc>.md` (nội dung đúng mẫu file `docs/brief/entries/pa4/<giờ>-yen-<việc>.md`: heading `### YYYY-MM-DD HH:MM — Yến — Review of <việc>`, dòng `Tool:` đúng model, chép nguyên văn prompt này kèm khối ràng buộc) và `ai-log-<giờ>-yen-<việc>.md` (đúng mẫu entry AI-LOG, viết đầy đủ, tiếng Anh, Changed ghi "No code changed; findings in the review handed to Codex", Checks ghi đúng những gì đã chạy). Giờ lấy từ đồng hồ, hai file cùng giờ. Codex sẽ commit nguyên văn hai file này.
+* Báo tôi: đường dẫn `REVIEW.md`, số phát hiện theo mức của từng luồng, luồng nào sẵn sàng mở PR.
+```
+
+### 2026-12-09 00:01 — Yến — Bookings admin fixes after review round 6, then the PO 39 code
+
+Tool: Claude Code, Claude Opus 5.5. The standing constraint block of the first test brief (`2026-12-07T00-38-yen-bookings-admin-tests.md`) still applies.
+
+```text
+FX vòng 6 luồng A (yen/bookings-admin, D:\Temp\gs-yen-bookings). Đọc D:\Temp\gs-yen-review-out\vong-6\REVIEW.md mục luồng A. Commit nguyên văn hai file D:\Temp\gs-yen-review-out\vong-6\A\brief-2026-12-08T23-57-yen-review-bookings-admin-late-receipt.md và ai-log-...md vào docs/brief/entries/pa4/ và docs/ai-log/entries/pa4/ (một commit). Sau đó, trước khi commit server/test/PO39-late-receipt-admin.test.js:
+1. (A-1) Bỏ dòng 149 `assert.ok(extra.length > 0, ...)`. Sau confirmLate, dùng SQL có tham số thêm một khóa canh ở mức gốc gateway_response và một khóa canh trong gateway_response.lateReceipt (chú thích lý do: không phụ thuộc cách F7 lưu dữ liệu thô), rồi kiểm cả khóa lẫn giá trị canh không xuất hiện trong phản hồi Admin. Giữ các kiểm còn lại.
+2. (A-2) Thêm hai test HTTP thật, tên bắt đầu bằng R8 PO39: (a) GET /api/admin/bookings sau một receipt: không phần tử payments[] nào có khóa lateReceipt (ca này xanh ngay, ghi rõ trong AI-LOG là ca bảo vệ); (b) POST /api/admin/bookings/GS-1024/cancel sau một receipt: 200, booking Đã hủy, khoản trễ có đủ sáu trường đúng giá trị, cọc đã trả vẫn 0.
+3. Chạy file mới thấy đỏ đúng lý do, npm test toàn bộ (test cũ xanh), npm run check. Commit test. Ghi AI-LOG.
+4. (A-3) Commit riêng một test hồi quy mới (ví dụ server/test/bookings-admin-concurrency.test.js, theo cách của conversations-admin-concurrency.test.js: pool riêng, móc tạm dừng kết quả SELECT payments của GET chi tiết GS-1024, trong lúc đó xác nhận cọc qua F7 thật, rồi thả GET). GET đang chạy phải bằng lần đọc trước, GET sau phải thấy trạng thái mới. Thấy đỏ đúng lý do rồi mới commit. Không sửa helper.
+5. Sau đó làm code PO 39 như kế hoạch; trong một commit code riêng, cho detail() và list() của services/bookings-admin.js đọc trong inTransaction với SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY, truyền client của giao dịch cho bookingRows; không đổi hàm dùng chung. Chạy lại npm test, contract-check --only bookings-admin.md cả --strict-values, npm run check. AI-LOG. Chưa push; gửi mình bảng kết quả để review vòng 7.
+```
+
+### 2026-12-09 00:01 — Yến — F4 round-six review publication
+
+Tool: OpenAI Codex (gpt-6.1-sol)
+
+FX vòng 6 luồng B (yen/f4-conversations-admin, D:\Temp\gs-yen-f4). Vòng 6 không có yêu cầu sửa. Commit nguyên văn hai file D:\Temp\gs-yen-review-out\vong-6\B\brief-2026-12-08T23-57-yen-review-f4-read-snapshot.md và ai-log-...md vào docs/brief/entries/pa4/ và docs/ai-log/entries/pa4/ (một commit). Push nhánh. Khi CI của head mới xong, sửa mô tả PR #78: bỏ đoạn "awaiting round-six verification / has not been pushed", ghi head mới, link CI của head đó và kết quả vòng 6 (đỏ ở c6f9c24, xanh 20/20, tái hiện bằng khóa bảng messages). Rồi mời Vy review lại. Gửi mình SHA đã push và kết quả CI.
+
+### 2026-12-09 09:07 — Hằng — Correct catalogue and gallery contract examples
+
+Tool: Claude Code (record the actual model in the AI-LOG).
+
+> Tôi tiếp tục nhánh `hang/pa4-staff-gallery-api` sau lượt tích hợp PR #80. Chỉ bắt đầu khi merge và hai sửa test S4/R6 đã được tôi duyệt và Codex commit xong; kiểm tra hash thật, không tự commit/merge/push. Không giao lại endpoint đã làm. Baseline JSON `%TEMP%/pa4-contract/full.json` mà Codex đã đọc: PA4 6/14 file qua; không được ghi toàn PA4 xong vì server tests xanh.
+>
+> Lượt này sửa tài liệu của tôi trước, chưa sửa source/mock/test/seed/helper/runner. File cho phép: `docs/api/catalogue.md`, `docs/api/gallery.md`; thêm AI-LOG entry riêng và một bản ghi chẩn đoán theo các quy tắc dưới đây. Không sửa `docs/api/mock/pa3/` hoặc checksum manifest, checker gốc, CI, dependency hay API của Vy/Yến.
+>
+> `catalogue.md`: hai ví dụ `?mode=empty` là mock-only, không phải hành vi Express. Dùng cơ chế marker `contract:pa3` đã có của nhánh Vy để xác định đúng scope của từng cặp request/response này. Giữ nguyên các ví dụ bình thường chạy trên Express, không đổi semantics API hoặc thêm mock mode vào server. Kiểm tra quy tắc marker bằng `checks/contract-view.mjs`, bảo đảm không loại nhầm văn bản hoặc mất coverage hai endpoint catalogue. Snapshot PA3 đã bảo tồn vẫn giữ nguyên. Thêm Changes ngày thật, giải thích phân biệt target thay vì nói sửa API.
+>
+> `gallery.md`: thay literal `Authorization: Bearer token-u-linh` ở ví dụ lưu selection bằng `Authorization: Bearer {{token:linh}}`. Đọc cặp response và thứ tự trước nó để kiểm lại state, note/version thực sự chạy được; không tự đổi expected hoặc bỏ assertion khác nếu phát sinh mismatch. Ghi Changes riêng cho sửa ví dụ token.
+>
+> Giữ ví dụ GET preview trả JPEG thật và giữ endpoint trong coverage. Codex đã đọc checker gốc: nó luôn đọc response bằng text; có body expected thì parse JSON, không có body thì strict coi bytes thật là mismatch. Vì vậy không thêm JSON `…` làm body ảnh, không đổi API trả JSON/ảnh rỗng, không xóa ví dụ hoặc sửa runner để che ca đỏ trong lượt tài liệu này. Xác minh bằng HTTP riêng status, Content-Type, magic bytes, quyền sở hữu và header nosniff; ghi đây là supplemental binary verification, không gọi là checker pass. Đề xuất cách xử lý runner/checker cho Vy bằng bản ghi kỹ thuật, chưa triển khai khi chưa chốt phạm vi.
+>
+> Các lỗi `staff-jobs.md` và `conversations-customer.md` cần một bản ghi chẩn đoán ngắn trong `checks/`, chưa sửa các file contract đó trong lượt này. Với từng nhóm ví dụ lỗi, ghi trạng thái seed đầu file, chuỗi request phụ thuộc, endpoint nào chưa có, và phương án ví dụ PA4 dùng state sẵn có hoặc prerequisite API thật. Giữ các tình huống nghiệp vụ quan trọng (PO34 hold/expiry/paid, PO26, report provenance), không chỉ chuyển hàng loạt sang PA3 hoặc bỏ ca để số xanh đẹp. Không sửa seed/helper để giả vờ endpoint phụ thuộc đã tồn tại. Phân biệt ca có thể chuyển sang GS-1020/GS-1022 sẵn trong seed với ca cần thanh toán ký thật ở test hoặc endpoint của Yến. Thay đổi contract tiếp phải được commit trước code gọi nó.
+>
+> Chạy tuần tự: catalogue và gallery `--only` bằng runner PA4 với DB test đúng `127.0.0.1:55437/gradstudio_test`, cấu hình gateway test theo CI, output vào thư mục tạm ngoài repo; không in secret/khóa test và không gọi sandbox thật. So số ví dụ trước/sau, giải thích mỗi ca bị phân scope. Gallery vẫn có thể còn fail binary đã nêu; giữ bằng chứng response. Sau đó full PA4 runner để có baseline mới và phân loại owners, không dừng ở targeted xanh. Chạy kiểm marker, PA3 snapshot/mock trên process mới port riêng, `npm run check`, `git diff --check`; không chạy đồng thời hai runner reset cùng DB. Không rebuild root AI-LOG/brief hoặc đụng client/dist.
+>
+> Nếu có lỗi mới ngoài scope thì dừng phần sửa liên quan và báo request/expected/actual cụ thể, vẫn hoàn thành phần độc lập. Tự ghi AI-LOG thực tế: tool/model thật, file đổi, check tự chạy, phần chưa chạy/bị chặn, giới hạn binary và dependencies còn đỏ; không rewrite entry cũ. Trong entry tích hợp 20:37, nếu cần làm rõ ai khởi tạo merge thì thêm Update: Codex khởi tạo theo phê duyệt của tôi, không ghi Claude đã làm bước Git đó.
+
+Commit preparation (after Hằng approves):
+
+- Branch: `hang/pa4-staff-gallery-api`.
+- This brief may share the integration records commit with the existing 20:37 AI-LOG, after the merge and the separate S4/R6 correction commits.
+- Proposed records message: `Record the PR 80 integration and request contract example corrections`.
+- Next turn's two contract files form a separate contract commit: `Clarify catalogue mock examples and correct the gallery token`.
+- The diagnostic and new AI-LOG form a later records commit; Codex will propose exact file paths from the actual output. Do not stage source or generated reports with either commit.
+
+### 2026-12-09 09:10 — Vy — Refresh the PO36 integration handoff
+
+Tool: OpenAI Codex, GPT-6.2 Sol.
+
+Request: Continue `vy/po36-proposal-invalidation`, review Hằng's and Yến's current refs, comments and contracts, and document the exact PO36 integration boundaries, inputs, locks and errors. Preserve the existing helpers and migration 009. Run relevant checks, record results, commit and push the existing branch. No new PR or merge.
+
+Scope: document where each owner plugs into the tested shared operations and which public mappings or server-owned data still need agreement. This documentation refresh does not change executable code, API examples or test expectations.
+
+### 2026-12-09 09:17 — Vy — Guard live checkout attempts and clarify retained deposits
+
+Tool: OpenAI Codex, GPT-6.2 Sol.
+
+Request: Implement PO37 and verify PO38 in a separate F7 branch including the payment clock and migration fixes from PR80. Reject duplicate active attempts across providers, refresh a conflicting checkout from the API, and show the verified retained deposit and studio follow-up. Write the payment contract and failing tests before implementation, then record actual checks, commit and push without creating a PR.
+
+Use the booking row lock to serialize creation with settlement. Preserve provider deadlines, baseline seed and late-receipt reconciliation. Existing tests that deliberately expect two live checkouts will be reported if they conflict with the new rule; do not weaken those tests. Use only F7 code and its shared payment hook.
+
+### 2026-12-09 09:36 — Vy — Align three R8 test setups with PO37
+
+Tool: OpenAI Codex, GPT-6.2 Sol.
+
+Request: Continue `vy/f7-po37-payment-guard`. Finish the first attempt through verified gateway confirmation before testing the next unique reference. For the duplicate settlement and provider isolation scenarios, prepare existing legacy rows in each test's database. Preserve the original assertions, production logic, shared seed and S4 tests. The user explicitly authorized these three test setup changes under AGENTS.md §9. Run the checks and full server suite, record results, commit and push without opening or merging a PR. Report before making any out-of-scope change.
+
+### 2026-12-09 10:02 — Hằng — Make staff and conversation examples follow fresh Express state
+
+Tool: Claude Code (record the actual model in the AI-LOG).
+
+> Tôi tiếp tục trên `hang/pa4-staff-gallery-api`. Chỉ bắt đầu sau khi tôi đã duyệt và Codex commit riêng correction catalogue/gallery cùng hồ sơ lượt 09:25. Kiểm hash thật; không tự commit/push/merge, không giao lại implement API. Đọc `checks/pa4-contract-diagnosis-20261209.md` để dùng kết quả probe đã có, không khảo sát lại toàn bộ dự án.
+>
+> Lượt này sửa contract `docs/api/staff-jobs.md` và `docs/api/conversations-customer.md` cùng hồ sơ thực tế. Không sửa source, mock, test, seed, helper, runner/checker, CI, dependencies hoặc snapshot `docs/api/mock/pa3/`. Mục tiêu là ví dụ PA4 phản ánh đúng fresh seed/fresh Express theo từng file, không dựa vào mutation từ file contract khác. Không đổi nghiệp vụ để hợp thức hóa code. Ghi Changes ngày thật; contract vẫn phải commit trước bất kỳ code mới nào gọi nó.
+>
+> Với staff-jobs, lập thứ tự request rõ ràng trước khi sửa. GS-1020 là booking đã đặt, shoot/makeup hoàn thành, 12 previews, chưa chọn ảnh, chưa trả đủ; GS-1022 đã trả đủ, chọn ảnh `[003, 001]`, version 1, edit job hoàn thành nhưng chưa có report/link cuối. GS-1024 chưa có job. Dùng GS-1020 cho list/detail/quyền, việc chuyển trạng thái PO26 và upload; dùng GS-1022 cho paid lock và editing/report. Chỉnh expected từ state thực tế của chuỗi request, không dùng snapshot ngẫu nhiên của mock. Việc list thay đổi sau mutation phải được tính cả thứ tự job, status, previews/selection/version.
+>
+> Giữ đủ các tình huống upload hợp lệ, JPEG/PNG bytes/size, sai field, quá size và sai người/sai loại việc; số preview GS-1020 bắt đầu tiếp từ 013. Không làm mất ca lỗi chỉ vì đổi booking. Probe lại ca cần nhảy `Chưa bắt đầu` → `Hoàn thành` bằng cách tạo trạng thái đầu qua PATCH thật, không thêm SQL hoặc sửa seed. Đọc empty selection trước khi lưu; sau đó thêm PUT selection hợp lệ trong chính file để đọc lại ba ảnh/ghi chú theo đúng thứ tự.
+>
+> PO34 hold: sau khi shoot/makeup hoàn thành và selection đã lưu, tạo remaining payment qua API payments hiện có. `id`, createdAt/expiresAt theo dữ liệu phát sinh phải dùng `…` khi phù hợp, không đoán `pay-3` hoặc hardcode đồng hồ gateway theo APP_NOW. Kiểm cả shoot và makeup bị giữ ở hoàn thành khi payment đang pending, với câu báo và details.expiresAt đúng contract; kiểm trạng thái còn được upload trước paid nếu đó là tình huống ví dụ. Không gọi ZaloPay/sandbox thật. Expiry cần clock control được kiểm qua test server hiện có; giữ requirement và trỏ rõ test, không tuyên bố static checker đã kiểm expiry.
+>
+> Không dùng POST `/api/payments/pay-3/result` trong chuỗi PA4: đó là mô phỏng PA3. Dùng marker đúng target cho cặp mock-only nếu còn trong flat contract, và cung cấp chuỗi PA4 tương đương cho editing trên GS-1022 vốn đã paid. Snapshot PA3 giữ nguyên. Không chuyển hàng loạt các lỗi sang PA3 chỉ để giảm số đỏ; mỗi ví dụ đổi target phải có giải thích và ca PA4 hoặc bằng chứng test tương ứng. Coverage đủ endpoint chỉ là một điều kiện, không thay thế coverage nghiệp vụ.
+>
+> Report trên GS-1022 phải kiểm được: thay trạng thái ảnh thật rồi all done; report current cùng HTTPS handoff; retry đúng input ngay sau report trả nguyên version/time/link; đổi riêng dueDate tăng version và giữ report/link; report với version trước dueDate và input report cũ đều 409; report current cùng link vẫn idempotent. Đây là regression report stale sau dueDate, không thay bằng stale PATCH. Chọn version từ chuỗi mutation xác định, ghi cách tính và không làm giả variable capture nếu checker không hỗ trợ. Dùng `…` cho timestamp, giữ assertion version/status/count/hand-off có ý nghĩa. Không đưa report_version nội bộ vào response.
+>
+> Tránh các ví dụ phụ thuộc Yến làm hỏng chuỗi phía sau: ca final-link GS-1022 hiện không bị khóa và thực sự đổi job, nên đặt sau chuỗi editing/report độc lập hoặc tách chuỗi với prerequisite API thật. Ca hủy cần booking/job thực sự tồn tại rồi cancel qua endpoint Yến; không dùng GS-1023 chưa có job như thể là job đã bị hủy. Giữ ca cancel, final-link và Admin đọc handoff thành các ví dụ phụ thuộc rõ ràng với prerequisite request/response theo contract hiện có của Yến. Endpoint đó còn 404 thì ghi đúng dependency failure, không fake seed, xóa ca hay đổi expected sang hành vi chưa triển khai. Không hứa staff-jobs toàn xanh khi thiếu các API này. Nếu cần thay contract vượt phạm vi ví dụ, báo riêng trước khi viết.
+>
+> conversations-customer: tách ví dụ text không vô hiệu proposal khỏi chuỗi thay proposal của Admin. Đặt text khi proposal seed vẫn pending, trước ví dụ decline, kiểm proposal/status không đổi và số tin đúng theo chuỗi mới. Rà expected message count ở tất cả ví dụ sau; không nới assertions. Giữ chuỗi Admin tạo proposal mới → từ chối trả lời proposal cũ, còn đỏ nếu Yến chưa có endpoint; không gọi nó là lỗi customer API. Không coi bước này đã triển khai PO36 cho bookingRequest: proposal invalidation vẫn là việc riêng chưa xong.
+>
+> Chạy tuần tự trên DB test đúng `127.0.0.1:55437/gradstudio_test`, không in secrets: baseline hai file từ commit trước, targeted sau sửa, full PA4 runner và bảng số ví dụ trước/sau theo từng nhóm. Dùng gateway test config như CI, không gọi sandbox thật. Giữ output ngoài repo; nêu từng failure còn lại với owner/prerequisite. Kiểm server tests liên quan staff/R5/R6/S5/customer conversation để đối chiếu nghiệp vụ, marker/checksum PA3, runner mock PA3 process mới port riêng, `npm run check` và diff check. Không chạy các lượt reset DB đồng thời. Không cần full server suite nếu không đổi code/test, nhưng không nhận suite chưa chạy là pass.
+>
+> Gallery binary vẫn là checker limitation còn đỏ, đề xuất gửi Vy trong diagnosis chứ chưa sửa runner; availability wording và Admin APIs vẫn thuộc chủ phần đó. Không gửi tin nhóm/PR/comment thay tôi. Tự ghi AI-LOG thật cuối lượt, gồm file đổi, kết quả đã chạy/không chạy, nguyên nhân mọi ca target thay đổi và phần còn thiếu. Không rewrite logs cũ; đính chính bằng Update nếu cần. Khi đề xuất commit chỉ nêu file/message, Codex stage/commit sau khi tôi duyệt; không bảo tôi tự chạy commit.
+
+Commit preparation:
+
+- Branch: `hang/pa4-staff-gallery-api`.
+- Commit the current catalogue/gallery changes first: `Clarify catalogue mock examples and correct the gallery token`.
+- The current diagnosis, AI-LOG 09:25, Update to the 20:37 AI-LOG, and this brief may share the records commit: `Record the contract diagnosis and request fresh-seed API examples`.
+- After this next turn, the two edited contracts form their own commit: `Make staff and customer conversation examples follow fresh Express state`.
+- Later AI-LOG/evidence paths will be proposed from the actual output. Never stage `client/dist/`, secrets, uploads or temporary JSON reports.
+
+### 2026-12-09 10:05 — Vy — Match the availability suggestion note to the contract
+
+Tool: OpenAI Codex, GPT-6.2 Sol.
+
+Request: Correct the existing strict availability example (10/11) by making the server describe the actual suggested activities, resources and times in Vietnamese. Write and commit failing tests before implementation. Preserve the existing contract, seed and assertions. Run format/lint, R1 and the strict availability contract, record results, then commit and push without opening or merging a PR.
+
+Use resource roles and names from PostgreSQL and preserve the scheduling algorithm and clash details. The existing PR80 runner may be used as local test tooling without bringing PR80 into this branch.
+
+### 2026-12-09 10:42 — Hằng — Review F9 remaining-payment continuation and R6 integration
+
+Tool: Claude Code (record the actual model in the AI-LOG).
+
+> Tôi nhận thêm bàn giao của Vy, nguyên văn:
+>
+> Hằng ơi, PO 37–39 chủ yếu ảnh hưởng thanh toán của Vy và Admin của Yến. Hằng giúp rà luồng trả 70% ở F9/test tích hợp R6: có khoản còn hạn thì tiếp tục khoản cũ, nhận 409 thì hiện đúng thông báo, không tạo thêm khoản hay đổi cổng để né chặn.
+> Logic chống trùng Vy sửa trong phần thanh toán chung. Khoản nhận sau hạn không được coi là đã trả đủ để mở Nhận ảnh. Không phát sinh màn mới hay đổi luật R5/F8 từ ba câu này nhé.
+>
+> Giữ mục tiêu PA#4 và các việc đã làm. Nhánh `hang/pa4-staff-gallery-api`, HEAD local lúc chuẩn bị brief `46874f7`; hai contract staff-jobs/conversations-customer và hồ sơ lượt 10:18 đang chờ tôi duyệt commit. Không bắt đầu lượt sửa file mới trước khi chúng được commit, không trộn diff đang dở. Không tự commit/merge/push, không dùng thêm agent. Tôi duyệt thì Codex tự stage/commit.
+>
+> **Lượt này audit và chuẩn bị test, chưa sửa source.** Đọc Git, contract payments/gallery hiện tại và phần mới nhất Vy đã bàn giao nếu đã có trong repo/ref local. PO-DECISIONS local lúc Codex kiểm chỉ tới 36; không tự bịa nội dung riêng của 37/38/39 hoặc ghi đã đồng bộ contract mới. Tin nhắn trên là phạm vi được giao, chưa cho biết exact error code/message/details của chính sách chống trùng mới. Đừng tự gán message cho API của Vy. Nếu chưa có contract chính thức cho một assertion thì ghi thiếu cụ thể, làm phần audit/test độc lập trước; không sửa payment contract/service/helper của Vy.
+>
+> Codex đã xác nhận các điểm cần rà bằng code local:
+> - `ChoosePhotosPage.jsx` gọi `payment.start('remaining')` qua `usePaymentStart` chung.
+> - `ChoosePhotosView.jsx` hiện dùng canPayRemaining/draft/saving để bật nút và hiển thị pay.error.message, chưa có nhánh tiếp tục khoản pending.
+> - `BookingDetailPage.jsx` đã có link `/thanh-toan-thu/{id}` để tiếp tục khoản pending. `getPayment` trả payment/provider/redirectUrl, route thanh toán có xử lý trạng thái mới nhất.
+> - Hook `usePaymentStart` có trạng thái `choosing`/`choice`; F9 container/view chưa render `PaymentProviderDialog`. Ghi nhận gap nối luồng hiện có, không xây dialog hoặc màn mới. Hook/dialog chung thuộc phần F7 của Vy, chỉ gọi API/component có sẵn, không tự sửa ownership của Vy.
+> - R6 hiện có ca Nhận ảnh bị chặn với fixture payment thất bại/late, nhưng fixture đó không chứng minh đường HTTP xác minh kết quả tới muộn của cổng. Không ghi là đã test signed late settlement end-to-end.
+>
+> Lập bảng hành vi F9 theo các trạng thái: remaining pending còn hạn, pending đã hết hạn theo server, failed, paid, và verified late receipt. Khoản còn hạn phải đi tiếp ID/provider cũ qua API/route hiện có, không POST tạo mới, không mở chọn cổng khác. Đừng dùng Date.now của browser hoặc APP_NOW để tự ghi payment thất bại/paid; đọc lại server khi vào tiếp tục hoặc tại deadline. Draft chọn ảnh được giữ; R5 vẫn cho lưu lựa chọn tới khi server ghi nhận paid. Không khóa selection chỉ vì đang pending. Giữ điều kiện backend cho Nhận ảnh; có tiền thực thu muộn không đồng nghĩa remainingPaid.
+>
+> Với 409, hiện đúng error.message từ API, giữ draft/state hợp lệ, có thể reload dữ liệu server nhưng không tự retry POST hoặc chuyển provider/fallback để né. Kiểm cả double click và phản hồi đến sau chuyển booking/logout. Không tự diễn giải mọi 409 là duplicate: invalid step, đã paid, expired, cancellation phải theo response/contract thực tế. Nếu response có paymentId dùng đúng shape được công bố; không đoán field hay điều hướng sang ID của booking khác.
+>
+> Chuẩn bị test R6 bằng HTTP và helper test sẵn có của Vy: khoản remaining còn hạn không bị tạo thêm, thử provider khác không né chặn, xử lý lại sau expired/failed theo contract mới, paid không tạo thêm, và signed success tới sau hạn không mở Nhận ảnh dù đã có final link. Snapshot payment rows scoped GS-1020, booking/conversation/selection bất biến khi bị chặn; lateReceipt được ghi theo contract Vy và không tính paid. Không gọi sandbox thật, không sửa shared seed/helper, không mock production success hoặc skip để xanh. Dùng test clock/seam sẵn có để tới hạn; không chờ thực 15 phút và không sửa đồng hồ máy.
+>
+> Chỉ thêm test mới khi expected đủ căn cứ contract hiện hành của Vy. Nếu policy mới chưa được commit/bàn giao, viết test matrix vào hồ sơ và ghi rõ test nào chờ contract; không viết một assertion status/message tự đặt rồi gọi là yêu cầu PO. Ca nào đã chạy xanh trên code hiện có là coverage bổ sung, không dựng lại lịch sử đỏ. Ca đỏ thật phải ghi đúng nguyên nhân và giữ test trước code; lỗi thuộc payment service thì báo Vy, không tự triển khai thay. Không thay test hiện có để hợp thức hóa hành vi sai.
+>
+> UI: chuẩn bị checklist hoặc regression harness bằng công cụ sẵn có, không thêm runner/dependency. Cần kiểm network từ F9: có pending còn hạn → không có POST /payments; 409 → không có POST tự thử lại/khác provider; chỉ mở provider dialog khi thật sự tạo attempt mới; nhận ảnh không bật từ late receipt. Chưa sửa UI ở lượt này; cuối lượt đề xuất nhóm file F9 tối thiểu và bước source tiếp theo để tôi review rồi Codex soạn brief triển khai. Nếu cần mở rộng interface component chung của Vy, nêu cụ thể để phối hợp.
+>
+> Chạy targeted R6 và các test mới thực sự đã viết, `npm run check`/diff check trên DB test đúng 127.0.0.1:55437/gradstudio_test; reset tuần tự, output ngoài repo, không in secrets. Tự ghi AI-LOG thật cuối lượt (model/thời gian từ đồng hồ), phân biệt code review, HTTP test, browser smoke và các phần chưa chạy/chờ Vy. Không nhận F9 hoặc PA#4 xong khi mới có audit. BACKEND.md, PO36, browser nghiệm thu và race selection/payment vẫn còn theo dõi riêng; không mở rộng luật từ tin nhắn này.
+
+Commit preparation:
+
+- Branch: `hang/pa4-staff-gallery-api`.
+- The pending contract commit remains: `Make staff and customer conversation examples follow fresh Express state` (only the two contract files).
+- The pending records commit may include the existing diagnosis, 10:18 AI-LOG, Update to 09:25 entry, and this brief. Proposed message: `Record fresh-seed contract verification and request the F9 payment review`.
+- New R6 test paths will be proposed from actual output and committed separately before any source change that makes a red test pass. Audit/AI-LOG records form a separate commit. No client/dist, secrets, uploads or temporary reports are staged.
+
+### 2026-12-09 10:46 — Vy — Admin notification feed
+
+Implement the existing Admin bell API from PostgreSQL. Check role guards, stable ordering, all derived events including editing completion, and milestone-specific strict examples. Preserve PA#3, agree any contract change before editing, commit failing tests before implementation and record actual checks. Push this branch without opening a PR.
+
+### 2026-12-09 11:04 — Hằng — Review the F9 audit and clarify the gallery payment contract
+
+Tôi đã review audit 10:58 và hai file test mới trên HEAD `11823d6`, nhánh `hang/pa4-staff-gallery-api`. Bạn làm phần chỉnh nhỏ và contract dưới đây; chưa sửa source, helper, seed hay mock, chưa merge/commit/push. Giữ nguyên `client/dist/`.
+
+## Chốt hướng F9
+
+- Giữ `canPayRemaining` là điều kiện nghiệp vụ để trả phần còn lại (booking, cọc, shoot, lựa chọn đã lưu, chưa trả đủ). Nó không bảo đảm POST tạo khoản mới được nhận khi đang có khoản live. Giữ giá trị hiện tại và R5/F8; sửa mô tả field và câu khẳng định giống toàn bộ điều kiện POST trong gallery.md.
+- Xóa khẳng định payments cho tạo thêm khi pending đối với Express. PO37: dùng khoản live từ server để hiện “Tiếp tục thanh toán”, đến `/thanh-toan-thu/{id}` để đọc lại trạng thái và cổng gốc. Không POST mới, không chọn cổng khác. Không dùng đồng hồ trình duyệt để tự coi khoản đã hết hạn; không khóa selection vì pending.
+- Khi POST bị 409, hiện nguyên `error.message` và cung cấp đường tiếp tục nếu đúng lỗi PO37 với details theo contract; không tự đổi trang làm mất thông báo/draft, không retry POST. Đây là quyết định cho F9 theo lời Vy đã chuyển, không cần hỏi lại Hằng chọn phương án nào.
+- Hook trên snapshot nhánh Vy đang tự navigate với 409 có paymentId/expiresAt. Hai file F9 không thể tự hiển thị lỗi đã bị hook nuốt. Ghi rõ phụ thuộc này và soạn đoạn đề nghị Vy hỗ trợ lựa chọn xử lý conflict ở caller (giữ hành vi các màn khác), trả error cho F9. Không tự sửa/copy hook hay gửi tin cho Vy.
+- Chọn dùng GET booking customer đã có để cấp dữ liệu thật cho PaymentProviderDialog hiện hữu; không mở rộng gallery DTO, không đổi dialog hoặc thêm màn. Lượt source sau phải có loading/error/Retry, hủy request khi đổi route/session và tránh request trùng. Điều chỉnh checklist audit: ngoài GET providers còn có GET booking cho dữ liệu dialog, tùy thời điểm tải; điều cần cấm trước chọn cổng là POST payment.
+
+## Việc trong lượt này
+
+1. Hai test mới chưa commit: trong ca late receipt của `R6-remaining-payment.test.js`, bỏ việc quay `now = START` sau khi đã tới deadline. Tạo attempt mới tại deadline hoặc sau đó; xác minh vẫn 201. Trong `R6-PO37-remaining-checkout.test.js`, kiểm tra HH:MM thực sự khớp `payment.expiresAt` theo giờ Việt Nam, không chỉ regex hai chữ số. Dùng formatter độc lập trong test, không gọi helper production để sinh expected. Không sửa test cũ.
+2. Sửa riêng `docs/api/gallery.md` theo quyết định trên; bổ sung Changes và nguồn contract payment `eb6aa4d` chưa được merge. Rà đoạn clock: deadline cổng được lưu theo receipt/gateway clock của payments, không khẳng định mọi deadline Express theo APP_NOW. Không đổi API chỉ để khớp ví dụ. Nếu thêm ví dụ pending/resume, đặt đúng marker PA4 và thứ tự fresh seed; giữ snapshot PA3.
+3. Audit là hồ sơ lịch sử: bổ sung mục follow-up với quyết định và giới hạn mới, không biến các check cũ thành check đã chạy sau sửa. AI-LOG 10:58 chỉ append Update nếu cần; tự ghi entry AI-LOG mới thực tế, chỉ rõ ai review và ai sửa.
+
+## Kiểm tra và commit đề xuất
+
+Chạy tuần tự ba file R6 trên đúng DB test `127.0.0.1:55437/gradstudio_test`; không gọi gateway thật. Bốn test PO37 vẫn phải đỏ vì nhánh chưa có guard; không skip hoặc đổi expected. Chạy `npm run check`, diff check và test contract-targets/checksum PA3. Không cần lặp thử merge-tree nếu chỉ sửa mô tả; nếu chạy thêm phải ghi đúng snapshot và kết quả.
+
+Giữ nhánh hiện tại. Codex sẽ review và stage sau khi Hằng duyệt; bạn không tự commit:
+
+1. Hai test R6 mới: `Test R6 remaining payment attempts, late receipts and PO37 live checkout refusal`.
+2. Chỉ `docs/api/gallery.md`: `Clarify remaining payment eligibility and resuming live checkouts`.
+3. Audit, AI-LOG liên quan và brief review này: `Record the F9 payment review and checkout integration decisions`.
+
+Contract PO37 đã tồn tại trong commit của Vy và test ghi rõ dependency; giữ test đỏ trên nhánh tích hợp là có chủ đích. Không đưa PR vào main trước khi dependency và các check liên quan xanh. Merge nhánh Vy là thao tác riêng cần Hằng duyệt sau review, chưa được thực hiện trong brief này. Chưa giao sửa source F9 đến khi contract được commit và interface xử lý 409 của Vy được xác minh.
+
+### 2026-12-09 11:58 — Hằng — Clarify expiry on reads before committing the F9 audit
+
+Trên nhánh `hang/pa4-staff-gallery-api`, kiểm tra HEAD thực tế (mốc review `a4469fe`). Codex đã đọc diff gallery, hai test mới, audit và AI-LOG 11:14. Hai chỉnh sửa test đạt yêu cầu; không sửa thêm test ở lượt này. Chưa stage/commit/push/merge, chưa sửa source.
+
+Tôi giao bạn chỉnh nốt hai điểm hồ sơ trước khi commit:
+
+1. `docs/api/gallery.md`, mục *Live, expired and paid*: câu mới chỉ nhắc thời gian thật khi server nhận verified result, chưa quy định rõ expiry khi đọc gallery hoặc kiểm tra khóa staff mà chưa có callback. Làm rõ hai trường hợp: pending seed/legacy không có liên kết cổng thật dùng business deadline; attempt của cổng thật dùng deadline đã lưu của cổng và server phải kiểm tra hạn thật ngay khi đọc/kiểm tra khóa, không chờ confirm, GET payment hay GET booking khác chạy trước. Không dùng browser clock. Khi một điều kiện expiry hợp lệ theo payments đã đạt thì khoản không còn live; tại đúng deadline là hết hạn. Phân biệt thao tác đọc xác định expiry với thao tác nhận verified result ghi lateReceipt. Không đổi field, value, message hoặc ví dụ HTTP. Không nêu tên cột DB như yêu cầu của public API.
+2. Audit và AI-LOG 11:14 đang ghi Hằng trực tiếp review/caught hai lỗi test. Review đó do Codex thực hiện; brief cũng do Codex soạn, commit dưới danh tính Hằng theo phê duyệt. Chỉ thêm Follow-up/Update ghi rõ sự phân biệt này, không viết lại entry cũ. Không ghi Hằng đã tự chạy hay tự kiểm tra nội dung khi chưa có bằng chứng. Tự ghi AI-LOG mới thực tế cho lượt sửa này.
+
+Lỗi source đã xác nhận bằng code: `gallery-state.js loadState()` lọc pending với `now < expires_at`, `paymentDto()` cũng chỉ dùng business now; `repositories/payments.js` kiểm tra thêm `gateway_expires_at <= CURRENT_TIMESTAMP`. Vì vậy mở trực tiếp gallery hoặc cập nhật staff có thể giữ khóa sai khi APP_NOW còn ở tháng 10. Chỉ ghi nhận ở lượt này. Lượt sau phải sửa clock contract staff trước, viết regression đỏ cho read gallery và staff hold khi hạn cổng đã qua nhưng business now chưa qua, commit test rồi mới sửa source. Có control chưa hết hạn, đúng deadline và paid vẫn paid. Không chạy endpoint payments trước assertion vì nó có thể expire row và che bug. Không chờ thời gian thật hoặc gọi sandbox thật; không tự sửa shared helper của Vy.
+
+Chạy `npm run check`, diff check và contract-targets/checksum PA3 cho thay đổi tài liệu; không cần chạy lại DB tests chỉ vì sửa câu chữ. Báo đúng check đã chạy, giữ nguyên bằng chứng 19/23 và merged-tree 23/23 của lượt trước với nhãn lịch sử.
+
+Sau review, Codex đề xuất Hằng duyệt ba commit trên cùng nhánh:
+
+- Hai file R6 mới: `Test R6 remaining payment attempts, late receipts and PO37 live checkout refusal`.
+- Chỉ gallery.md: `Clarify remaining payment eligibility and resuming live checkouts`.
+- Audit, AI-LOG 10:58/11:14 và entry mới, brief 11:58 này: `Record the F9 payment review and checkout integration decisions`.
+
+Brief 11:04 đã commit, không đưa lại vào nhóm file mới. Giữ nguyên client/dist. Chưa giao source F9 hoặc merge nhánh Vy ở lượt này.
+
+### 2026-12-09 12:21 — Hằng — Align staff payment deadlines before the regression tests
+
+Nhánh `hang/pa4-staff-gallery-api`, mốc `dcb7b1a` trước commit brief này. Kiểm tra HEAD thực tế trước khi làm. Hai test R6 đã commit `0ae7c45`, gallery contract `e8f3d68`, audit và AI-LOG `dcb7b1a`. Không làm lại các việc đó.
+
+Tôi giao bạn sửa riêng contract staff để chuẩn bị xử lý lỗi hạn cổng ở F8/F9. Chưa viết test, chưa sửa source, helper, seed hoặc mock. Chưa stage/commit/push/merge, giữ nguyên client/dist/.
+
+## Phạm vi
+
+- Đọc `docs/api/gallery.md` mục Live, expired and paid đã chốt, `docs/api/payments.md` và audit `checks/pa4-f9-payment-audit-20261209.md`.
+- Sửa `docs/api/staff-jobs.md`: mục Remaining payments, đoạn giải thích khóa shoot/makeup và các mô tả/test plan còn nói mọi hạn chỉ dùng APP_NOW. Seed/legacy không liên kết cổng thật dùng business deadline. Attempt cổng thật dùng deadline cổng đã lưu và server kiểm tra hạn thật ngay khi đọc/kiểm tra mutation, không cần gọi endpoint payments hoặc bookings trước. Đúng deadline là hết hạn; không chờ callback. Đọc trạng thái không ghi lateReceipt; verified confirmation xử lý receipt theo payments.
+- Sửa câu hiện vẫn nói payments cho mở thêm attempt khi pending. PO37 trên Express chặn tạo khoản mới cùng booking/type kể cả đổi cổng; dẫn contract `eb6aa4d` của Vy, ghi rõ dependency chưa tích hợp. Vẫn phải xét tất cả khoản lịch sử, không mặc định dữ liệu cũ chỉ có một pending. PA3 snapshot giữ nguyên.
+- Giữ luật R5/F8, thứ tự lỗi, message, details, field, giá trị và HTTP examples. Không bỏ paid lock, no-op, kiểm tra quyền; expired pending không đồng nghĩa paid. Không sửa historical Changes, chỉ thêm dòng mới.
+- Trong AI-LOG mới, mô tả ma trận regression dự kiến cho lượt sau: direct gallery GET và staff read/PATCH shoot/makeup khi business clock chưa tới hạn nhưng hạn thật đã qua; control chưa hết hạn, đúng deadline, paid vẫn paid, seed business clock và nhiều khoản lịch sử. Không gọi payments trước assertion để tránh che bug. Chỉ lập ma trận, chưa viết/chạy test DB trong lượt contract này.
+
+## Kiểm tra và bàn giao
+
+Chạy `npm run check`, diff check, `checks/contract-targets.test.mjs` và xác minh checksum PA3. Không cần chạy lại server suite/contract runner nếu HTTP examples không đổi; ghi rõ chưa chạy. Tự ghi file AI-LOG thật theo đồng hồ, không sửa root logs. Không nhận công review của Codex là Hằng hay Claude đã làm.
+
+Đề xuất commit sau Codex review và Hằng duyệt:
+
+1. Chỉ `docs/api/staff-jobs.md`: `Align staff payment holds with gateway deadlines and PO37`.
+2. Entry AI-LOG mới: `Record the staff payment clock contract review` (có thể cùng brief regression kế tiếp do Codex soạn).
+
+Sau khi contract được commit mới giao regression đỏ, commit test rồi sửa source. Hai test R6 PO37 hiện đỏ do chưa merge guard của Vy, không sửa để xanh. Hook 409 và merge nhánh Vy là nhánh công việc riêng; không tự sửa file Vy hoặc tự merge.
+
+### 2026-12-09 12:32 — Hằng — Add red regressions for gallery and staff gateway expiry
+
+Nhánh `hang/pa4-staff-gallery-api`. Contract staff đã commit `0f0b341`, hồ sơ `a1d89bd`, gallery contract `e8f3d68`. Kiểm tra HEAD thực tế sau commit brief này. Tôi giao bạn viết và chạy regression trước khi sửa source. Không triển khai fix, không merge/stage/commit/push; giữ client/dist/ nguyên trạng.
+
+## Lỗi cần tái hiện
+
+`gallery-state.js loadState()` và `paymentDto()` chỉ dùng business now; repository gallery còn chưa đọc gateway deadline. Khi APP_NOW tháng 10 nhưng hạn cổng thật đã qua, direct gallery và khóa staff có thể vẫn xem khoản là pending/live. Payments kiểm tra thêm hạn thật; không được gọi payments/booking read trước assertion rồi nhận nhầm kết quả xanh.
+
+Đọc contract gallery/staff/payment và ma trận trong AI-LOG 12:24. Không audit lại toàn bộ F9. File đề xuất: `server/test/gallery-staff-payment-expiry.test.js`, fixture riêng `server/test/fixtures/gallery-staff-payment-expiry.js` nếu cần. Chỉ thêm test/fixture và AI-LOG mới, không sửa test đã commit, shared helper, seed, source, contract hoặc dependency.
+
+## Thiết kế test
+
+- Dùng HTTP thật, DB test `127.0.0.1:55437/gradstudio_test`, GS-1020 và các demo role đúng quyền. Dùng helper hiện có. Tạo attempt VNPay qua API với test env không gọi sandbox; sau đó fixture SQL tham số hóa, scope đúng booking/payment, đặt metadata hạn cổng về quá khứ để tái hiện. Business now phải vẫn trước hạn. Không giả receipt/paid chỉ bằng UI hoặc response stub. Giữ metadata nhất quán, mô tả rõ trường nào fixture đổi và vì sao.
+- Tách test gallery, staff read và PATCH theo từng job shoot/makeup để assertion đầu đỏ không che mất đường mutation. Mỗi ca reset trạng thái độc lập. Không cần ép cả ma trận thành số lượng test cố định.
+- Đã qua hạn cổng nhưng chưa tới hạn business: direct GET gallery trả khoản Thất bại, selection không khóa, không mở Nhận ảnh; GET staff hết notice hold/allowedStatuses mở; PATCH từ Hoàn thành về Đang làm thành công. Kiểm DB không ghi lateReceipt hay làm paid, không tự hoàn thành booking/conversation. Với GET, kiểm không thay đổi dữ liệu nghiệp vụ; với PATCH, kiểm đúng job đổi và chỉ side effect contract cho phép.
+- Control còn hạn: gallery pending, staff hold đúng message/details deadline, PATCH ngược 409, same-status 200. Nhiều khoản lịch sử: expired/failed không che khoản live; lấy hạn muộn nhất trong các khoản thực sự live, không lấy expired gateway chỉ vì business now còn sớm. Sau khi không còn live thì hết hold.
+- Paid trước hạn rồi thời gian trôi: vẫn paid, selection khóa và rule 6 giữ nguyên. Seed/legacy không có real gateway link: vẫn dùng business clock, trước hạn live và tại hạn expired. Không sửa trạng thái paid thành expired.
+- Mốc đúng bằng deadline cổng: phải có clock được kiểm soát tại nơi production đọc giờ. Đặt SQL thành CURRENT_TIMESTAMP rồi gửi HTTP sau đó chỉ chứng minh đã quá hạn, không phải bằng nhau. Không viết test so sánh hàm giả độc lập rồi gọi đó là coverage production. Có thể dùng công cụ test clock có sẵn nếu kiểm soát đúng nguồn giờ mà không sửa helper/source. Nếu chưa có điểm inject phù hợp (ví dụ giờ PostgreSQL), ghi rõ ca equality chưa phủ, đề xuất seam tối thiểu cho lượt fix; không sửa source trước commit regression đỏ, không skip test để giả đủ coverage. Hoàn thành các regression HTTP khác trước, không dừng toàn bộ vì điểm này.
+
+## Kiểm tra và hồ sơ
+
+Chạy targeted file mới tuần tự; phân biệt đỏ do assertion nghiệp vụ với lỗi setup. Sau đó chạy staff-jobs, R5, S5 và R6 hiện có tuần tự để kiểm fixture không làm hỏng test cũ. Bốn ca R6 PO37 thiếu guard là baseline đã biết, không sửa expected/skip. Không cần thử merge Vy hoặc full suite trong lượt này. Chạy npm run check và diff check.
+
+Tự ghi entry AI-LOG theo đồng hồ: file thực tế, ca nào chạy tới assertion nào, đỏ/qua vì sao, giới hạn equality nếu có, chưa sửa source. Không ghi mọi test phải đỏ: control xanh là bình thường. Không gửi tin nhóm.
+
+Sau review và Hằng duyệt, Codex stage đúng file để commit:
+
+1. File test mới và fixture thực sự cần: `Test gallery and staff holds against expired gateway deadlines`.
+2. AI-LOG mới, có thể cùng brief fix tiếp theo: `Record the gateway expiry regressions before the source fix`.
+
+Chỉ sau commit test đỏ mới giao sửa source. Không dùng request payments để expire row trước gallery/staff, không sửa contract để hợp thức hóa bug.
+
+### 2026-12-09 12:35 — Yến — The Admin list also carries the late receipt
+
+Tool: Claude Code, Claude Opus 5.5. The standing constraint block of the first test brief (`2026-12-07T00-38-yen-bookings-admin-tests.md`) still applies.
+
+The previous turn (AI-LOG `2026-12-09T00-11`) stopped on a conflict between two committed tests. `list returns the five seeded bookings in descending order with full detail` (`5ddacdc`) requires each list element to equal its detail. `R8 PO39 the Admin list leaves the late receipt out` (`65717a2`) requires the list to lack `lateReceipt`, which the detail has. Claude Code offered two ways out:
+
+1. The list also carries `lateReceipt`. This keeps the "list equals detail" invariant. It needs a contract change, a replacement for the PO39 list test, and a code change.
+2. The list keeps leaving the field out. This needs a change to the old committed test.
+
+Yến's answer in chat:
+
+```text
+Cách 1
+```
+
+This turn therefore:
+
+- changes `docs/api/bookings-admin.md` so that every Admin booking response, the list included, has `lateReceipt` on each payment;
+- replaces the PO39 list test with one that checks the list carries the same receipt as the detail, and sees it red;
+- changes the code in its own commit;
+- runs the full checks and writes the AI-LOG.
+
+It leaves `5ddacdc` untouched and does not push.
+
+### 2026-12-09 12:44 — Hằng — Fix gateway expiry in gallery reads and staff holds
+
+Nhánh `hang/pa4-staff-gallery-api`. Test đỏ đã commit `ad704ee`, AI-LOG `8048e0f`; kiểm tra HEAD sau commit brief này. Codex đã tự chạy file regression trước commit: 9 test, 3 qua, 6 đỏ đúng assertion nghiệp vụ. Contract gallery `e8f3d68`, staff `0f0b341`. Tôi giao bạn sửa source để regression xanh, không làm lại contract hoặc thay expected.
+
+## Phạm vi và cách sửa
+
+- Hai file dự kiến: `server/src/repositories/gallery.js` và `server/src/services/gallery-state.js`. Nếu cần thêm file Hằng phải giải thích lý do; không mở rộng sang F9 UI, payments service/repository, shared helper, app/context, migration hoặc seed. Không merge nhánh Vy, không stage/commit/push; client/dist/ để nguyên.
+- Repository hiện chỉ lấy `expires_at` mà không xét hạn cổng. Đọc metadata hạn cổng và tính hết hạn thật ngay trong truy vấn bằng đồng hồ PostgreSQL, phù hợp phép so sánh `gateway_expires_at <= CURRENT_TIMESTAMP` của payments. Dùng tham số cho mọi giá trị truyền vào. Không cần thêm clock hook toàn app hoặc sửa startTestServer chỉ để fix hai file này.
+- Dùng một kết quả xác định expired thống nhất cho live/liveUntil và paymentDto. Pending hết hạn nếu đã đạt điều kiện expiry của payments (business deadline, hoặc gateway deadline khi có). Null gateway deadline giữ luật seed/legacy theo business clock, không coi mọi payment đều có cổng thật. Tại hạn là hết hạn, không dùng so sánh strictly-after.
+- Gallery DTO và staff hold cùng thấy khoản expired ngay, không gọi endpoint payments/booking trước. Chỉ các khoản thực sự live được tính vào liveUntil và notice; dữ liệu lịch sử có nhiều pending vẫn phải đúng. Giữ định dạng deadline `+07:00` và message theo contract.
+- Ưu tiên tính trạng thái hiệu lực khi đọc, không ghi status hoặc lateReceipt, không thêm payment row. Pending hết hạn hiển thị Thất bại/settledAt theo contract; paid giữ paid và không đổi settledAt cũ. Không dùng hạn đã qua để tự suy ra paid chưa hợp lệ hoặc xóa một settlement hợp lệ.
+- Giữ booking lock trước mutation, thứ tự lỗi/auth, no-op, rule 6/7/9, selection và report provenance. Không đổi luật R5/F8, không mở Nhận ảnh vì expired. Chưa thay các contract/tests khác cho qua.
+
+## Bằng chứng và mốc đúng tại hạn
+
+Giữ nguyên test và fixture `ad704ee`; sáu ca đỏ phải xanh và chạy tới assertion cuối, kể cả staff assertions trong ca nhiều khoản. Không sửa metadata fixture để làm xanh.
+
+Ca gateway equality trước đây chưa phủ, không phải lý do bắt buộc đổi helper Vy. Nếu dùng CURRENT_TIMESTAMP trong repository, có thể kiểm mốc này bằng test DB bổ sung gọi repository production trong cùng một transaction: PostgreSQL cố định CURRENT_TIMESTAMP tại transaction start. Đặt gateway deadline bằng CURRENT_TIMESTAMP trong transaction đó, business now còn trước hạn; gọi hàm repository thật bằng cùng PoolClient. Kiểm đúng equality và các mốc trước/sau, null gateway, trạng thái paid ở tầng quyết định thích hợp. Không dùng SQL test tự viết thay hàm production rồi nhận là test implementation. Đây là kiểm tra tầng repository, không gọi nó là HTTP equality.
+
+Đặt test bổ sung trong file riêng nếu cần, không sửa chín regression đã commit. Viết/run test bổ sung trước thay đổi source nếu khả thi và ghi baseline thật; kết quả đỏ do thiếu field/API nội bộ phải ghi đúng, không gọi đó là bằng chứng HTTP cũ. Test bổ sung chưa có commit đỏ riêng nên không dựng lịch sử rằng nó đã commit trước source. Khi bàn giao, tách nhóm test bổ sung khỏi nhóm source để Codex review/commit riêng. Nếu có vướng kỹ thuật thực sự, nêu cụ thể; không âm thầm bỏ coverage hoặc tạo helper production chỉ cho test.
+
+## Kiểm tra và bàn giao
+
+- DB chỉ `127.0.0.1:55437/gradstudio_test`; chạy tuần tự, không cổng thật, không chờ hết hạn thật.
+- Chạy regression mới 9 ca và test bổ sung nếu có; staff-jobs, R5, S5 và ba file R6. Bốn PO37 thiếu guard là baseline, không skip/sửa.
+- Chạy full server suite một lần sau fix để kiểm ảnh hưởng hàm state dùng chung; báo tổng thật và từng failure. Chạy npm run check, diff check. Không tự gọi browser smoke hay contract runner là đã xanh nếu chưa chạy.
+- Tự ghi AI-LOG mới với nguồn request, file, cách dùng đồng hồ, kết quả trước/sau, assertion cuối đã chạy, phần chưa phủ. Đính chính đề xuất seam trong log 12:39 chỉ bằng Update nếu cần; không viết lại lịch sử. Không tự sửa BACKEND hoặc giao diện trong lượt fix này.
+
+Commit dự kiến sau Codex review và Hằng duyệt:
+
+1. Test bổ sung equality nếu có: `Test gateway expiry boundaries in the gallery repository`.
+2. Hai source file: `Expire gateway attempts consistently in gallery and staff reads`.
+3. AI-LOG mới và Update log cũ nếu có: `Record the gallery and staff gateway expiry fix`.
+
+Không tự commit, push hay merge. F9 UI, hook 409 của Vy, PO36 và nghiệm thu vẫn là việc riêng chưa hoàn tất.
+
+### 2026-12-09 13:14 — Yến — Admin late receipt display
+
+Tool: OpenAI Codex (gpt-6.2-astra)
+
+```text
+Mình là Yến. Cập nhật từ tin hôm qua: trong lúc chờ, Claude Code đã làm thay FX vòng 6, code PO 39 và một lần đổi contract. Từ lượt này bạn làm luồng A, Claude Code chỉ review. Vẫn worktree `D:\Temp\gs-yen-bookings`, nhánh `yen/bookings-admin`, chưa push.
+
+
+
+Đọc trước khi làm:
+
+1. `git log --oneline b987b52..HEAD` (HEAD phải là `7ab3ca2`) và `git status` (phải sạch).
+2. Hai cặp brief/AI-LOG: `2026-12-09T00-01` / `00-11` (`yen-bookings-admin-fx6`) và `2026-12-09T12-35` / `12-46` (`yen-bookings-admin-list-receipt`); cặp review vòng 6 đã chép ở `0c16296`.
+3. `D:\Temp\gs-yen-review-out\vong-6\REVIEW.md` mục luồng A.
+
+Tóm tắt:
+
+- Test PO 39 đã commit (`65717a2`, 9 test sau lần thay). Test hồi quy đọc snapshot ở `021e788`. Code ở `61d14b1`: `lateReceipt`, và detail/list đọc trong `REPEATABLE READ READ ONLY`.
+- Ca "danh sách bỏ `lateReceipt`" của review vòng 6 mâu thuẫn với test cũ `5ddacdc` (phần tử danh sách bằng chi tiết). Mình chọn: danh sách cũng có `lateReceipt`. Contract đổi ở `c3b18ce`. Test danh sách được thay ở `0d75e5e`, mình duyệt việc thay test đã commit này. Code ở `dfeabd6`.
+- Hiện 303/303, contract 12/12 cả strict. Bước mock PA#3 của CI vẫn đỏ, chờ runner của Vy, không phải việc của bạn.
+- Không sửa bất kỳ file test nào đã commit.
+
+Việc lượt này là A5 phần giao diện. Phần code server đã xong: không đổi `server/`, trừ khi thấy lỗi, khi đó dừng và báo.
+
+- Brief trước.
+- Trong chi tiết booking Admin (`client/src/pages/admin/BookingDetailPage.jsx`, `BookingPanel.jsx`, theo chỗ đang hiện thanh toán), mỗi khoản có `lateReceipt` hiện một khối dễ thấy:
+  - dòng chính `Đã nhận sau hạn: 540.000đ`, dùng hàm định dạng tiền sẵn có;
+  - nhãn hoặc chip `Nhận sau hạn`;
+  - dòng phụ là `note` lấy từ API;
+  - cổng, mã giao dịch, giờ nhận theo dạng `Nhãn: giá trị`.
+- Không nối chữ bằng `·`, `•`, `|`, `—` (AGENTS.md §5). Không chỉ dùng màu. Tương phản ≥ 4.5:1. Spacing từ token.
+- Khoản này không cộng vào số đã trả trên màn. `lateReceipt` null hoặc vắng (mock PA#3 không có) thì không hiện gì, màn không lỗi.
+- Danh sách booking (A2) không đổi giao diện. Không sửa `mock/`, `docs/api/mock/`, `checks/`. Commit giao diện riêng.
+- Chạy `npm test` trong `server/` (`DATABASE_URL=...gradstudio_yen_bk_test`), `contract-check --only bookings-admin.md --strict-values` trên seed mới, `npm run check` và `npm run build` ở gốc.
+- Thử màn:
+  - server trên 3001 (chỉ khi 3001 trống), `npm run dev` ở `client/`, đăng nhập Thảo;
+  - tạo một khoản nhận sau hạn bằng luồng F7 thật trên database chạy thử (như test, ký kết quả cổng sau hạn);
+  - mở thẳng `/admin/booking/<mã>` và tải lại, ở 360, 768, 1280; phóng chữ 200 %;
+  - rà PO 38: GS-1023 `Chờ cọc 30%` có cọc hợp lệ hiện đã nhận cọc, không lẫn với nhận sau hạn;
+  - chạy client với mock PA#3 (`node mock/server.mjs`), mở cùng route: không lỗi.
+- AI-LOG, tự kiểm, gửi mình: SHA, ảnh hoặc mô tả màn ở 3 khổ, kết quả thật từng lệnh. Chưa push. Lượt sau mình gửi CR vòng 7 cho Claude Code rồi A6 (PO 36).
+
+Ràng buộc chung giữ như tin trước, thêm: được sửa `client/` trong phạm vi màn chi tiết booking Admin của mình; không sửa component dùng chung của người khác, cần đổi thì dừng và báo.
+
+```
+
+### 2026-12-09 13:15 — Yến — F4 PO36 contract and tests
+
+Tool: OpenAI Codex (gpt-6.1-sol)
+
+Mình là Yến. Việc mới của luồng B: B3, PO 36 phía hội thoại Admin, phần contract + test. Vẫn worktree `D:\Temp\gs-yen-f4`, nhánh `yen/f4-conversations-admin`. PR #78 đang ở `97b54a5`, CI xanh, chờ Vy review lại: lượt này không push.
+
+Đọc trước:
+
+1. Trên `origin/main` (đã merge PR #82 của Vy): `docs/design/po36-conversation-core.md`, nhất là "Storage", "Request-side invalidation" và dòng của PR #78 trong bảng "Endpoint handoff reviewed on 9 December 2026". Đọc thêm `server/src/services/conversation-core.js` (`proposeTime`, `answerProposal`, `withConversationLock`, `invalidateProposalForRequest`) và `server/test/R2-PO36-proposal-invalidation.test.js`.
+2. `docs/team/PO-DECISIONS.md` dòng 36.
+
+Đã kiểm trên `main`:
+
+- `proposeTime` không chặn khi đề xuất hiện tại là `invalidated`, nên Admin gửi đề xuất mới được mà không phải sửa hàm của Vy.
+- Migration 009 thêm `proposals.status = 'invalidated'`, `invalidated_at`, `invalidation_reason` (luôn là `Khách đã gửi yêu cầu đổi giờ`).
+- Hội thoại về `Đang tư vấn`; `current_proposal_id` vẫn trỏ vào đề xuất cũ cho tới khi Admin gửi đề xuất mới.
+- `repositories/conversations-admin.js` hiện trả thẳng `p.status`, nên sau khi merge API sẽ lộ `invalidated` mà contract chưa nói.
+
+Lượt này:
+
+- Brief trước. Merge `origin/main` vào nhánh bằng merge commit (không rebase), chạy `npm test` toàn bộ thấy xanh rồi mới làm tiếp.
+- Sửa `docs/api/conversations-admin.md`, commit riêng:
+  - thêm giá trị `invalidated` cho `currentProposal.status` (và cho đề xuất trong lịch sử nếu DTO có trạng thái ở đó), kèm hai trường cho lý do và thời điểm. Đề xuất tên `invalidationReason`, `invalidatedAt` (+07:00), `null` khi chưa bị vô hiệu. Nếu thấy cách khác hợp hơn thì nêu lý do trong báo cáo trước khi commit;
+  - bảng chuyển trạng thái thêm các dòng:
+    - khách đổi yêu cầu (giờ, gói, số người, extras không phải trang phục): đề xuất `pending` hoặc `accepted` chuyển `invalidated`, hội thoại về `Đang tư vấn`;
+    - chỉ đổi trang phục: giữ nguyên;
+    - A1 khóa **Tạo booking** và nêu lý do;
+    - Admin gửi đề xuất mới được (kể cả lại giờ cũ); đề xuất mới `pending`, khách phải đồng ý lại;
+    - lịch sử tin và đề xuất cũ giữ nguyên;
+  - ví dụ phải chạy được trên seed mới. Seed không có đề xuất bị vô hiệu thì ví dụ chỉ thêm hai trường `null`, ghi rõ trong báo cáo, không sửa seed. Thêm dòng `## Changes`.
+- Test mới, file mới (không sửa test đã commit). Tên bắt đầu `R2 PO36` hoặc `F4 PO36`, gửi HTTP thật cho mọi kiểm, mỗi test có một yêu cầu phải thành công.
+  - Đưa đề xuất về `invalidated` bằng `invalidateProposalForRequest` của Vy, trong `withConversationLock` với ctx của khách, cùng giao dịch với việc chèn message `bookingRequest` bằng SQL có tham số, giống adapter trong `R2-PO36-proposal-invalidation.test.js`.
+  - Ghi rõ lý do là endpoint của Hằng chưa có trên `main`. Không sửa helper hay `conversation-core.js`.
+  - Các ca:
+    1. Đề xuất `accepted` (`conv-offer-accepted`) bị vô hiệu: GET chi tiết có status `invalidated`, đúng câu lý do, có thời điểm, hội thoại `Đang tư vấn`, `bookingCode` null, mọi tin cũ còn nguyên.
+    2. Đề xuất `pending` (`conv-linh-pending`) bị vô hiệu: tương tự.
+    3. Sau khi vô hiệu, POST đề xuất mới (một lần với giờ khác, một lần với đúng giờ cũ) được 201; `currentProposal` mới `pending`, đề xuất cũ vẫn trong lịch sử.
+    4. Danh sách `GET /api/admin/conversations` cho thấy đúng trạng thái và trường mới của hội thoại đó.
+    5. Chỉ đổi trang phục (`costumeExtras` do test truyền vào): đề xuất giữ nguyên status.
+    6. S4 cho GET chi tiết của hội thoại đã vô hiệu: customer2, staff3, linh, superadmin bị 403, không token bị 401, không có gì đổi.
+  - Kỳ vọng nào contract không nói thì đừng đoán: dừng và hỏi mình.
+- Chạy file mới thấy đỏ đúng lý do (thiếu trường hoặc giá trị mới), test cũ vẫn xanh. Chạy `contract-check --only conversations-admin.md --strict-values` trên seed mới và `npm run check`.
+- Ghi trong báo cáo: màn `/admin/hoi-thoai` (`ConversationsPage.jsx` chưa có nhãn cho `invalidated`) cần sửa gì để hiện lý do và khóa **Tạo booking**. Lượt này không sửa `client/`.
+- Commit brief, merge, contract, AI-LOG. Để file test chưa commit, chờ Claude Code review vòng 8. Gửi mình: SHA, tên test, kết quả đỏ thật, tên trường đã chọn, chỗ nào tài liệu của Vy hay PO chưa rõ.
+
+Ràng buộc chung giữ như mọi lượt:
+
+- không sửa test, contract hay seed để cho qua;
+- không sửa hàm dùng chung của Vy (`conversation-core.js`, `db.js`, `time.js`) hay `server/test/helpers/`;
+- commit dưới tên mình, không dòng đồng tác giả; không rebase, amend, force push;
+- test chỉ chạy trên `gradstudio_yen_f4_test`;
+- tắt server Node đã mở; để nguyên Docker.
+
+### 2026-12-09 13:37 — Yến — Review of F4 PO36 contract and tests
+
+Tool: Claude Code, Claude Opus 5.5. Round-eight review of lane B (`yen/f4-conversations-admin` at `0d6e730`: brief `2ec0761`, main merge `6b95bf1`, contract `e8ebdfb`, AI-LOG `0d6e730`) and the uncommitted `server/test/conversations-admin-po36.test.js`. The prompt and its standing constraint block are copied below unchanged.
+
+```text
+Review vòng 8, luồng B `yen/f4-conversations-admin` sau B3 contract PO 36 đã commit và test chưa commit. Ghi vào `D:\Temp\gs-yen-review-out\vong-8\REVIEW-<A/B>.md`, log trong `vong-8\<A/B>\`. Worktree [B `D:\Temp\gs-yen-cr-b`, 3212 / A `D:\Temp\gs-yen-cr-a`, 3211]; kiểm reflog trước khi tin HEAD.
+Đọc PO 36 (`docs/team/PO-DECISIONS.md` dòng 36), `docs/design/po36-conversation-core.md` (cả bảng bàn giao 9/12) và `conversation-core.js` trên `main`.
+Kiểm contract:
+
+* đủ chỗ PO và tài liệu của Vy đòi: trạng thái và lý do, hội thoại về `Đang tư vấn`, khóa tạo booking, đề xuất lại kể cả giờ cũ, giữ lịch sử, ngoại lệ chỉ đổi trang phục;
+* tên trường và câu báo khớp helper;
+* `## Changes` có dòng;
+* ví dụ chạy được trên seed mới (`contract-check --only <file> --strict-values`) và không làm đỏ bước mock PA#3 của CI.
+
+Kiểm test theo Mục kiểm khi review test (mục 7 file kế hoạch). Nhất là:
+
+* cách đưa đề xuất về `invalidated` có dùng đúng helper của Vy trong cùng giao dịch với chèn yêu cầu không;
+* ca hai thứ tự đồng thời (luồng A);
+* ca chỉ đổi trang phục;
+* test mới có mâu thuẫn với test đã commit nào của luồng không: chạy toàn bộ và đọc các test cũ chạm cùng endpoint, như bài học `5ddacdc` ở vòng 6.
+
+Kết luận: commit test được chưa.
+```
+
+```text
+Ràng buộc chung cho lượt review này:
+
+- Bạn chỉ review, không sửa code của Codex. Đọc trước `AGENTS.md`, brief chuẩn của server `docs/brief/entries/pa4/2026-12-04T15-31-vy-server-standing-brief.md`, `docs/team/KE-HOACH.md` §10, `server/README.md` và đề `docs/requires/PA4-rubric-express-back-end.md` (tiêu chí 1, 2, 6, 7, 10).
+- Không chạy lệnh nào ghi vào worktree của Codex (`D:\Temp\gs-yen-bookings`, `D:\Temp\gs-yen-f4`, `D:\Temp\gs-yen-r9`): chỉ đọc file và `git log`/`git diff`/`git show`. Để chạy, dùng worktree review riêng của luồng ở chế độ detached tại SHA đang review (A `D:\Temp\gs-yen-cr-a`, 3211, `gradstudio_yen_cra(_test)`; B `D:\Temp\gs-yen-cr-b`, 3212, `gradstudio_yen_crb(_test)`; C `D:\Temp\gs-yen-cr-r9`, 3209, `gradstudio_yen_cr9(_test)`), `npm ci --ignore-scripts` trong `server/`, `server/.env` riêng không commit; kiểm reflog trước khi tin HEAD. Test chưa commit thì chép file test từ worktree của Codex sang worktree của bạn để chạy. Docker và container: dùng chung như Codex, tự mở nếu tắt, không xóa hay dừng container, không đụng database của luồng khác.
+- Không commit, không push, không bình luận trên GitHub. Mọi kết quả ghi vào `D:\Temp\gs-yen-review-out\vong-<n>\`.
+- Kiểm theo bằng chứng, tự chạy chứ không tin báo cáo của Codex: `npm test`, `contract-check --only <file>` (cả `--strict-values`) trên server mới seed, request HTTP tay cho từng ca sai của luật, S1 (chuỗi `' OR '1'='1`, `'; DROP TABLE users; --`, `{"$ne": null}` ở mọi trường và query), S4 (customer2, staff3, linh gọi endpoint Admin; mọi lần là 401, 403 hoặc 404 và không có gì đổi), và màn bằng trình duyệt của bạn khi luồng có giao diện (server của bạn trên 3001 chỉ khi 3001 đang trống, `npm run dev` ở `client/`, đăng nhập Thảo, mở thẳng route và tải lại). Tắt mọi server bạn mở khi xong.
+- Với test và code: theo mục 7 của file kế hoạch (Mục kiểm khi review test, Mục kiểm khi review code) nếu prompt nói tới; luôn kiểm test mới không mâu thuẫn với test đã commit.
+- `REVIEW.md` viết tiếng Việt cho tôi đọc:
+  - SHA đã review của từng luồng, bảng đã chạy gì và kết quả thật;
+  - từng phát hiện đánh số theo luồng (`A-1`, `B-2`…), mỗi phát hiện có mức (Chặn PR / Nên sửa / Ghi chú), file:dòng, bằng chứng (lệnh và kết quả), lý do theo contract, đề hoặc PO, cách sửa đề xuất;
+  - cuối mỗi luồng có mục **"Yêu cầu sửa cho Codex"**: danh sách ngắn, chỉ những gì cần sửa, viết để dán thẳng cho Codex. Luồng không có gì cần sửa thì ghi "Không có yêu cầu sửa";
+  - phần chưa kiểm được và lý do ghi riêng. Không bịa.
+- Log của chính lượt review: mỗi luồng được review có một cặp file trong `D:\Temp\gs-yen-review-out\vong-<n>\<luồng>\`, cùng giờ lấy từ đồng hồ. Codex sẽ commit nguyên văn hai file này.
+  - `brief-<giờ>-yen-<việc>.md`: đúng mẫu `docs/brief/entries/pa4/`, heading `### YYYY-MM-DD HH:MM — Yến — Review of <việc>`, dòng `Tool:` đúng model, chép nguyên văn prompt kèm khối ràng buộc.
+  - `ai-log-<giờ>-yen-<việc>.md`: đúng mẫu entry AI-LOG, viết đầy đủ, tiếng Anh, Changed ghi "No code changed; findings in the review handed to Codex", Checks ghi đúng những gì đã chạy.
+- Báo tôi: đường dẫn `REVIEW.md`, số phát hiện theo mức của từng luồng, luồng nào sẵn sàng mở PR.
+
+```
+
+### 2026-12-09 13:46 — Yến — F4 round-eight review fixes
+
+Tool: OpenAI Codex (gpt-6.1-sol)
+
+Claude Code đã review luồng B ở vòng 8. Đọc D:\Temp\gs-yen-review-out\vong-8\REVIEW-B.md, nhất là mục "Yêu cầu sửa cho Codex". Kiểm SHA review ghi trong đó (`0d6e730`) đúng với đầu nhánh hiện tại; khác thì nói mình biết trước.
+
+Với từng phát hiện, tự chạy lại để thấy nó thật, rồi chọn: đồng ý thì sửa; không đồng ý thì không sửa, ghi lý do kèm bằng chứng (lệnh, kết quả, dòng contract hoặc đề). Ý nào đòi đổi seed, hàm dùng chung hay helper thì dừng và báo mình, không tự làm. Riêng sửa contract ở B-3 mình đã đồng ý: chỉ sửa đúng phạm vi ghi trong review, không đổi gì khác của contract.
+
+Thứ tự commit:
+
+1. Brief của lượt này.
+2. Commit nguyên văn hai file log của review trong `D:\Temp\gs-yen-review-out\vong-8\B\` vào `docs/brief/entries/pa4/` và `docs/ai-log/entries/pa4/` (bỏ tiền tố `brief-` và `ai-log-` trong tên file).
+3. B-3: sửa docs/api/conversations-admin.md, thêm dòng `## Changes`, commit riêng. Chạy lại `contract-check --only conversations-admin.md --strict-values` trên seed mới, vẫn chỉ đỏ vì thiếu `invalidationReason`/`invalidatedAt`.
+4. B-2: test **chưa commit**, sửa trong server/test/conversations-admin-po36.test.js (được thêm ca cho ba hành vi vừa ghi ở B-3). Chạy lại: mọi test mới đỏ chỉ vì thiếu hai trường trên, 267 test cũ xanh. Rồi commit test, trước mọi code.
+5. B-1: mock test mới trong `mock/test/` (commit thấy đỏ), rồi sửa mock Admin mock/conversations-admin.mjs (commit). Không sửa `currentProposal()` dùng chung với mock khách. `node checks/run-mock-contract.mjs` phải được 162/162; gốc `npm test` và `npm run check` phải xanh.
+
+Ý nào cần sửa test đã commit thì dừng và báo mình.
+
+Cuối lượt viết AI-LOG: Went wrong ghi từng ý review đã nhận ("caught by Claude Code review, vòng 8, ý <mã>") và đã sửa thế nào; Rejected ghi ý không nhận và lý do. AI-LOG `2026-12-09T13-26-yen-f4-po36-contract-tests.md` chưa ghi bước mock PA#3 (lỗi B-1 chỉ ra), nên thêm dòng Update vào entry đó. Chạy lại toàn bộ tự kiểm và gửi mình bảng: từng ý, đồng ý hay không, commit sửa, kết quả kiểm lại. Chưa push.
+
+### 2026-12-09 13:48 — Yến — Review of bookings-admin A5 late receipt display and PO 39 code
+
+Tool: Claude Code, Claude Opus 5.5. Round-seven review of lane A (`yen/bookings-admin` at `b68374a`). The prompt below is copied unchanged; the standing review constraints were not pasted with it and were read from section 6 of Yến's plan file.
+
+```text
+Review vòng 7, luồng A `yen/bookings-admin` sau A5. Ghi vào `D:\Temp\gs-yen-review-out\vong-7\` (đã có `logs\` của lần kiểm 9/12 13:00 ở `7ab3ca2`), worktree `D:\Temp\gs-yen-cr-a`, cổng 3211; kiểm reflog trước khi tin HEAD.
+Phạm vi:
+
+* Mọi commit từ `b987b52`: FX vòng 6 và code PO 39 do Claude Code làm thay; lần đổi contract và thay test `0d75e5e` do Yến duyệt; giao diện A5 do Codex làm.
+* Kiểm theo Mục kiểm khi review code (mục 7 file kế hoạch), chỉ cho phần mới. `0d75e5e` là lần thay test đã được duyệt; ngoài nó, không commit nào được sửa test đã commit.
+
+Thêm:
+
+* DTO chỉ có đúng các trường contract ở cả chi tiết lẫn danh sách (gửi GET, so khóa).
+* Số đã trả, trạng thái booking, việc, nhắc không đổi khi có khoản nhận sau hạn (cả cọc và 70%).
+* Ca khoản cũ nhận sau hạn còn khoản mới đã trả.
+* S4 cho chi tiết và danh sách (linh, customer2, staff3, superadmin).
+
+Giao diện bằng trình duyệt của bạn:
+
+* Thảo mở thẳng `/admin/booking/<mã>` có khoản nhận sau hạn (tạo qua F7 thật) và tải lại; ảnh 360, 768, 1280 vào `vong-7\anh\`.
+* Câu và nhãn đúng contract, không nối chữ bằng dấu phân cách, đọc được khi phóng chữ 200 %.
+* Booking không có khoản này không hiện gì lạ; GS-1023 (PO 38) không lẫn với nhận sau hạn.
+* Client với mock PA#3 mở cùng route: không lỗi.
+
+Kết luận: luồng A có còn gì ngoài bước mock của CI (chờ runner) và PO 36 trước khi push không.
+
+Gửi FX tương ứng nếu có phải sửa
+```
+
+### 2026-12-09 13:50 — Yến — Bookings admin review round seven fixes
+
+Tool: OpenAI Codex (gpt-6.1-sol)
+
+Claude Code đã review luồng A ở vòng 7. Đọc phần luồng A trong D:\Temp\gs-yen-review-out\vong-7\REVIEW\.md, nhất là mục "Yêu cầu sửa cho Codex". Kiểm SHA review ghi trong đó đúng với đầu nhánh hiện tại; khác thì nói mình biết trước.
+
+
+
+Với từng phát hiện, tự chạy lại để thấy nó thật, rồi chọn: đồng ý thì sửa; không đồng ý thì không sửa, ghi lý do kèm bằng chứng (lệnh, kết quả, dòng contract hoặc đề). Ý nào đòi đổi contract, seed, hàm dùng chung hay helper thì dừng và báo mình, không tự làm.
+
+
+
+Thứ tự commit:
+
+1. Brief của lượt này.
+2. Commit nguyên văn hai file log của review trong `D:\Temp\gs-yen-review-out\vong-7\A\` vào `docs/brief/entries/pa4/` và `docs/ai-log/entries/pa4/` (bỏ tiền tố `brief-` và `ai-log-` trong tên file).
+3. Phần sửa:
+   - nếu test **chưa commit**: sửa trong file test, chạy lại thấy đỏ đúng lý do, rồi commit test, trước mọi code;
+   - nếu test **đã commit**: không sửa test cũ; lỗi hành vi thì thêm test hồi quy mới, commit thấy đỏ, rồi commit code sửa;
+   - ý nào cần sửa test đã commit thì dừng và báo mình.
+
+Cuối lượt viết AI-LOG: Went wrong ghi từng ý review đã nhận ("caught by Claude Code review, vòng 7, ý <mã>") và đã sửa thế nào; Rejected ghi ý không nhận và lý do. Ý review chỉ ra chỗ sai của một AI-LOG trước thì thêm dòng Update vào entry đó. Chạy lại toàn bộ tự kiểm và gửi mình bảng: từng ý, đồng ý hay không, commit sửa, kết quả kiểm lại. Chưa push.
+
+### 2026-12-09 13:58 — Yến — PO36 booking creation
+
+Tool: OpenAI Codex (gpt-6.1-sol)
+
+Việc mới của luồng A: A6-7, làm trọn PO 36 phía tạo booking trong một lượt (contract, test, code). Vẫn worktree `D:\Temp\gs-yen-bookings`, chưa push. Lượt này **không có review test trước khi commit**: Claude Code review cả luồng một lần sau khi bạn xong. Vì test đã commit thì không được sửa, bạn phải tự soát test kỹ ở bước 4.
+
+
+
+Đọc trước trên `origin/main` (đã merge PR #82 của Vy): `docs/design/po36-conversation-core.md`, nhất là "Booking-side guard" và dòng của PR #77 trong bảng "Endpoint handoff reviewed on 9 December 2026"; `server/src/services/conversation-core.js` (`withBookableProposal`, `withConversationLock`, `invalidateProposalForRequest`); `server/test/R2-PO36-proposal-invalidation.test.js`; `docs/team/PO-DECISIONS.md` dòng 36.
+
+
+
+Phần của mình:
+
+- `POST /api/admin/bookings` tạo booking bên trong `withBookableProposal`, mọi đọc và ghi liên quan dùng `lockedCtx.db` và đề xuất đã khóa. Trong cùng callback vẫn kiểm nhân sự, giờ mở cửa, trùng lịch như hiện nay.
+- Đề xuất `invalidated` thì 409 `INVALID_STATUS` `Khách đã gửi yêu cầu đổi giờ`, kiểm trước nhánh `NOT_AGREED`. Đề xuất chưa đồng ý vẫn 409 `NOT_AGREED` `Khách chưa đồng ý giờ đề xuất.`.
+- Khách chỉ đổi trang phục: giờ đã chốt giữ nguyên, booking ghi `extras` của yêu cầu mới nhất (thêm hoặc bỏ trang phục), giá không đổi, không kiểm trùng theo trang phục.
+
+Làm theo đúng thứ tự, mỗi bước một commit:
+
+1. Brief. Merge `origin/main` vào nhánh bằng merge commit (không rebase), `npm test` toàn bộ thấy xanh rồi mới làm tiếp.
+2. Sửa `docs/api/bookings-admin.md`: lỗi mới, câu báo, quy tắc `extras` khi chỉ đổi trang phục, dòng `## Changes`. Ví dụ chạy được trên seed mới.
+3. Test mới, file mới, tên bắt đầu `R2 PO36`, HTTP thật cho mọi kiểm, mỗi test một yêu cầu phải thành công. Đưa đề xuất về `invalidated` bằng helper của Vy như adapter trong `R2-PO36-proposal-invalidation.test.js` (endpoint của Hằng chưa có trên `main`), ghi rõ lý do; không sửa helper. Các ca:
+   1. Tạo từ hội thoại có đề xuất đã bị vô hiệu: 409 đúng câu, không có booking, hội thoại không đổi.
+   2. Admin gửi đề xuất mới, khách đồng ý: tạo được 201.
+   3. Vô hiệu và tạo cùng lúc, theo hai thứ tự như test của Vy: chỉ một trong hai kết quả hợp lệ, không có booking từ đề xuất đã vô hiệu.
+   4. Chỉ thêm trang phục, rồi chỉ bỏ trang phục: vẫn tạo được với giờ cũ, giá cũ, `extras` đúng quy tắc trên.
+   5. Thêm Trang điểm: đề xuất bị vô hiệu, tạo bị 409.
+   6. S4: customer2, staff3, linh, superadmin gọi tạo booking bị 403, không có gì đổi.
+4. **Tự soát test trước khi commit**, ghi từng mục và kết quả vào AI-LOG:
+   - chạy file mới thấy đỏ đúng lý do, mọi test cũ vẫn xanh;
+   - từng kỳ vọng khớp nguyên văn contract, PO 36 và helper của Vy (mã HTTP, `error.code`, câu báo, tên trường, số tiền, trạng thái);
+   - không kỳ vọng nào sẽ sai khi code làm đúng; kỳ vọng nào contract không nói thì bỏ hoặc hỏi mình;
+   - không mâu thuẫn với test đã commit nào chạm `POST /api/admin/bookings` (đọc test R2 cũ và `5ddacdc`, chạy toàn bộ);
+   - còn nghi ngờ ở bất kỳ mục nào thì **dừng và hỏi mình, chưa commit**. Hết nghi ngờ mới commit test (đỏ).
+5. Code để test xanh, không sửa test. Nếu màn tạo booking chưa hiện câu báo 409 của API thì sửa, commit giao diện riêng; đã hiện rồi thì không đổi.
+6. Chạy `npm test`, `contract-check --only bookings-admin.md --strict-values` trên seed mới, `npm run check`, `npm run build`; checkout commit test thấy đỏ, đầu nhánh thấy xanh. Thử màn bằng Thảo trên 3001 với hội thoại có đề xuất bị vô hiệu: không tạo được booking và thấy đúng câu báo.
+7. AI-LOG. Gửi mình: SHA từng commit, tên test, kết quả đỏ rồi xanh, bảng tự soát ở bước 4, chỗ tài liệu của Vy hay PO chưa rõ. Chưa push.
+
+### 2026-12-09 14:01 — Yến — F4 PO36 API and screen implementation
+
+Tool: OpenAI Codex (gpt-6.1-sol)
+
+Xong phần FX và đã commit test PO 36 (đỏ đúng lý do), làm luôn B4 trong lượt này, không chờ mình:
+
+- Code để test PO 36 xanh. Dùng `withConversationLock` và helper của Vy, không viết khóa riêng, không sửa `conversation-core.js`. Không sửa test đã commit.
+- Chi tiết và danh sách trả đúng các trường contract đã chốt ở B3.
+- Giao diện `/admin/hoi-thoai` theo báo cáo B3, commit riêng:
+  - nhãn cho đề xuất đã vô hiệu và câu lý do;
+  - khóa **Tạo booking** và nói lý do;
+  - vẫn cho gửi đề xuất mới;
+  - không chỉ dùng màu, không nối chữ bằng dấu phân cách.
+- Chạy `npm test`, `contract-check --only conversations-admin.md --strict-values` trên seed mới, `npm run check`, `npm run build`. Checkout commit test thấy đỏ, đầu nhánh thấy xanh.
+- Thử màn bằng Thảo trên 3001: mở thẳng `/admin/hoi-thoai` và tải lại, 360, 768, 1280, phóng chữ 200 %; chạy client với mock PA#3 không lỗi.
+- AI-LOG cho phần FX và phần B4 là hai entry riêng. Tự kiểm, gửi mình: SHA từng commit, kết quả thật từng lệnh, mô tả màn ở 3 khổ. Chưa push. Sau lượt này Claude Code review cả luồng B một lần (vòng 9).
+
+### 2026-12-09 14:43 — Hằng — Merge the PO37 payment branch into the API branch
+
+Tôi giao bạn thực hiện merge local nhánh PO37 của Vy, rồi kiểm tra tích hợp. Nhánh làm việc `hang/pa4-staff-gallery-api`; mốc trước commit brief này là `56f075b`. Main `6dcd8c4` đã được merge trong commit đó. Kiểm tra HEAD thực tế trước khi làm, không quay lại mốc cũ.
+
+## Quyền và phạm vi
+
+Tôi đã duyệt để bạn khởi tạo merge bằng `--no-ff --no-commit`, kiểm tra và resolve conflict nếu có trong phạm vi tích hợp. Dừng trước merge commit để Codex review index và kết quả rồi commit theo quy trình của tôi. Không push, không tạo/merge PR GitHub, không rebase/reset/stash hoặc đổi nhánh. Giữ nguyên `client/dist/`, không stage nó. Không tự triển khai F9 UI, PO36 endpoint hoặc thay logic thanh toán của Vy trong lượt merge.
+
+Nhánh nguồn: `origin/vy/f7-po37-payment-guard`, hash đã kiểm tra `879c92f0a34cca44c2e7e0465e1eef3cd111ab46`. Fetch nhánh để xác minh. Nếu remote đã tiến thêm, đọc và báo diff mới trước; không âm thầm merge hash khác. Có thể tiếp tục merge đúng hash đã duyệt ở trên nếu vẫn có object. Không merge main thêm lần nữa.
+
+Trước merge, kiểm working tree/index và mọi tiến trình test dùng DB. Nếu có file người khác vừa sửa, không ghi đè hoặc gom vào index. Snapshot đã kiểm tra trước brief: tracked tree sạch, chỉ client/dist/ untracked. Merge-tree với nguồn trên không conflict; đây không phải bằng chứng đã merge thật.
+
+## Nội dung phải giữ
+
+- Nhánh Vy gồm contract PO37, guard chống tạo thêm attempt cùng booking/type khi còn hạn (kể cả đổi cổng/concurrent), migration `010-backfill-gateway-deadlines.sql`, migrate script, clock/backfill tests, runner fixes và thay đổi client payment. Đọc diff thực tế, không chỉ lấy riêng guard rồi bỏ lịch sử.
+- Giữ nguyên main đã tích hợp: helper PO36, migration 009 và availability; giữ migration 100/report provenance của Hằng. Không sửa migration đã có để né conflict.
+- Giữ fix gallery/staff `c33193c` và regression `ad704ee`, boundary test `f2d791b`. Gallery/staff vẫn phải hết hold theo hạn cổng thật khi business clock tháng 10, không cần đọc payment trước. Bốn R6 PO37 đã commit `0ae7c45` phải xanh nhờ guard, không đổi expected/skip.
+- Payment code của Vy mới dùng `paymentExpired`/`gatewayDeadline`, có fallback đọc link VNPay cũ và migration 010 backfill. Kiểm tích hợp với gallery/staff và migrations; không mặc định mọi phép xét hạn đã tương đương chỉ vì suite xanh. Nếu phát hiện khác biệt, báo case cụ thể và tách fix lượt sau, không sửa test/fixture cho qua.
+- Hook `usePaymentStart` của nhánh này tự navigate khi gặp PO37 409. F9 hiện vẫn thiếu dialog/resume và chưa có tùy chọn giữ lỗi tại màn. Merge không đồng nghĩa F9 đã hoàn tất; không tự đổi hook trong lượt này. Chưa có bằng chứng Vy bàn giao tùy chọn đó.
+
+## Kiểm tra sau merge
+
+- Chỉ dùng DB test `127.0.0.1:55437/gradstudio_test`, không reset DB khác. Không in secret, không gọi gateway thật; dùng env test của helper. Migration 010 phải áp dụng qua cơ chế dự án, kiểm schema_migrations có 009, 010, 100. Không sửa helper/seed để ép suite qua.
+- Chạy tuần tự các test R6 PO37, R8 PO37/clock-backfill và hai file gallery expiry để kiểm nhanh; sau đó full server suite một lần. Nếu full suite đã chạy đúng tất cả thì không lặp lại các targeted test vô lý. Báo số test thật và từng failure. Baseline trước merge main đã được kiểm: 389 test, 385 qua, chỉ 4 R6 PO37 đỏ.
+- Chạy `npm run check`, diff check và `node --test checks/*.test.mjs` theo runner mới. Có thể chạy PA4 payments contract bằng runner trong repo với output ngoài repo, cấu hình như CI, không sandbox thật. Gallery binary và Admin endpoints thiếu là các hạn chế đã biết; không nhận full PA4 đã xanh nếu chưa có bằng chứng.
+- Nếu conflict: đọc cả hai phía, giữ routers/quyền/thứ tự middleware và chức năng hai bên; giải thích từng resolution. Chỉ stage đường dẫn conflict đã resolve. Không stage file test/log mới chỉ để làm mất trạng thái untracked.
+- Trước bàn giao, kiểm `git diff --cached --stat`, `git diff --cached --check`, diff working tree và MERGE_HEAD. Với file không resolve, xác minh không làm mất nội dung bên nguồn. Nêu rõ staged merge gồm những gì, file ngoài merge là gì.
+
+## Hồ sơ và điểm dừng
+
+Tự ghi entry AI-LOG thực tế theo đồng hồ, ở ngoài index merge. Phần Request chỉ dẫn đường dẫn brief và commit liên quan, không ghi ai soạn brief. Phân biệt kết quả bạn tự chạy với baseline nêu trong brief; không nhận các kiểm tra trước là bạn vừa chạy. Ghi hash nguồn, HEAD/MERGE_HEAD, conflict, kết quả migrations/tests, các phần chưa làm.
+
+Dừng khi đã merge vào working tree/index và kiểm tra xong, chưa commit/push. Codex sẽ review và chốt các nhóm:
+
+1. Merge commit giữ đủ hai parent, message đề xuất `Merge the PO37 payment guard into the API branch`.
+2. AI-LOG mới, tách khỏi index merge: `Record the PO37 payment integration checks`.
+
+Nếu phát sinh lỗi mới, giữ bằng chứng và báo cụ thể, không tự sửa source của Vy hoặc sửa test cũ. F9 UI, PO36 endpoint, BACKEND và browser acceptance vẫn là các bước tiếp theo.
+
+### 2026-12-09 15:14 — Hằng — Prepare the replacement for PR 80
+
+Ưu tiên ngay việc chuẩn bị PR thay #80 để Yến có thể nhận runner. Không chờ hoàn tất F9 UI, PO36 endpoint hay browser acceptance mới đánh giá PR. Lượt này kiểm tra và chuẩn bị hồ sơ; không triển khai tính năng hoặc tự sửa code/test của Vy/Yến.
+
+## Điểm xuất phát và quyền
+
+- Nhánh `hang/pa4-staff-gallery-api`, HEAD trước brief là `89c241e`. Main đã tích hợp tại `56f075b`; PO37 đã merge tại `eb6d10e`, đủ parent `b392cb0` và `879c92f`. Không merge lại.
+- Kiểm Git thực tế trước khi làm. Tracked tree/index sạch ở lần bàn giao, chỉ `client/dist/` untracked. Giữ nguyên thư mục này, không stage/delete/ignore hoặc build ghi vào nó.
+- PR #80 vẫn Open/Draft, head `0fa6d01`, nguồn `vy/shared-helper-regressions`. Mô tả bàn giao yêu cầu giữ đầy đủ lịch sử và mở replacement từ nhánh tích hợp; Vy review. Không cherry-pick riêng runner để bỏ ancestry. Chưa đóng #80 hoặc xóa nhánh nguồn.
+- Không commit/push, mở/sửa PR, merge hoặc gửi tin nhóm trong lượt này. Chuẩn bị nội dung để Hằng duyệt bước xuất bản riêng. Không chạy thêm agent.
+
+## Bằng chứng hiện có
+
+- Claude lượt trước chạy server 397/397, targeted 26/26, payments contract 8/8; migration ledger có 000–010 và 100. Không nhận các kết quả này là vừa chạy trong lượt mới.
+- Codex kiểm index/source và ancestry, tự chạy check trước hai commit; runner trên Windows 6/7, assertion tại `checks/contract-execution.test.mjs:40` nhận signal null thay SIGTERM.
+- Codex vừa đọc GitHub: PR #80 có gates SUCCESS trên Ubuntu, backend FAILURE ở head của PR. Đây không phải CI của cây tích hợp hiện tại.
+- CI PR #77 tại run `48096302359` đỏ ở contract mock cũ: 124/162 examples, 38 FAIL. Không mặc định runner mới bảo đảm mọi check của #77 sẽ xanh.
+- Full PA4 gần nhất trước main/PO37 là snapshot cũ; phải đo lại. Không dùng lỗi cũ để kết luận hiện trạng. Lệch legacy fallback gallery/payments đã có probe logic, chưa có regression DB/HTTP; giữ trong mục hạn chế, không tự sửa hoặc biến probe thành acceptance.
+
+## Việc cần làm ngay
+
+1. Đọc workflow và diff với main, xác minh ancestry PR #80 được giữ. Nếu cần đọc GitHub thì chỉ đọc; báo hash main/nguồn thật đã kiểm. Không gọi fetch/push như một bước ngầm thay đổi lịch sử.
+2. Chạy một lần full PA4: `node checks/run-server-contract.mjs --output <absolute-temp-report.json>` với config như backend CI. Chỉ DB `127.0.0.1:55437/gradstudio_test`, container `gradstudio-hang-pg17-test`; secret ngẫu nhiên và merchant giả, không in secret hoặc gọi gateway thật. Runner reset/seed DB: không chạy song song bất kỳ DB suite nào. Bảo đảm process nhận env đúng; đừng giả định root tự đọc server/.env.
+3. Kiểm phần gates còn thiếu trên cây tích hợp: root `npm test`, preserved PA3 contracts bằng một mock mới trên port riêng, và client build ra thư mục tạm ngoài repo. Dùng script hiện có, giữ toàn bộ preserved examples và checksum. Nếu đã có bằng chứng đúng cùng cây code và không có thay đổi liên quan thì dẫn bằng chứng thay vì lặp vô ích. Không chạy lại full server 397 test chỉ để lặp baseline vừa có, trừ phát hiện failure/thay đổi làm mất giá trị baseline.
+4. Với runner SIGTERM trên Windows: ghi đúng failure và đối chiếu bằng chứng Ubuntu của source nếu đọc được. Không sửa assertion, skip, workflow hay helper trong lượt này. Nếu không có Linux kiểm cây hiện tại, ghi chưa xác minh; gates upstream xanh không được gọi là kết quả tự chạy của lượt này.
+5. Lập bảng mọi failure PA4 theo file/example, expected/actual, nguyên nhân từ code thật, owner, việc cần làm. Phân biệt lỗi API, dependency Admin chưa tích hợp, ví dụ/precondition sai, và giới hạn binary checker. Không sửa checker khóa học, hạ coverage, bỏ examples hoặc làm workflow bỏ qua failure. Không tự merge nhánh Yến.
+6. Ghi report `checks/replacement-pr80-readiness-20261209.md`, bao gồm kết quả gates/backend, báo cáo temp, ancestry, blocker và bước nhỏ nhất tiếp theo để tiến tới green. Nếu cần nhánh Admin, nêu hash/phạm vi để Hằng xin phối hợp, chưa thực hiện merge.
+7. Ghi bản PR description để review tại `checks/replacement-pr80-description-20261209.md`. Title dự kiến: `Integrate the customer and staff APIs with shared helper and contract runner fixes`. Nêu rõ supersedes #80, giữ history, reviewer Vy, dependencies, validations với người thực hiện và limitations thật. Không nhận đã thay thế/đã merge hoặc CI xanh. Có thể đề xuất mở Draft với failure còn hiển thị; Ready/merge chỉ khi đủ checks và người khác duyệt. Không hứa chỉ cần đưa runner vào là CI #77 xanh.
+
+## Hồ sơ và bàn giao
+
+Tự ghi entry AI-LOG thực tế bằng đồng hồ Asia/Saigon, file trong `docs/ai-log/entries/pa4/`. Request chỉ dẫn đường dẫn brief và commit đã nhận, không ghi ai soạn brief. Phân biệt checks tự chạy, checks Codex và kết quả GitHub. Không sửa root AI-LOG.md/brief.md, không logs:build.
+
+Chạy `npm run check` và diff check cho hồ sơ mới. Dừng trước stage/commit/push. Báo kết quả thật, file mới, nhóm commit và blockers; nếu có thể mở Draft ngay thì nêu rõ, không tự xuất bản. Không yêu cầu Hằng chép AI-LOG thay.
+
+### 2026-12-09 15:50 — Vy — Per-admin notification reads
+
+Persist a read only when an Admin follows a notice. Show unread styling and count, keep opening the bell read-only, and isolate each account's state across reloads. Preserve the PA#3 mock and check the PA#4 API and UI.
+
+### 2026-12-09 15:55 — Hằng — Define the customer PO36 contract before endpoint integration
+
+Ưu tiên PO36 phía Hằng để phối hợp Yến. Lượt này chỉ chốt contract và hồ sơ bàn giao; chưa sửa production code, mock, tests hoặc shared helpers. Contract được review/commit riêng trước regression và implementation ở lượt sau.
+
+## Điểm xuất phát và giới hạn
+
+- Repo `grad-studio`, nhánh `hang/pa4-staff-gallery-api`, HEAD trước brief `94f0b37`. Kiểm Git thực tế. Tracked tree/index sạch ở lần kiểm gần nhất; `client/dist/` untracked, giữ nguyên.
+- Draft PR thay #80 là #84: https://github.com/NhatVy177/grad-studio/pull/84, reviewer Vy. Không merge/push/sửa PR, không đóng #80. Việc tiếp tục PO36 không có nghĩa PR đã Ready.
+- Codex vừa đọc GitHub run `48263380039`: gates SUCCESS, backend FAILURE; PA4 8/14 files, tổng 136/172 examples. Lỗi upload có thông báo UPLOAD_DIR chưa cấu hình; thiếu các endpoint Admin vẫn hiện trong report. Đây là kết quả GitHub, không phải kiểm tra Claude vừa chạy. Không sửa workflow để xử lý trong lượt contract này.
+- Không chạy thêm agent, không tự triển khai tính năng thay owner. Không sửa file của Yến/Vy hoặc nhân bản helper để né ownership. Không coi tin nhắn soạn cho Hằng là đã gửi hay đã được Yến phản hồi.
+
+## Đọc trước
+
+`AGENTS.md`, `docs/design/po36-conversation-core.md`, migration 009, `server/src/services/conversation-core.js`, contract catalogue/customer/Admin, `server/src/services/conversations-customer.js`, repository/controller tương ứng, và tests customer/PO36 hiện có. Shared helper và schema invalidated đã có; endpoint khách chưa nối. Các đoạn open points trong customer contract đã cũ phải được đối chiếu với helper thật, không yêu cầu Vy viết lại helper.
+
+## Quyết định nghiệp vụ phía Hằng
+
+Hằng được quyền chốt chi tiết nghiệp vụ thường lệ rồi thông báo nhóm. Những quyết định dưới đây là phạm vi contract khách; phần Admin cần bàn giao Yến, chưa được nhận là Yến đã sửa hoặc phê duyệt DTO mới.
+
+1. Sau routing, một bookingRequest hợp lệ tới hội thoại chưa có booking phải được so với bookingRequest khách mới nhất đã persisted trong chính hội thoại, trước khi append yêu cầu mới. Không so với giờ proposal của Admin. Giờ mong muốn 09:00 và giờ đã tư vấn 13:00/14:00 không tự làm yêu cầu chỉ đổi trang phục trở thành đổi giờ.
+2. Dùng đúng hành vi helper: thay preferred instant/package/headcount, shootType khi không chọn package, hoặc extra không được phân loại trang phục thì invalidates proposal pending hoặc accepted. Đổi Trang điểm luôn invalidates, kể cả package đã gồm makeup. Không có request cũ thì bảo thủ invalidates. Extras là sets; đổi thứ tự, request tương đương và chỉ thêm/bớt trang phục giữ proposal.
+3. Nguồn costumeExtras: allowlist tường minh do server quản lý gồm `Thuê áo cử nhân` và `Thuê áo dài`, khớp tên canonical catalogue hiện có. Catalogue public chỉ có name/description, chưa có flag classification; không thêm endpoint/field catalogue hoặc migration trong lượt này. Không nhận costumeExtras từ body, không suy từ prefix/mô tả, không coi mọi extra ngoài Trang điểm là trang phục. Allowlist phải nhận biết cả trang phục bị bỏ khỏi request cũ, không chỉ những tên có trong request mới.
+4. Hợp đồng customer currentProposal: giữ proposalId và toàn bộ snapshot; status thêm `invalidated`. Khi status invalidated, trả `invalidationReason` bằng đúng `Khách đã gửi yêu cầu đổi giờ`; với trạng thái khác không có field này. Chỉ thêm metadata tối thiểu này, không thêm timestamp public nếu không cần. Không rewrite proposal/proposalAnswer messages cũ, không xóa lịch sử hoặc answered_at. Đánh dấu rõ đây là mapping customer cần Yến đồng bộ trong DTO Admin, chưa chỉnh file của Yến.
+5. Khi invalidates: conversation chuyển Đang tư vấn, current proposal pointer vẫn trỏ proposal cũ đến khi Admin gửi proposal mới. Trả lời current invalidated proposal: 409 INVALID_STATUS với đúng reason trên. Giữ thứ tự error của answerProposal thực tế: auth/validation/ownership, booked/completed, proposal thuộc thread, replaced, invalidated, already answered. Đừng biến mọi lỗi cũ thành cùng reason. Request bị từ chối không append và không invalidates; plain text không thay agreement.
+6. Khóa/transaction: helper invalidation và append request cùng transaction và conversation lock, tôn trọng routing lock/customer thread lock hiện có. Booking tạo trước thì request phải theo routing booked-thread và không phá agreement của thread nguồn; invalidation trước thì tạo booking từ proposal cũ phải bị từ chối. Không viết lại helper và không đặt append sau khi helper đã tự commit. Đây là yêu cầu để regression/implementation lượt sau, chưa claim endpoint đã làm.
+7. Bàn giao booking extras cho Yến: nếu chỉ thay trang phục thì giữ accepted proposal snapshot/time/price/headcount/makeup, nhưng booking chọn costume subset từ request persisted mới nhất trong cùng hội thoại, giữ non-costume extras từ proposal. Yến đọc dưới cùng transaction/conversation lock của bước guard + tạo booking. Không copy toàn bộ request mới đè snapshot đã đồng ý, không mutate proposal để làm nó giống request. Ghi rõ nếu request/guard không bảo đảm tương thích thì không được âm thầm tạo booking từ dữ liệu lệch. Implementation và contract bookings-admin thuộc Yến; không sửa thay.
+
+## File được sửa và cách kiểm
+
+- Sửa `docs/api/conversations-customer.md`: thay open points đã giải quyết bằng quy tắc thật, DTO/status/error, Changes, và ví dụ HTTP nhất quán với thứ tự fresh-seed PA4. Không để đoạn cũ khẳng định chỉ có ba proposal statuses hoặc PO36 chưa có quyết định mâu thuẫn với phần mới. Nêu rõ production endpoint còn pending implementation.
+- Có thể ghi tài liệu bàn giao mới trong `checks/` về PO36 customer/Admin, liệt kê mapping cần Yến đồng bộ, schema/helper đã có, source costumeExtras đã chốt và plan regression. Không sửa `docs/api/conversations-admin.md`, `bookings-admin.md`, shared design/helper/schema hoặc PO-DECISIONS thay owner.
+- Giữ immutable PA3 snapshot/manifest, không đổi mock hoặc checker để match contract PA4 mới. Đọc các ví dụ customer hiện tại: request đổi package/time lúc proposal pending sẽ làm precondition/decline phía sau thay đổi. Thiết kế sequence hợp lệ và giải thích từng thay đổi expected do contract PO36, không sửa expected để ép implementation cũ qua.
+- Cần ít nhất ví dụ invalidation với proposal ID seed thật và answer409 khi khả thi trong sequence. Không bịa generated ID, account hay endpoint; không thêm seed để tiện ví dụ. Các luồng accept/replacement/race cần ID đọc động đưa vào kế hoạch HTTP regression nếu checker tĩnh không biểu diễn được. Không bỏ coverage có sẵn để tránh vấn đề precondition.
+- Kế hoạch regression cho lượt sau phải gồm pending/accepted, thay time/package/headcount/makeup, costume add/remove và order-only, repeated request, invalidated answer, rollback/400/403/404, plain text, reroute booked/completed, và hai thứ tự race với booking creation. Phân biệt helper adapter tests đã có với test production endpoint; chưa merge endpoint Yến thì chưa claim race production liên vai trò đã xanh.
+- Chạy `npm run check`, diff check, contract-targets 4 tests và kiểm PA3 snapshot không đổi. Đây là contract-first nên production contract PO36 có thể chưa xanh; không reset DB/chạy full server để lặp kết quả không liên quan, không báo pass nếu chưa chạy.
+
+## AI-LOG và điểm dừng
+
+Tự ghi entry thật từ đồng hồ Asia/Saigon ở docs/ai-log/entries/pa4. Request chỉ dẫn đường dẫn brief và commit nhận được, không nêu ai soạn brief. Phân biệt checks tự chạy với GitHub/Codex/baseline. Không sửa root logs/brief hoặc logs:build.
+
+Dừng trước stage/commit/push. Báo file/diff, quyết định contract, những mục cần gửi Yến, checks thật và nhóm commit đề xuất. Chưa viết regression/source để contract được commit riêng trước; sau review sẽ giao regression đỏ rồi mới implementation.
+
+### 2026-12-09 16:00 — Vy — Admin bell filters and mark all read
+
+Add All and Unread filters and an explicit checkmark action for the current Admin's unread notifications. Use existing idempotent per-notice receipts; changing filters or opening the bell does not write. Refresh authoritative state on success or partial failure and preserve keyboard access and the PA#3 mock.
+
+### 2026-12-09 16:07 — Vy — Let F9 handle an existing payment conflict
+
+Hằng needs the full API error in F9 without leaving a photo selection draft. Add an opt-in to usePaymentStart on the PO37 branch. Preserve existing navigation for other screens, the provider dialog, and single-POST behavior. Hand off the interface and commit.
+
+### 2026-12-09 16:08 — Hằng — Add customer PO36 regressions before implementation
+
+Sau khi contract PO36 và hồ sơ bàn giao vừa được review đã commit riêng, viết regression cho endpoint khách. Kiểm history để xác minh contract đã commit trước test; không làm trên contract còn uncommitted. Nhánh `hang/pa4-staff-gallery-api`; không đổi nhánh hoặc merge các nhánh Admin. Đọc `AGENTS.md`, `docs/api/conversations-customer.md`, `checks/po36-customer-admin-handoff-20261209.md` (bao gồm correction mục E), helper PO36 và tests hiện có trước khi viết.
+
+## Phạm vi
+
+- Chỉ thêm test customer PO36 và fixture riêng nếu thật sự cần, cùng AI-LOG. Chưa sửa production source, shared helpers/tests của Vy, seed chung, mock, workflow hoặc contract. Không sửa assertion cũ/skip để có baseline đẹp. Nếu test cũ cần sửa theo contract mới, báo tên test, lý do và proposed expected riêng để review.
+- Test dùng HTTP thật tới production customer routes. Có thể dùng `proposeTime` hiện hữu hoặc SQL setup tối thiểu để chuẩn bị proposal; ghi rõ setup không phải Admin endpoint. Chưa có production Admin API trong cây này nên không gọi endpoint chưa tồn tại rồi nhận 404 là regression PO36.
+- Dùng DB test duy nhất `127.0.0.1:55437/gradstudio_test`, fake secrets/merchant; không in secret, không gọi gateway thật. Seed/reset và suites chạy tuần tự. Không chạy thêm agent. Giữ nguyên `client/dist/`.
+
+## Bằng chứng cần có
+
+1. Pending và accepted: mỗi ca chỉ thay một yếu tố hợp lệ so với customer request cũ (ngày/giờ, package, headcount với package perPerson, shootType khi không chọn package, makeup add/remove). Chuẩn bị baseline phù hợp để không lẫn headcount change với package change. Request qua production validation và trả 201, proposal thành invalidated, reason chính xác, conversation Đang tư vấn.
+2. Kiểm GET list/detail và response write đều map reason chỉ khi invalidated; trạng thái khác không có field, không trả null. Snapshot, proposalId, answered_at và lịch sử cũ giữ nguyên.
+3. Equal request, extras order-only, costume add và costume removal đều giữ agreement. Phải có ca order-only độc lập và ca removal với costume đã ở request cũ. Dùng 09:00 requested và 13:00/14:00 proposed để bắt việc so sai mốc giờ; đừng so request trực tiếp với proposal milestones.
+4. No previous request invalidates bảo thủ. Repeated requests sau invalidation append đúng một message mỗi lần nhưng không đổi invalidated_at/reason hoặc hồi sinh proposal. Plain text không invalidate/revive pending, accepted hoặc invalidated.
+5. Answer current invalidated proposal bằng accepted/declined đều 409 đúng message, không thêm answer. Có control replaced-and-invalidated trả replaced message trước reason; non-invalidated already-answered vẫn giữ message cũ. Có thể setup trạng thái invalidated bằng SQL để test mapper/answer độc lập; báo rõ ca setup này có thể đã xanh trước khi nối sendMessage.
+6. 400/401/403/404, bao gồm costumeExtras lạ trong HTTP body, không mutate thread/proposal/message. Kiểm snapshot DB, không chỉ status HTTP. Rollback sau append failure phải hoàn tác cả invalidation lẫn message; dùng constraint/failure injection cục bộ của test được cleanup, không sửa helper production chỉ để tạo lỗi.
+7. Routing booked/completed: chỉ thread nhận request bị xét invalidation; source đã booked/completed giữ nguyên. Với booked thread không có open thread phải tạo mới đúng routing. Mỗi test kiểm rõ receiving conversationId.
+8. Race hai thứ tự: request production endpoint với booking-side shared `withBookableProposal` dưới transaction/lock có kiểm soát. Nếu dùng adapter hoặc repository setup để insert booking, gắn nhãn đây chưa phải production Admin end-to-end. Booking thắng thì request route lại; request thắng thì guard từ chối và không insert booking. Không chỉ Promise.all rồi đoán đã phủ cả hai thứ tự. Nếu harness không thể điều khiển đáng tin cậy mà không sửa shared helper thì báo thiếu bằng chứng, không dựng claim pass.
+9. Unknown non-costume extra: chỉ kiểm qua HTTP nếu fixture catalogue riêng có extra hợp lệ, không gửi extra không tồn tại rồi lấy 400 validation làm bằng chứng invalidation. Không sửa seed chung. Setup phải đọc được bằng production validation và cleanup tuần tự.
+
+Chưa thêm source classification constant trong lượt test. Tests mô tả hành vi hai costume names từ contract, không tự thêm shared module hoặc duplicate production helper. Địa điểm một nguồn constant cho cả Hằng/Yến còn cần phối hợp Vy ở lượt implementation, không giả định đã được phép sửa shared ownership.
+
+## Chạy và bàn giao
+
+- Chạy targeted file mới một lần trên baseline source chưa sửa, ghi số đỏ/xanh và từng failure đúng assertion nghiệp vụ. Import/harness/env/404 do endpoint chưa có không được gọi là regression đỏ hợp lệ. Control có thể xanh; không ép mọi test đỏ.
+- Không lặp full server suite/PA4 runner khi chưa đổi source. Chạy `npm run check`, diff check và xác minh source/contract/seed/shared files không đổi.
+- Tự ghi AI-LOG theo clock Asia/Saigon; Request chỉ dẫn brief path và commit nhận được, ghi đúng checks tự chạy, baseline đọc lại và giới hạn race. Không sửa root logs/brief hoặc logs:build.
+- Dừng trước stage/commit/push. Đề xuất commit test đỏ riêng với log riêng; sau review/commit mới nhận lượt implementation. Không yêu cầu Hằng tự stage/commit hoặc tự chép AI-LOG thay.
+
+### 2026-12-09 16:32 — Hằng — Complete the customer PO36 regression coverage
+
+Review bổ sung trước khi commit test đỏ. Nhánh `hang/pa4-staff-gallery-api`, HEAD trước brief `9e7dfdf`. Đọc Git thực tế: file `server/test/R2-PO36-customer-endpoints.test.js` và AI-LOG `2026-12-09T16-27-hang-po36-customer-regressions.md` đang untracked, phải giữ lại để bổ sung, không ghi đè/xóa/reseed thay file. Brief này được commit riêng trước giao việc, không được stage hai file đang review vào commit brief.
+
+Codex đã đọc toàn bộ test và tự chạy targeted tuần tự trên DB `127.0.0.1:55437/gradstudio_test`: 41 tests, 16 pass, 25 fail, 0 skip/cancel; các failure là status/reason/race nghiệp vụ. Sau chạy đã query và thấy 0 po36_test triggers, 0 functions và 0 fixture extras Thuê vest. Đây là kết quả Codex, không nhận là Claude vừa chạy. Report ngoài repo: `C:/Users/DELL/AppData/Local/Temp/gradstudio-po36-review-8182ba6690c245918234d4b73bd03d71.tap`.
+
+## Chỉ bổ sung các ca còn thiếu
+
+1. Pending và accepted, mỗi trạng thái một ca bỏ package từ `pkg-tot-nghiep-premium` về null. Giữ preferredStart/extras/headcount như baseline, gửi shootType hợp lệ bắt buộc khi packageId null. Assert proposal invalidated, reason, status và lịch sử/snapshot theo các ca change hiện có. Không dùng 400 validation làm regression.
+2. Pending và accepted: thêm riêng `Thuê áo dài` vào request cũ và bỏ riêng `Thuê áo dài` đã có trong request cũ. Tổng bốn ca giữ proposal, dùng baseline hợp lệ, so với 09:00 requested và 13:00/14:00 proposed. Các test order-only hiện có không thay thế được những ca này: một implementation chỉ phân loại áo cử nhân sẽ vẫn qua order-only với áo dài. Giữ nguyên các ca áo cử nhân đã có.
+
+Không sửa source, seed, shared helpers/tests của Vy, assertion cũ, contract, workflow, mock hoặc client. Không merge F9 hoặc nhánh Admin. Không chạy thêm agent. Chỉ dùng DB test trên, tuần tự các tác vụ reset, không gọi gateway/in secret, giữ client/dist/.
+
+Chạy lại file targeted để ghi baseline thật sau bổ sung; phân biệt control xanh với test đỏ nghiệp vụ, không ép số test/failure dự kiến. Xác minh cleanup fixture/trigger sau chạy. Chạy npm run check và diff check; không lặp full server/PA4 runner.
+
+Tự ghi AI-LOG mới theo clock thực tế, Request chỉ dẫn brief path và commit. Giữ entry 16:27, nếu cần correction thì append Update chứ không rewrite kết quả cũ. Ghi rõ kết quả mình chạy và kết quả review Codex. Dừng trước stage/commit/push để review và commit test đỏ trước source. Không yêu cầu Hằng tự commit hoặc chép log.
+
+### 2026-12-09 17:12 — Hằng — Integrate customer PO36 with the existing conversation helpers
+
+Triển khai PO36 phía khách theo contract đã commit, giữ history test đỏ trước source. Nhánh `hang/pa4-staff-gallery-api`; HEAD trước brief `2b18606`. Contract `76f1d7a`, bàn giao `e1e6467`, test đỏ `0cfa5ea`, hồ sơ baseline `2b18606`. Kiểm Git thực tế trước làm, không merge/rebase/reset/stash/đổi nhánh. `client/dist/` untracked phải giữ nguyên.
+
+## Điều kiện phối hợp còn thiếu
+
+Danh sách costumeExtras phải có một nguồn server-owned cho cả customer invalidation và booking creation của Yến. Hai tên đã chốt là `Thuê áo cử nhân`, `Thuê áo dài`; không cần hỏi lại nghiệp vụ. **Path/export/owner của nguồn chung chưa có phản hồi Vy trong context hiện tại.** Không coi câu hỏi đã soạn là được Vy duyệt. Trước khi wiring phân loại trang phục, đọc phản hồi mới nhất của Hằng/Vy; nếu chưa có, báo rõ dependency và chỉ làm phần mapper/comment độc lập ở dưới, chưa claim PO36 hoàn tất. Không tự thêm shared module, sửa helper Vy, duplicate danh sách ở nhiều service hoặc dựa vào prefix/body để né phối hợp. Nếu phản hồi chọn module mới do Hằng quản lý thì làm đúng path/export đã thống nhất và bàn giao Yến import cùng nguồn.
+
+## Phạm vi implementation
+
+1. `server/src/services/conversations-customer.js`: currentProposal mapper thêm `invalidationReason` chỉ khi status invalidated, đọc metadata persisted đã có. Với pending/accepted/declined field phải absent, không null. Dùng mapper này ở list/detail/write; không đưa metadata vào historical proposal/proposalAnswer messages hoặc sửa snapshot.
+2. Trong sendMessage: giữ validation/auth/ownership và routing lock hiện tại. Sau khi lock và xác định receiving thread từ dữ liệu đã đọc lại dưới lock, chỉ bookingRequest mới gọi `invalidateProposalForRequest` trước append. Truyền context user/now và **cùng PoolClient q** cho helper, cùng nguồn costumeExtras đã phối hợp. Toàn bộ helper + append + readDetail trong một outer transaction; không gọi bằng pool để helper commit trước append.
+3. Giữ routing booked/completed threads. Booking thắng trước thì request route sang open/new thread; source giữ agreement/history. Request thắng trước thì booking-side shared guard thấy invalidated. Không sửa routing để request lọt vào booked thread hoặc bỏ customer routing lock. Helper không tự route; ownership nhận và xử lý result vẫn ở customer service. Không viết lại helper's comparison/lock/invalidation SQL trong service.
+4. Không thay nghiệp vụ đã chốt: so latest persisted customer request trước append, không so 09:00 requested với 13:00/14:00 proposed. Plain text không invalidate. No previous request bảo thủ; order-only và chỉ costume add/remove giữ trạng thái. Thay Trang điểm vẫn invalidate kể cả package includes makeup. Repeated requests không đổi invalidated metadata, history cũ giữ nguyên.
+5. Chỉ sửa repository/controller của Hằng khi thật sự cần và giải thích diff. Không thay shared helpers/schema/migration, seed, mock, workflow, Admin endpoints/contracts hoặc API mới. `answer()` đã gọi helper answerProposal, không viết lại thứ tự lỗi. Không triển khai booking extras overlay thay Yến.
+6. Được cập nhật **chỉ comment** ở `server/test/conversations-customer.test.js` đang nói PO36 chưa quyết: dẫn contract mới và file regression riêng. Không đổi assertion cũ, không thêm skip hoặc sửa test đỏ để pass. Nếu failure thật cần đổi test thì dừng phần đó và báo case/expected/lý do để review riêng. Không tích hợp F9 `0d5e3c1` trong lượt này.
+
+## Kiểm tra và bằng chứng
+
+- Baseline test đỏ: Claude chạy file mới 47 tests, 20 pass, 27 fail, không skip/cancel; Codex tự xác minh bản 41 tests trước bổ sung là 16 pass/25 fail. Không nhận kết quả của nhau là vừa chạy. Không đoán số test của lần chạy tiếp theo.
+- Chỉ DB `127.0.0.1:55437/gradstudio_test`, container `gradstudio-hang-pg17-test`; tuần tự mọi suite/reset/seed, fake merchant/secrets, không in secret hay gọi gateway thật. Không chạy thêm agent.
+- Sau khi wiring hoàn chỉnh và nguồn chung đã thống nhất: chạy targeted 47 tests trước, cùng customer tests cũ và helper PO36 nếu có thay đổi liên quan. Không cần lặp targeted sau full nếu không có failure mới. Full server suite một lần; dự kiến có 47 tests thêm trên baseline 397 nhưng báo số thực tế, không ép count. Kiểm trigger/function/extra fixture không còn sót.
+- Chạy customer contract PA4 với runner hiện có, output ngoài repo và env như CI. Các bước Admin ở cuối vẫn thiếu endpoint nếu chưa tích hợp Yến; phân biệt dependency failure với PO36 example của customer. Không đổi checker/coverage/examples để fake green. PA3 snapshot phải không đổi.
+- Chạy npm run check, diff checks, build không cần vì chưa đổi client. Nếu chỉ làm mapper trong lúc thiếu nguồn chung thì báo đúng phần kiểm đã chạy và các test còn đỏ, chưa full green và chưa đề xuất commit hoàn tất PO36.
+- Race đã có: request production + shared booking guard/SQL setup, chưa production Admin end-to-end. Không nâng claim chỉ vì tests xanh.
+
+## Hồ sơ và điểm dừng
+
+Tự ghi AI-LOG theo clock Asia/Saigon; Request chỉ dẫn brief path/commit nhận được, không ghi ai soạn brief. Phân biệt baseline, kiểm tự chạy, Codex và GitHub. Ghi nguồn classification được ai bàn giao, path/export/hash nếu có; nếu chưa có thì ghi pending đúng thực tế. Không sửa root logs/brief hoặc logs:build.
+
+Dừng trước stage/commit/push, báo source diff, targeted/full/contract results và failures thật. Tách source, comment test nếu có, và hồ sơ thành nhóm review phù hợp. Codex review rồi commit sau phê duyệt; không yêu cầu Hằng tự commit hoặc chép AI-LOG.
+
+### 2026-12-09 17:32 — Hằng — Integrate the handed-off payment hook and complete the F9 payment UI
+
+Trong lúc PO36 chờ Vy phản hồi nguồn costumeExtras, hoàn thiện F9 theo contract đã có. Không sửa PO36 trong lượt này. Nhánh `hang/pa4-staff-gallery-api`, HEAD trước brief `cc95fc6`; tracked tree/index sạch, chỉ `client/dist/` untracked ở lần kiểm. Luôn kiểm Git thực tế trước làm. Không chạy thêm agent.
+
+## Quyền tích hợp hook phải được Hằng duyệt riêng
+
+Commit Vy đã bàn giao trong tin nhắn: `0d5e3c1d5f803b80bd65bae3558cb1c5e8469600` (Let F9 handle existing payment conflicts without navigation), parent `879c92f` đã có trong nhánh này. Chỉ 3 incoming files: hook `client/src/components/customer/bookings/usePaymentStart.js` và hai entry brief/AI-LOG của Vy. Codex đã đọc commit, kiểm merge-tree trên HEAD hiện tại không conflict; đó không phải merge thật.
+
+Chỉ khi Hằng đã duyệt quyền merge trong tin giao việc: xác minh hash rồi `git merge --no-ff --no-commit 0d5e3c1d5f803b80bd65bae3558cb1c5e8469600`. Không merge tip mới thay hash đã duyệt, không cherry-pick/rebase/reset/abort/stash. Nếu đã có MERGE_HEAD khác, dừng và báo. Giữ incoming 3 files trong index merge, không stage phần F9 tự viết hoặc AI-LOG mới vào đó. Implementation F9 nằm ngoài index; cuối lượt báo staged merge và unstaged F9 riêng. Dừng trước mọi commit/push/PR mutation; Codex sẽ review hai phần và đề xuất merge commit rồi F9 source/hồ sơ tách riêng.
+
+## Hành vi F9 đã chốt
+
+- Dùng `usePaymentStart(valid ? code : null, { navigateOnConflict: false })` của Vy. Không sửa/nhân bản hook hoặc PaymentProviderDialog và không đổi callers K7/K8. Chỉ tích hợp giao diện Hằng với interface đã bàn giao.
+- Render PaymentProviderDialog hiện hữu khi payment.choice có dữ liệu và booking đã tải đúng scope. Dữ liệu booking lấy bằng `getBooking` trong `client/src/api/customerBookings.js` (GET customer booking đã công bố); dùng code/shootType/items/remaining thật. Không dùng bookingContext để kéo thêm reminders không cần, không mở gallery DTO, không thêm giá giả hoặc endpoint mới.
+- Booking fetch có loading/error/Thử lại và chống double request, AbortController khi leave/change booking/sign-out; chỉ đáp ứng mới nhất của đúng visit/session/code được hiện hoặc mở dialog. Không clear/remount gallery hoặc mất draft/notes chỉ vì booking fetch lỗi. Không mở dialog với booking cũ, không POST khi booking data chưa sẵn sàng.
+- Bấm thanh toán mới chỉ khi gallery.canPayRemaining cho phép và draft/notes đã lưu. Mở choice qua hook; chọn provider gửi đúng một POST, cancel/ESC không POST. Double click không tạo thêm attempt. Khi 409 thì stay trang chọn ảnh, hiện nguyên error.message, giữ draft và notes; không auto retry/provider fallback/navigation.
+- Nếu error 409 có details.paymentId hợp lệ theo `^pay-[0-9]+$` và expiresAt hợp lệ thì thêm Link nội bộ `/thanh-toan-thu/{paymentId}`. Trang payment có sẵn sẽ GET trạng thái/provider/URL; không điều hướng trực tiếp từ error sang gateway URL. 409 khác hoặc details không hợp lệ chỉ hiện message.
+- Nếu gallery.remainingPayments đã phục vụ attempt remaining có status Chờ thanh toán, thay action tạo mới bằng Tiếp tục thanh toán đến route trên. Không dùng browser clock tự expire và không POST mới/đổi cổng khi resume. Pending không khóa selection; giữ R5/save/draft behavior. Chọn pending từ dữ liệu server, không biến canPayRemaining thành bảo đảm POST được chấp nhận. Không để nhánh UI khác (aside/mobile bar) vẫn gọi POST khi đang có pending.
+- Nếu cần đọc lại trạng thái, dùng explicit refresh có kiểm soát, không lặp request liên tục hoặc reset draft. Kiểm stale-response guards; không dùng session/logout của cũ để redirect ở view mới. Không mở rộng refactor gallery hook ngoài nhu cầu thật của Hằng.
+
+## File dự kiến và giới hạn
+
+`client/src/pages/customer/ChoosePhotosPage.jsx`, `client/src/components/customer/gallery/ChoosePhotosView.jsx`, CSS F9 nếu cần và hook/utility **riêng F9 của Hằng** cho booking context nếu hợp lý. Reuse API client/getBooking và dialog sẵn có. Không sửa shared hooks/helpers, F7 dialog/CSS của Vy, server, contract, mock, seed, workflow hoặc package dependencies. Dialog import BookingParts đã tải f7.css; kiểm styling thực tế, không nhân bản dialog để tránh ownership.
+
+Đọc `docs/api/gallery.md` (When the 70% can be paid), `payments.md`, `bookings-customer.md`, audit `checks/pa4-f9-payment-audit-20261209.md` và useGallery/sessionScope trước sửa. Các đoạn audit cũ nói hook chưa có option chỉ là lịch sử; commit Vy mới đã cung cấp option.
+
+## Kiểm tra cần hoàn tất
+
+- Chạy npm run check, cả staged/unstaged diff check và client build ra absolute temp ngoài repo. Không ghi client/dist/, không stage/delete/ignore thư mục đó, không thêm dependency/test runner.
+- Browser/harness hiện có: dialog, booking fetch loading/error/retry, cancel/ESC, pending resume không POST, 409 giữ page/draft/notes + đúng message/link, invalid details, double click một POST, route/session change với delayed response; F7 default vẫn navigate trên PO37 conflict. Ghi rõ dùng simulated HTTP hay Express thật, không biến harness thành live gateway acceptance.
+- Kiểm 360/768/1280, direct route/reload, keyboard focus/trap/return focus của dialog, target 44px, không overflow; desktop aside và mobile sticky bar nhất quán. Không nhận toàn bộ browser acceptance xong nếu chỉ kiểm harness.
+- Không gọi gateway thật. Với Express chỉ dùng DB test `127.0.0.1:55437/gradstudio_test`, fake merchant/secrets và fixture cô lập; DB tasks/reset chạy tuần tự. Có thể chặn external navigation trong harness để kiểm target thay vì truy cập gateway thật. Không sửa seed chung để tiện test.
+- Không chạy full server/PA4 chỉ để lặp khi chỉ UI/hook handoff thay đổi. Baseline PO36 vẫn còn 24 failures do chưa wiring; không gọi chúng là F9 regressions hay fake suite green. Nêu đúng hạn chế gallery/payments expiry và Admin dependencies còn tồn tại, không sửa sang scope đó.
+
+## Hồ sơ và điểm dừng
+
+Tự ghi AI-LOG mới theo clock Asia/Saigon, ngoài index merge. Request chỉ dẫn brief path và commit nhận được, không nêu ai soạn brief. Ghi đúng checks mình chạy vs Vy/Codex/GitHub, hash hook, HEAD/MERGE_HEAD, staged vs unstaged paths, checks/browser evidence và limitations thật. Có thể ghi report UI trong checks nếu cần bằng chứng, không root logs/brief hoặc logs:build.
+
+Dừng trước stage phần F9, commit/push hoặc cập nhật PR. Bàn giao để Codex review index merge 3 incoming files, F9 diff độc lập và test evidence trước khi đề xuất các commit riêng.
+
+### 2026-12-09 17:53 — Hằng — Fix the F9 tablet overflow and retain payment acceptance evidence
+
+Làm sau khi merge hook/F9 source và hồ sơ đã được review, commit riêng. Kiểm HEAD/tree thực tế; không bắt đầu nếu MERGE_HEAD còn tồn tại hoặc có file chưa commit của người khác. Nhánh `hang/pa4-staff-gallery-api`, không push hoặc đổi PR/merge thêm. Không chạy thêm agent. Chưa làm PO36 trong lượt này.
+
+## Bằng chứng và phạm vi
+
+- Source F9 đã dùng dialog có sẵn, GET booking và hook `navigateOnConflict: false`; giữ pending resume và 409 draft/notes. Không sửa hook/dialog của Vy.
+- Claude và Codex đều chạy harness simulated HTTP 47/49. Hai failures là cùng lỗi 768px overflow 8px, trước và sau 409. Codex đo computed `.cu` padding 24px và `.cu-g-bar` padding/negative margin 32px. Claude đã so build HEAD cũ thấy lỗi có từ trước; không nhận đây là regression mới do payment UI.
+- Script gốc: `C:/Users/DELL/AppData/Local/Temp/claude/s/728197520720/scratchpad/f9/harness.mjs`; run-final.txt và shots cùng thư mục. Bản Codex tự chạy nằm ở `C:/Users/DELL/AppData/Local/Temp/gradstudio-f9-review-dc60759fb86d49aeac36e26b1eaae6e5/`. Không sửa/xóa artifact cũ để làm nó giống kết quả mới.
+
+## Việc cần hoàn tất
+
+1. Sửa đúng box model/cascade gây tràn ngang, ưu tiên CSS F9 scoped. Đọc computed styles/rules thật để xác định rule thắng, không đoán chỉ từ source. Không hide overflow trên html/body/wrapper, không magic pixel bù 8px, không !important, không đổi breakpoint chỉ để né failure. Dùng spacing tokens và giữ bar sticky/static, dialog, aside đúng ở 360/768/1280 và quanh breakpoint 767/768/769. Nếu cần customer.css của Hằng, giới hạn tác động và smoke các trang Hằng bị ảnh hưởng; không sửa CSS F7 của Vy.
+2. Giữ nguyên toàn bộ kiểm tra chức năng đã có. Kiểm thêm chữ phóng 200%, pending với draft dirty (lưu vẫn được, resume không tạo POST), loading/Retry/cancel và invalid details. Harness hiện chỉ so count/note ban đầu từ fixture với sau 409; chưa chứng minh giữ một edit chưa lưu. Bổ sung ca mở payment từ selection đã lưu, giữ POST pending, đổi selection/note trên gallery khi dialog đã đóng, rồi trả 409 và assert chính những edit chưa lưu vẫn còn. Thêm ca booking fetch lỗi/Retry trong lúc có edit chưa lưu. Không hạ assertion, lọc bỏ widths hoặc coi expected-failure là pass.
+3. Lưu harness Node/CDP độc lập vào repo, ví dụ `checks/f9-payment-ui.browser.mjs`, để lần sau chạy lại được. Không thêm package/test runner hoặc đổi CI. Không hard-code path scratchpad/user/profile hiện tại; nhận client/build/screenshot paths và port qua arguments/env hợp lý. Kiểm port trước chạy, không kill process có sẵn; cleanup chỉ tiến trình/profile do harness tạo, không delete client/dist/. Vẫn chặn API và gateway hosts trong simulated mode, ghi rõ fixture không phải Express thật.
+4. Build ra thư mục tạm tuyệt đối ngoài repo, chạy lại harness trên build mới, giữ report và screenshot ở đường dẫn ổn định theo layout repo khi phù hợp. Ghi report `checks/f9-payment-ui-acceptance-20261209.md` với command/revision/phạm vi thật; không chỉ trỏ vào temp có thể bị xóa. Phân biệt screenshot mock fixtures với studio data thật.
+5. Kiểm browser với Express thật trên DB riêng nếu môi trường cho phép: route gallery đọc thật, GET booking cho dialog, một VNPay pending tạo bằng fake merchant/server sandbox URL generation, lượt create thứ hai nhận PO37 409 thật, UI giữ page/draft/notes và resume chỉ GET payment. Intercept/chặn external navigation, không truy cập gateway thật và không gọi ZaloPay upstream thật. Dùng fixture/test helpers hiện có để chuẩn bị trạng thái eligible và saved selection; không sửa production seed/helper vì tiện kiểm. Báo rõ setup nào dùng SQL/helper, API/browser nào chạy thật. Kiểm API payload không chứng minh đã giao dịch gateway thành công.
+6. Chỉ dùng `127.0.0.1:55437/gradstudio_test`, container `gradstudio-hang-pg17-test`. Tất cả DB reset/seed/run tuần tự, không chạy nếu còn tiến trình khác dùng cùng DB. Port/profile riêng, không lấy port đang bận bằng cách dừng server khác. Không in secrets. Nếu không thể làm real Express smoke vì môi trường, báo đúng blocker và giữ mục pending; không gọi simulated harness là Express acceptance.
+
+## Checks, hồ sơ và điểm dừng
+
+Chạy npm run check, diff checks và client build tạm. Không cần full server/PA4 runner chỉ vì CSS/browser harness; nếu thật sự thay server thì đã ra ngoài scope, phải báo trước. PO36 vẫn còn 24 đỏ do chưa nối helper; không đổi assertions hay claim full suite xanh.
+
+Tự ghi AI-LOG mới từ đồng hồ Asia/Saigon; Request chỉ dẫn brief path và commit, ghi đúng kiểm mình chạy so với Claude/Codex/GitHub. Không sửa root logs/brief hoặc logs:build. Giữ client/dist/ không stage/delete/ignore.
+
+Dừng trước stage/commit/push. Bàn giao CSS diff, harness/report/screenshot paths, check counts thật và các phần acceptance còn thiếu. Nếu W3C/Accessibility pane chưa kiểm thì ghi pending. Không nhận toàn bộ F9 hoặc toàn bộ PA4 đã Done chỉ từ harness xanh.
+
+### 2026-12-09 18:18 — Hằng — Complete the remaining F9 preview and browser acceptance checks
+
+Sau khi CSS fix, harness và hồ sơ của lượt 18:10 được review/commit riêng, hoàn tất phần browser acceptance còn thiếu cho F9. Kiểm HEAD/Git thực tế trên `hang/pa4-staff-gallery-api`, không sửa/gom file người khác. Không merge/push/đổi PR hay làm PO36; không chạy thêm agent. Giữ `client/dist/` không stage/delete/ignore và build ra temp tuyệt đối ngoài repo.
+
+## Những gì đã có
+
+Claude chạy simulated 102/102 và Express 55/55; Codex tự chạy lại simulated 102/102 và review CSS, JSON, screenshots. Xem `checks/f9-payment-ui-acceptance-20261209.md`, harness và setup script trong checks. Không nhận kết quả của người khác là vừa chạy. CSS chỉ sửa gutter F9 theo shared page frame, không sửa file Vy. Thanh toán chỉ sinh URL sandbox với merchant giả và bị browser chặn; chưa có giao dịch gateway thật. Đây không phải bằng chứng hoàn tất F7 của Vy hoặc toàn bộ PA4.
+
+## Việc cần làm
+
+1. Mở K12 `/nhan-anh/GS-1020` trực tiếp và reload sau CSS fix. Kiểm 360/768/1280, chữ phóng 200%, loading/error/Retry và trạng thái server chưa đủ tiền/chưa có final link. Kiểm dữ liệu từ API và trạng thái Nhận ảnh, không tự fake paid. Có thể thêm test fixture/setup riêng cho ca paid/final link nếu cần, nhưng gắn nhãn rõ SQL/helper setup, không nhận đó là giao dịch cổng thật. Không sửa production seed/shared helpers hoặc triển khai thêm chức năng.
+2. Preview trên Express: cuộn để kích hoạt lazy loading và đợi ảnh thật load/decode; assert ảnh visible có complete/naturalWidth hợp lệ, không có error placeholder bị bỏ qua. Kiểm ảnh ở K11 grid và chế độ xem ảnh đã có, ghi count và chụp ảnh sau readiness. Đừng dùng chỉ số request GET hoặc screenshot chụp quá sớm thay cho decode assertion. Ảnh 360px cũ đã có vài preview, nhưng chưa phủ toàn bộ việc này.
+3. Kiểm accessibility bằng Chrome DevTools hoặc CDP Accessibility tree thực tế: main/landmarks, một h1, thứ tự heading, tên nút/link, labels ghi chú và thông báo lỗi/status, keyboard focus/trap/return của dialog và điều hướng K11/K12. Phân biệt đọc AX tree qua CDP với thao tác trực tiếp Accessibility pane; báo đúng cách làm. Không thêm package chỉ để chạy kiểm tra.
+4. W3C kiểm rendered HTML của K11 và K12 theo quy trình repo/course. Không đưa JWT/secret vào artifact hoặc request kiểm tra. Ghi checker, trạng thái trang, số lỗi/cảnh báo và bằng chứng thật. Nếu dịch vụ/môi trường không chạy được, ghi blocker chính xác, không tự ghi 0 errors. Không coi kiểm HTML source index.html là rendered React DOM.
+5. Nếu kiểm tra phát hiện lỗi thật, sửa trong file F9 của Hằng ở phạm vi nhỏ và giữ các invariants thanh toán; không sửa helper/hook/dialog/page-frame của Vy hoặc phần Admin của Yến. Nếu nguyên nhân thuộc owner khác, giữ bằng chứng và báo để phối hợp. Không ẩn overflow, hạ assertion hoặc bỏ trường hợp để lấy pass.
+
+## Harness, DB và kết quả
+
+- Mở rộng harness/report có sẵn thay vì tạo bản sao tạm không thể chạy lại. Giữ test simulated và Express phân biệt. Output review mới không ghi đè các kết quả lịch sử trước khi đã review; nếu thay bộ artifact trong repo, ghi revision/scenario mới rõ ràng và giữ bằng chứng baseline trong log/report.
+- Chỉ DB `127.0.0.1:55437/gradstudio_test`; kiểm đúng target và tiến trình đang dùng trước reset. Dừng server do mình tạo trước seed/reset, chạy mọi DB task tuần tự. Không gọi gateway thật hoặc ZaloPay upstream, fake merchant/secrets; intercept external navigation như harness hiện tại. Không stop process/profile người khác hoặc xóa các f9-chrome temp cũ.
+- Nếu thay harness cleanup, resolve/kiểm absolute profile target thuộc thư mục temp do chính lần chạy tạo trước recursive delete. Không dùng path từ input để xóa thư mục ngoài phạm vi.
+- Chạy npm run check, diff checks, build temp khi có thay đổi liên quan; chạy lại đúng mode/cases bị ảnh hưởng. Không lặp full server/PA4 runner chỉ vì CSS/browser checks; PO36 còn 24 test đỏ đã biết, không claim full suite xanh.
+- Viết report và tự ghi AI-LOG mới theo clock Asia/Saigon. Request chỉ dẫn brief và commit; tách tự chạy với Claude/Codex/GitHub. Không rewrite entry đã có, không sửa root logs/brief hoặc logs:build. Báo rõ gateway sandbox completion của Vy còn ngoài bằng chứng F9.
+
+Dừng trước stage/commit/push. Bàn giao source/harness diff nếu có, artifact paths, kết quả K11/K12/previews/W3C/AX thật và những gì còn pending, để Codex review trước khi chốt trạng thái F9.
+
+### 2026-12-09 19:58 — Yến — Review of bookings Admin PO36 lane
+
+Tool: Claude Code, Claude Opus 5.5. Round-nine review of lane A (`yen/bookings-admin` at `1960177`, range `b68374a..1960177`). One session reviewed both lanes. The prompt as sent (with Yến's closing line) and the standing review constraint block from the personal plan are copied below unchanged.
+
+```text
+Review vòng 9, cả luồng [B `yen/f4-conversations-admin`, đầu nhánh `166b198` / A `yen/bookings-admin`, đầu nhánh `1960177`] sau PO 36. Đây là vòng review duy nhất trước khi push phần này. Ghi vào `D:\Temp\gs-yen-review-out\vong-9\REVIEW-<A/B>.md`, log trong `vong-9\<A/B>\`. Worktree [B `D:\Temp\gs-yen-cr-b`, 3212 / A `D:\Temp\gs-yen-cr-a`, 3211]; kiểm reflog trước khi tin HEAD. Phiên review luồng kia chạy cùng lúc: không dùng cổng 3001 khi cổng đó đang bận, mỗi lúc chỉ một server trên 3001.
+Phạm vi: mọi commit từ SHA đã review lần trước [B: `0d6e730` (CR vòng 8-B) / A: `b68374a` (CR vòng 7)] tới đầu nhánh. Gồm FX của vòng trước, merge `main`, contract, test, code và giao diện PO 36.
+Đọc PO 36 (`docs/team/PO-DECISIONS.md` dòng 36), `docs/design/po36-conversation-core.md` (cả bảng bàn giao 9/12) và `conversation-core.js` trên `origin/main`.
+Bối cảnh mới (9/12 tối):
+
+* Vy đã approve #78 ở `97b54a5` và #79. #78 sẽ merge ở `97b54a5`; PO 36 phía B đi PR mới.
+* Vy muốn #77 được push dù CI còn đỏ ở bước mock PA#3.
+* Runner thay #80 nằm trong PR #84 của Hằng (`hang/pa4-staff-gallery-api`), chưa merge. Runner đó kiểm mock theo bản contract PA#3 đóng băng `docs/api/mock/pa3/`.
+* Hằng đồng ý: khi chỉ thêm hoặc bớt trang phục, booking lấy lựa chọn trang phục từ `bookingRequest` mới nhất đã lưu trong cùng hội thoại, đọc trong cùng khóa và transaction tạo booking; mọi snapshot khác theo đề xuất. `costumeExtras` là danh sách server của Hằng, đúng hai tên "Thuê áo cử nhân", "Thuê áo dài". Endpoint phía khách chưa nối.
+
+Kiểm:
+
+* FX vòng trước: từng ý đã sửa thật chưa (tự chạy lại ca đã nêu); ý không nhận thì lý do có đúng không.
+* Contract PO 36: có đủ những chỗ PO và tài liệu của Vy đòi không: trạng thái và lý do, hội thoại về `Đang tư vấn`, khóa tạo booking, đề xuất lại kể cả giờ cũ, giữ lịch sử, ngoại lệ chỉ đổi trang phục. Tên trường và câu báo khớp helper không. `## Changes` có dòng. Chạy `contract-check --only <file> --strict-values` trên seed mới. Bước mock PA#3 chạy với cả runner cũ trên `main` lẫn runner của #84.
+* Test PO 36: theo Mục kiểm khi review test (mục 7 file kế hoạch), kể cả ca hai thứ tự đồng thời và ca chỉ đổi trang phục, và không mâu thuẫn với test đã commit cũ.
+* Code: theo Mục kiểm khi review code (mục 7), chỉ phần mới. Thêm:
+   * dùng đúng helper của Vy, mọi đọc và ghi trong callback qua `lockedCtx.db`;
+   * tự tái hiện hai thứ tự đồng thời bằng cách khác với test (khóa bảng như vòng 6) trên server của bạn;
+   * S1, S4 cho endpoint đã đổi.
+* Giao diện bằng trình duyệt: Thảo mở thẳng [B `/admin/hoi-thoai` / A route tạo booking và `/admin/booking/<mã>`], tải lại; ảnh 360, 768, 1280 vào `vong-9\anh\`; phóng chữ 200 %; mock PA#3 không lỗi.
+* Merge: `git merge-tree` đầu nhánh với `origin/main` mới nhất và với `origin/hang/pa4-staff-gallery-api`; ghi file nào xung đột và cách giữ cả hai bên.
+* [Chỉ luồng A]
+   * Test `04bf24c` Codex đã commit mà chưa qua review. Đọc bảng tự soát trong AI-LOG A6-7 và kiểm lại từng mục. Thấy test sai thì ghi mức Chặn PR và nói rõ nên thêm test hồi quy hay phải thay test (thay test cần Yến duyệt). Không tự sửa.
+   * Kiểm quy tắc `extras` theo thỏa thuận với Hằng. Code (`latestRequestExtras`) lấy toàn bộ `extras` của yêu cầu mới nhất. Xác nhận bằng đọc code và một ca HTTP rằng phần không phải trang phục luôn bằng snapshot đề xuất khi tạo được booking, vì mọi đổi khác đều vô hiệu đề xuất. Nếu tìm được ca lệch (ví dụ yêu cầu không có yêu cầu trước, đổi thứ tự, đề xuất gửi lại sau khi đổi trang phục) thì ghi Chặn PR.
+   * Viết sẵn câu contract cần thêm vào `bookings-admin.md`: nguồn phân loại là danh sách server của Hằng, và phần `extras` không phải trang phục bằng snapshot đề xuất. Kèm dòng `## Changes`. Đặt vào "Yêu cầu sửa cho Codex".
+   * Đọc bình luận 9/12 của Vy trên #77 và kiểm nhánh đã sẵn sàng push dù bước mock còn đỏ: đỏ chỉ ở bước mock và đúng các ví dụ `bookings-admin.md`, mọi bước khác xanh.
+* [Chỉ luồng B]
+   * Hai dòng chưa commit trong `mock/conversations-admin.mjs` (worktree Codex) và xung đột với test `mock/test/conversations-customer.test.mjs:213` của Hằng: tự tái hiện. Đánh giá hai cách: (a) phía khách cũng có `invalidationReason`, `invalidatedAt`; (b) thay phép so trong test cũ. Với mỗi cách, ghi bước nào phải làm, ai làm, contract nào đổi, và PA#3 mock contract (bản đóng băng) có còn 162/162 không.
+   * Nhánh B sẽ lên PR mới sau khi #78 merge ở `97b54a5`. Kiểm `git diff 97b54a5..<đầu nhánh>` gọn cho PR đó.
+
+Kết luận: luồng sẵn sàng push chưa (A: lên #77; B: PR mới); nếu chưa, "Yêu cầu sửa cho Codex" chỉ gồm những gì phải sửa trước khi push.
+
+Review giúp tôi cả 2 luồng A & B. Đưa FX tương ứng nếu cần sửa
+
+Ràng buộc chung cho lượt review này:
+
+- Bạn chỉ review, không sửa code của Codex. Đọc trước `AGENTS.md`, brief chuẩn của server `docs/brief/entries/pa4/2026-12-04T15-31-vy-server-standing-brief.md`, `docs/team/KE-HOACH.md` §10, `server/README.md` và đề `docs/requires/PA4-rubric-express-back-end.md` (tiêu chí 1, 2, 6, 7, 10).
+- Không chạy lệnh nào ghi vào worktree của Codex (`D:\Temp\gs-yen-bookings`, `D:\Temp\gs-yen-f4`, `D:\Temp\gs-yen-r9`): chỉ đọc file và `git log`/`git diff`/`git show`. Để chạy, dùng worktree review riêng của luồng ở chế độ detached tại SHA đang review (A `D:\Temp\gs-yen-cr-a`, 3211, `gradstudio_yen_cra(_test)`; B `D:\Temp\gs-yen-cr-b`, 3212, `gradstudio_yen_crb(_test)`; C `D:\Temp\gs-yen-cr-r9`, 3209, `gradstudio_yen_cr9(_test)`), `npm ci --ignore-scripts` trong `server/`, `server/.env` riêng không commit; kiểm reflog trước khi tin HEAD. Test chưa commit thì chép file test từ worktree của Codex sang worktree của bạn để chạy. Docker và container: dùng chung như Codex, tự mở nếu tắt, không xóa hay dừng container, không đụng database của luồng khác.
+- Không commit, không push, không bình luận trên GitHub. Mọi kết quả ghi vào `D:\Temp\gs-yen-review-out\vong-<n>\`.
+- Kiểm theo bằng chứng, tự chạy chứ không tin báo cáo của Codex: `npm test`, `contract-check --only <file>` (cả `--strict-values`) trên server mới seed, request HTTP tay cho từng ca sai của luật, S1 (chuỗi `' OR '1'='1`, `'; DROP TABLE users; --`, `{"$ne": null}` ở mọi trường và query), S4 (customer2, staff3, linh gọi endpoint Admin; mọi lần là 401, 403 hoặc 404 và không có gì đổi), và màn bằng trình duyệt của bạn khi luồng có giao diện (server của bạn trên 3001 chỉ khi 3001 đang trống, `npm run dev` ở `client/`, đăng nhập Thảo, mở thẳng route và tải lại). Tắt mọi server bạn mở khi xong.
+- Với test và code: theo mục 7 của file kế hoạch (Mục kiểm khi review test, Mục kiểm khi review code) nếu prompt nói tới; luôn kiểm test mới không mâu thuẫn với test đã commit.
+- `REVIEW.md` viết tiếng Việt cho tôi đọc:
+  - SHA đã review của từng luồng, bảng đã chạy gì và kết quả thật;
+  - từng phát hiện đánh số theo luồng (`A-1`, `B-2`…), mỗi phát hiện có mức (Chặn PR / Nên sửa / Ghi chú), file:dòng, bằng chứng (lệnh và kết quả), lý do theo contract, đề hoặc PO, cách sửa đề xuất;
+  - cuối mỗi luồng có mục **"Yêu cầu sửa cho Codex"**: danh sách ngắn, chỉ những gì cần sửa, viết để dán thẳng cho Codex. Luồng không có gì cần sửa thì ghi "Không có yêu cầu sửa";
+  - phần chưa kiểm được và lý do ghi riêng. Không bịa.
+- Log của chính lượt review: mỗi luồng được review có một cặp file trong `D:\Temp\gs-yen-review-out\vong-<n>\<luồng>\`, cùng giờ lấy từ đồng hồ. Codex sẽ commit nguyên văn hai file này.
+  - `brief-<giờ>-yen-<việc>.md`: đúng mẫu `docs/brief/entries/pa4/`, heading `### YYYY-MM-DD HH:MM — Yến — Review of <việc>`, dòng `Tool:` đúng model, chép nguyên văn prompt kèm khối ràng buộc.
+  - `ai-log-<giờ>-yen-<việc>.md`: đúng mẫu entry AI-LOG, viết đầy đủ, tiếng Anh, Changed ghi "No code changed; findings in the review handed to Codex", Checks ghi đúng những gì đã chạy.
+- Báo tôi: đường dẫn `REVIEW.md`, số phát hiện theo mức của từng luồng, luồng nào sẵn sàng mở PR.
+```
+
+### 2026-12-09 19:58 — Yến — Review of F4 PO36 lane
+
+Tool: Claude Code, Claude Opus 5.5. Round-nine review of lane B (`yen/f4-conversations-admin` at `166b198`, range `0d6e730..166b198`, plus the uncommitted two-line mock change). One session reviewed both lanes. The prompt as sent (with Yến's closing line) and the standing review constraint block from the personal plan are copied below unchanged.
+
+```text
+Review vòng 9, cả luồng [B `yen/f4-conversations-admin`, đầu nhánh `166b198` / A `yen/bookings-admin`, đầu nhánh `1960177`] sau PO 36. Đây là vòng review duy nhất trước khi push phần này. Ghi vào `D:\Temp\gs-yen-review-out\vong-9\REVIEW-<A/B>.md`, log trong `vong-9\<A/B>\`. Worktree [B `D:\Temp\gs-yen-cr-b`, 3212 / A `D:\Temp\gs-yen-cr-a`, 3211]; kiểm reflog trước khi tin HEAD. Phiên review luồng kia chạy cùng lúc: không dùng cổng 3001 khi cổng đó đang bận, mỗi lúc chỉ một server trên 3001.
+Phạm vi: mọi commit từ SHA đã review lần trước [B: `0d6e730` (CR vòng 8-B) / A: `b68374a` (CR vòng 7)] tới đầu nhánh. Gồm FX của vòng trước, merge `main`, contract, test, code và giao diện PO 36.
+Đọc PO 36 (`docs/team/PO-DECISIONS.md` dòng 36), `docs/design/po36-conversation-core.md` (cả bảng bàn giao 9/12) và `conversation-core.js` trên `origin/main`.
+Bối cảnh mới (9/12 tối):
+
+* Vy đã approve #78 ở `97b54a5` và #79. #78 sẽ merge ở `97b54a5`; PO 36 phía B đi PR mới.
+* Vy muốn #77 được push dù CI còn đỏ ở bước mock PA#3.
+* Runner thay #80 nằm trong PR #84 của Hằng (`hang/pa4-staff-gallery-api`), chưa merge. Runner đó kiểm mock theo bản contract PA#3 đóng băng `docs/api/mock/pa3/`.
+* Hằng đồng ý: khi chỉ thêm hoặc bớt trang phục, booking lấy lựa chọn trang phục từ `bookingRequest` mới nhất đã lưu trong cùng hội thoại, đọc trong cùng khóa và transaction tạo booking; mọi snapshot khác theo đề xuất. `costumeExtras` là danh sách server của Hằng, đúng hai tên "Thuê áo cử nhân", "Thuê áo dài". Endpoint phía khách chưa nối.
+
+Kiểm:
+
+* FX vòng trước: từng ý đã sửa thật chưa (tự chạy lại ca đã nêu); ý không nhận thì lý do có đúng không.
+* Contract PO 36: có đủ những chỗ PO và tài liệu của Vy đòi không: trạng thái và lý do, hội thoại về `Đang tư vấn`, khóa tạo booking, đề xuất lại kể cả giờ cũ, giữ lịch sử, ngoại lệ chỉ đổi trang phục. Tên trường và câu báo khớp helper không. `## Changes` có dòng. Chạy `contract-check --only <file> --strict-values` trên seed mới. Bước mock PA#3 chạy với cả runner cũ trên `main` lẫn runner của #84.
+* Test PO 36: theo Mục kiểm khi review test (mục 7 file kế hoạch), kể cả ca hai thứ tự đồng thời và ca chỉ đổi trang phục, và không mâu thuẫn với test đã commit cũ.
+* Code: theo Mục kiểm khi review code (mục 7), chỉ phần mới. Thêm:
+   * dùng đúng helper của Vy, mọi đọc và ghi trong callback qua `lockedCtx.db`;
+   * tự tái hiện hai thứ tự đồng thời bằng cách khác với test (khóa bảng như vòng 6) trên server của bạn;
+   * S1, S4 cho endpoint đã đổi.
+* Giao diện bằng trình duyệt: Thảo mở thẳng [B `/admin/hoi-thoai` / A route tạo booking và `/admin/booking/<mã>`], tải lại; ảnh 360, 768, 1280 vào `vong-9\anh\`; phóng chữ 200 %; mock PA#3 không lỗi.
+* Merge: `git merge-tree` đầu nhánh với `origin/main` mới nhất và với `origin/hang/pa4-staff-gallery-api`; ghi file nào xung đột và cách giữ cả hai bên.
+* [Chỉ luồng A]
+   * Test `04bf24c` Codex đã commit mà chưa qua review. Đọc bảng tự soát trong AI-LOG A6-7 và kiểm lại từng mục. Thấy test sai thì ghi mức Chặn PR và nói rõ nên thêm test hồi quy hay phải thay test (thay test cần Yến duyệt). Không tự sửa.
+   * Kiểm quy tắc `extras` theo thỏa thuận với Hằng. Code (`latestRequestExtras`) lấy toàn bộ `extras` của yêu cầu mới nhất. Xác nhận bằng đọc code và một ca HTTP rằng phần không phải trang phục luôn bằng snapshot đề xuất khi tạo được booking, vì mọi đổi khác đều vô hiệu đề xuất. Nếu tìm được ca lệch (ví dụ yêu cầu không có yêu cầu trước, đổi thứ tự, đề xuất gửi lại sau khi đổi trang phục) thì ghi Chặn PR.
+   * Viết sẵn câu contract cần thêm vào `bookings-admin.md`: nguồn phân loại là danh sách server của Hằng, và phần `extras` không phải trang phục bằng snapshot đề xuất. Kèm dòng `## Changes`. Đặt vào "Yêu cầu sửa cho Codex".
+   * Đọc bình luận 9/12 của Vy trên #77 và kiểm nhánh đã sẵn sàng push dù bước mock còn đỏ: đỏ chỉ ở bước mock và đúng các ví dụ `bookings-admin.md`, mọi bước khác xanh.
+* [Chỉ luồng B]
+   * Hai dòng chưa commit trong `mock/conversations-admin.mjs` (worktree Codex) và xung đột với test `mock/test/conversations-customer.test.mjs:213` của Hằng: tự tái hiện. Đánh giá hai cách: (a) phía khách cũng có `invalidationReason`, `invalidatedAt`; (b) thay phép so trong test cũ. Với mỗi cách, ghi bước nào phải làm, ai làm, contract nào đổi, và PA#3 mock contract (bản đóng băng) có còn 162/162 không.
+   * Nhánh B sẽ lên PR mới sau khi #78 merge ở `97b54a5`. Kiểm `git diff 97b54a5..<đầu nhánh>` gọn cho PR đó.
+
+Kết luận: luồng sẵn sàng push chưa (A: lên #77; B: PR mới); nếu chưa, "Yêu cầu sửa cho Codex" chỉ gồm những gì phải sửa trước khi push.
+
+Review giúp tôi cả 2 luồng A & B. Đưa FX tương ứng nếu cần sửa
+
+Ràng buộc chung cho lượt review này:
+
+- Bạn chỉ review, không sửa code của Codex. Đọc trước `AGENTS.md`, brief chuẩn của server `docs/brief/entries/pa4/2026-12-04T15-31-vy-server-standing-brief.md`, `docs/team/KE-HOACH.md` §10, `server/README.md` và đề `docs/requires/PA4-rubric-express-back-end.md` (tiêu chí 1, 2, 6, 7, 10).
+- Không chạy lệnh nào ghi vào worktree của Codex (`D:\Temp\gs-yen-bookings`, `D:\Temp\gs-yen-f4`, `D:\Temp\gs-yen-r9`): chỉ đọc file và `git log`/`git diff`/`git show`. Để chạy, dùng worktree review riêng của luồng ở chế độ detached tại SHA đang review (A `D:\Temp\gs-yen-cr-a`, 3211, `gradstudio_yen_cra(_test)`; B `D:\Temp\gs-yen-cr-b`, 3212, `gradstudio_yen_crb(_test)`; C `D:\Temp\gs-yen-cr-r9`, 3209, `gradstudio_yen_cr9(_test)`), `npm ci --ignore-scripts` trong `server/`, `server/.env` riêng không commit; kiểm reflog trước khi tin HEAD. Test chưa commit thì chép file test từ worktree của Codex sang worktree của bạn để chạy. Docker và container: dùng chung như Codex, tự mở nếu tắt, không xóa hay dừng container, không đụng database của luồng khác.
+- Không commit, không push, không bình luận trên GitHub. Mọi kết quả ghi vào `D:\Temp\gs-yen-review-out\vong-<n>\`.
+- Kiểm theo bằng chứng, tự chạy chứ không tin báo cáo của Codex: `npm test`, `contract-check --only <file>` (cả `--strict-values`) trên server mới seed, request HTTP tay cho từng ca sai của luật, S1 (chuỗi `' OR '1'='1`, `'; DROP TABLE users; --`, `{"$ne": null}` ở mọi trường và query), S4 (customer2, staff3, linh gọi endpoint Admin; mọi lần là 401, 403 hoặc 404 và không có gì đổi), và màn bằng trình duyệt của bạn khi luồng có giao diện (server của bạn trên 3001 chỉ khi 3001 đang trống, `npm run dev` ở `client/`, đăng nhập Thảo, mở thẳng route và tải lại). Tắt mọi server bạn mở khi xong.
+- Với test và code: theo mục 7 của file kế hoạch (Mục kiểm khi review test, Mục kiểm khi review code) nếu prompt nói tới; luôn kiểm test mới không mâu thuẫn với test đã commit.
+- `REVIEW.md` viết tiếng Việt cho tôi đọc:
+  - SHA đã review của từng luồng, bảng đã chạy gì và kết quả thật;
+  - từng phát hiện đánh số theo luồng (`A-1`, `B-2`…), mỗi phát hiện có mức (Chặn PR / Nên sửa / Ghi chú), file:dòng, bằng chứng (lệnh và kết quả), lý do theo contract, đề hoặc PO, cách sửa đề xuất;
+  - cuối mỗi luồng có mục **"Yêu cầu sửa cho Codex"**: danh sách ngắn, chỉ những gì cần sửa, viết để dán thẳng cho Codex. Luồng không có gì cần sửa thì ghi "Không có yêu cầu sửa";
+  - phần chưa kiểm được và lý do ghi riêng. Không bịa.
+- Log của chính lượt review: mỗi luồng được review có một cặp file trong `D:\Temp\gs-yen-review-out\vong-<n>\<luồng>\`, cùng giờ lấy từ đồng hồ. Codex sẽ commit nguyên văn hai file này.
+  - `brief-<giờ>-yen-<việc>.md`: đúng mẫu `docs/brief/entries/pa4/`, heading `### YYYY-MM-DD HH:MM — Yến — Review of <việc>`, dòng `Tool:` đúng model, chép nguyên văn prompt kèm khối ràng buộc.
+  - `ai-log-<giờ>-yen-<việc>.md`: đúng mẫu entry AI-LOG, viết đầy đủ, tiếng Anh, Changed ghi "No code changed; findings in the review handed to Codex", Checks ghi đúng những gì đã chạy.
+- Báo tôi: đường dẫn `REVIEW.md`, số phát hiện theo mức của từng luồng, luồng nào sẵn sàng mở PR.
+```
+
+### 2026-12-09 20:12 — Yến — Bookings admin review round nine corrections
+
+Tool: OpenAI Codex (gpt-6.1-sol)
+
+Claude Code đã review luồng A ở vòng . Đọc phần luồng A trong `D:\Temp\gs-yen-review-out\vong-9\REVIEW-A.md`, nhất là mục "Yêu cầu sửa cho Codex". Kiểm SHA review ghi trong đó đúng với đầu nhánh hiện tại; khác thì nói mình biết trước.
+
+
+
+Với từng phát hiện, tự chạy lại để thấy nó thật, rồi chọn: đồng ý thì sửa; không đồng ý thì không sửa, ghi lý do kèm bằng chứng (lệnh, kết quả, dòng contract hoặc đề). Ý nào đòi đổi contract, seed, hàm dùng chung hay helper thì dừng và báo mình, không tự làm.
+
+
+
+Thứ tự commit:
+
+1. Brief của lượt này.
+2. Commit nguyên văn hai file log của review trong `D:\Temp\gs-yen-review-out\vong-9\A\` vào `docs/brief/entries/pa4/` và `docs/ai-log/entries/pa4/` (bỏ tiền tố `brief-` và `ai-log-` trong tên file).
+3. Phần sửa:
+   - nếu test **chưa commit**: sửa trong file test, chạy lại thấy đỏ đúng lý do, rồi commit test, trước mọi code;
+   - nếu test **đã commit**: không sửa test cũ; lỗi hành vi thì thêm test hồi quy mới, commit thấy đỏ, rồi commit code sửa;
+   - ý nào cần sửa test đã commit thì dừng và báo mình.
+
+Cuối lượt viết AI-LOG: Went wrong ghi từng ý review đã nhận ("caught by Claude Code review, vòng , ý \<mã>") và đã sửa thế nào; Rejected ghi ý không nhận và lý do. Ý review chỉ ra chỗ sai của một AI-LOG trước thì thêm dòng Update vào entry đó. Chạy lại toàn bộ tự kiểm và gửi mình bảng: từng ý, đồng ý hay không, commit sửa, kết quả kiểm lại. Chưa push.
+
+Mình đã duyệt câu contract về `extras` và câu thứ tự lỗi (A-2) trong REVIEW-A.md: làm một commit contract gồm cả gỡ khối lặp (A-1) kèm dòng `## Changes`, trước mọi commit sửa khác. Làm các mục 1–6 của "Yêu cầu sửa cho Codex"; mục 7 (A-3) chờ hash `costume-extras.js` của Hằng, chưa làm.  
+
+### 2026-12-09 20:27 — Yến — Review of bookings Admin round-nine corrections
+
+Tool: Claude Code, Claude Opus 5.5. Re-review of lane A (`yen/bookings-admin`) after Codex's FX9 turn, range `1960177..7ecfca6`, against the round-nine review `D:\Temp\gs-yen-review-out\vong-9\REVIEW-A.md`. The prompt as sent (with its `[sha]` placeholder unchanged) and the standing review constraint block from the personal plan are copied below unchanged.
+
+```text
+Codex đã sửa luồng A theo D:\Temp\gs-yen-review-out\vong-9\REVIEW-A.md, đầu nhánh hiện là [sha]. Đọc báo cáo của Codex trong AI-LOG lượt sửa, kiểm từng ý: đã sửa thật chưa (tự chạy lại ca đã nêu), ý Codex không nhận thì lý do có đúng không, sửa có làm hỏng gì khác không (npm test toàn bộ, contract-check của file luồng). Ghi kết quả vào D:\Temp\gs-yen-review-out\vong-9-lai\REVIEW-A.md cùng cách viết như lần trước, kèm cặp file log mới cho lượt này. Kết luận rõ luồng đã sẵn sàng mở PR chưa.
+
+Ràng buộc chung cho lượt review này:
+
+- Bạn chỉ review, không sửa code của Codex. Đọc trước `AGENTS.md`, brief chuẩn của server `docs/brief/entries/pa4/2026-12-04T15-31-vy-server-standing-brief.md`, `docs/team/KE-HOACH.md` §10, `server/README.md` và đề `docs/requires/PA4-rubric-express-back-end.md` (tiêu chí 1, 2, 6, 7, 10).
+- Không chạy lệnh nào ghi vào worktree của Codex (`D:\Temp\gs-yen-bookings`, `D:\Temp\gs-yen-f4`, `D:\Temp\gs-yen-r9`): chỉ đọc file và `git log`/`git diff`/`git show`. Để chạy, dùng worktree review riêng của luồng ở chế độ detached tại SHA đang review (A `D:\Temp\gs-yen-cr-a`, 3211, `gradstudio_yen_cra(_test)`; B `D:\Temp\gs-yen-cr-b`, 3212, `gradstudio_yen_crb(_test)`; C `D:\Temp\gs-yen-cr-r9`, 3209, `gradstudio_yen_cr9(_test)`), `npm ci --ignore-scripts` trong `server/`, `server/.env` riêng không commit; kiểm reflog trước khi tin HEAD. Test chưa commit thì chép file test từ worktree của Codex sang worktree của bạn để chạy. Docker và container: dùng chung như Codex, tự mở nếu tắt, không xóa hay dừng container, không đụng database của luồng khác.
+- Không commit, không push, không bình luận trên GitHub. Mọi kết quả ghi vào `D:\Temp\gs-yen-review-out\vong-<n>\`.
+- Kiểm theo bằng chứng, tự chạy chứ không tin báo cáo của Codex: `npm test`, `contract-check --only <file>` (cả `--strict-values`) trên server mới seed, request HTTP tay cho từng ca sai của luật, S1 (chuỗi `' OR '1'='1`, `'; DROP TABLE users; --`, `{"$ne": null}` ở mọi trường và query), S4 (customer2, staff3, linh gọi endpoint Admin; mọi lần là 401, 403 hoặc 404 và không có gì đổi), và màn bằng trình duyệt của bạn khi luồng có giao diện (server của bạn trên 3001 chỉ khi 3001 đang trống, `npm run dev` ở `client/`, đăng nhập Thảo, mở thẳng route và tải lại). Tắt mọi server bạn mở khi xong.
+- Với test và code: theo mục 7 của file kế hoạch (Mục kiểm khi review test, Mục kiểm khi review code) nếu prompt nói tới; luôn kiểm test mới không mâu thuẫn với test đã commit.
+- `REVIEW.md` viết tiếng Việt cho tôi đọc:
+  - SHA đã review của từng luồng, bảng đã chạy gì và kết quả thật;
+  - từng phát hiện đánh số theo luồng (`A-1`, `B-2`…), mỗi phát hiện có mức (Chặn PR / Nên sửa / Ghi chú), file:dòng, bằng chứng (lệnh và kết quả), lý do theo contract, đề hoặc PO, cách sửa đề xuất;
+  - cuối mỗi luồng có mục **"Yêu cầu sửa cho Codex"**: danh sách ngắn, chỉ những gì cần sửa, viết để dán thẳng cho Codex. Luồng không có gì cần sửa thì ghi "Không có yêu cầu sửa";
+  - phần chưa kiểm được và lý do ghi riêng. Không bịa.
+- Log của chính lượt review: mỗi luồng được review có một cặp file trong `D:\Temp\gs-yen-review-out\vong-<n>\<luồng>\`, cùng giờ lấy từ đồng hồ. Codex sẽ commit nguyên văn hai file này.
+  - `brief-<giờ>-yen-<việc>.md`: đúng mẫu `docs/brief/entries/pa4/`, heading `### YYYY-MM-DD HH:MM — Yến — Review of <việc>`, dòng `Tool:` đúng model, chép nguyên văn prompt kèm khối ràng buộc.
+  - `ai-log-<giờ>-yen-<việc>.md`: đúng mẫu entry AI-LOG, viết đầy đủ, tiếng Anh, Changed ghi "No code changed; findings in the review handed to Codex", Checks ghi đúng những gì đã chạy.
+- Báo tôi: đường dẫn `REVIEW.md`, số phát hiện theo mức của từng luồng, luồng nào sẵn sàng mở PR.
+```
+
+### 2026-12-09 20:42 — Yến — Publish reviewed bookings admin work to draft PR
+
+Tool: OpenAI Codex (gpt-6.1-sol)
+
+Mình đồng ý push luồng A lên PR #77 đã mở, không mở PR mới. Vy đã yêu cầu push dù CI còn đỏ ở bước mock PA#3 (runner thay #80 nằm trong #84 của Hằng, chưa merge). Claude Code đã kiểm lại FX vòng 9 ở `7ecfca6`: mọi ý đã sửa, không có yêu cầu sửa trước push (`D:\Temp\gs-yen-review-out\vong-9-lai\REVIEW-A.md`).
+
+- Kiểm đầu nhánh vẫn là `7ecfca6`; khác thì dừng và báo.
+- Commit nguyên văn cặp log review của lượt kiểm lại trong `D:\Temp\gs-yen-review-out\vong-9-lai\A\` vào `docs/brief/entries/pa4/` và `docs/ai-log/entries/pa4/` (bỏ tiền tố `brief-` và `ai-log-`).
+- Fetch rồi merge `origin/main` mới nhất vào nhánh bằng merge commit (không rebase). Xung đột thì giữ dòng của cả hai bên. **Không** merge `origin/hang/pa4-staff-gallery-api` vào nhánh này và chưa import `server/src/services/costume-extras.js`: file đó chỉ có trên #84 (`260cad4`); kéo nhánh của Hằng vào sẽ đưa cả #84 vào #77. Việc import để phần sau.
+- Thêm brief và AI-LOG cho lượt này.
+- Chạy lại **toàn bộ** điều kiện mở PR trong Ràng buộc chung trên commit cuối, rồi gửi mình bảng: lệnh, kết quả thật, đạt hay không. Ngoại lệ duy nhất là bước mock PA#3 của CI với runner cũ: chạy `node checks/run-mock-contract.mjs` như CI, ghi số đạt và danh sách ví dụ đỏ, xác nhận vẫn là 39 FAIL như ở `7ecfca6` (2 ở `bookings-admin.md`, 37 lan sang file sau trong cùng chuỗi mock). Danh sách khác đi thì dừng và báo. Mọi mục khác đạt mới push thường; một mục khác chưa đạt thì dừng và báo.
+- Sau push, đọc CI thật: job nào đỏ, ở bước nào, có đúng như trên không. Không nói CI xanh khi chưa thấy.
+- Sửa mô tả PR (tiếng Anh) cho đúng hiện trạng:
+  - PO 39 và PO 36 phía tạo booking, thứ tự commit contract → test → code kèm SHA, các vòng review 6–9 và lượt kiểm lại FX 9, kết quả test và contract-check;
+  - một test đã commit bị thay ở `0d75e5e` (danh sách cũng có `lateReceipt` để giữ test cũ `5ddacdc`; Yến duyệt; contract đổi trước ở `c3b18ce`);
+  - test PO 36 `04bf24c` commit trước review, đã qua CR vòng 9-A; test hồi quy thứ tự lỗi và fallback ở `9506635`;
+  - quy tắc `extras` khi chỉ đổi trang phục, theo thỏa thuận với Hằng 9/12. Mục "Still open before merge": thay ý chờ hash `costume-extras.js` bằng: Hằng đã nối `invalidateProposalForRequest` với `COSTUME_EXTRAS` vào `sendMessage` của #84 ở `260cad4` (cùng transaction, trước khi ghi yêu cầu); #77 phải merge cùng hoặc sau #84 ở commit đó; race giữa yêu cầu khách thật và tạo booking Admin thật còn phải kiểm sau khi ghép;
+  - CI đỏ ở bước mock vì runner cũ; phụ thuộc #84 và cách ghép với #84 (theo Vy chốt).
+- Viết **một bình luận mới** cho Vy bằng tiếng Việt (bình luận trả lời số FAIL đã có ở `7552302991`, không lặp lại): đã push những gì, đầu nhánh, CI đỏ ở đâu và vì sao, A-3 đã có phía Hằng ở `260cad4`. Mời Vy review. Giữ Draft.
+- Trong cùng bình luận đó, thêm nguyên câu này (kết quả chạy thử ghép 9/12 tối, `D:\Temp\gs-yen-review-out\vong-int\REVIEW.md`): "Đã chạy thử ghép với #84 + main + #78 + #79: 27 ví dụ phụ thuộc Yến đều qua, còn đỏ chỉ do UPLOAD_DIR và gallery:442."
+- Gửi mình link và SHA ngay sau khi push.
+
+### 2026-12-09 20:47 — Yến — F4 round-nine PA#3 mock correction
+
+Tool: OpenAI Codex (GPT-6, as identified by the session instructions; exact runtime model ID unavailable)
+
+Claude Code đã review luồng B ở vòng . Đọc phần luồng B trong D:\Temp\gs-yen-review-out\vong-9\REVIEW-B.md, nhất là mục "Yêu cầu sửa cho Codex". Kiểm SHA review ghi trong đó đúng với đầu nhánh hiện tại; khác thì nói mình biết trước.\
+\
+Với từng phát hiện, tự chạy lại để thấy nó thật, rồi chọn: đồng ý thì sửa; không đồng ý thì không sửa, ghi lý do kèm bằng chứng (lệnh, kết quả, dòng contract hoặc đề). Ý nào đòi đổi contract, seed, hàm dùng chung hay helper thì dừng và báo mình, không tự làm.\
+\
+Thứ tự commit:\
+\
+Brief của lượt này.\
+Commit nguyên văn hai file log của review trong D:\Temp\gs-yen-review-out\vong-9\B\ vào docs/brief/entries/pa4/ và docs/ai-log/entries/pa4/ (bỏ tiền tố brief- và ai-log- trong tên file).\
+Phần sửa:\
+nếu test chưa commit: sửa trong file test, chạy lại thấy đỏ đúng lý do, rồi commit test, trước mọi code;\
+nếu test đã commit: không sửa test cũ; lỗi hành vi thì thêm test hồi quy mới, commit thấy đỏ, rồi commit code sửa;\
+ý nào cần sửa test đã commit thì dừng và báo mình.\
+Cuối lượt viết AI-LOG: Went wrong ghi từng ý review đã nhận ("caught by Claude Code review, vòng , ý <mã>") và đã sửa thế nào; Rejected ghi ý không nhận và lý do. Ý review chỉ ra chỗ sai của một AI-LOG trước thì thêm dòng Update vào entry đó. Chạy lại toàn bộ tự kiểm và gửi mình bảng: từng ý, đồng ý hay không, commit sửa, kết quả kiểm lại. Chưa push.
+Mình chọn cách (c) cho B-1 (Hằng đồng ý 9/12: mock giữ đúng contract PA#3 đóng băng, không thêm trường PO 36, không sửa test mock/test/conversations-customer.test.mjs:213). Mình duyệt thay test đã commit `d881c9f` (xóa mock/test/conversations-admin-po36.test.mjs trong commit riêng, nói lý do). Làm mục 1 cách (c) và mục 2 của "Yêu cầu sửa cho Codex"; dòng "Chỉ gửi sau khi Yến chốt B-1 và #78 đã merge" ở đầu mục đó nay bỏ qua.
+
+\#78 chưa merge: commit trên nhánh local bình thường, nhưng **không push**, không merge `main`, không mở PR. Push lúc này sẽ đưa commit chưa review vào #78 đã được approve ở `97b54a5`. Việc merge `main` và push để lượt P-B, khi #78 đã merge.
+
+Ghi trong AI-LOG: kiểm runner trên nhánh vẫn là runner cũ (157/162 với 5 FAIL `conversations-admin.md`), đúng như REVIEW-B dự đoán; mục 3 (B-3) để lượt P-B. Gửi mình bảng tự kiểm và đầu nhánh mới.
+
+### 2026-12-09 21:48 — Yến — Review of F4 round-nine corrections
+
+Tool: Claude Code, Claude Opus 5.5. Re-review of lane B (`yen/f4-conversations-admin`) after Codex's FX 9-B turn, range `166b198..3562e04`, against the round-nine review `D:\Temp\gs-yen-review-out\vong-9\REVIEW-B.md`. The prompt as sent (with its `[sha]` placeholder unchanged) and the standing review constraint block from the personal plan are copied below unchanged.
+
+```text
+Codex đã sửa luồng B theo D:\Temp\gs-yen-review-out\vong-9\REVIEW-B.md, đầu nhánh hiện là [sha]. Đọc báo cáo của Codex trong AI-LOG lượt sửa, kiểm từng ý: đã sửa thật chưa (tự chạy lại ca đã nêu), ý Codex không nhận thì lý do có đúng không, sửa có làm hỏng gì khác không (npm test toàn bộ, contract-check của file luồng). Ghi kết quả vào D:\Temp\gs-yen-review-out\vong-9-lai\REVIEW-B.md cùng cách viết như lần trước, kèm cặp file log mới cho lượt này. Kết luận rõ luồng đã sẵn sàng mở PR chưa.
+
+Ràng buộc chung cho lượt review này:
+
+- Bạn chỉ review, không sửa code của Codex. Đọc trước `AGENTS.md`, brief chuẩn của server `docs/brief/entries/pa4/2026-12-04T15-31-vy-server-standing-brief.md`, `docs/team/KE-HOACH.md` §10, `server/README.md` và đề `docs/requires/PA4-rubric-express-back-end.md` (tiêu chí 1, 2, 6, 7, 10).
+- Không chạy lệnh nào ghi vào worktree của Codex (`D:\Temp\gs-yen-bookings`, `D:\Temp\gs-yen-f4`, `D:\Temp\gs-yen-r9`): chỉ đọc file và `git log`/`git diff`/`git show`. Để chạy, dùng worktree review riêng của luồng ở chế độ detached tại SHA đang review (A `D:\Temp\gs-yen-cr-a`, 3211, `gradstudio_yen_cra(_test)`; B `D:\Temp\gs-yen-cr-b`, 3212, `gradstudio_yen_crb(_test)`; C `D:\Temp\gs-yen-cr-r9`, 3209, `gradstudio_yen_cr9(_test)`), `npm ci --ignore-scripts` trong `server/`, `server/.env` riêng không commit; kiểm reflog trước khi tin HEAD. Test chưa commit thì chép file test từ worktree của Codex sang worktree của bạn để chạy. Docker và container: dùng chung như Codex, tự mở nếu tắt, không xóa hay dừng container, không đụng database của luồng khác.
+- Không commit, không push, không bình luận trên GitHub. Mọi kết quả ghi vào `D:\Temp\gs-yen-review-out\vong-<n>\`.
+- Kiểm theo bằng chứng, tự chạy chứ không tin báo cáo của Codex: `npm test`, `contract-check --only <file>` (cả `--strict-values`) trên server mới seed, request HTTP tay cho từng ca sai của luật, S1 (chuỗi `' OR '1'='1`, `'; DROP TABLE users; --`, `{"$ne": null}` ở mọi trường và query), S4 (customer2, staff3, linh gọi endpoint Admin; mọi lần là 401, 403 hoặc 404 và không có gì đổi), và màn bằng trình duyệt của bạn khi luồng có giao diện (server của bạn trên 3001 chỉ khi 3001 đang trống, `npm run dev` ở `client/`, đăng nhập Thảo, mở thẳng route và tải lại). Tắt mọi server bạn mở khi xong.
+- Với test và code: theo mục 7 của file kế hoạch (Mục kiểm khi review test, Mục kiểm khi review code) nếu prompt nói tới; luôn kiểm test mới không mâu thuẫn với test đã commit.
+- `REVIEW.md` viết tiếng Việt cho tôi đọc:
+  - SHA đã review của từng luồng, bảng đã chạy gì và kết quả thật;
+  - từng phát hiện đánh số theo luồng (`A-1`, `B-2`…), mỗi phát hiện có mức (Chặn PR / Nên sửa / Ghi chú), file:dòng, bằng chứng (lệnh và kết quả), lý do theo contract, đề hoặc PO, cách sửa đề xuất;
+  - cuối mỗi luồng có mục **"Yêu cầu sửa cho Codex"**: danh sách ngắn, chỉ những gì cần sửa, viết để dán thẳng cho Codex. Luồng không có gì cần sửa thì ghi "Không có yêu cầu sửa";
+  - phần chưa kiểm được và lý do ghi riêng. Không bịa.
+- Log của chính lượt review: mỗi luồng được review có một cặp file trong `D:\Temp\gs-yen-review-out\vong-<n>\<luồng>\`, cùng giờ lấy từ đồng hồ. Codex sẽ commit nguyên văn hai file này.
+  - `brief-<giờ>-yen-<việc>.md`: đúng mẫu `docs/brief/entries/pa4/`, heading `### YYYY-MM-DD HH:MM — Yến — Review of <việc>`, dòng `Tool:` đúng model, chép nguyên văn prompt kèm khối ràng buộc.
+  - `ai-log-<giờ>-yen-<việc>.md`: đúng mẫu entry AI-LOG, viết đầy đủ, tiếng Anh, Changed ghi "No code changed; findings in the review handed to Codex", Checks ghi đúng những gì đã chạy.
+- Báo tôi: đường dẫn `REVIEW.md`, số phát hiện theo mức của từng luồng, luồng nào sẵn sàng mở PR.
+```
+
+### 2026-12-09 22:22 — Yến — Publish the PO36 Admin conversation draft PR
+
+Tool: OpenAI Codex (GPT-6, the family identified by this session's instructions; exact runtime model ID unavailable). Yến separately confirms that the earlier FX 9-B turn used GPT-6.1 Sol.
+
+\#78 đã merge vào `main` ở `97b54a5`. Đưa phần PO 36 của luồng B lên một **PR mới**.
+
+- Fetch, kiểm `97b54a5` đã nằm trong `origin/main`. Merge `origin/main` mới nhất vào nhánh bằng merge commit (không rebase).
+- Mock theo thống nhất với Hằng 9/12 (cách (c) của REVIEW-B vòng 9): mock giữ đúng contract PA#3 đóng băng, không thêm `invalidationReason`/`invalidatedAt`, không sửa test `mock/test/conversations-customer.test.mjs:213`. Phần này đã commit local ở lượt FX 9-B (bỏ hai dòng mock, thay test `d881c9f` theo duyệt của Yến trong prompt FX 9-B); chỉ kiểm lại sau khi merge `main`: root `npm test` xanh hết.
+- Kiểm đầu nhánh trước khi merge là `3562e04` (Claude Code đã kiểm lại FX 9-B ở SHA này, `D:\Temp\gs-yen-review-out\vong-9-lai\REVIEW-B.md`); khác thì dừng và báo.
+- Commit nguyên văn cặp log của lượt kiểm lại trong `D:\Temp\gs-yen-review-out\vong-9-lai\B\` vào `docs/brief/entries/pa4/` và `docs/ai-log/entries/pa4/` (bỏ tiền tố `brief-`, `ai-log-`).
+- Thêm dòng `- **Update (<ngày>):** …` vào AI-LOG `2026-12-09T20-53-yen-f4-round-nine-pa3-mock.md`: lượt đó chạy bằng GPT-6.1 Sol (B-7). [Nếu Yến xác nhận đã dán đủ prompt FX 9-B: thêm Update vào brief `2026-12-09T20-47-yen-f4-round-nine-pa3-mock.md` chép đủ prompt (B-6).]
+- Thêm brief và AI-LOG cho lượt này. Chạy lại **toàn bộ** điều kiện mở PR trên commit cuối (kể cả bước mock PA#3 như CI chạy trên nhánh này) và gửi mình bảng. Bước mock: nếu `main` chưa có runner của #84 thì runner cũ phải ra đúng 157/162 với 5 FAIL `conversations-admin.md:75`, `:111`, `:124`, `:173`, `:246`; nếu `main` đã có runner của #84 thì phải 162/162. Kết quả khác thì dừng và báo. Mọi mục khác đạt mới push thường lên `yen/f4-conversations-admin`.
+- Mở PR **Draft** mới vào `main`, tiêu đề tiếng Anh nói đúng nội dung (ví dụ "Apply PO36 proposal invalidation to Admin conversations"), reviewer Vy. Mô tả tiếng Anh:
+  - nối tiếp #78 (F4 đã merge);
+  - thứ tự commit contract → test → code → giao diện kèm SHA, các vòng review 8–9;
+  - việc mock và test cũ theo quyết định trên: test mock đã commit `d881c9f` được thay ở `920c976` (Yến duyệt), mock giữ PA#3; bước mock đỏ 5 ví dụ vì runner cũ, hoặc 162/162 nếu #84 đã vào `main` (ghi đúng trường hợp thật);
+  - test PO 36 dùng adapter gọi helper của Vy vì endpoint phía khách chưa có trên `main` (Hằng đã nối ở #84, `260cad4`). Adapter có danh sách trang phục riêng, và ca "unclassified extra" dùng `Thuê áo cử nhân`, theo `costume-extras.js` của Hằng là trang phục (B-3); ghi rõ điểm này;
+  - kết quả test, contract-check, ảnh màn.
+- Gửi mình link, SHA; chỉ nói CI xanh khi đã thấy thật.
+
+### 2026-12-09 22:33 — Hằng — Integrate main before the Admin booking branch
+
+Tôi duyệt cho bạn tích hợp local main đã có #78 và #79 vào `hang/pa4-staff-gallery-api`. Lượt này chỉ merge main, kiểm tra và dừng trước commit; chưa merge #77, push hay đổi trạng thái PR. Tôi sẽ review và commit merge main trước khi giao bước #77.
+
+## Mốc và phạm vi
+
+- HEAD trước brief: `258ef32a3c9315d2db092d4d81f355a30e42ee11`. PO36 phía khách đã nối ở `260cad4`; F9 và bằng chứng mới ở `bf99840`, `b5bece1`, `b73bb10`, `258ef32`. Giữ các phần này và fix/test expiry gallery/staff đã có.
+- Main vừa kiểm trên GitHub: `4239197898bc8e597bc9faee8e18beb17b60e6e7`. #78 đã merge, head `97b54a53e2efdd45f891fdee798826c593882079`; #79 đã merge, head `51cbde7f9a6f1670d36583da85db93d24b38f53a`.
+- #77 đang Draft ở `1f58a9217ded32d50b463cbb2a97bf7bfd116153`, đã thêm PO36/PO39. Chỉ đọc để chuẩn bị bước sau, không merge hoặc sửa file riêng của Yến trong lượt này.
+- #84 vẫn Draft ở remote `9a251cf`; các commit local mới chưa push. Không coi kết quả CI remote là kiểm tra cây local này.
+
+## Thực hiện
+
+1. Đọc Git thực tế: branch, HEAD, index, MERGE_HEAD và thay đổi ngoài index. Nếu có công việc khác đang chạy hoặc merge chưa kết thúc thì báo, không reset/abort/stash. `client/dist/` giữ nguyên, không stage/delete/ignore.
+2. Fetch để xác minh commit main đã chỉ định và ancestry của #78/#79. Merge đúng `4239197898bc8e597bc9faee8e18beb17b60e6e7` bằng `--no-ff --no-commit`; không tự đổi sang main mới hơn nếu remote đã tiến thêm.
+3. Resolve conflict theo ý nghĩa: `server/src/routes/index.js` phải giữ router của cả hai bên và thứ tự mount/auth phù hợp; `server/package.json` và `server/package-lock.json` phải giữ script/dependency của cả hai, gồm nodemailer. Không chọn nguyên một bên hoặc dùng dependency upgrade để né conflict. Báo rõ cách tái tạo lockfile nếu cần; không thêm dependency ngoài những gì main đã mang vào.
+4. Giữ nguyên mock PA3 đóng băng và `docs/api/mock/pa3/`. Không thêm metadata PO36 vào mock để giống DTO Admin. DTO khách giữ `invalidationReason` chỉ khi invalidated, không có public `invalidatedAt`. Nếu contract Admin và khách khác nhau thì ghi nhận theo từng API, không ép hai DTO bằng nhau.
+5. Không tự sửa shared helper/hook của Vy, phần booking của Yến hoặc workflow để làm gate xanh. Nếu merge làm lộ lỗi mới, ghi bằng chứng và đề xuất owner/phạm vi sửa riêng.
+
+## Kiểm tra và bàn giao
+
+- Chạy tuần tự trên DB test duy nhất `127.0.0.1:55437/gradstudio_test` (`gradstudio-hang-pg17-test`), dừng Express trước tác vụ reset. Không in secret hoặc gọi gateway thật. Nếu dependency thay đổi thì cài theo lockfile trước kiểm tra.
+- Chạy `npm run check`, staged/unstaged diff checks, root tests và PA3 preserved contract runner trên mock mới. Dùng runner hiện có; không hạ assertion hay bỏ ví dụ.
+- Kiểm tra migration theo cơ chế hiện có; chạy full server suite rồi PA4 contract trên Express với `UPLOAD_DIR` ở temp ngoài repo. Báo theo file/ví dụ, tách phần vừa được main bổ sung với #77 và dependency khác còn thiếu. Không đổi workflow chỉ vì local cần UPLOAD_DIR.
+- Nếu client/shared UI có thay đổi từ main, build ra thư mục tuyệt đối ngoài repo và chạy smoke F9 phù hợp. Không lặp toàn bộ browser/W3C chỉ để lấy lại số liệu nếu main không đụng phần đó.
+- Đọc head #77 đã chỉ định và ghi kế hoạch tích hợp sau: routes, nguồn `COSTUME_EXTRAS` chung, race endpoint khách/Admin thật, selection/payment race và final-link API. Chưa sửa hoặc chạy thay phần implementation này. Không nhận các race helper/SQL hiện tại là end-to-end Admin.
+- Tự ghi entry AI-LOG mới theo giờ Asia/Saigon, để ngoài merge index. Request chỉ trỏ brief này và commit chứa brief. Ghi rõ ai chạy từng kiểm tra; không chép kết quả cũ thành kết quả lượt này.
+- Bàn giao: HEAD/MERGE_HEAD, danh sách staged và ngoài index, conflict resolutions, kết quả checks, lỗi chưa xử lý và đề xuất nhóm merge commit/hồ sơ. Dừng trước commit/push và trước merge #77.
+
+### 2026-12-09 22:38 — Yến — Address Vy review of Admin bookings
+
+Tool: OpenAI Codex (gpt-6.1-sol)
+
+Vy đã review lại 77, có vấn đề gì thì tiến hành sửa, sau đó nhờ Vy re review
+
+- **Update (2026-12-09):** Yến narrowed this ongoing turn to merging main, preparing uncommitted red regressions and publishing only the independent changes. The revised request follows verbatim.
+
+Vy review lại #77 ở `1f58a92` (review 9/12 22:24). Làm ngay phần không phụ thuộc #84:
+
+- Kiểm đầu nhánh là `1f58a92`. Fetch, merge `origin/main` mới nhất (đã có #78, #79) vào nhánh bằng merge commit. Conflict ở `BACKEND.md` và server/src/routes/index.js: giữ dòng của cả hai bên (mọi import và mọi `use`, mọi dòng bảng). Không merge `origin/hang/pa4-staff-gallery-api`.
+- Thêm brief và AI-LOG cho lượt này. Chạy lại toàn bộ điều kiện mở PR trên commit cuối và gửi mình bảng. Bước mock với runner cũ ghi số FAIL thật và so với 39 FAIL lần trước; khác thì dừng và báo. Mọi mục khác đạt thì push lên #77, giữ Draft.
+- Viết sẵn, **chưa commit**, test hồi quy cho việc 1 của Vy (mục 7 REVIEW-A vòng 9): file mới, adapter ghi `bookingRequest` không qua helper (dữ liệu cũ chưa vô hiệu đề xuất), một ca bỏ `Trang điểm`, một ca thêm `Trang điểm`. Mong đợi: `extras` không phải trang phục bằng snapshot đề xuất, phần trang phục lấy theo yêu cầu mới nhất. Chạy thấy đỏ đúng lý do, ghi kết quả vào AI-LOG, để mình gửi Claude Code review. Không sửa code tạo booking.
+- Không trả lời Vy trên GitHub; mình tự trả lời.
+
+### 2026-12-09 23:00 — Hằng — Integrate Admin bookings and verify real endpoint boundaries
+
+Tôi duyệt cho bạn merge local #77 vào `hang/pa4-staff-gallery-api`, rồi kiểm tích hợp và dừng trước commit/push. Không merge PR trên GitHub, không đổi trạng thái Draft/review và không chạy thêm agent.
+
+## Mốc cố định
+
+- HEAD trước brief: `12d822ec1acc61762a91b838b50bb4fd8bc2180a`. Merge main `4239197` đã commit ở `975f73c`; PO36 phía khách ở `260cad4`, F9 và các bằng chứng đã commit. Không merge lại main.
+- #77 (`yen/bookings-admin`) vừa kiểm là Draft, head **`89a992c317e854b927f7ec39cbc242dd5bb7f398`**. Đây là hậu duệ của `1f58a92`, đã merge cùng main `4239197` và thêm hồ sơ; so sánh GitHub không có thay đổi mới ở service/repository/contract bookings-admin giữa hai head này.
+- Hồ sơ mới `docs/ai-log/entries/pa4/2026-12-09T22-46-yen-bookings-admin-vy-review.md` ghi hai regression legacy extras của Yến còn untracked, chưa nằm trong head trên. Không nhận chúng là test đã tích hợp hay đã xanh. Vy đã yêu cầu bảo vệ extras ngoài trang phục; source #77 chưa sửa/import danh sách chung.
+- Nguồn chung do tôi sở hữu: `server/src/services/costume-extras.js`, export `COSTUME_EXTRAS`, có từ `260cad4`. Không tạo bản sao hoặc đổi helper/hook của Vy.
+
+## Merge và giới hạn ownership
+
+1. Kiểm branch/HEAD/index/MERGE_HEAD và công việc đang chạy. Nếu không đúng baseline hoặc có merge khác thì báo, không reset/abort/stash. Giữ nguyên `client/dist/`, không stage/delete/ignore.
+2. Fetch, xác minh ancestry và merge đúng head `89a992c317e854b927f7ec39cbc242dd5bb7f398` bằng `--no-ff --no-commit`. Nếu remote tiến thêm, báo hash mới và delta; không tự thay target.
+3. Giữ toàn bộ router hai bên, đặc biệt `/api/admin/bookings`, `/api/admin/conversations`, gallery trước bookings-customer và middleware scoped. Không chọn nguyên một bên khi resolve. Giữ script/dependency/lockfile hiện có và mock PA3 đóng băng.
+4. Chỉ resolve merge và thêm kiểm tra/hồ sơ tích hợp thuộc phía tôi. Không tự sửa service/repository/test của Yến để xử lý legacy extras. Đọc và ghi rõ kết quả/bằng chứng cho Yến; không sao chép regression uncommitted từ máy/worktree của Yến. Nếu lỗi chặn fixture/test, báo đúng giới hạn, không dùng adapter thay endpoint rồi gọi là end-to-end.
+
+## Kiểm tích hợp
+
+- Viết test tích hợp mới ở file riêng, giữ nguyên 47 regression khách và test của Yến. PO36 phải đi qua route production: gửi đề xuất Admin, khách đồng ý, khách gửi bookingRequest và Admin tạo booking. Fixture SQL/helper chỉ dùng khi chuẩn bị hoặc điều khiển lock và phải ghi nhãn.
+- Race PO36 có thứ tự được chứng minh bằng lock/barrier, không chỉ Promise.all hoặc sleep: request đổi thông tin commit trước thì tạo booking từ đề xuất cũ bị từ chối; tạo booking commit trước thì request được route đúng và booking/snapshot cũ không bị ghi đè. Kiểm response lẫn DB và dọn trigger/function/fixture trong finally.
+- Control chỉ thêm/bớt từng loại áo cử nhân/áo dài vẫn giữ giờ, giá, số ảnh, số người và Trang điểm của đề xuất; đối chiếu extras sau tạo booking. Thay đổi Trang điểm qua endpoint khách phải invalidate. Legacy extras không qua invalidation là finding riêng theo review của Vy, không được suy ra là đã an toàn từ các control này.
+- Kiểm selection/payment bằng production endpoints trên dữ liệu hợp lệ: lưu lựa chọn và xác nhận remaining payment cạnh tranh thì kết quả phải nhất quán với payment lock và snapshot; sau payment thành công không được sửa selection. Chỉ dùng callback ký giả theo cơ chế test hiện có, không gọi gateway. Phân biệt tạo attempt pending với xác nhận payment thành công. Nếu chưa điều khiển được thứ tự, ghi thiếu bằng chứng race thay vì chỉ gán nhãn cho hai request đồng thời.
+- Bổ sung kiểm K12 qua **PUT /api/admin/bookings/{code}/final-link thật** rồi khách nhận ảnh/reload. Trạng thái đã trả tiền có thể chuẩn bị bằng helper nhưng phải ghi rõ; không gọi đó là thanh toán gateway. Không ghi đè artifacts cũ hoặc đổi nhãn paid-link helper cũ thành bằng chứng endpoint mới. Dùng report/artifact mới nếu có browser check.
+
+## Gates và bàn giao
+
+- Chỉ DB `127.0.0.1:55437/gradstudio_test`, container `gradstudio-hang-pg17-test`; mọi reset/test DB tuần tự, dừng Express trước reset. Không in secret, không gọi SMTP/gateway thật. UPLOAD_DIR và build ở temp tuyệt đối ngoài repo.
+- Chạy targeted mới và regression PO36/expiry liên quan, full server suite, root npm run check/tests, contract-target checks và PA3 trên mock mới. Kiểm runner Windows SIGTERM theo baseline đã biết, không hạ assertion để xanh.
+- Chạy full PA4 trên Express với UPLOAD_DIR đúng. Báo từng file/ví dụ còn đỏ; gallery binary-body mismatch là giới hạn checker đã biết, không xóa ví dụ hay đổi server để làm đẹp số liệu. Nếu workflow còn thiếu UPLOAD_DIR thì ghi owner Vy, không tự sửa.
+- Chạy build/smoke liên quan khi merge hoặc harness thay đổi client. Không lặp toàn bộ W3C/browser nếu không có thay đổi ảnh hưởng; kết quả cũ phải ghi đúng người chạy và cây code.
+- Tự ghi entry AI-LOG thực tế theo clock Asia/Saigon, Request chỉ trỏ brief này và commit chứa brief. AI-LOG mới và các test/harness/report tích hợp để **ngoài merge index**; index chỉ chứa file từ merge và resolution. Không sửa root logs/brief hoặc logs:build.
+- Dừng trước commit/push. Bàn giao HEAD/MERGE_HEAD, merge index, thay đổi ngoài index, kết quả thực tế, legacy extras finding cho Yến, race/final-link evidence và các giới hạn. Đề xuất merge commit, test/harness và hồ sơ thành nhóm riêng để review.
+
+### 2026-12-09 23:39 — Hằng — Document the integrated customer and staff APIs
+
+Hoàn thiện phần BACKEND.md của tôi dựa trên source và bằng chứng đã commit, không triển khai thêm tính năng. Branch `hang/pa4-staff-gallery-api`, HEAD trước brief `1a152f82a35946eadd99a5fb199265216224bd42`. Không merge, push, đổi PR, chạy thêm agent hoặc đụng `client/dist/`.
+
+## Nguồn và trạng thái
+
+- Main đã tích hợp ở `975f73c`, #77 head `89a992c` đã merge local ở `4a73a50`. Test/probe `b004b5f`, K12 harness/evidence `f5f8762`, report/log `1a152f8`. Remote #84 vẫn `9a251cf` tại lần kiểm 23:39; kết quả local mới không phải kết quả CI remote.
+- Đọc `checks/admin-booking-integration-20261209.md`, các report F9 và AI-LOG tương ứng. Claude chạy full server 619/619, PA3 162/162, PA4 13/14 file và browser final-link 40/40; Codex tự chạy 60/60 (47 regression khách + 13 integration), npm run check và đối chiếu hash HTML, không chạy lại full suite/browser/Nu. Không nhận các kết quả này là vừa chạy trong lượt tài liệu.
+- Legacy extras #77 còn sai ở hai ca dữ liệu bypass invalidation, Yến đang xử lý. Không chỉnh booking service/test của Yến hoặc mô tả PO36 đã hoàn tất toàn bộ. Source danh sách chung là `server/src/services/costume-extras.js`, export `COSTUME_EXTRAS`, được tạo ở `260cad4`; service booking của #77 chưa import.
+- Workflow chưa đặt UPLOAD_DIR cho PA4 step (owner Vy); gallery binary-body mismatch vẫn là giới hạn checker. Không sửa workflow, checker, contract hoặc source để làm xanh.
+
+## Tài liệu cần cập nhật
+
+Chỉ BACKEND.md và một AI-LOG mới. Giữ nội dung kỹ thuật còn đúng của các owner khác, không viết lại kết quả lịch sử thành kết quả mới. Thêm phần trạng thái tích hợp hiện tại rõ ngày/cây code để người đọc phân biệt các snapshot cũ.
+
+1. Kiểm tra hướng dẫn run/seed/migrate với package scripts, config và migration thật: schema hiện có 000–011 cùng 100, không ghi chỉ 000–007; sửa dòng seed “written in V2” và phần Not done nói cancel chưa có. Phân biệt seed/reset mất dữ liệu với migrate cho DB hiện hữu. Ví dụ chạy kiểm thử chỉ dùng DB `127.0.0.1:55437/gradstudio_test`; không đưa secret hoặc cấu hình gateway thật vào tài liệu.
+2. Ghi UPLOAD_DIR cần cho cả seed preview/read preview và upload, là đường dẫn tuyệt đối ngoài server/src/repo, không commit. APP_NOW điều khiển ngày nghiệp vụ, không phải mọi đồng hồ gateway. Mô tả đúng việc gallery hiện dùng deadline persisted/DB clock và khác biệt legacy/Node-clock còn cần theo dõi; không tuyên bố hai cơ chế đã đồng nhất.
+3. Mô tả gọn API catalogue, hội thoại khách F1/F3/F6, gallery/selection/receive/preview và staff jobs/editing/upload của tôi. Dẫn các resource contract và route/service/repository chính, không chép lại toàn bộ contract hoặc thêm endpoint chưa có.
+4. Điền mapping R2/PO36, R5, R6/PO34–37, S4 và S5 theo test/source thật. Giải thích khóa/transaction và failure case: invalidation trước append, routing khi booking thắng, costume-only giữ snapshot, pending payment chưa khóa selection, paid khóa selection, Nhận ảnh mới hoàn tất; report editing có version/provenance và upload kiểm bytes/giới hạn/quyền. Không gán các test helper/SQL thành route production.
+5. Dẫn hai integration test mới, phân biệt race endpoint khách/Admin thật với race guard/SQL cũ. Hướng dẫn kiểm F9/K12 dựa vào report/harness hiện hữu. paid-edited/paid-link có helper/SQL setup, final-link PUT và receive là API thật; signed return giả không phải gateway payment. Staff edit completion trong acceptance vẫn được setup SQL.
+6. Chốt mục tồn đọng chính xác: legacy extras của Yến; CI UPLOAD_DIR của Vy; binary checker mismatch; clock/legacy-expiry follow-up; sandbox/gateway và phần nghiệm thu thủ công chưa có bằng chứng. Không ghi PA4/PR #84 sẵn sàng merge hoặc CI xanh.
+
+## Kiểm tra và bàn giao
+
+- Đối chiếu path, tên test, scripts, migrations, DTO với repo thực tế. Không cần chạy lại DB suite, reset/seed, full PA4 hoặc browser chỉ vì sửa tài liệu. Không gọi SMTP/gateway thật.
+- Chạy npm run check, git diff --check và kiểm link/path trong phần vừa sửa. Root AI-LOG.md/brief.md không sửa, không logs:build.
+- Tự ghi AI-LOG mới theo clock Asia/Saigon. Request chỉ trỏ brief này và commit chứa brief; tách kiểm tra vừa tự chạy với kết quả lịch sử của Claude/Codex/GitHub, ghi đúng model thực tế.
+- Dừng trước stage/commit/push. Bàn giao diff BACKEND.md, entry AI-LOG và kết quả kiểm tra để review; không biến findings của Yến/Vy thành phần tự nhận đã sửa.
+
+### 2026-12-09 23:50 — Vy — Configure temporary PA4 contract uploads
+
+Hằng requested a runner-owned temporary UPLOAD_DIR for PA4 contract checks. Set it on the workflow step and create it before the runner starts. Validate upload-dependent examples and report binary and absent-endpoint failures accurately. Hằng's unpushed integrated 619/619 server and 13/14 contract results remain local reports.
+
+### 2026-12-09 23:56 — Hằng — Integrate the prepared PA4 upload-directory configuration
+
+Chuẩn bị tích hợp local nhánh CI của Vy vào `hang/pa4-staff-gallery-api`. **Chỉ merge sau khi tôi duyệt riêng tin giao lượt này.** Không push, merge GitHub PR, đổi Draft hoặc lấy thêm nhánh khác trong lượt này.
+
+## Baseline và target
+
+- HEAD trước brief: `415e4f875bea37a53cb696bc1bf723c9393b1431`. Tracked tree sạch, chỉ `client/dist/` untracked; giữ nguyên thư mục này.
+- Nhánh `vy/ci-pa4-uploads`, target **`2f6631a112d0393ed54eb250e3a0831ffecb1e81`**, dựa trên published #84 `9a251cf` đã nằm trong lịch sử local. Hai commit mới: cấu hình `6eb01ffbb5261e7f672fb2c863024bda39ecc1e6` và AI-LOG `2f6631a`.
+- Diff đã đọc: chỉ `.github/workflows/ci.yml` cùng brief/AI-LOG riêng của Vy. PA4 step thêm `UPLOAD_DIR: ${{ runner.temp }}/gradstudio-pa4-uploads` và `mkdir -p "$UPLOAD_DIR"` trước runner. Không có thay đổi API hoặc checker.
+- Full server 619/619, PA4 13/14 và các kết quả trong `checks/admin-booking-integration-20261209.md` là lịch sử local, không phải CI của cây mới. Gallery binary-body mismatch còn mở; legacy extras đang do Yến sửa. #86 Admin PO36 vẫn chưa tích hợp, không thêm vào lượt này.
+
+## Thực hiện sau khi được duyệt
+
+1. Kiểm branch/HEAD/index/MERGE_HEAD trước khi làm. Không reset/abort/stash hoặc đụng công việc khác đang chạy. Fetch, xác minh target và ancestry, rồi merge đúng `2f6631a112d0393ed54eb250e3a0831ffecb1e81` bằng `--no-ff --no-commit`. Nếu remote đổi hash hoặc diff khác phạm vi trên thì báo, không tự đổi target.
+2. Giữ mọi commit tích hợp local và cấu hình runner/PA3 hiện tại. Nếu có conflict ngoài ba file target thì dừng để review; không chọn nguyên một bên, không sửa helper/test/API của owner khác.
+3. Review workflow cuối: UPLOAD_DIR truyền đúng vào tiến trình runner/seed/Express; tạo folder trước khi chạy; fresh seed/server per file, strict values, giữ artifact khi thất bại và toàn bộ ví dụ. Không skip gallery binary hoặc sửa checker để lấy xanh.
+4. Chạy npm run check và diff checks; đối chiếu ba file incoming với target. Không reset DB hoặc lặp server/browser suite chỉ vì workflow đổi env. Nếu sẵn môi trường Linux thì có thể kiểm hẹp upload bằng runner hiện hữu, nhưng không kéo image/cài thêm dependency hay gọi gateway chỉ để làm lại bằng chứng của Vy. Chưa có run GitHub trên cây mới thì ghi chưa xác minh CI, không giả lập thành CI pass.
+5. Cập nhật riêng dòng theo dõi UPLOAD_DIR trong BACKEND.md: local đã có cấu hình, CI thật còn chờ publish/run; giữ các giới hạn và lịch sử. File này để ngoài merge index.
+6. Tự ghi AI-LOG mới theo clock Asia/Saigon; Request chỉ trỏ brief này và commit chứa brief. Tách kiểm tra vừa tự chạy với lịch sử của Claude/Codex/Vy/GitHub. Không sửa root logs/brief, không logs:build, không chạy thêm agent.
+
+Dừng trước commit/push. Index chỉ gồm ba file từ nhánh Vy; BACKEND.md và AI-LOG mới ngoài index. Bàn giao HEAD/MERGE_HEAD, diff, checks và đề xuất merge commit/hồ sơ riêng. Sau review/commit sẽ xin duyệt push #84 và đọc CI thật ở bước riêng; không coi lời nhắn của Vy là quyền tự push.
+
+### 2026-12-10 00:26 — Hằng — Resolve the gallery binary-checker decision
+
+## Baseline and verified evidence
+
+- Branch: `hang/pa4-staff-gallery-api`; HEAD before this brief: `1efd15f5926cfdcb08dd834ea05eba815cd4ce42`. Codex pushed this HEAD with Hằng's explicit permission. PR #84 remains Open/Draft. Tracked tree was clean; `client/dist/` remains untracked and must be preserved.
+- GitHub CI, not a new local test run: pull-request run [48359586354](https://github.com/NhatVy177/grad-studio/actions/runs/48359586354) and push run [48359586555](https://github.com/NhatVy177/grad-studio/actions/runs/48359586555) both finished with gates SUCCESS and backend FAILURE for this HEAD.
+- Both backend jobs passed server tests 619/619. Both PA4 runners passed 13/14 resource files, with exactly one failed example: `gallery.md:442`, `GET /api/previews/ph-GS-1020-001`, expected and actual status 200. Gallery passed 17/18; staff-jobs passed 52/52. The pull-request gates log also records runner tests 7/7, PA3 examples 162/162, mock tests 224/224 and a successful client build. The `pa4-contract-results` artifact is available on that run.
+- Codex read the current source, contract, checker README and CI logs. No DB reset, gateway request or local server suite was run for this review. Prior Claude/Codex local results remain historical results.
+
+## Finding from the actual code
+
+1. `docs/api/gallery.md` describes an authenticated private binary response. The successful preview example contains status 200, `Content-Type: image/jpeg` and `Cache-Control: private, no-store`, with no example body. Its prose assigns byte and header assertions to the HTTP test.
+2. `docs/requires/contract-check-README.md`, under the answer-block instructions, explicitly allows no body for a non-JSON answer such as PDF or CSV and says only status is compared.
+3. `docs/requires/contract-check.mjs:563` nevertheless adds a note when an example has no body but the response text is nonempty. Immediately afterward, strict mode promotes every note except a stand-in note to a failure. `send()` reads responses as text; this path does not exempt image responses. Expected response headers are parsed but are not compared in this execution path.
+4. Adding `…` as an example body does not provide binary support: the nonempty-body path attempts to JSON-parse the actual response. An empty API response, removing the example, changing its target to PA3 or disabling strict values would weaken the verification.
+5. `checks/run-server-contract.mjs` invokes the unchanged course checker with `--strict-values` on a fresh seed/server per resource. `checks/contract-execution.mjs` retains both child-process and JSON failures and continues the resource loop. Those safeguards correctly preserve the current failure; they are not an upload regression.
+6. Existing `server/test/S5-upload.test.js` checks uploaded JPEG/PNG bytes, content types and security headers. Its seeded-preview test checks byte equality for Linh/Tuấn and refusals for other callers. This is useful independent evidence, not a pass for the failed course-checker example. The earlier diagnosis in `checks/pa4-contract-diagnosis-20261209.md` already documents the binary limitation; do not repeat its completed diagnosis as new implementation work.
+
+## Decision required before implementation
+
+Coordinate with Vy on the checker/runner ownership and the course requirement. Preferred next action: share the README-versus-code discrepancy and the real CI links, then ask whether the team should obtain clarification or a corrected checker from the course owner. Keep `docs/requires/` unchanged locally.
+
+If Vy proposes a team-owned binary verification adapter, agree its scope and course acceptability before writing code. Any later implementation brief must require:
+
+- The raw course-checker result remains available and attributed; no failed example is relabelled as a course-checker pass.
+- The preview example remains executed and included in endpoint coverage. Strict JSON comparisons, all other failures, fresh seed/server boundaries and failure artifacts remain intact.
+- A separate binary HTTP verification must fail on wrong status/type, empty or altered bytes, incorrect private/security headers or unauthorised access. It must be linked to the exact example and executed on the relevant CI tree, not inferred from an old local run.
+- No broad exception for image responses, filtering by a loose error substring, removed examples, changed API bytes, disabled strict mode or edits to the frozen PA3 snapshots.
+- A supplemental test alone does not erase the existing checker exit code. Any proposed change to aggregate CI policy needs an explicit decision and honest reporting.
+
+No runner, CI, helper, API, contract or checker modification is authorised by this brief. This file records the evidence and the pending coordination decision; it is not an implementation handoff yet. Do not send Claude a task to redo completed work.
+
+## Follow-up boundaries
+
+- Legacy extras remains Yến's source and requires review of her actual new diff. PR #86 has not been integrated. Neither belongs in this binary-checker change.
+- The expiry-clock follow-up remains separate and requires coordination with Vy before shared-helper changes.
+- No merge, Draft-state change or further push is authorised by this brief. A later push requires its own approval.
+- A future Claude turn must write its own actual AI-LOG entry. Request points only to the relevant brief and its committed hash; checks distinguish Claude, Codex, GitHub and human work. Do not fabricate a Claude entry for this Codex review.
+
+Proposed documentation commit: `Document the gallery binary checker discrepancy and CI evidence`.
+
+### 2026-12-10 00:35 — Hằng — Review Admin PO36 PR #86 before integration
+
+Tôi muốn bạn review PR #86 bằng code, diff và bằng chứng thực tế trong lúc chờ phối hợp lỗi binary checker với Vy. Lượt này chỉ review và ghi hồ sơ; không triển khai tính năng, sửa source của Yến, merge, commit hay push.
+
+## Baseline
+
+- Nhánh làm việc: `hang/pa4-staff-gallery-api`; HEAD trước commit brief: `6b678ab66b5f871fd33322fcace45e37dedf692f`. Tracked tree và index sạch; chỉ `client/dist/` untracked. Giữ nguyên thư mục đó.
+- PR #84 vẫn Open/Draft, remote HEAD `1efd15f5926cfdcb08dd834ea05eba815cd4ce42`. Commit brief binary checker `6b678ab` mới ở local. Không push lại vì lượt này không có quyền push.
+- Target review: PR #86, `yen/f4-conversations-admin`, lần kiểm gần nhất ở `8e4314fcc78940738216f7922379c59c6c66af72`, Open/Draft. Commit target đã có trong object database local. Xác minh lại head trước khi review; nếu remote đổi thì báo rõ hash và delta, không tự đổi target tích hợp.
+- PR #77 `yen/bookings-admin` vẫn ở `89a992c317e854b927f7ec39cbc242dd5bb7f398`, đã tích hợp local. Bản sửa legacy extras chưa được đẩy tại lần kiểm gần nhất. Không sửa booking service thay Yến, không nhận #86 là bản sửa legacy extras nếu diff không có.
+- PO36 phía khách, shared helpers của Vy, F9 và main đã tích hợp. Không giao lại hoặc triển khai lại chúng. Không chạy thêm agent.
+- GitHub CI của HEAD published mới: runs `48359586354` và `48359586555`, gates SUCCESS, server 619/619, backend FAILURE do PA4 13/14 file, chỉ `gallery.md:442`. Đây là kết quả GitHub trước #86, không phải kiểm tra #86. Không chạy lại full suite chỉ để lặp kết quả này.
+
+## Việc cần review
+
+1. Đọc AGENTS.md, PO36 và các handoff liên quan, contract Admin/customer, shared conversation-core, mapper/customer service đang tích hợp. Kiểm Git thực tế và xác nhận không có trợ lý khác đang ghi cùng working copy. Không reset, stash, checkout đè hoặc thay index hiện tại.
+2. Xác định merge-base của target với HEAD hiện tại. Đọc diff PR và diff liên quan so với cây tích hợp, liệt kê file incoming thực sự và phụ thuộc. Đừng coi mọi khác biệt giữa hai branch là thay đổi của PR; không làm mất các commit mới của nhánh Hằng khi đề xuất tích hợp.
+3. Review contract trước source: Admin có thể có DTO riêng với các field invalidation nullable và timestamp; đối chiếu đúng contract Admin, không bắt nó giống DTO khách. Mock PA3 đóng băng; không yêu cầu thêm metadata vào mock hoặc sửa assertion mock để khớp DTO Express.
+4. Review `server/src/repositories/conversations-admin.js`, `server/src/services/conversations-admin.js` và call sites của API repository bị thay đổi. Kiểm tra metadata currentProposal và message lịch sử lấy từ đúng proposal, snapshot cũ được giữ, transaction/read consistency, lock dùng chung với luồng khách và booking creation. Kiểm nested transaction/lock ownership theo implementation shared helper thật; không sửa helper của Vy.
+5. Review BookingPanel, ConversationsPage, Planner và CSS: invalidated hiển thị rõ reason, khóa Tạo booking, vẫn cho Admin gửi đề xuất mới; sau đề xuất mới phải chờ khách đồng ý lại. Phân biệt invalidated, declined và superseded trong lịch sử. Kiểm dữ liệu cũ/null và state sau refresh; đọc layout text 200% cùng artifact, không nhận screenshot là bằng chứng tự chạy browser.
+6. Review `server/test/conversations-admin-po36.test.js`: assertion có kiểm hành vi thật hay chỉ setup DB rồi so mapper; các ca material change/costume-only, history after replacement, invalidated booking refusal và fresh agreement, rollback và concurrency được phủ đến đâu. Đối chiếu test với customer integration tests sẵn có; ghi rõ khoảng trống thay vì claim phủ chung mọi race.
+7. Review brief, AI-LOG và `checks/f4-po36/` của Yến: attribution, hash/tree, test counts, nguồn browser evidence và giới hạn. Đọc ảnh nếu cần kết luận về giao diện; không chỉ dựa lời tổng kết. Kiểm lịch sử contract có trước implementation và tính tương thích với cây Hằng hiện tại.
+
+## Kiểm tra có chọn lọc
+
+- Ưu tiên đọc source/diff trước; không cần chạy DB để xác nhận điều có thể kết luận bằng code.
+- Nếu cần chạy test target, dùng bản sao review tách biệt ngoài working tree chính hoặc worktree/branch riêng, không checkout target lên nhánh đang làm. Tuân thủ ownership và giữ nguyên mọi artifact sẵn có. Không thêm dependency hoặc sửa code để làm test xanh.
+- DB chỉ dùng `127.0.0.1:55437/gradstudio_test`, container `gradstudio-hang-pg17-test`. Không chạy song song reset/test DB. Trước reset phải bảo đảm không có Express/test khác dùng DB; nếu chưa xác minh được thì ghi chưa chạy phần đó. Không in secret, không gọi gateway/SMTP thật. UPLOAD_DIR và build output dùng absolute temp ngoài repo.
+- Test đơn thuần trên cây target không chứng minh đã tích hợp với HEAD Hằng. Ghi rõ cây/hash của từng kiểm tra, test nào bạn tự chạy và test nào chỉ đọc từ hồ sơ/CI. Nếu kiểm tra cần merge hoặc sửa source chưa được phép, ghi giới hạn và đề xuất bước sau, không tự thực hiện.
+- Không sửa checker, runner, workflow, contracts, mock, snapshot PA3 hoặc source của bất kỳ owner nào trong lượt review này. Không thay CI policy để che lỗi gallery đang chờ Vy.
+
+## Hồ sơ và bàn giao
+
+- Ghi report mới ở `checks/`, tên rõ là review PR86. Findings xếp theo mức độ, mỗi finding có file/dòng hoặc commit, trigger, tác động và bằng chứng; phân biệt lỗi chắc chắn với phần cần xác minh. Nếu không có finding chặn thì nói rõ phạm vi đã kiểm và giới hạn.
+- Báo hash target thực tế, merge-base, nhóm file incoming, kết quả kiểm tra và đề xuất có nên tích hợp. Nếu cần Yến/Vy sửa, đề xuất yêu cầu cụ thể theo ownership; chỉ soạn lời nhắn để tôi gửi, không tự đăng GitHub/comment/chat.
+- Nếu có thể tích hợp, đề xuất các nhóm commit và message tiếng Anh cho bước sau; chưa thực hiện merge hoặc commit nào. Giữ quyền merge và push riêng.
+- Tự ghi entry AI-LOG mới theo clock Asia/Saigon. Request chỉ trỏ đường dẫn brief này và commit chứa brief, không ghi ai soạn brief. Ghi đúng tool/model thực tế, file đã tạo, kiểm tra thực chạy, kết quả đọc từ Yến/GitHub và phần chưa chạy. Không sửa root AI-LOG.md/brief.md, không logs:build, không viết lại entry lịch sử.
+- Chạy `npm run check` và kiểm tra whitespace phù hợp cho hai file hồ sơ mới. Dừng trước stage/commit; bàn giao diff để review. Không ghi PASS cho test chưa chạy.
+
+### 2026-12-10 00:50 — Hằng — Integrate the reviewed Admin PO36 branch and verify the combined flow
+
+Tôi muốn bạn chuẩn bị tích hợp local PR #86 sau khi tôi duyệt riêng việc giao lượt này. Brief được commit không tự cấp quyền merge. Không merge GitHub PR, commit, push hay đổi Draft.
+
+## Baseline and scope
+
+- Branch `hang/pa4-staff-gallery-api`; HEAD trước các commit hồ sơ/brief là `afcc9ef133dbae75d7b8e3f82ee22893742b9755`. Các commit hồ sơ/brief tiếp theo trên nhánh là hợp lệ; kiểm HEAD thực tế, index và MERGE_HEAD trước khi làm. `client/dist/` untracked phải giữ nguyên.
+- Target duy nhất: `8e4314fcc78940738216f7922379c59c6c66af72`, PR #86, `yen/f4-conversations-admin`. Xác minh remote; nếu head đổi thì báo delta, không tự đổi target. Không lấy thêm main, #77 hoặc nhánh khác.
+- Review: `checks/pr86-admin-po36-review-20261210.md`, AI-LOG `docs/ai-log/entries/pa4/2026-12-10T00-46-hang-review-admin-po36-pr86.md`. Merge-base `4239197`; merge-tree trước hồ sơ là `f01b071`, không conflict, incoming 30 file. Đây là mô phỏng, chưa merge thật.
+- Claude đã chạy trên cây mô phỏng: 123/124 targeted, chỉ lỗi assertion DTO cũ ở integration PO36; test Admin PO36 22/22; partial PA4 Admin8/customer19/bookings12 đều qua; PA3 162/162. Không nhận đó là kiểm tra vừa chạy trên cây mới.
+- #77 đã tích hợp ở `89a992c`, nhưng legacy extras chưa sửa; không sửa source booking của Yến. Gallery binary checker vẫn chờ phía môn học; giữ nguyên API/example/strict gate. CI published `1efd15f` không phải CI sau #86.
+
+## Implementation after separate authorisation
+
+1. Xác minh không có trợ lý khác ghi working copy, không có merge dang dở hoặc thay đổi không thuộc lượt này. Không reset/stash/abort công việc khác. Merge target bằng `git merge --no-ff --no-commit 8e4314fcc78940738216f7922379c59c6c66af72`. Nếu conflict ngoài dự kiến hoặc incoming khác phạm vi đã review thì dừng để review; không chọn nguyên một phía.
+2. Giữ 30 file incoming trong merge index, byte-identical target khi không có conflict. Không sửa source/contract/UI/test của Yến hoặc helper của Vy. Giữ mock PA3 đóng băng, mọi tích hợp Hằng đã có và cấu hình UPLOAD_DIR.
+3. Sửa riêng `server/test/integration-po36-admin-customer.test.js` ngoài merge index: trong ca tạo đề xuất Admin mới sau invalidation, thay assertion absence của `invalidationReason` bằng hai assertion `invalidationReason === null` và `invalidatedAt === null`. Đây là Admin response theo contract đã commit của #86; không đổi assertion DTO khách hoặc nới các assertion hành vi còn lại. Không stage thay đổi test này vào merge commit.
+4. Chạy tuần tự test integration PO36 và test Admin PO36 để kiểm thay đổi hẹp trước. Sau đó chạy full server suite, full PA4 runner (fresh seed/server từng resource, strict), PA3 preserved runner và client build ngoài repo. Ghi mọi lỗi thật; binary mismatch gallery có thể vẫn làm full PA4 exit1, không gọi đó là pass. Không chạy lại một suite đã qua nếu không có thay đổi/lỗi mới cần kiểm.
+5. Kiểm browser trên cây tích hợp với Express thật: invalidation qua endpoint khách thật, vào A1 thấy reason và Tạo booking bị khóa; gửi đề xuất mới bằng form có catalogue thật, vẫn khóa đến khi khách đồng ý; sau đồng ý tạo booking thành công, reload giữ trạng thái. Dùng fixture riêng và không lẫn hai nhánh trước/sau booking. Kiểm direct route/reload, 360/768/1280, text200%, Tab và cuộn khung chat bằng bàn phím để đọc toàn bộ thẻ đề xuất. Lưu screenshot và kết quả phù hợp trong `checks/`, không chỉnh UI Yến nếu phát hiện lỗi; bàn giao finding theo ownership.
+6. Nếu chạy Nu hoặc Accessibility thì mô tả đúng công cụ/cách kiểm. Không nhận screenshot hoặc CDP AX tree là người mở Accessibility pane; không claim test thủ công/gateway chưa chạy. Không dùng broad CSS exception hoặc sửa shared header để che lỗi.
+
+## Environment and records
+
+- Chỉ DB `127.0.0.1:55437/gradstudio_test`, container `gradstudio-hang-pg17-test`; không reset/test DB song song. Trước reset dừng Express và kiểm sessions; sau test kiểm cleanup. Không in secret, không gọi gateway/SMTP thật, không cài thêm dependency. Build/UPLOAD_DIR dùng absolute temp ngoài repo.
+- Không chạy thêm agent, không đụng `client/dist/`, root AI-LOG.md/brief.md hoặc logs:build. Chỉ dọn tài nguyên bạn tạo.
+- Tạo report integration riêng, không viết lại report review cũ. Tự ghi AI-LOG mới theo clock Asia/Saigon; Request chỉ trỏ brief và commit chứa brief. Tách kiểm tra vừa tự chạy khỏi bằng chứng cũ của Claude/Codex/Yến/GitHub.
+- Chạy `npm run check`, staged whitespace check và kiểm riêng file mới ngoài index. Incoming whitespace kế thừa nếu có phải chỉ rõ file/dòng, không tự sửa file owner; không đổi repo/global config hoặc miễn toàn bộ kiểm tra.
+
+## Stop and handover
+
+Dừng trước commit. Bàn giao HEAD/MERGE_HEAD, danh sách incoming trong index, diff test ngoài index, report/artifacts/AI-LOG mới ngoài index, kết quả và giới hạn. Nếu phải dừng vì blocker, giữ trạng thái và báo rõ, không tự abort merge.
+
+Đề xuất nhóm commit để Codex review rồi chờ tôi duyệt:
+
+1. Merge index: `Merge the Admin PO36 conversation changes into the API branch`.
+2. Chỉ test của Hằng: `Expect null invalidation metadata on a fresh Admin proposal`.
+3. Hồ sơ và evidence: `Record the Admin PO36 integration and browser checks`.
+
+Codex sẽ tự chạy check trước từng commit khi được duyệt; bạn không yêu cầu tôi tự chạy lệnh commit. Push và merge GitHub cần quyền riêng, không nằm trong lượt này.
+
+### 2026-12-10 10:38 — Hằng — Audit expiry consistency and add focused regressions before any source change
+
+Trong lúc chờ bản sửa legacy extras của Yến và quyết định binary checker, tôi muốn bạn kiểm phần expiry còn mở của gallery/staff so với payments. Làm regression trước, không triển khai fix hoặc sửa shared helper của Vy trong lượt này.
+
+## Baseline and completed work
+
+- Branch `hang/pa4-staff-gallery-api`, HEAD trước brief `a8f6a806da03dff62ba7b2909d19d77fe9c2ae0c`; tracked tree/index sạch, không MERGE_HEAD, chỉ `client/dist/` untracked. Giữ nguyên dist.
+- #86 đã tích hợp và publish lên Draft #84. Không giao lại phần đó. CI thật trên head này: pull_request `48463760866`, push `48463755790`, cả hai gates SUCCESS, server641/641; backend FAILURE do PA4 13/14 file, chỉ gallery.md:442. Không gọi đó là backend pass.
+- Description #84 đã được cập nhật theo head mới, có S5 evidence và CI641. Ngoại lệ binary vẫn chỉ là đề xuất đang trao đổi, không phải quyền bỏ gate hoặc merge. Không sửa checker/API/example trong lượt này.
+- #77 lần đọc cuối vẫn `89a992c`, legacy extras đang chờ Yến. Không sửa source booking/Admin của Yến hoặc tự lấy nhánh mới.
+
+## Known discrepancy to investigate
+
+- `server/src/repositories/gallery.js:remainingPayments` computes expiry using business `expires_at <= appNow` and persisted `gateway_expires_at <= CURRENT_TIMESTAMP`. The query does not recover a deadline from a legacy checkout URL.
+- `server/src/gateway-deadline.js` exports `gatewayDeadline` and `paymentExpired`, owned by Vy. They use a supplied/captured actual Node time and can recover VNPay deadlines from a trusted persisted redirect URL when the column is null. Payment reads may persist expiry; gallery/staff reads are intended to classify it without recording a receipt.
+- `BACKEND.md`, *Clocks of the gallery and staff jobs* and *Not done*, already records the gap. Read those sections, payments/gallery/staff contracts, migration010 and existing source before selecting assertions. Do not treat the different expressions alone as proof of a user-visible defect.
+- Keep fixes/tests from `c33193c`, `ad704ee`, `f2d791b` and the R6/PO37 audit `0ae7c45`. Existing `gallery-staff-payment-expiry.test.js` covers real HTTP expiry in the past and business-clock equality. `gallery-gateway-expiry-boundary.test.js` covers equality around PostgreSQL transaction time at repository/state level. Do not redo those completed tests as new coverage.
+
+## Work authorised in this turn
+
+1. Verify branch/HEAD/index and no concurrent assistant writes. Read current source, ownership, contracts, `gallery-state.js`, the gallery/staff services, payment repository/services, `gateway-deadline.js`, relevant R6/R7/R8 tests and fixtures. Map which read or lock observes which clock and whether it writes. Changes to production source, shared helpers, schema, seed source and contracts are outside this turn.
+2. Audit the two gaps separately:
+   - a persisted gateway deadline around an explicitly controlled real clock, including the difference between PostgreSQL transaction-start time and a later Node observation;
+   - an otherwise valid pending legacy VNPay attempt with `gateway_expires_at` null but a trusted persisted checkout URL carrying a deadline, before migration010 recovery, alongside a backfilled control.
+3. Add narrowly scoped tests in new Hằng-owned files under `server/test/` and, only if needed, a new dedicated fixture under `server/test/fixtures/`. Use existing helpers as callers, without editing their source. Tests should assert the intended invariant and expose a real discrepancy when present, not merely assert that the current defect exists. Keep each failure isolated and explain the production call path it represents.
+4. Compare the same persisted payment snapshot and business clock. Read gallery/staff state before any payment endpoint that expires the row, or use independent fresh fixtures; a mutating payment read must not erase the discrepancy before observation. Distinguish fixture construction from a real API-created gateway order. Never describe a manually constructed legacy row as a real gateway transaction.
+5. Prefer deterministic, local controls: explicit helper parameters and test-local clock facilities, transaction time or observable DB synchronisation. Do not change the OS/DB server clock, add a production test seam, globally patch Date across tests, wait for a real 15-minute expiry, or use timing sleeps as proof. If an exact HTTP-boundary test cannot be written without a production seam, retain the lower-level evidence with its limitation and request an owner decision instead of fabricating coverage.
+6. Include useful controls: seed payment without a gateway link still follows the business clock, backfilled attempt uses the stored deadline, terminal paid/failed outcomes remain terminal, and malformed/untrusted legacy URLs do not become trusted gateway data. Reuse existing controls when they already establish these facts; add only what is needed to make the new regression meaningful.
+7. Where an HTTP proof is feasible with the existing APIs, show the externally visible impact on gallery remainingPayments/resume or staff hold, without modifying production code or contacting a gateway. A helper/repository comparison alone is not a full HTTP regression; label it accurately. Do not expand the task into Yến's Admin expiry source.
+
+## Ownership and verification
+
+- Do not edit `gateway-deadline.js`, payments services/repositories, shared clock/app/test helpers or other Vy-owned source. Do not duplicate their logic under a new helper to avoid ownership. Any fix that calls an existing shared helper still belongs to a later source turn after review and coordination of the clock policy.
+- Run the new tests first, then only relevant existing gallery/staff expiry and payment-clock tests needed to assess controls. Run sequentially on `127.0.0.1:55437/gradstudio_test`, container `gradstudio-hang-pg17-test`; stop Express and check sessions before reset. No parallel DB reset/test, no gateway/SMTP, no secret output, no new dependency. Keep uploads/builds outside the repo.
+- An intended red regression is a reported failure, not a pass. Do not weaken assertions or change contracts/seed/source to turn it green. If the hypothesis is not reproduced, report what was actually tested and do not invent a defect.
+- Do not rerun full server/PA4/PA3/browser suites solely for a test-only diagnostic turn. Run `npm run check` and explicit whitespace checks on new files. No agents, commits, staging, merges, pushes, PR edits/comments or messages to others.
+
+## Records and handover
+
+- Write a focused report in `checks/` with the clock matrix, exact test commands/results, hashes/tree, red assertions, controls, fixture provenance and limitations. Keep earlier reports as history; do not claim prior CI or someone else's result as your own run.
+- Self-write an actual AI-LOG entry under `docs/ai-log/entries/pa4/` using the current Asia/Saigon clock. Request points only to this brief and its committed hash; do not identify who drafted the brief. No edits to root logs/brief, no logs:build, no invented results.
+- Draft a polite message for me to send Vy, with thanks, concrete reproduction and the smallest ownership question (clock source/capture point, existing helper reuse and legacy semantics). Do not send it. If no discrepancy is established, draft a clarification instead of announcing a confirmed bug.
+- Stop before stage/commit/source fix. Return the actual diff, findings, test outcomes, report/log paths, proposed test/record commit groups with English messages and a later fix plan for review. Preserve `client/dist/` and unrelated work.
+
+### 2026-12-10 10:54 — Hằng — Correct expiry regression evidence and make lock fixtures reliable
+
+Bạn tiếp tục lượt audit `docs/brief/entries/pa4/2026-12-10T10-38-hang-expiry-clock-regression-audit.md` đã commit `b63d52d`, chỉ chỉnh test/fixture mới và hồ sơ. Không sửa production source hoặc shared helper; chưa stage/commit/push. Cây hiện tại HEAD `b63d52dd904a5d96bf8773218498ce8df844b090`, tracked/index sạch, bốn file audit mới untracked cùng `client/dist/`. Giữ nguyên dist.
+
+Codex đã đọc test, fixture, report, AI-LOG, lock/transaction call paths và source `create` tại `3344ebe^`. Hai blob test khớp report: `6b782449c8f62371d51aaf537116f98a0154316b` và `f4d1d18e08e42cb299c8c0f14def33dc2db557ce`. Codex chưa chạy DB tests; các kết quả4pass/3fail vẫn là Claude chạy.
+
+## Findings to address
+
+1. **Repository case3 chưa so cùng actual time.** Nó đặt deadline ở transaction start+1s rồi truyền thời điểm đó cho `paymentExpired`, trong khi `remainingPayments` không nhận giá trị này và vẫn dùng transaction-start time. Vì vậy expected `{ gallery: true, payments: true }` là một candidate clock-injection policy, không phải hai production reads tại cùng thời điểm đã quan sát. Ngay cả fix lấy Node `new Date()` thật cũng chưa chắc làm test xanh nếu deadline vẫn còn trong tương lai. Không giữ lời khẳng định "same actual time" hoặc coi đây là regression độc lập đã chứng minh lỗi same-time. Hoặc chứng minh ca bằng thời điểm thực/observable synchronization với seam hiện có, hoặc chuyển nó thành diagnostic được mô tả rõ trong report. Không thêm production seam, không đổi assertion thành hành vi lỗi để lấy pass, không đếm diagnostic như HTTP regression. Giữ bằng chứng HTTP có giá trị và báo số test đỏ mới thật sự.
+2. **Lock-wait fixture phải xác lập deadline đã qua trước khi nhả khóa.** Hiện deadline=xact_start+1ms rồi đọc `clock_timestamp()` ngay và assert sau khi PATCH đã xong. Trên môi trường nhanh, precondition có thể chưa đúng. Dùng poll có timeout trên thời gian DB quan sát được, chỉ nhả khóa sau khi xác nhận actual time vượt deadline; timeout là lỗi setup riêng. Không dùng sleep cố định làm bằng chứng hoặc đổi giờ máy.
+3. **Cleanup của `patchAfterLockWait`.** `release(holder)` đã release client trong finally; nếu `await pending` hoặc COMMIT lỗi, catch vẫn query/release cùng client lần nữa. Theo dõi rõ ownership/trạng thái, bảo đảm mỗi client được release đúng một lần và pending request được drain sau khi nhả khóa. Không đụng helper chung. Kiểm nhánh lỗi có chọn lọc nếu có cách hữu ích, không tạo test chỉ lặp implementation.
+
+## Scope and handover
+
+- Chỉ sửa `server/test/gallery-expiry-clock-regression.test.js`, fixture riêng của nó và report/AI-LOG audit mới. Không sửa existing tests, shared helpers, API, seed source, migration, checker hoặc source owner khác.
+- Giữ hai vấn đề tách biệt: transaction-start capture point tái hiện qua staff PATCH; URL-only legacy shape là constructed test data chưa backfill, chưa chứng minh có dữ liệu đó ở DB deployment. Không mở rộng "đã test" sang selection/receive hoặc độ lệch DB/Node thật.
+- DB riêng `127.0.0.1:55437/gradstudio_test`, container `gradstudio-hang-pg17-test`; dừng server và kiểm sessions trước reset, chạy tuần tự, không gateway/SMTP/secret output. Chỉ chạy test mới và control cần thiết sau chỉnh, không full-suite/CI/browser. Giữ phần migration010 control và quyền đọc hiện có nếu không bị thay đổi.
+- Report bổ sung dated correction, giữ kết quả cũ như lịch sử, thêm kết quả và hash byte mới. AI-LOG cũ chỉ thêm dated Update; tự tạo entry mới cho lượt này theo clock Asia/Saigon, Request chỉ trỏ brief này và commit chứa brief. Tách Codex source review khỏi test bạn tự chạy.
+- Soạn lại tin gửi Vy: có hai finding HTTP theo phạm vi thật, đề xuất capture actual time sau booking lock cho check gallery/staff và dùng helper `paymentExpired`/`gatewayDeadline` hiện hữu; giữ nguyên receipt-time semantics trước lock của settlement. Xin chốt clock/legacy policy, không tự sửa shared helper hay gửi tin.
+- Chạy npm run check và explicit whitespace trên file mới, dừng trước stage/commit/source fix. Báo diff, red/green thực tế, diagnostic nào không tính regression, cleanup và giới hạn. Không đề nghị Hằng tự chạy commit; Codex sẽ thực hiện khi được duyệt. Chưa đưa các test đỏ vào cây published #84 hoặc claim backend chỉ còn binary khi tính cả working-tree tests mới.
+
+### 2026-12-10 11:08 — Hằng — Close the rendered-HTML and accessibility evidence gaps after Admin PO36 integration
+
+Trong lúc chờ Vy chốt expiry và Yến đẩy legacy extras, tôi muốn bạn kiểm phần nghiệm thu còn thiếu của luồng Admin PO36 đã tích hợp. Chỉ thêm harness/bằng chứng/hồ sơ, không sửa UI/source, shared helper hoặc các regression expiry đang chờ.
+
+## Baseline and existing evidence
+
+- Branch `hang/pa4-staff-gallery-api`, HEAD trước brief `bc28d6486f8306400aae2f77ee80c4024e44f146`. Tracked tree/index sạch. Untracked: `client/dist/` và năm file expiry audit (test, fixture, report, AI-LOG10:50 và11:02). Giữ nguyên chúng, không stage/delete/ignore hoặc chạy lẫn các test đỏ này.
+- Published Draft #84 ở `a8f6a806da03dff62ba7b2909d19d77fe9c2ae0c`, đã có #86. CI GitHub `48463760866`/`48463755790`: gates SUCCESS, server641/641, backend FAILURE vì PA4 13/14, chỉ gallery.md:442. Hai brief expiry local sau đó chưa push; working-tree expiry tests hiện có hai regression đỏ. Không nhận641/641 là kết quả có các test expiry mới.
+- `checks/pr86-admin-po36-integration-20261210.md` và `checks/pr86-integration/` đã có Claude browser18/18, invalidation qua endpoint khách, A1 form có catalogue, pending→API agreement→GS1025, reload, root-font100/200% ở360/768/1280, Tab tới log/PageDown. Không lặp toàn bộ acceptance cũ chỉ để có thêm con số.
+- Khoảng trống đã ghi: chưa Nu trên HTML render sau #86, chưa AX tree hoặc Accessibility pane, chưa kiểm đầy đủ focus/keyboard của form, root-font200% không phải browser text-size setting. Harness cũ là script tạm không được giữ. Đóng các khoảng trống có thể kiểm tự động và ghi giới hạn còn lại, không claim human manual acceptance.
+
+## Task
+
+1. Đọc AGENTS.md, report integration/review #86 và code A1 đang có để xác định state/route/control. Kiểm Git và không có trợ lý khác ghi cùng working copy. Không merge, checkout, reset, stash hoặc lấy nhánh khác.
+2. Tạo harness có thể chạy lại dưới `checks/`, dùng Node built-ins/CDP hoặc công cụ browser đã có. Tham khảo cách lưu rendered HTML, AX tree và gọi local Nu trong `checks/f9-payment-ui.browser.mjs`; không sửa hoặc chạy lại acceptance F9 đã hoàn tất. Không thêm dependency/download binary/cài Java/browser mới cho lượt này. Dùng profile browser tạm riêng, không sửa profile hay cấu hình browser của người dùng.
+3. Dùng Express thật và fixture demo riêng (có thể dùng Hoa/conv-offer-accepted sau fresh seed). Tái lập tối thiểu ba state cần bằng chứng: proposal invalidated qua endpoint khách thật, new proposal pending từ form A1, accepted proposal/booking-created. Phân biệt customer agreement qua API với thao tác từ UI khách. Không gọi gateway/SMTP hoặc giả lập thành công API. Chỉ dựng thêm state cần kiểm, không lặp các phần đã có artifact nếu không liên quan.
+4. Xuất HTML **sau render và sau tương tác**, không lấy index.html/source JSX. Chạy local Nu đã có trên các state và narrow-layout tab/menu có markup khác nhau thực sự. Ghi version/hash validator, lệnh và kết quả gốc; lưu JSON validator và HTML cùng state/viewport. Nếu không có validator hoặc lỗi môi trường thì ghi not run, không tạo kết quả0errors giả. Không gửi HTML/auth data lên dịch vụ validator bên ngoài.
+5. Thu CDP AX tree để kiểm landmark, heading, accessible name/role, label và disabled reason của Tạo booking. Kiểm lịch sử invalidated/pending/accepted được phân biệt bằng chữ; các field và custom combobox có tên đọc được. AX tree không chứng minh screen-reader announcement, contrast hoặc focus visibility; report phải phân biệt.
+6. Kiểm keyboard thực tế trên narrow và desktop: Tab/Shift+Tab tới form, combobox mở/chọn/đóng bằng phím phù hợp, focus trả về hợp lý; chat log có thể nhận focus và cuộn để đọc hết card; focus không nằm sau overlay/header. Chụp focus kèm vị trí hoặc hình học đủ giải thích; computed outline một mình không chứng minh không bị che. Không nhận screenshot đơn lẻ là toàn bộ keyboard audit. Không ép click qua disabled control để hoàn tất flow.
+7. Với 200% text, nêu đúng cơ chế. Nếu công cụ hiện có cho phép cấu hình text-size thật trong profile tạm thì kiểm; nếu chỉ root-font hoặc page zoom thì ghi đúng và giữ browser text-size/manual check là pending. Không tái dùng root-font200% rồi đổi tên thành browser setting. Không hứa screen reader thật hoặc người mở DevTools Accessibility pane khi chỉ dùng CDP.
+8. Nếu tìm ra HTML/a11y/UI defect, ghi trigger, state, file/dòng source, ảnh/validator/AX evidence và owner. Không tự sửa source Yến/Vy hoặc shared Select/header; soạn yêu cầu phối hợp để tôi gửi. Không mở rộng thành redesign UI. Các nit live-region/container-query đã biết chỉ cần kiểm phần thực tế có thể kết luận, không làm lại feature.
+
+## Environment and limits
+
+- DB duy nhất `127.0.0.1:55437/gradstudio_test`, container `gradstudio-hang-pg17-test`. Kiểm sessions/server trước reset; chạy tuần tự, không reset DB song song với bất kỳ test khác. Random secrets dùng riêng, không in/lưu secret/token/cookie trong artifact.
+- Build/UPLOAD_DIR/profile browser dùng absolute temp ngoài repo; chỉ dọn tài nguyên bạn tạo. Giữ `client/dist/` và tất cả file expiry untracked nguyên trạng.
+- Không full server/PA4/PA3 lại vì đây là lượt kiểm HTML/accessibility. Không claim CI mới. Không checker change, API/contract/mock/seed source change, no dependency, no agents, no GitHub write/messages, no stage/commit/push.
+
+## Handover
+
+- Lưu harness cùng artifact mới dưới nhóm `checks/pr86-accessibility/` hoặc tên rõ ràng tương đương; không ghi đè artifact integration trước. Harness phải có hướng dẫn lệnh, fixture/reset assumptions và path options để tái chạy, không hardcode secret/profile người dùng.
+- Tạo report: gap nào đã kiểm, kết quả thật, findings/owner, gap nào còn pending/manual, giới hạn của mỗi loại bằng chứng, hash/tree. Test cũ, JSON cũ và CI641 là evidence lịch sử riêng, không tính vào checks vừa tự chạy.
+- Tự ghi AI-LOG mới theo clock Asia/Saigon; Request chỉ trỏ brief này và commit chứa brief. Không sửa root AI-LOG.md/brief.md, không logs:build, log cũ chỉ dated Update nếu cần.
+- Chạy npm run check và kiểm whitespace file mới; bảo đảm năm file expiry giữ nguyên hash/nội dung so đầu lượt. Dừng trước stage/commit, bàn giao diff và đề xuất nhóm file/message tiếng Anh. Nếu có blocker owner, báo bằng chứng và bước phối hợp; không tự triển khai fix.
+
+### 2026-12-10 11:49 — Hằng — Verify the customer PO36 flow through the real F3/F6 interface
+
+Tôi muốn bạn nghiệm thu phần UI khách của PO36 trên cây đã tích hợp Admin #86. Lượt trước khách Hoa vô hiệu/đồng ý qua API trong khi Admin thao tác A1; lượt này cần bằng chứng khách tự dùng giao diện thật. Chỉ tạo harness/evidence/report, chưa sửa feature source, contract, seed hoặc helper của bất kỳ owner nào.
+
+## Baseline and boundaries
+
+- Branch `hang/pa4-staff-gallery-api`; HEAD trước brief `5e12e4c0ca5369d5eaf72ff8b768fff8fcd441a3`. Tracked tree/index sạch, không MERGE_HEAD. `client/dist/` và năm file expiry audit vẫn untracked; ghi hash đầu/cuối và giữ nguyên, không stage/delete/ignore.
+- Published #84 vẫn `a8f6a80`: CI641/641, gates xanh, PA4 13/14 chỉ binary gallery442. Ba brief expiry/a11y và hai commit evidence sau đó mới ở local; không push trong lượt này.
+- Đã xong: #86 integration browser18/18, Admin HTML/AX/keyboard333/335, Nu25HTML0errors0warnings. Hai failure focus của Yến đã báo owner, chờ trả lời. Không sửa/kiểm lặp chúng như một task mới. Không rerun toàn bộ Admin/F9 acceptance, full server/PA4/PA3 chỉ để tăng số kiểm tra.
+- Vy đang chốt clock/legacy policy, Yến đang được hỏi legacy extras và focus. Không sửa source của hai bạn hoặc commit các expiry regression đỏ trong lượt này. Không merge/push/đăng comment/gửi tin.
+
+## Scope
+
+1. Đọc AGENTS.md, PO36/customer contract và handoff, `ChatPage.jsx`, `BookingRequestPage.jsx`, `components/customer/ThreadWorkspace.jsx`, `MessageItem.jsx`, API client, cùng report/harness Admin hiện có. Xác định những phần UI có thực sự xử lý `invalidated`, currentProposal và lịch sử. Source reading chỉ là định hướng; không kết luận đã pass trước khi chạy UI.
+2. Dùng Express thật, build temp từ client hiện tại, API proxy như production development setup. Tạo harness chạy lại được dưới `checks/`, dùng công cụ browser/CDP đã cài, không thêm dependency hoặc download binary. Không sửa harness/evidence Admin hoặc F9 đã commit. Browser profile riêng cho customer và Admin để tránh session/localStorage đổi role giữa hai tab. Ghi đúng cách đăng nhập, không claim UI login nếu token được setup từ API.
+3. Từ fresh seed, chọn hội thoại/customer riêng chưa có booking, có proposal accepted và latest request rõ ràng (có thể dùng Hoa/conv-offer-accepted). Chụp trạng thái ban đầu. **Khách dùng UI** `/yeu-cau?conversationId=...` để đổi ngày/giờ, nhấn Gửi yêu cầu và đi theo navigation thật sang `/chat?conversationId=...`. Không thay thao tác này bằng POST trực tiếp hoặc network mock. Ghi request/response đã khử secret để đối chiếu receivingConversationId, không ghi token.
+4. Kiểm chat khách sau material change: không crash/blank, trạng thái proposal và lý do thể hiện phù hợp contract, không còn cho đồng ý đề xuất invalidated hoặc coi agreement cũ còn hiệu lực; request/snapshot/answer lịch sử không bị viết lại. Direct route, reload và Back giữ đúng hội thoại/state, không gửi lại request. Nếu UI chưa hỗ trợ status mới thì lưu failure/stack/ảnh, không thêm fallback hoặc sửa source trong lượt kiểm.
+5. Admin dùng A1 thật gửi đề xuất mới với catalogue hiện có. Khách dùng nút **Tải tin mới** hoặc cơ chế refresh thật để thấy đề xuất, rồi dùng **Đồng ý** trên chat UI khách (không gọi API thay nút). Kiểm old proposal không answerable, new proposal pending→accepted đúng ID, double-submit được chặn theo hành vi có thể quan sát. Admin refresh thấy agreement mới và có thể tạo booking từ UI; guest/customer chat cập nhật booking link/giải thích đúng sau reload. Nếu blocker trước đó ngăn phần sau thì ghi blocked/not run, không dùng API thay thế rồi gọi là UI pass.
+6. Thêm control riêng cho costume-only **qua UI** nếu form hỗ trợ: từ fresh fixture accepted/no-booking, thêm/bớt một trusted costume, giữ ngày/gói/makeup như cũ. Proposal và agreement phải được giữ như server contract. Không tạo booking trong control này để tránh lẫn legacy-extras path đang chờ Yến. Nếu UI không thể tạo đúng payload control thì báo giới hạn; không sửa fixture messages để giả thành thao tác khách hoặc claim đã kiểm đủ hai costume nếu chỉ exercise một.
+7. Tập trung kiểm responsive/keyboard/customer evidence ở360 và1280, thêm768 hoặc Chrome fontpref32px tại điểm cần xác minh reflow; không lặp toàn bộ matrix đã có nếu markup không đổi. Dùng bàn phím cho các nút/field trọng yếu, kiểm focus sau submit/answer, error/retry nếu có kịch bản độc lập không cần sửa source. Không coi CDP hoặc screenshot là người kiểm tay/screenreader.
+8. Lưu HTML render và local Nu/AX cho **customer states mới** khi đạt đến được, dùng validator/Java có sẵn từ lượt trước. Ghi phiên bản, hash file, raw results, failed/not-run thực tế. Không dùng HTML Admin cũ để chứng minh UI khách. Nếu không có công cụ hoặc state bị blocker thì ghi rõ; không tải thêm hoặc lách gate.
+
+## Environment and record integrity
+
+- DB chỉ `127.0.0.1:55437/gradstudio_test`, container `gradstudio-hang-pg17-test`. Kiểm sessions/dừng Express trước reset; không DB reset/test song song. Không in/lưu secret, không gateway/SMTP thật. Build/UPLOAD_DIR/profile ngoài repo, chỉ dọn tài nguyên mình tạo, giữ distnguyên.
+- Không agents, không sửa production source/contract/mock/seed/migrations, no package. Không chỉnh các test hiện hữu để pass. Five expiry files không được chạy, sửa hoặc stage; so hash đầu/cuối.
+- Report tách UI actions khỏi API setup/inspection. Nếu crash/failure thì vẫn là kết quả hữu ích; không triển khai fix ngay, không vượt bước blocker để tô xanh coverage. Với finding owner Hằng, đề xuất follow-up regression/fix riêng sau review; owner Yến/Vy thì chỉ soạn lời nhắn lịch sự có cảm ơn cho tôi gửi.
+- Lưu harness, README, results/screenshots/HTML theo nhóm `checks/customer-po36-ui/` và report riêng. Không ghi đè snapshot cũ, không lưu session credentials. Harness có lệnh/port/path/fixture assumptions để chạy lại được.
+- Tự ghi AI-LOG mới theo clock Asia/Saigon; Request chỉ trỏ brief và commit chứa brief. Kết quả ai chạy ghi đúng người; không sửa root logs/brief hoặc logs:build, log cũ chỉ dated Update nếu cần.
+- Chạy npm run check và whitespace kiểm riêng file mới; raw HTML nếu có inherited whitespace phải giữ hash validator và liệt kê ngoại lệ đúng file/dòng. Dừng trước stage/commit/source fix/push. Bàn giao findings, coverage reached/blocked, actual diff, proposed file groups và English commit messages để review.
+
+### 2026-12-10 12:19 — Yến — Receive the verified API integration and reproduce legacy extras failures
+
+Tool: OpenAI Codex (gpt-6.1-sol)
+
+Trong D:\Temp\gs-yen-bookings trên yen/bookings-admin, kiểm git status và giữ nguyên file chưa track server/test/R2-PO36-bookings-admin-legacy-extras.test.js. Fetch origin, đối chiếu head #77/#84/#86 và xác nhận #84 chứa hai head đã bàn giao (89a992c và 8e4314f). Nhận nhánh #84 đã xác minh vào A bằng merge commit theo thứ tự Vy chốt. Kiểm contract bookings-admin về nguồn extras. Trên DB test riêng của A, chạy hai test đang có khi code tạo booking vẫn là bản cũ. Báo lỗi thực tế của từng ca và cách phiên review đọc được chính file chưa commit. Dừng trước commit test để review theo §5.
+
+### 2026-12-10 12:32 — Yến — Preserve accepted non-costume extras and verify integrated PO36
+
+Tool: OpenAI Codex (gpt-6.1-sol)
+
+Xử lý nhận xét A2 và commit test đỏ trước code. Trong luồng tạo booking Admin, import COSTUME_EXTRAS từ server/src/services/costume-extras.js. Khi có bookingRequest mới nhất, giữ extras ngoài trang phục của accepted proposal và thay riêng phần trang phục bằng lựa chọn của request đó; mảng rỗng phải bỏ được trang phục. Khi chưa có request, giữ extras của proposal. Đọc trong cùng khóa và transaction tạo booking. Giữ các snapshot thời gian, giá, ảnh và lịch trang điểm theo đề xuất. Chạy lại hai test legacy và integration-po36-admin-customer.test.js trên PostgreSQL, ghi kết quả riêng cho request trước / booking trước qua hai endpoint thật và luồng gửi đề xuất thay thế. Chạy toàn bộ test server và các gate của cây tích hợp, gồm contract PA3 và PA4 strict với seed mới từng file. Đối chiếu kết quả với CI #84 trước bản sửa; nếu có lỗi mới, xử lý trong phạm vi bản sửa trước khi bàn giao. Push lên chính yen/bookings-admin của #77, giữ Draft. Kiểm CI của head vừa push. Trả mình SHA, link CI, số liệu thực và một tin ngắn để mình gửi Hằng review rồi merge lại vào #84. Sau khi Hằng push, đối chiếu #84 chứa SHA bản sửa và kiểm CI của #84 trước khi xin Vy chốt merge. Ca gallery.md:442 thuộc quyết định chung của Vy/Hằng
+Review A2 xong. Đọc D:\Temp\gs-yen-review-out\vong-a2\REVIEW-A2.md. Hai test legacy hợp lệ và đỏ đúng lý do. Sửa A2-1 (dùng POST /api/conversations/{id}/proposal-answers thay adapter answerProposal), A2-2 (so extras sau khi sort) và A2-3 (chú thích đầu file). Chạy lại trên code cũ: phải còn đúng 2 fail ở hai assert extras. Commit test đỏ rồi làm A3.
+
+### 2026-12-10 13:41 — Hằng — Correct invalidated proposal presentation and answer focus in customer chat
+
+Bạn sửa riêng bốn finding F1–F4 đã tái hiện bằng UI thật trong `checks/customer-po36-ui-acceptance-20261210.md`. Đây là source UI khách của Hằng. Không sửa API/contract/server/shared helper, source Yến/Vy hoặc form request O1 trong lượt này.
+
+## Baseline and evidence
+
+- Branch `hang/pa4-staff-gallery-api`, HEAD trước các commit evidence/brief là `e4dae7d30f5edc417e17663eaf2419fbae1912ba`. Các commit hồ sơ và brief ngay sau đó là hợp lệ; đọc HEAD thật, bảo đảm index sạch/không MERGE_HEAD trước khi sửa. Không checkout/reset/stash/merge.
+- Red browser evidence: `checks/customer-po36-ui/`, harness hash `47783fcbd709a8fb112ea629cd5492684fa4d9074b0d4b1e5b193c5a5eb0fcb0`, change75/85 (10fail), costume31/31, Nu14HTML0errors0warnings. Kết quả do Claude chạy, Codex chỉ review source/JSON/hash/syntax. Commit evidence trước fix để giữ bằng chứng đỏ.
+- Giữ nguyên năm file expiry untracked và `client/dist/`, ghi hash đầu/cuối. Không chạy/commit các expiry regressions đỏ hoặc triển khai policy chờ Vy. Không nhận published CI641 ở a8f6a80 là kết quả có UI fix này.
+- O1 quyết định hướng riêng: khi sửa form mở từ chat sau này, dùng latest customer bookingRequest, không dùng proposal snapshot để tự chọn gói; `packageId:null` phải giữ chưa chọn gói. **Không triển khai O1 hoặc đổi package query precedence trong lượt chat fix này.** Các observation O2–O4 cũng ngoài scope, trừ khi một lỗi trực tiếp cản kiểm F1–F4 thì báo.
+
+## Required behaviour
+
+1. **F1/F2, current invalidated proposal.** `MessageItem.jsx` phải phân biệt `invalidated` với pending/accepted/declined và superseded. Dùng chữ rõ ràng, ví dụ `Đề xuất không còn hiệu lực`, và hiện `currentProposal.invalidationReason` mà API đã trả trên đúng thẻ hiện hành. Không viết lại snapshot/message, không hardcode reason thay cho DB, không thêm field giả vào DTO/mock. Nếu proposalId còn là current thì không được nói có đề xuất mới khi chưa có.
+2. **History after replacement.** Khi Admin đã gửi proposalId mới, thẻ cũ được đánh dấu thay thế theo ID như contract. Customer contract không public invalidation metadata cho mọi message lịch sử; không tự gán reason hiện tại lên một đề xuất cũ khác. Giữ timeline, proposalAnswer cũ, giá/gói/headcount/editedPhotos/items/extras theo snapshot. Không biến nút Đồng ý/Từ chối của invalidated/replaced/accepted thành answerable.
+3. **F3, thread list.** `ThreadList.jsx:stateLine` có dòng đúng cho current invalidated proposal, không rơi vào `Chưa có đề xuất lịch`. Giữ booking/completed precedence, waiting marker chỉ pending và mọi state khác như hiện tại. Không thêm request detail cho mỗi list row hoặc dùng dữ liệu tự dựng.
+4. **F4, focus after an answer.** Trong phạm vi customer components, sau accepted/declined thành công, chuyển focus tới heading/status ổn định của đúng proposal hoặc một điểm phù hợp trong cùng conversation, có tên đọc được. Sau 409/404 trả lời stale proposal, tải lại state như hiện tại và focus vào alert của đúng thao tác khi nó tồn tại; nếu thẻ bị thay/không còn thì fallback tới heading phù hợp trong conversation. Focus sau DOM commit, không setTimeout đoán thời gian; không giật focus khi user đã đổi thread/route/unmount, không giữ focus token cũ qua session khác. Giữ busy/double-submit/stale-response/version safeguards. Không sửa shared hook để làm việc này.
+5. Reason/status/focus target phải đúng semantics/label, layout360/768/1280 và text32px, không middle-dot join, overflow hiding hoặc important. Chỉ thêm CSS riêng nếu cần và dùng token. Không claim screen-reader announcement chỉ vì thêm role hoặc tabIndex.
+
+## Verification and artifacts
+
+- Dùng harness đã commit làm regression, **giữ nguyên mười assertion fail cũ** và các assertion hành vi còn lại; không đổi expectation để chấp nhận nhãn sai hoặc bỏ focus check. Thêm assertion rõ cho stale-tab409 focus (trước đây chỉ observation), decline focus hoặc route-switch safety nếu cần để kiểm logic mới, ghi rõ counts tăng do thêm check.
+- Giữ snapshot đỏ ở `results/` đã commit; output mới vào thư mục riêng qua `--out` cho change/costume. Không ghi đè baseline rồi mất evidence red-to-green. Nếu cần sửa selector harness do markup/focus target đổi hợp lệ, giải thích diff và không làm yếu mục đích assertion.
+- Chạy hai UI scenarios tuần tự trên Express thật, fresh seed mỗi lần, khách vẫn thao tác đổi lịch/Đồng ý qua UI chứ không POST thay. Bổ sung kiểm keyboard ở Chrome fontpref32px cho thao tác focus đã sửa; `Thuê áo dài` có thể làm control nếu cần, không tạo booking sau costume-only khi legacy extras vẫn chờ Yến.
+- Build temp ngoài repo. Local Nu/AX trên các customer state thực sự đổi; lưu version/hash, raw HTML/results/screenshots. Không chạy lại full Admin/F9 hoặc toàn bộ server/PA4/PA3 cho UI-only fix nếu không có lỗi mới cần kiểm.
+- Nếu phát hiện source không thuộc Hằng cần đổi thì dừng phần đó, nêu finding/owner, không tự sửa. Không thêm dependency/agent. Giữ source/shared helper Vy/Yến, mock PA3, contract, schema, seed nguyên trạng.
+
+## Environment and handover
+
+- DB chỉ `127.0.0.1:55437/gradstudio_test`, container `gradstudio-hang-pg17-test`; trước reset dừng Express/kiểm sessions, không chạy DB reset/test song song. Không gateway/SMTP/secret output; browser profile/build/UPLOAD_DIR ngoài repo, dọn đúng tài nguyên bạn tạo.
+- Tạo report fix riêng, ghi before/after counts, commands/hash/tree, findings còn mở, limits manual/screenreader và những thay đổi harness. Không viết lại report baseline, nếu cần chỉ dated Update.
+- Tự tạo AI-LOG thật theo clock Asia/Saigon; Request chỉ trỏ brief này và commit chứa brief. Kiểm ai chạy phải ghi đúng; không sửa root logs/brief hoặc logs:build.
+- Chạy npm run check và whitespace checks, giải thích raw HTML exceptions theo manifest byte thật. Dừng trước stage/commit/push; bàn giao diff và nhóm source, harness/evidence, AI-LOG với English messages để review. Không yêu cầu Hằng tự chạy commit; Codex sẽ làm khi được duyệt.
+
+### 2026-12-10 14:11 — Vy — Follow up the merged Admin bell review
+
+Address Yến's #85 review in a branch from current main. Preserve keyboard focus when marking all notices, allow navigation even when recording a read fails, and correct the outdated loading comment. Keep the stable-ID receipt semantics documented in the contract. Verify the actual component with delayed reads and a failed receipt in Chromium, then build, check and hand off the patch.
+
+### 2026-12-10 14:30 — Hằng — Align gallery and staff expiry checks with the approved payment-clock policy
+
+Bạn sửa source gallery/staff của Hằng theo policy Vy đã chốt, sau khi các regression đỏ được commit riêng. Không sửa shared helper/payment source của Vy, source Yến, settlement receipt clock, F5 hoặc O1 của UI khách.
+
+## Preconditions and baseline
+
+- Branch `hang/pa4-staff-gallery-api`, HEAD trước các commit regression/hồ sơ/brief: `db108fc307b02c4a8a31c9ee01559c79178a97d4`. Tracked tree/index sạch, no MERGE_HEAD. `client/dist/` và năm file expiry audit untracked, các file khác không còn pending.
+- **Trước khi giao lượt source này**, Codex phải được Hằng duyệt và commit riêng hai test files, audit records và brief. Commit test đỏ phải là ancestor của source fix; kiểm Git history/hash khi bắt đầu. Bạn không tự commit hoặc sửa source nếu test vẫn chưa được commit. Request của AI-LOG trỏ brief và commit chứa brief, không phải commit nguồn trước đó.
+- Regression files đã review: `server/test/gallery-expiry-clock-regression.test.js` blob `9c85497b6e1ffd6e6b16694586d806cf6d8f4960`, fixture `server/test/fixtures/gallery-expiry-clock-regression.js` blob `1805572f7e38a6b958127d99ca57573725c55e29`. Claude đã chạy6tests/4pass/2HTTPfail; Codex review source/hash, không rerun DB. Case repository giả định giờ tương lai đã chuyển thành diagnostic, không đưa lại thành regression đỏ.
+- Test đỏ đã được Codex commit riêng theo duyệt của Hằng tại **`264646233de83e0f1f9fc2961275d8cc8293b02a`**. Xác minh commit này là ancestor trước khi sửa source; không tạo lại hoặc nới các regression này.
+- Records: `checks/expiry-clock-regression-audit-20261210.md`, AI-LOG10:50 và11:02. Đọc dated correction và Codex review trước, giữ lịch sử cũ.
+- Published #84 vẫn `a8f6a80`, CI641/641/gatesgreen/PA4binary-only là cây đó; không chứa các red tests hay UI changes local mới. User chưa duyệt push lượt này. Lời Vy nhờ push là phối hợp owner, không thay user approval push/merge GitHub.
+
+## Policy confirmed by Vy through Hằng
+
+1. **Staff PATCH:** lấy lại giờ thực ngay sau khi giữ được khóa booking, trước lúc kiểm khoản chờ thanh toán và đổi trạng thái việc. Dùng `ctx.now()` cho hạn nghiệp vụ theo APP_NOW; dùng `new Date()` sau khóa cho hạn gateway.
+2. **Gallery:** dùng chung `paymentExpired`/`gatewayDeadline` với payments. Read-only lấy giờ lúc kiểm dữ liệu; thao tác có chờ khóa lấy lại giờ sau khóa.
+3. **Legacy VNPay:** cho phép fallback từ URL đã lưu phía server qua hàm xác thực URL hiện có. Case hồi quy là constructed pre-`3344ebe` shape; chưa xác nhận có trên deployed DB.
+4. **Settlement:** giữ nguyên thời điểm nhận kết quả trước khóa để phân loại tiền đến hạn/muộn. Không đổi nó sang giờ sau lock hoặc thời điểm ghi DB.
+
+Không cần xin lại quyền gọi các helper hiện có. Nếu phát hiện phải đổi source/chữ ký helper của Vy, dừng phần đó và nêu nhu cầu; không nhân bản helper để né ownership.
+
+## Source scope and invariants
+
+- Các file dự kiến: `server/src/repositories/gallery.js`, `server/src/services/gallery-state.js`, và call sites thuộc gallery/staff của Hằng khi cần. Đọc toàn bộ call sites trước khi đổi signature. Không đổi payment repositories/services, `gateway-deadline.js`, shared clock/app/db/test helpers, booking/Admin source, schema/migration hoặc seed source.
+- Bỏ cơ chế quyết định gateway expiry riêng bằng implicit `CURRENT_TIMESTAMP` của transaction start. Tái sử dụng helper hiện có với business/actual clocks tách biệt và capture point đã duyệt. Có thể thêm tham số giờ thực trong module Hằng để truyền explicit clock, không sửa clock hệ thống hay tạo nguồn giờ thứ ba.
+- Lock order hiện có giữ nguyên. Capture actual time sau **booking lock đã acquire** cho mọi đường Hằng có chờ khóa và dùng chung state, không chỉ sau BEGIN hoặc trước awaited lock. Kiểm staff status/editing/report và gallery selection/receive call paths để không sót cơ chế cũ; không mở rộng feature hoặc đổi rule của chúng.
+- Chỉ pending attempts mới được phân loại expired; paid/failed vẫn terminal, late receipt không thành paid, seed/no-gateway theo business clock. Read-only gallery/staff không ghi trạng thái payment, receipt, URL hay backfill metadata. Migration010 vẫn là nơi sở hữu persisted backfill.
+- Đọc đủ trường để helper nhận provider/stored gateway deadline/trusted URL, nhưng không public gateway payload hoặc secret qua DTO. Malformed/untrusted URL không được coi là gateway deadline.
+- `remainingPayments`, resume/hold information và deadline dùng cho message phải nhất quán theo helper, gồm legacy URL-only attempt còn hạn/hết hạn. Kiểm cả `liveUntil`/`expiresAt`/hold notice, không chỉ đổi cờ expired trong khi vẫn hiển thị một hạn nghiệp vụ không phù hợp. Không giả tạo settled receipt hoặc sửa snapshot để đạt assertion.
+- Giữ endpoints, status/error shapes và dữ liệu kinh doanh. Đối chiếu contract hiện có; nếu thực sự cần đổi contract observable ngoài policy đã mô tả, báo trước để tách contract commit, không âm thầm đổi cùng source.
+
+## Regression and verification
+
+1. Chạy hai regression đã commit trên source trước sửa nếu chưa có bằng chứng chạy đúng bytes/tree đó, ghi red2/green4 thật; không đổi hai assertion lỗi để chấp nhận409/pending. Không chạy lại chỉ để lặp một bằng chứng tương đương đã được xác minh mà không có lý do mới.
+2. Sửa source rồi chạy file regression6cases, các existing gallery/staff expiry và boundary, R6/PO37/R8 clocks/backfill/deadline tests có liên quan. Preserve clock-wait HTTP proof và migration010 control. Kết quả phải cho thấy active attempt vẫn giữ lock, deadline qua trong lúc chờ khóa thì thả đúng, terminal paid vẫn khóa rule đã thanh toán; legacy before/afterbackfill và malformed/untrusted controls đúng policy.
+3. Existing `gallery-gateway-expiry-boundary.test.js` cố định PostgreSQL transaction time. Sau đổi source, nếu fixture đó không còn đưa actual clock cho code thì refactor **test setup** của Hằng để truyền explicit approved clock. Giữ equality/before/after/paid/no-gateway assertions và giải thích diff; không thay expectation cho xanh hoặc đổi existing Vy tests.
+4. Bổ sung control còn hạn sau lock-wait và legacy URL-only còn hạn nếu chưa có. Ưu tiên observable DB lock/clock synchronisation, bounded polls/explicit local clocks; không fixed sleep làm proof, không đổi giờ máy. Không gọi gateway thật để tạo fixture; phân biệt API-created URL với row đã mutate trong test.
+5. Full server suite chạy tuần tự sau khi targeted pass, rồi full PA4 strict fresh resource runner và preserved PA3 runner để kiểm không phá tích hợp. PA4 còn binary gallery442 phải báo exit1, không tínhpass. Không skip/changechecker hoặc CI policy. Không rerun browser toàn bộ cho server-clock-only change trừ khi có observable UI behavior mới cần kiểm.
+6. Nếu equality HTTP/actual DB-Node skew/selection or receive lock-wait chưa được exercise thì ghi riêng: source review/call-path coverage không thay test. Kiểm cleanup sessions/listeners sau reset/test và không để fixture migration state gây nhiễu suite sau.
+
+## Environment, documentation and handover
+
+- DB riêng `127.0.0.1:55437/gradstudio_test`, container `gradstudio-hang-pg17-test`. Dừng Express/kiểm sessions trước reset; không DB reset/test song song. No gateway/SMTP, no secret output, no dependencies/agents. UPLOAD_DIR/builds temp ngoài repo; `client/dist/` giữ nguyên.
+- Cập nhật hẹp BACKEND.md phần Clocks/Not done: cơ chế đã dùng chung, capture point/read-only/legacy semantics, receipt-time rule không đổi; nêu test thực tế và giới hạn. Không gọi wholeprojectDone, không phủ nhận sandbox evidence cũ, không nhận CI641 cũ là CI của sourcefix mới.
+- Tạo report source fix riêng, baseline red và aftergreen theo hash/tree, commands/results/limits. Audit cũ chỉ dated Update khi cần. Tự tạo AI-LOG thật theo clock Asia/Saigon, Request chỉ brief/commit, tool/model/check attribution đúng; no root logs/brief edits hoặc logs:build.
+- Chạy npm run check và whitespace checks. Dừng trước stage/commit/push, bàn giao actual diff và đề xuất nhóm source, test adjustments/additions, records với English commit messages. User sẽ duyệt commit và push riêng; không tự gửi commit/comment cho Vy. Giữ F5/O1 và Yến legacy-extras/focus work ngoài scope.
+
+### 2026-12-10 15:08 — Vy — Benchmark the pushed PA4 integration
+
+Measure the latest published integration on Node 22, PostgreSQL 17 and the rubric's limits of one CPU, 1 GiB memory and 256 processes. Record source branch/SHA, actual versions, raw results and wall time for server npm test; also measure root tests separately. Use an isolated worktree and disposable database. Preserve tests, seed and dependencies. If the five-minute limit is exceeded, diagnose and propose a correction before source edits. Commit and push the measurement records without opening a PR.
+
+### 2026-12-10 16:15 — Hằng — Keep customer chat usable with enlarged browser text
+
+Bạn sửa riêng finding F5: chat khách ở 360px với cỡ chữ Chrome 32px che nút trả lời và thông báo lỗi. Đây là source của Hằng. Đọc CODEX.md ở workspace cha và AGENTS.md trước; các snapshot cũ là lịch sử. Không chạy agent.
+
+## Baseline and ownership
+
+- Branch `hang/pa4-staff-gallery-api`, baseline HEAD `f0a56edfa3cef3185412142630d3f818f9a8cbaf`. Brief này sẽ là commit kế tiếp; đọc commit thật chứa brief và xác minh baseline là ancestor. Không checkout/reset/stash/merge; index phải sạch, không MERGE_HEAD trước khi sửa. Giữ nguyên `client/dist/`, ghi hash đầu/cuối.
+- Published #84 ở f0a56ed: GitHub server650/650, gates xanh; PA4 13/14 file, một FAIL binary `gallery.md:443`, chưa có ngoại lệ merge được duyệt. Đây là GitHub chạy, Codex đọc log; không gọi đó là lượt test của bạn. Expiry đã hoàn tất, không giao lại.
+- F1–F4 đã sửa trong ba customer components, commit439a347. Không triển khai lại hoặc thay semantics invalidation/focus đã chốt.
+- Evidence hiện có: `checks/customer-po36-ui-fix-20261210.md`, `checks/customer-po36-ui/results-after-fix/`, harness `checks/customer-po36-ui/customer-po36-ui.browser.mjs` (SHA256 `4c8bb542d831866495fa5b20ba9ce93fdffeb993bb5ba94749c2fd5cbd231241`). Claude chạy change91/93, costume31/31, Nu14HTML0errors0warnings; Codex review source/JSON/hash, không chạy lại browser.
+- Hai assertion đỏ ở change: keyboard Tab tới Đồng ý bị header che tại Chrome fontpref32px/360px; stale409 focus đúng alert nhưng bị nút Gửi của composer che. Ảnh `results-after-fix/change/keyboard/stale-text-200-360-409-focus.png`. Không phải lỗi request hoặc focus target.
+- File dự kiến chính: `client/src/components/customer/customer.css`, selectors `.cu-pane-head`, `.cu-composer`, scroll containers liên quan. Chỉ sửa customer markup nếu cần và giải thích vì sao CSS chưa đủ. Không sửa `studio-chrome.css`, shared components/hooks, API/server/mock/contract/schema/seed, source Yến/Vy. Nếu cần shared source thì báo ownership và dừng phần đó, tiếp tục phần độc lập.
+
+## Required behaviour
+
+1. Tại 360/768/1280px, Chrome cỡ chữ thật16px và32px, toàn bộ chat phải đọc và thao tác được bằng bàn phím. Nội dung dài có thể cuộn; điểm Tab, nút Đồng ý/Từ chối và alert sau409 phải vào vùng nhìn, không bị header/composer hoặc phần tử khác che. Không yêu cầu mọi nội dung nằm đồng thời trên màn hình.
+2. Chọn cách bố cục đơn giản trong customer CSS: có thể để header/composer về luồng thường hoặc bố trí scroll phù hợp khi thiếu không gian. Không mặc định breakpoint48rem sẽ giải quyết mọi viewport; kiểm ở cả768/1280 với32px. Tuân thủ mobile-first/min-width, token, không fixed layout widths, không `!important`, không che overflow để giấu lỗi, không thu nhỏ chữ hoặc thay cỡ chữ thật bằng root-font/zoom giả.
+3. Giữ tên và thứ tự thao tác, landmarks/labels, lịch sử chat, lý do vô hiệu trên đúng thẻ, disabled states và focus sau trả lời của F1–F4. Không thêm timer hoặc buộc focus để né lỗi hình học. Không thay busy/version/session guards, không ép click nút disabled.
+4. Giữ khả năng đọc/soạn/gửi tin và mở Chi tiết trên viewport nhỏ. Sau reload, direct URL và đổi state, chat vẫn cuộn được, không cuộn ngang. Không đổi UI nghiệp vụ hoặc form request O1; O1 để lượt riêng. Focus Admin và legacy extras của Yến cũng ngoài scope.
+
+## Verification and evidence
+
+- Dùng harness hiện có, giữ nguyên tất cả93 assertion change và31 costume, đặc biệt hai assertion F5 đỏ cùng phép đo viewport/occlusion. Không giảm cỡ chữ/đổi chiều cao viewport/bỏ điểm Tab/đổi expectation để xanh. Nếu markup hợp lệ buộc đổi selector, nêu diff và giữ ý nghĩa kiểm tra.
+- Chạy change vàcostume tuần tự trên Express thật, fresh seed mỗi scenario theo README. Khách đổi lịch và trả lời bằng UI thật, harness chỉ GET inspection; không POST thay khách, không mock đáp án. Output mới vào `checks/customer-po36-ui/results-after-layout/` bằng `--out`, không ghi đè `results/` hoặc `results-after-fix/`.
+- Mục tiêu tối thiểu change93/93, costume31/31; nếu thêm assertion thì nêu counts mới và chứng minh93/31 cũ còn đủ. Bổ sung lượt Đồng ý thành công bằng bàn phím ở Chrome32px/360px (kịch bản phụ seed riêng nếu cần), kiểm focus đúng thẻ và không bị che. Không bỏ stale409 để thay bằng ca thành công. Kiểm layout 360/768/1280 ở16/32px, có ảnh và đo scroll/focus/occlusion ở state invalidated/pending/accepted/booked; Tab/Shift+Tab, PageDown và gửi tin ở32px.
+- Build ra thư mục tạm ngoài repo, bảo toàn dist. Nu local cho HTML customer thực sự đổi: lưu rawHTML/version/hash/manifest, ghi rõ0errors/0warnings nếu có bằng chứng. AX qua CDP có thể dùng để xác minh landmarks/names; không coi đó là người kiểm DevTools hoặc screenreader.
+- Không chạy full server/PA3/PA4/Admin/F9 cho sửa CSS riêng nếu không có lỗi mới cần điều tra. Chạy npm run check và git diff --check; rawHTML whitespace giữ byte và giải thích đúng file/dòng, không sửa evidence để làm sạch checker.
+
+## Environment and handover
+
+- DB chỉ `127.0.0.1:55437/gradstudio_test`, container `gradstudio-hang-pg17-test`; dừng Express và kiểm sessions trước reset. Không reset/chạy test DB song song, không gateway thật/SMTP, không in secret/token. Dùng build/uploads/Chrome profiles tạm ngoài repo; dọn đúng tài nguyên bạn tạo.
+- Tạo `checks/customer-chat-text-size-layout-20261210.md`, ghi source diff, before/after counts, commands, source/harness hashes, seed và môi trường thật, lần harness lỗi nếu có, giới hạn còn mở. Giữ report cũ, chỉ thêm dated Update nếu cần.
+- Bạn tự ghi AI-LOG theo clock Asia/Saigon vào entry riêng. Request chỉ trỏ đường dẫn brief này và commit chứa brief; Changed/Checks ghi thật, phân biệt Claude tự chạy với Codex review và GitHub CI. Không sửa root logs/brief, không logs:build.
+- Dừng trước stage/commit/push. Bàn giao diff thật và nhóm file source, harness/evidence, AI-LOG cùng commit message tiếng Anh; Codex review và tự commit khi Hằng duyệt. Không nhờ Hằng tự chạy commit. Không AI co-author/sign-off.
+
+### 2026-12-10 18:45 — Hằng — Start a chat booking request from the customer's latest request
+
+Bạn xử lý riêng O1 của `checks/customer-po36-ui-acceptance-20261210.md`: form mở từ chat đang chọn gói của đề xuất và để trống ngày, giờ, dịch vụ thêm. Khách chỉ muốn đổi áo phải nhập lại toàn bộ và có thể vô tình làm mất thỏa thuận PO36. Hằng chốt dùng yêu cầu khách đã lưu gần nhất trong chính hội thoại làm điểm bắt đầu. Bạn triển khai source; Codex chỉ viết brief và review.
+
+## Baseline and scope
+
+- Đọc CODEX.md ở workspace cha và AGENTS.md, ưu tiên bàn giao mới nhất. Branch `hang/pa4-staff-gallery-api`; baseline source HEAD `aeffe7c5e12fa55ea03a117354aaae5ba82fb76c`, đã push lên Draft#84. Brief sẽ được commit riêng trước khi giao bạn; xác minh commit thực và baseline ancestor, index sạch, không MERGE_HEAD. Không reset/stash/checkout/merge, không chạy agent.
+- F1–F4 và F5 đã hoàn tất trong phạm vi đã duyệt. F5 đã chốt thiết kế composer cuộn cùng trang dưới80rem; không hỏi lại hoặc triển khai lại. Claude local evidence hiện tại: change93/93, costume31/31, text-size152/152, Nu26HTML0errors0warnings. Codex đối chiếu source/hashes/JSON và chạy check, không rerun browser. CI mới cho aeffe7c phải đọc kết quả thật, không lấy CI650 ở f0a56ed làm kết quả cây mới.
+- Source dự kiến: `client/src/pages/customer/BookingRequestPage.jsx` và request-link của `client/src/components/customer/ThreadWorkspace.jsx` nếu cần. API wrapper sẵn có: `getMyConversation` trong `client/src/api/conversations.js`. `useViewToken` của Hằng có thể gọi lại, không cần đổi hook. Không sửa shared helper/hook, source Yến/Vy, server/mock/contract/schema/seed/catalogue. Nếu cần source ngoài ownership thì báo và dừng phần phụ thuộc.
+- Không sửa luồng O1 bằng cách đổi comparator PO36 hoặc tự lấy times/package của Admin proposal làm request. Không giao lại expiry, F5, Admin focus hay legacy extras.
+
+## Required behaviour
+
+1. **Nguồn và ưu tiên.** Khi có `conversationId`, đọc detail hội thoại qua API khách được phân quyền, tìm `bookingRequest` mới nhất do khách gửi trong chính hội thoại theo thứ tự message mà contract trả. Dùng message.request, không dùng currentProposal/proposal snapshot, không tìm lùi qua request cũ chỉ vì packageId mới nhất null. Dữ liệu router state nếu có chỉ là gợi ý, không thay nguồn server cho reload/direct URL. Khi URL có cả packageId và conversationId thì request đã lưu của hội thoại được ưu tiên; package query cũ không được lén chọn Premium.
+2. **Điền các trường nghiệp vụ.** Prefill packageId, shootType khi không có gói, headcount theo contract, preferredStart, extras. `packageId:null` phải hiện Chưa chọn gói. Chuyển thời điểm sang ngày/giờ Việt Nam (+07:00) đúng instant; không phụ thuộc timezone máy/browser, không cắt ngày UTC gây lệch. Headcount chỉ gửi khi hợp lệ với loại gói như hiện tại. Lời nhắn mới để trống cho khách viết, không tự gửi lại lời nhắn cũ. Không submit trước khi khách xác nhận.
+3. **Catalogue và dữ liệu thiếu.** Mở từ trang gói mà không có conversationId vẫn preselect package query theo hành vi hiện tại; form mới không có query vẫn bình thường. Hội thoại không có bookingRequest trước đó thì hiện form trống để khách chọn, không fallback proposal. Nếu gói/extra đã lưu không còn trong catalogue, thông báo rõ phần cần chọn lại và không âm thầm bỏ/chuyển giá trị rồi gửi như thể chỉ đổi áo; không tự thêm lựa chọn giả vào catalogue. Không cho gửi payload làm rơi dữ liệu mà khách chưa được biết. Giữ validation hiện tại và error recovery.
+4. **Tải dữ liệu và bảo vệ thao tác.** Có loading/error/Retry đọc được cho detail hội thoại và catalogue; không gửi form với defaults trong khi còn thiếu dữ liệu cần prefill. Lỗi404/403/network không được coi là hội thoại rỗng hoặc chuyển sang hội thoại khác. Không tự điều hướng do response cũ sau khi đổi URL/conversation, route, session hoặc unmount. Chỉ khởi tạo đúng một lần cho entry hiện hành, không ghi đè phần khách sửa khi catalogue refresh hoặc request trả muộn. Nếu chọn khóa form trong lúc khởi tạo thì trình bày trạng thái rõ; không trộn dữ liệu hai hội thoại khi đổi query trên cùng component.
+5. **Luồng gửi giữ nguyên.** Gửi một POST qua UI, giữ busy/double-submit guard và view/session safeguards. Server quyết định hội thoại nhận khi origin đã có booking/hoàn thành; giữ notice và điều hướng theo conversationId response. Prefill lấy từ hội thoại nguồn đã chọn, không tự fetch hội thoại khác để thay dữ liệu mà khách đang nhìn. Không sửa routing API hoặc tạo booking cho costume-only khi legacy extras vẫn chờ Yến.
+6. **PO36 thực tế.** Từ `conv-offer-accepted`, khách chỉ thêm/bớt Thuê áo cử nhân hoặc Thuê áo dài thì ngày/giờ/gói/headcount/makeup không đổi, proposal và thỏa thuận giữ. Khách sửa ngày hoặc trường nghiệp vụ thực sự thì gửi đúng thay đổi, server invalidates như contract. Request mới nhất null package phải thắng proposal Premium; nếu có nhiều request, lấy đúng request cuối chứ không request đầu.
+
+## Verification and evidence
+
+- Dùng Express thật và UI khách thật cho đọc form/đổi trường/gửi. Tạo harness O1 riêng hoặc scenario bổ sung trong harness customer hiện có; giữ `results/`, `results-after-fix/`, `results-after-layout/` và report cũ nguyên byte. Output O1 riêng, ví dụ `checks/customer-request-prefill/`. Không thêm dependency.
+- Trước sửa, tái hiện O1 với seed hiện tại và lưu snapshot form/GET nguồn/query để chứng minh mismatch. Sau sửa, kiểm direct URL, reload và link từ chat đều lấy đúng request; kiểm conversation query thắng package query, null package, request mới nhất sau lần gửi trước, không có request, form chỉ package query và form mới. Case package/extra bị gỡ phải có bằng chứng hoặc ghi rõ chưa chạy, không tuyên bố phủ nếu chỉ đọc code.
+- Chạy UI control costume-only thêm rồi bớt cả hai áo bằng việc sửa riêng checkbox và lời nhắn, không nhập lại ngày/giờ/gói để che lỗi prefill. Inspect body và proposal state/snapshot bằng GET, không POST thay khách. Kiểm đổi ngày vẫn invalidate, không có mutation từ GET/reload/Back/Forward. Mỗi scenario reset DB tuần tự từ seed riêng; test fixture nếu cần nằm trong checks/ của Hằng, không sửa shared seed.
+- Kiểm stale async response giữa hai query/entry và rời route/session; có thể dùng CDP trì hoãn response GET thật để đo race, không fabricate JSON. Ghi rõ đây là kiểm mạng bị trì hoãn, tách kết quả khỏi luồng không can thiệp. Nếu không tạo được race thì ghi giới hạn, không coi đọc guard là test runtime.
+- Chạy regression customer change/costume/text-size, output mới riêng. Nếu helper fill form hiện tại giả định form trống, chỉ điều chỉnh thao tác cho idempotent và giải thích diff; không làm yếu các assertion PO36, double-submit, F1–F5/focus/occlusion. Bổ sung assertion prefill trước khi helper sửa giá trị, tránh harness tự sửa sai rồi báo pass.
+- Build temp ngoài repo, layout360/768/1280 tại chữ Chrome16/32px thật, keyboard form, labels/errors/Retry và focus không bị che. Nu local trên rendered HTML thực sự đổi, lưu hash/version/manifest; không coi CDP AX là người kiểm DevTools/screenreader. Không cần full server/PA3/PA4/Admin cho UI-only nếu không có lỗi mới.
+- `npm run check`, syntax và whitespace checks. Giữ byte rawHTML và giải thích ngoại lệ theo manifest, không sửa evidence để qua whitespace.
+
+## Environment and handover
+
+- DB duy nhất `127.0.0.1:55437/gradstudio_test`, container `gradstudio-hang-pg17-test`. Dừng Express và kiểm sessions trước reset, không chạy song song reset/test. Không gateway/SMTP/secret/token output. Build/uploads/profiles tạm ngoài repo, bảo toàn `client/dist/` bằng hash đầu/cuối; dọn đúng tài nguyên bạn tạo và báo trạng thái DB/Docker.
+- Report riêng ghi before/after, source/harness hashes, commands và môi trường thật, ownership, lỗi harness nếu có, thiếu sót/manual checks còn mở. Không viết lại hồ sơ cũ; chỉ dated Update khi cần.
+- Bạn tự ghi AI-LOG thực theo clock Asia/Saigon; Request chỉ trỏ brief này và commit chứa brief. Checks phân biệt Claude chạy, Codex review, GitHub CI và người kiểm; không root logs/brief hoặc logs:build, không dự thảo AI-LOG cho Codex.
+- Dừng trước stage/commit/push. Bàn giao diff thật, nhóm file và English commit messages cho source, harness/evidence, AI-LOG. Codex review rồi tự commit khi Hằng duyệt; không nhờ Hằng tự chạy commit, không AI co-author/sign-off.
+
+### 2026-12-10 19:22 — Vy — Audit S4 against the published integration
+
+Review AGENTS.md, plan section 10 and the PA4 S4 table. Pin the newest pushed integrated source, map protected endpoints to existing HTTP authorization/ownership tests with positive controls, and rerun related tests. Add only uncovered cases without editing existing tests, contracts or seed. Report any teammate-owned defect on its PR. Record actual findings, check, commit and push without creating a PR.
+
+- **Update (2026-12-11):** The original request above ended at commit/push. Vy subsequently explicitly requested “oke tạo pr nhen”, authorizing the existing PR #89 for Hằng's review, targeting `hang/pa4-staff-gallery-api` to keep the audit diff focused. The current follow-up continues #89; it does not open another PR or rewrite this original request.
+
+### 2026-12-10 20:04 — Hằng — Preserve request intent when the catalogue reloads after prefill
+
+Bạn bổ sung riêng finding catalogue refresh của Codex trong `checks/customer-request-prefill-20261210.md`, mục review20:04. Đây là lượt tiếp theo của brief O1 tại commitd8367f47143525f6a7d647ab4ffc0e309d6a8006, không triển khai lại các phần đã hoàn tất.
+
+## Baseline and finding
+
+- Đọc CODEX.md ở workspace cha và AGENTS.md. Branch `hang/pa4-staff-gallery-api`; baseline committed HEADd8367f4, O1 source/evidence/AI-LOG còn trong working tree chưa stage. Brief này phải được commit riêng trước khi giao bạn; xác minh commit thật, baseline ancestor, index trống và không MERGE_HEAD. Giữ nguyên mọi thay đổi O1 cùng `client/dist/`, không stash/reset/checkout/merge, không agent.
+- Reviewed source BookingRequestPage.jsx SHA256a0c4befea56dc3bf027a3b1da958d95f01a8641a18d3a5313c714f2b6748247c; harness0b99ccb0766e4be8356128e7cad9ed13def291f07775a1907f550b62ed25edea. Claude local results prefill86/86,race17/17,gone34/34,regression94/94+33/33+153/153; Nu36HTML0errors3radioWarnings. Codex verified source/JSON/hash and check, không rerun browser/DB/Nu. Giữ nguyên evidence hiện có.
+- `gone.extras` chỉ được tính lúc khởi tạo form. Catalogue reload không khởi tạo lại (đúng để giữ draft), nhưng build() lọc values.extras theo danh mục mới mà không kiểm dịch vụ vừa mất hoặc cập nhật notice. Source-only probe trên hàm thật cho thấy validation{},noticeExtras[] nhưng sentExtras thiếu một extra của draft. Đây chưa phải lỗi được tái hiện bằng browser; bạn cần đo đường UI thật.
+
+## Required change and verification
+
+1. Sửa riêng source Hằng trong BookingRequestPage.jsx. Sau catalogue refresh, nếu dịch vụ đã lưu/đang chọn không còn trong danh mục, khách phải được báo rõ tên và tác động trước khi gửi; không âm thầm biến thao tác chỉ đổi áo thành bỏ cả makeup. Có thể giữ draft và hiển thị notice hoặc yêu cầu khách xử lý lựa chọn không còn hợp lệ; không thêm extra giả hoặc gửi tên server đã từ chối. Cập nhật thông báo theo catalogue hiện hành, không để stale snapshot. Không ghi đè những trường và lời nhắn khách đã nhập, không hồi sinh extra khách chủ động bỏ.
+2. Tái hiện ca ở cùng form đang mount: prefill từ catalogue còn đủ, khách sửa lời nhắn/ngày hoặc extra; fixture test riêng làm catalogue thay đổi; đi qua thao tác tải lại catalogue có thật trên UI rồi kiểm notice/payload. Không full reload trang trước phép kiểm vì sẽ chạy lại prefill và che lỗi. Có thể dùng đường Tải lại danh sách gói sau lỗi packageId để có trigger UI thật. Nếu đường này không tái hiện được, ghi rõ kết quả và chọn đường thực khác, không bịa state/API JSON.
+3. Có regression cho extra mới mất sau refresh, extra còn tồn tại, extra khách đã chủ động bỏ, và giữ draft khi reload không đổi dữ liệu. Kiểm gói biến mất/đổi loại vẫn không gửi payload sai hoặc im lặng làm mất headcount. Không đổi các rule packageIdnull/latest request/Vietnam time, source precedence, session/entry/late-response protection hoặc server PO36.
+4. Fixture chỉ ở checks/ trên DB test riêng, không shared seed hoặc source server. Khách vẫn gửi bằng UI; inspect qua GET. Nếu cần can thiệp response để đo race, giữ nội dung GET thật và ghi rõ CDP delay. Không gọi gateway/SMTP hoặc in secret/token.
+5. Thêm scenario/assertion hẹp vào harness hiện có, không làm yếu hoặc xóa assertion O1/F1–F5. Output bổ sung vào thư mục mới, ví dụ checks/customer-request-prefill/results-after-refresh/; giữ results-before/results/regression nguyên byte. Chạy targeted mới và regression customer phù hợp sau source fix, fresh seed tuần tự. Không full server/PA3/PA4 cho UI-only. Nu cho state/HTML mới, ghi số warnings thật; radio warning cũ không cần mở rộng scope chỉ để làm đẹp số liệu.
+
+## Handover
+
+- DB chỉ127.0.0.1:55437/gradstudio_test, containergradstudio-hang-pg17-test; dừng Express/kiểm sessions trước reset, không reset/test song song. Temp build/uploads/profiles ngoài repo; hashdist đầu/cuối và dọn đúng tài nguyên tạo.
+- Ghi report follow-up riêng hoặc dated Update vào report O1, lưu commands/tree/hashes, trước/sau, các lần thử lỗi và giới hạn. Không rewrite hồ sơ lịch sử. Tự cập nhật AI-LOG thật theo quy tắc entry/dated Update; Request chỉ trỏ brief này và commit chứa brief, phân biệt Claude chạy với Codex source-only probe/review và GitHub CI. Không AI-LOG cho phần Codex.
+- Chạy npm run check, syntax và whitespace; giữ byte rawHTML/manifest. Dừng trước stage/commit/push, bàn giao nhóm source, harness/evidence, AI-LOG cho Codex review. Không tự merge hai nhánh Yến, không sửa source/shared helper/hook của người khác hoặc triển khai lại F5/expiry.
+
+### 2026-12-10 21:12 — Hằng — Review Yến's legacy extras and Admin focus changes before integration
+
+Bạn review hai bản mới của Yến bằng code/diff và bằng chứng thật, sau khi O1 của Hằng đã commit. Lượt này chỉ review, tính cây merge thử và ghi hồ sơ/kiểm tra; không sửa product source của ai, không merge vào branch/working tree, không stage/commit/push. Không chạy agent.
+
+## Baseline and verified targets
+
+- Đọc CODEX.md ở workspace cha và AGENTS.md, ưu tiên bàn giao mới nhất. Branch `hang/pa4-staff-gallery-api`, HEAD trước commit brief **b3b279d0f0ea765d1d18f8b339859b2bf6b5fae2**, tracked/index sạch, không MERGE_HEAD, chỉ `client/dist/` untracked phải giữ nguyên. Brief sẽ được commit trước khi giao bạn; kiểm HEAD thật và baseline ancestor. Không reset/stash/checkout/merge hoặc thay index.
+- #77 `yen/bookings-admin`, head **7503ebfa94cb0902bba904cffeb307304c8eef7e**, OPEN/Draft. Phần đã tích hợp trước là89a992c317e854b927f7ec39cbc242dd5bb7f398. Target cuối7503ebf là AI-LOG; source fix ở **f5c34b25e26af3f2a7d0decfd5fa472763496b2d**, message Preserve accepted non-costume extras when booking legacy requests; test ở **f9dbc33cb6eae7c170703850b8cdfe81089c5634**, thêm server/test/R2-PO36-bookings-admin-legacy-extras.test.js. Nhánh đã mang ancestry main; so old89a992c với head mới cho161commits, không được coi tất cả là feature mới hoặc giao lại việc Hằng đã có.
+- #86 `yen/f4-conversations-admin`, head **c0a1364d4de2d3aa0376ac6f5784266c65d76494**, OPEN/Draft. Phần8e4314fcc78940738216f7922379c59c6c66af72 đã tích hợp. Delta tới c0a1364 là1commit sửa client/src/pages/admin/BookingPanel.jsx và ConversationsPage.jsx (+34/-7); đây là patch focus, không giao lại toàn bộ AdminPO36.
+- Codex đã kiểm hai head qua GitHub lúc chuẩn bị brief, và cả hai commit có trong local object database. Bạn xác minh remote trước review; nếu target đổi, báo hash/delta mới và giữ target của brief cho cây thử, không tự chuyển target tích hợp. Có thể fetch object phục vụ review, không đẩy/sửa nhánh nguồn.
+- Vy review #84 id6275189516, COMMENTED lúc13:54 ngày10/12 trên a8f6a80: Vy báo hai test legacy/production integration11/11, đọc focus và build đạt; đề nghị Hằng review rồi ghép bằng merge commit và kiểm focus Express. Đây là kết quả Vy, không phải bạn chạy; review đó chưa approve #84 và không thay quyền merge/push của Hằng.
+- Published #84 hiện lần cuối **aeffe7c5e12fa55ea03a117354aaae5ba82fb76c**, Draft. CI GitHub head đó: server650/650, gatesSUCCESS, PA413/14 chỉ binary gallery.md:443; runs48537603104 và48537593568. O1 mới (a14db00,8bb3e80,b3b279d và hai briefs) còn local, chưa duyệt push. Không dùng CI này làm kết quả cây review mới. Expiry/F1–F5/O1 đã hoàn tất scoped work, không triển khai lại.
+
+## Review and synthetic integration tree
+
+1. Kiểm Git thật, authors/ancestry, merge-base mỗi target với HEAD. Liệt kê incoming files và commit mới thực sự chưa có; tách thay đổi product/test/docs, phụ thuộc main/shared helpers và phần chỉ khác ancestry. Kiểm mục đích test trước source khi xác định các regression mới của Yến.
+2. Dùng git merge-tree để tính cây kết hợp theo thứ tự target#77 rồi#86 với HEAD hiện hành; ghi tree/merge-base/conflict paths và hash test target thật. Nếu cần một synthetic commit object làm đầu vào cây thứ hai, chỉ tạo object local với parent đúng, không gắn vào branch/ref, không checkout/index/merge thật. Export cây tổng hợp ra thư mục review tạm ngoài repo để chạy. Không coi kết quả từng target riêng là đã chứng minh cây kết hợp. Conflict nếu có thì report, không sửa source để resolve trong lượt review.
+3. Đối chiếu cây tổng hợp với HEAD Hằng, bảo đảm O1/refresh, F1–F5, gallery/staff expiry, F9, contracts và mọi commit local mới không bị ghi đè. Không chỉ xem diff riêng tip7503ebf vì tip chỉ là hồ sơ. Không cherry-pick thay merge ancestry.
+4. Review server/src/services/bookings-admin.js và hai nhóm test legacy liên quan: request mới nhất so với accepted proposal, non-costume/makeup không bị rơi trong dữ liệu legacy, costume add/remove đúng shared COSTUME_EXTRAS, giữ snapshot/price/headcount/makeupRequired và dữ liệu booking; auth/ownership/validation/transaction/locks/rollback phải giữ. Đọc helper thật, không sửa helper Vy hoặc source Yến. Phân biệt legacy fixture dựng lại với dữ liệu từng deploy; không claim deployed rows nếu không có bằng chứng.
+5. Review focus patch trong ConversationsPage.jsx/BookingPanel.jsx cùng call sites thực tế. Sau Admin gửi proposal hoặc tạo booking, focus vào kết quả đúng thao tác sau DOM update, có tên đọc được, hiện trên màn hình/không bị che; không chỉ focus một phần tử bất kỳ. Kiểm return target, refs/effect cleanup, route/conversation/session changes, failure/loading, và không giật focus người dùng đã chuyển. Không coi role=status là bằng chứng screenreader đọc. Giữ các state invalidated/pending/accepted, Tạo booking bị khóa đến khi khách đồng ý.
+
+## Focused verification on the combined tree
+
+- Ưu tiên đọc diff trước. Chạy server/test/R2-PO36-bookings-admin-legacy-extras.test.js mới cùng existing server/test/R2-PO36-bookings-admin.test.js và server/test/integration-po36-admin-customer.test.js; thêm nhóm liên quan nếu call paths mới cho thấy cần. Kiểm test mới có đi qua production endpoints/proposal answer thật, và có controls giữ/mất non-costume/costume, không chỉ so helper/mapper dựng state. Ghi đúng tên, counts, source tree của từng lượt. Nếu lỗi assertion Hằng do contract hợp lệ thay đổi, report riêng, không sửa để làm xanh.
+- Chạy các resource contract liên quan trên Express thật, fresh seed theo runner chuẩn, khi server diff chạm vào behavior của chúng; giữ nguyên contract/checker/mock/workflow. Không chạy full server/PA3/PA4 để lặp baseline trong lượt review này nếu không có concern mới; full checks là bước sau khi thực sự tích hợp và được duyệt. Không bypass binaryFAIL hoặc claim team đã chốt ngoại lệ.
+- Với focus, dùng harness sẵn có checks/pr86-accessibility/admin-po36-a11y.browser.mjs và README/setup. Baseline retained333/335 có đúng hai focus fail. Chạy trên build cây tổng hợp, Express thật, lưu output mới **checks/yen-legacy-focus-review/**; không ghi đè checks/pr86-accessibility/results hoặc customer evidence đã commit. Giữ hai regression đỏ, thêm kiểm target focus đúng và occlusion nếu baseline chỉ đo không mất focus; giải thích diff/count tăng, không làm yếu assertions. Có thể thêm review harness riêng trong checks/ thay vì sửa source.
+- Admin thao tác send/create bằng UI và bàn phím; test360/768/1280 tại Chrome fontpref16/32px thật, reload/keyboard reachability. Phân biệt khách invalidation/accept qua API trong harness Admin cũ với khách qua UI: không báo đó là toàn bộ customer UI acceptance. Nếu có thể, bổ sung ca khách chỉ đổi áo từ form O1 rồi Admin tạo booking trên cây tổng hợp để nối bằng chứng legacyextras; fresh seed riêng, không fake payload hoặc ép nút disabled. Nếu không chạy được thì nêu giới hạn, không chặn bằng chứng đã có hoặc giả định test khác phủ nó.
+- Build temp ngoài repo. Nu local cho HTML/AX states mới và ảnh focus: lưu raw documents/version/hash/manifests, báo warnings/errors đúng. Không coi AX/CDP là người kiểm Accessibility pane/screenreader. Có thể tái dùng local Nu đã có, không thêm dependency hoặc tải tool tự ý.
+
+## Environment, report and next step
+
+- DB chỉ **127.0.0.1:55437/gradstudio_test**, container gradstudio-hang-pg17-test. Một scenario/reset tại một thời điểm, dừng Express/kiểm sessions trước reset, không dùng DB deploy. Không gateway/SMTP/secret/token output. Temp build/uploads/profiles ngoài repo, giữ hash client/dist đầu/cuối. Dọn đúng tài nguyên bạn tạo; báo trạng thái DB/container và phần chưa xác minh.
+- Report mới `checks/yen-legacy-extras-admin-focus-review-20261210.md`: target hashes/merge-bases/incoming paths/combined-tree evidence, findings theo mức độ với trigger/tác động/file/dòng, check thực chạy vs chỉ đọc của Vy/Yến/CI, gaps và đề xuất có nên tích hợp. Nếu phát hiện source cần sửa, chỉ soạn tin lịch sự/có cảm ơn cho Hằng gửi đúng owner, không đăng GitHub/chat/email.
+- Nếu đủ điều kiện, đề xuất hai merge commits vào branch Hằng theo thứ tự trên và nhóm test/hồ sơ riêng nếu cần. **Chưa thực hiện merge**, chưa stage/commit/push hoặc thay trạng thái PR. Quyền tích hợp local, quyền push và quyền merge GitHub riêng; Vy đề nghị hướng phối hợp không phải user duyệt các thao tác đó.
+- Bạn tự ghi AI-LOG thực theo clock Asia/Saigon, Request chỉ trỏ brief này và commit chứa brief. Phân biệt bạn chạy với Codex review/Vy11/11/GitHub650; không AI-LOG cho phần Codex, không root logs/brief/logs:build, không rewrite lịch sử. Chạy npm run check/syntax/whitespace cho artifacts mới; giữ rawHTML byte/hashes và chỉ rõ ngoại lệ.
+- Dừng trước stage/commit/push, bàn giao diff và nhóm file report/harness/evidence/AI-LOG cùng English commit messages để Codex review. Không nhờ Hằng tự chạy commit; Codex sẽ làm khi được duyệt.
+
+### 2026-12-10 21:59 — Hằng — Integrate the reviewed Admin legacy extras fix from PR #77
+
+Hằng đã duyệt **merge local #77** và yêu cầu Claude thực hiện phần tích hợp. Bạn merge vào working tree với --no-commit, chạy kiểm tra rồi bàn giao index cho Codex review/commit. Không tự commit hoặc push. #86 vẫn chờ Yến sửa guard focus F1, không ghép c0a1364 trong lượt này. Hằng đã nhắn Yến.
+
+## Baseline and authorisation
+
+- Đọc CODEX.md ở workspace cha và AGENTS.md, ưu tiên bàn giao mới nhất. Branch `hang/pa4-staff-gallery-api`, HEAD trước commit brief **be71c6668110b808966a1050ad8bb6f599fee04a**. Brief sẽ được commit trước khi giao bạn; xác minh baseline ancestor, HEAD thật, tracked/index sạch và không MERGE_HEAD trước khi merge. Chỉ client/dist untracked, phải giữ nguyên và hash đầu/cuối.
+- Target được duyệt là **7503ebfa94cb0902bba904cffeb307304c8eef7e**, #77 yen/bookings-admin. Codex vừa xác minh head này qua GitHub, OPEN/Draft. Kiểm lại remote ref/PR head trước thao tác; nếu target đổi, báo hash/delta và dừng phần merge phụ thuộc, không tự dùng head mới. Có thể fetch object nếu cần, không sửa nhánh nguồn hoặc rewrite history.
+- Source fix ởf5c34b2, regression ởf9dbc33, tip7503ebf là AI-LOG. Đọc report `checks/yen-legacy-extras-admin-focus-review-20261210.md`, đã commit trongbe71c66; harness/evidence ởc8cc33d. #77 mới hơn phần đã tích hợp89a992c chỉ gồm1source,1test và4entry files. Dùng merge-base/incoming diff thật để xác nhận, không nhận161commits từ so sánh lịch sử là161thay đổi mới.
+- Review thử đã chạy19/19 server targeted, control0/2 khi bỏ sourcefix, contracts12/8/19 và customer-costume-UI→Admin-booking giữ makeup/price/items; đây là Claude chạy trên cây thử60906d6 gồm cả#86, Codex chỉ kiểm source/blobs/JSON/hash/check. Lượt này phải xác nhận trên cây thật **chỉ nhận#77**, không gán số liệu cây thử cho cây mới.
+- Local đang có O1/refresh/F1–F5/expiry/F9 cùng hồ sơ review đã commit; giữ nguyên tất cả. Remote#84 lần cuốiaeffe7cDraft, local trước brief ahead8; CI650/gatesSUCCESS/PA413/14 binary443 làheadcũ, chưaO1/#77. Không update PR/comment/tag ai, không đổi Draft, không push hoặc merge GitHub. Quyền localmerge không bao gồm các quyền đó.
+
+## Merge and index audit
+
+1. Xác nhận không có assistant/process đang ghi working copy hoặc dùng DB test. Ghi baseline HEAD/tree/status và hashdist. Tính merge-tree trước để phát hiện conflict và ghi incoming paths.
+2. Thực hiện **git merge --no-ff --no-commit 7503ebfa94cb0902bba904cffeb307304c8eef7e** trên đúng branch. Không squash/rebase/cherry-pick, không tự commit merge. Nếu conflict hoặc incoming ngoài phần đã review, dừng phần sửa/commit, nêu paths và không tự resolve source người khác. Không reset/stash hoặc abort merge nếu chưa cần/không được yêu cầu; báo trạng thái thật.
+3. Kiểm MERGE_HEAD đúng target, không unmerged paths, index đúng incoming files. Dự kiến6paths: server/src/services/bookings-admin.js; server/test/R2-PO36-bookings-admin-legacy-extras.test.js; hai briefs12:19/12:32 vàhai AIlogs12:23/12:47 của Yến. Source/test blobs phải khớp target; những path khác của Hằng giữ nguyên. **Không** ghép BookingPanel.jsx/ConversationsPage.jsx hoặc bất kỳ c0a1364. Merge root tree không cần bằng cây60906d6 vì cây đó có#86 và chưa có các commit hồ sơ mới.
+4. Không sửa source/test/assertions/contract để làm xanh. Nếu test phát hiện lỗi mới, báo finding và owner; bạn có thể tạo evidence/test harness riêng trong checks/ của Hằng, không product implementation. Kiểm staged whitespace; file lịch sử của Yến có vấn đề thì báo nguyên trạng, không tự chỉnh hồ sơ người khác.
+
+## Verification on the real merged working tree
+
+- DB duy nhất **127.0.0.1:55437/gradstudio_test**, containergradstudio-hang-pg17-test. Dừng Express/kiểm sessions trước reset, chạy tuần tự, không DB deploy/gateway thật/SMTP hoặc secret/token output. Build/UPLOAD_DIR/Chrome profiles tạm ngoài repo; không đụng client/dist. Dọn đúng tài nguyên bạn tạo và ghi trạng thái container cuối phiên.
+- Chạy targeted3files: R2-PO36-bookings-admin-legacy-extras.test.js, R2-PO36-bookings-admin.test.js, integration-po36-admin-customer.test.js. Kiểm source chuẩn bị booking vẫn giữ accepted non-costume extras, lấy latest costumes, fallback khi không có request, giá/makeup/items/headcount đúng. Legacy fixtures là dữ liệu dựng lại, không bằng chứng deployedDB.
+- Chạy **full server suite**, full PA4 strict bằng runner chuẩn (fresh seed/server mỗi resource), PA3 mock contracts và client build tạm. Ghi totals/exit codes thật. Gallery binary hiện ởgallery.md:443 vẫn có thểFAIL; giữ rawfailure, không sửaAPI/example/checker/gate hoặc ghi fullPA4pass khi chưa đạt. Không chạy các tác vụ reset DB song song.
+- Kiểm customer O1costume-only→Admin tạo booking trên Express cây thật chỉ#77: khách thao tác form quaUI thật, chỉ thêm áo/lời nhắn, không nhập lại trường khác để che lỗi prefill; accepted proposal/thỏa thuận giữ, booking có accepted non-costume+latestcostume, giá/makeup/items đúng. Có thể tạo scenario hẹp trong checks/ riêng hoặc tái dùng helper hiện có, không overwrite evidence review. Không gửi POST thay bước UI của khách hoặc ép bấm nút disabled. Nếu không chạy được, ghi rõ giới hạn và nguyên nhân, không mượn kết quả cây thử.
+- #86 chưa tích hợp nên các lỗi focus Admin cũ vẫn có thể còn. Không yêu cầu335/335 hoặc claim F1 mới đã sửa trên cây#77only; không sửa sourceYến để cải thiện focus trong lượt này. Chỉ ghi finding/known limitation nếu thấy.
+- Chạy npm run check và whitespace phù hợp; rawHTML giữ nguyên byte/hash và giải thích ngoại lệ chính xác. Không chạy thêm fullsuite lặp lại khi đãpass trừ có thay đổi/failure mới.
+
+## Handover without committing
+
+- Tạo report `checks/pr77-legacy-extras-integration-20261210.md` và evidence riêng, ví dụ `checks/pr77-legacy-integration/`. Ghi beforeHEAD, MERGE_HEAD/index/tree, exactincomingpaths/blobs, tests bạn thực chạy vs chỉ đọc Claude cũ/Codex/Vy/CI, build/UI actual results, binaryFAIL/knownfocuslimits và cleanup. Giữ hồ sơ cũ, chỉ dated Update nếu cần.
+- Bạn tự tạo Claude AI-LOG thực theo clock Asia/Saigon. Request chỉ trỏ brief này và commit chứa brief; phân biệt assistant thực chạy với người kiểm. Không rootlogs/brief/logs:build, không AI-LOG cho phần Codex.
+- **Dừng trước commit và push.** Giữ merge index nguyên incoming changes, không git add hồ sơ mới hoặc file ngoài index merge. Báo HEAD/MERGE_HEAD/unmerged/status và các nhóm riêng: merge commit; integration evidence/report; AI-LOG. Message merge gợi ý ASCII: **Merge the legacy extras fix for Admin booking creation (#77)**. Codex sẽ review index, chạy check và thực hiện commit theo quyền localmerge đã duyệt; hồ sơ mới sẽ được review và chốt riêng. Không nhờ Hằng tự chạy commit, không AI co-author/sign-off.
+
+### 2026-12-10 22:18 — Hằng — Review the Admin focus guard on the branch with PR #77 integrated
+
+Bạn review bản #86 mới của Yến trên cây Hằng đã tích hợp #77, làm tuần tự trong workspace chính. User đã hủy phương án hai Claude song song. Lượt này chỉ review và kiểm trên cây merge thử, không sửa product source, không merge thật, không stage/commit/push hoặc gọi agent khác.
+
+## Baseline and target
+
+- Đọc CODEX.md ở workspace cha và AGENTS.md, ưu tiên bàn giao mới nhất. Working directory **D:/BaiTapKi1Nam4/Web/Project/grad-studio**, branch hang/pa4-staff-gallery-api; baseline HEAD **b6319e35af4f44e1bb4e2afb099700acaa790f17**. Brief này sẽ là commit kế tiếp trước khi giao bạn. Xác minh baseline ancestor, actual HEAD, tracked/index sạch, không MERGE_HEAD; chỉ client/dist untracked, phải giữ nguyên và hash đầu/cuối. Không reset/stash/checkout hoặc dùng index chính để thử merge.
+- #77 đã merge thật tại **4c67cfdc7daf1970aa6a1589cc0d381f1161ba99**, target7503ebfa94cb0902bba904cffeb307304c8eef7e; hồ sơb7640d8/AIlogb6319e3. Không giao lại legacyfix. Claude lượt #77 đã chạy fullserver652/652, PA3mock162/162, UIcostume→booking13/13, buildPASS, fullPA4strict exit1 (13/14file,174/175examples chỉ gallery.md:443). Codex kiểmindex/trees/JSON/hash/check, không rerunDB/browser/Nu/server. Đây local trước#86, không CI mới.
+- Target #86 **4d2495db7b72b5b0a3cfca48e34e0bd27dafc151**, yen/f4-conversations-admin, OPEN/Draft, Codex đã xác minh lúc chuẩn bị brief. Parentc0a1364d4de2d3aa0376ac6f5784266c65d76494; guard mới sửa12/-2lines ConversationsPage.jsx. c0a1364 gồm cả BookingPanel.jsx và ConversationsPage.jsx cũng chưa nằm trong branch Hằng; phần8e4314f đã có. Review incoming delta đầy đủ, không chỉ guard rời. Xác minh head remote trước làm, nếu đổi báo hash/delta và không tự chuyển target.
+- Bản mới có waitingAtAction, listenerfocusin trongrun(), finallyremove, sent()/booked() đặt focusAfterSuccess có điều kiện. Yến báo8casemockChrome/Playwright ở360/1280 vàcheck/buildPASS; đây là Yến báo trênmock, chưa phải Express evidence của bạn. Codex mới đọcdiff sơ bộ, chưa kết luậnguardđạt.
+- Hồ sơ lỗi trước đã commit: checks/yen-legacy-extras-admin-focus-review-20261210.md và checks/yen-legacy-focus-review/. Current review harnessSHA256 **141fef8b685c153acd9581a725c239ac75340beb95bc649efa705bd3442fd45d**. Kết quả cây thử cũ60906d6 với#86c0: baseline335/335,main49/49,text32px49/49,extra28/29; fail duy nhất là chuyển sang gõTìmkháchhàng trong pending rồi bị kéo vềlog. Không tính đó là kiểm bảnguard mới.
+- Không dùng draft/worktreeparallel grad-studio-pr86-review hoặc pa4-test-db-coordination.json đãcancelled; không mởClaude2, không protocollease. Thư mục đó giữ nguyên, không xóa/dọn trong lượt này. DBtest chỉ một tiến trình reset/test như trước.
+
+## Review source and synthetic tree
+
+1. Ghi actualHEAD/merge-base/incoming paths và commit histories. Dùng merge-tree để tính HEAD hiện hành + target4d2495d; không actualmerge, khôngindex/branchchange. Export cây ra temp riêng để build/test; ghi tree/blob hashes. Dự kiến chỉ2sourcefiles Admin từ c0+guard; nếu có incoming ngoài phần đã review thì phân tích/report trước khi chạy, không tự resolve. Chứng minh #77/O1/F5/expiry/F9/contracts/server giữ nguyên theo paths/blobs, không đòi root tree bằng60906d6 cũ.
+2. Review run/action namesproposal/booking, initiator/body focus khi nút bịdisabled, focusin detection và finallycleanup. Xem late-response/unmount/conversation/session changes, lỗi/network và pending transitions. Guard phải vừa giữ focus người dùng chủ động chuyển, vừa chuyển focus đúng đích khi người dùng đứng chờ. Không sửa sourceYến/sharedhelper/hook/server để làm xanh.
+3. Phân biệt F1focus-steal (cần chứng minh đã sửa) với F2logtarget/status, F3errorfocuslost và F4callbacktry đã ghi từ trước. Các mục nhỏ không tự mở scope triển khai; report nếu có defect mới hoặc hành vi guard gây regression. Vai tròstatus hoặc AX không chứng minh screenreaderannouncement.
+
+## Required Express verification
+
+- DB **127.0.0.1:55437/gradstudio_test**, containergradstudio-hang-pg17-test; trước reset dừng Express/mock và kiểm sessions, mọi scenario freshseed tuần tự, không parallelreset. Không gateway/SMTP/secret/token output. Build/uploads/Chromeprofiles/temp export ngoài repo, không chạmclient/dist hoặc tài nguyên của assistant khác. Container lúc đầu bật/tắt thế nào thì báo/dọn đúng tài nguyên bạn mở.
+- Dùng harness có sẵn, copy hoặc thêm scenario hẹp nếu cần; không overwrite checks/yen-legacy-focus-review/ hoặc pr86-accessibility/results. Output mới **checks/pr86-focus-guard-review/**. Giữ ý nghĩa các assertion cũ; nếu sửa harness thì giải thích diff và counts, không bỏ checkF1 để xanh. Ghi script hash chính xác tại lượt chạy cuối; nếu chỉ format/sửa logic sau chạy thì chạy lại phần ảnh hưởng hoặc khai rõ chưarerun.
+- **Tám ca bắt buộc trên Express:** ở360 và1280px, cả Gửi đề xuất và Tạo booking, mỗi thao tác có (a) Enter rồi đứng chờ tại thao tác: successfocusđúnglog/linkXembooking vàđíchvisible/uncovered; (b) POSTgiữlại bằngCDP, click ôa1-search/gõLi, thảrequest/response thật khôngđổiJSON/body/status, rồi gõnh **khôngclicklại**: activeElementvẫnsearch/valueLinh, proposal/booking vẫn được tạo. Ghi rõ holdởrequesthayresponsephase và kiểm actualserver201, không dùng mock thành bằng chứngExpress.
+- Chạy lại main/text200/extra của review harness trên cây mới, hoặc bộ tương đương giữ nguyên các mục đích cũ. ExtraF1 phải xanh. Bổ sung case tạo booking đangpending mà userchuyểnsearch vì lượt trước chỉ đo proposal. Matrix768 và Chromefontpref32px thật360/768/1280 cho normalfocus/visibility giữ như baseline nếu dùngharnesscũ. KháchAPIsetup trongAdminharness phải ghi làAPI, không gọi làcustomerUI; không cần lặp toàn bộO1costumescenario đã xác minh #77 nếu không cóconcernmới.
+- Kiểm đổi conversation/route khi request đanggiữ để không kéo focus vào viewmới; failure/networkkhôngđểstalesuccesstargetsauđó. Giữ serverbehavior, không épclickdisabledbuttons. Nhận diện rõ preexistingerrorfocusbody cònngoàiscope, không claimguardcũngsửaF3 nếuchưacócode/test.
+- Build temp, Nu local cho renderedstates mới và manifesthash, ảnh focus/occlusion vàAX. Ghi0errors/warningskhi cókếtquảthật; giữrawHTMLbytes và ghi chính xác newline/whitespaceexceptions. Khôngmanualscreenreader/Accessibilitypaneclaims.
+- Không chạy lại fullserver/PA3/PA4 chỉ để lặp kết quả#77 cho incoming UI-only. Nếu phát hiện source server khác hoặcconcernmới thì báo và chạy checks có lýdo. npmruncheck/syntax/whitespace choharness/hồsơmới; khôngbypassbinarychecker/gate. GitHubCI650 trênaeffe7c chưa baogồmcâyhiện tại.
+
+## Report and handover
+
+- Report **checks/pr86-focus-guard-review-20261210.md**: target/merge-base/tree/incoming blobs, mỗi finding file/dòng/trigger/tácđộng, actualcounts từngaction/scenario và F1red→green, phầnchưachạy, attributionbạn/Vy/Yếnmock/Codexread/CI, environment/cleanup. Kết luận có nên tíchhợp4d2495d; **chưa thực hiện merge#86** vì user mới yêu cầu review.
+- Bạn tự AI-LOG thật theo clockAsia/Saigon; Request chỉ brief này và commitchứabrief. KhôngCodexAIlog/draft,khôngrootlogs/brief/logs:build hoặcrewriteentrycũ. Chỉ soạn tin cho Hằng gửi owner nếu cần, không đăngGitHub/chat/email.
+- Dừng trước stage/commit/push/merge. Bàn giao nhómreport/harness/evidence/AIlog và Englishmessages ASCII đểCodexreview/chốtkhiđượcduyệt. Nếu đủđiềukiện, đềxuất mergecommit#86 sauđó, quyềnlocalmerge/push/GitHubmerge vẫn riêng. Không nhờ Hằng tự chạycommit.
+
+### 2026-12-10 22:41 — Hằng — Integrate the reviewed Admin focus guard from PR #86
+
+Hằng đã duyệt **merge local #86 tại4d2495d**. Bạn thực hiện merge --no-ff --no-commit, kiểm index và xác nhận trên working tree thật rồi bàn giao Codex commit. Không tự commit/push hoặc mergeGitHub. Làm tuần tự trong workspace chính, không agent khác hoặc phương án song song đã hủy.
+
+## Baseline and approved target
+
+- Đọc CODEX.md ở workspace cha và AGENTS.md. Branch hang/pa4-staff-gallery-api, HEAD trước commit brief **39125cb25ed5aaf92d369152fbf1796046c6899b**, tracked/index sạch, không MERGE_HEAD, chỉ client/dist untracked. Brief được commit trước handoff; xác minh actualHEAD và baseline ancestor. Không reset/stash/checkout hoặc thay file của task khác.
+- Target được duyệt **4d2495db7b72b5b0a3cfca48e34e0bd27dafc151**, yen/f4-conversations-admin (#86), OPEN/Draft. Codex vừa xác minh head; bạn kiểm lại trước merge. Nếu remote đổi, báo hash/delta và dừng phần phụ thuộc, không tự dùng head khác.
+- Incoming gồm c0a1364 và4d2495d, chỉ client/src/pages/admin/BookingPanel.jsx và ConversationsPage.jsx. AdminPO36 gốc8e4314f đã có. #77 đã tích hợp tại4c67cfd; O1/refresh/F1–F5/expiry/F9 và mọi hồ sơ phải giữ nguyên.
+- Review đã chốt tại d5dba74(harness/evidence) và39125cb(report+ClaudeAIlog): checks/pr86-focus-guard-review-20261210.md, checks/pr86-focus-guard-review/. Synthetic tree từ4867f11 là91f37b7c03beccaa58af0f90232caddc2f35bad8, chỉ2Adminfiles, blobs đúngtarget. Các commit hồ sơ/brief mới làm root tree khác, không đòi root tree thực bằng91f37b7.
+- Claude review đã chạy guard48/48 (8cases),main49/49,text20049/49,extra29/29,baseline335/335,Nu51HTML0errors0warnings. Codex đối chiếu source/trees/JSON/8hold201/hash/check, không rerunExpress. CurrentharnessSHA256052c1ecf2ca404d5eb40cb05edd771eaa561b7a833974bf8d3a920e402152b33. Không ghi đây là lượt runtime bạn mới chạy trên cây merge thật.
+- F1focus-steal đã được chứng minh sửa trên cây thử. F2logtarget/status,F3errorfocusbodypreexisting,F4onBookedtry còn nonblocking; không sửa product source của Yến hay mở scope để làm đẹp số liệu.
+
+## Merge and verification
+
+1. Ghi HEAD/tree/status và hashdist đầu lượt; bảo đảm không assistant/process khác đang ghi repo hoặc dùng DBtest. Tính merge-tree HEADactual + target và ghi incoming paths trước thao tác.
+2. Chạy **git merge --no-ff --no-commit 4d2495db7b72b5b0a3cfca48e34e0bd27dafc151** trên branch đúng. Không squash/rebase/cherry-pick hoặc merge commit tự động. Nếu conflict/unexpectedpaths, report và dừng resolve/commit; không tự sửa source của ai hoặc abort/reset trạng thái để che vấn đề.
+3. Kiểm MERGE_HEAD đúngtarget, không unmergedpaths, index chỉ2Adminpaths ở trên; mỗi blob khớptarget. Index tree phải khớp merge-tree tính từ actualHEAD, còn mọi path khác giữHEAD. Đặc biệt chứng minh server/contracts/tests/customerUI không đổi và #77 vẫn ancestor. Không stage hồ sơ/evidence mới vào index merge.
+4. Build client ra temp ngoài repo, chạy npm run check và staged whitespace. Dùng build workingtree đãmerge để chạy **run guard** của harness review hiện có trên Express thật (8requiredcases), fresh seed riêng; outputmới **checks/pr86-focus-guard-integration/**, không overwrite review/baseline evidence. Status201/responsehold thật và focus Li+nh giữsearch/đúnglog/link khiđứngchờ phải được đo lại, không chỉ copy kết quảcũ.
+5. Không cần chạy lại toàn bộ main/text200/extra/baseline hoặc fullserver/PA3/PA4 chỉ để lặp nếu2incomingblobs đúngcâyreview và không cóconcernmới. Chứng minh product-tree equivalence ngoài hồ sơ; nếu phát hiện sai khác hoặc regression, chạy checks liên quan có lýdo và report, không sửa assertions/source cho xanh. Fullserver652/652,PA3162/162,PA4174/175 binary443FAIL là Claude lượt#77 với serverpaths không đổi; CI mới saupush là việc riêng, chưa có quyềnpush.
+6. Nếu có Nu/capture mới, lưu rawHTML/hash/version/messages đúng, giữ byte/newlineexceptions. Không coi AX/CDP là người kiểmscreenreader/DevTools. F3focuserrorbody cũ không được nhận là guard đãsửa.
+
+## Environment and handover
+
+- DB chỉ **127.0.0.1:55437/gradstudio_test**, containergradstudio-hang-pg17-test. Dừng Express/mock và kiểm sessions trước reset, mỗi scenario/test tuần tự; không chạy song song hoặc dùng worktreeparallel/leasecancelled. Không gateway/SMTP/secret/token output. Build/UPLOAD_DIR/profiles/temp exports riêng ngoài repo; không đụng client/dist; hash99files đầu/cuối và dọn đúng tài nguyên bạn mở. Báo container/process state thật.
+- Tạo report **checks/pr86-focus-guard-integration-20261210.md**, evidence riêng: beforeHEAD/MERGE_HEAD/indextree/blobs, source-path equivalence, actualchecks/counts, F1controls, knownlimits/cleanup. Giữ hồ sơ cũ; nếu cần thêm dated Update, không rewrite lịch sử. Test nào chỉ đọc từreview/Claude#77/Codex/Vy/Yến/mock/CI phải tách đúng attribution.
+- Bạn tự Claude AI-LOG thực theo clockAsia/Saigon; Request chỉ brief này và commit chứa brief. Không CodexAIlog/draft, không rootlogs/brief/logs:build. Không gửi tin cho ai; chỉ soạn nếu cần Hằng gửi.
+- **Dừng trước commit/push.** Giữ merge index đúng2incomingpaths, không git add hồsơmới. Bàn giao HEAD/MERGE_HEAD/status/index tree và3nhóm: merge; integrationreport/evidence; ClaudeAIlog. Message merge ASCII: **Merge the Admin focus guard for conversation actions (#86)**. Codex reviewindex/check rồi commit theo quyền localmerge đãduyệt; hồsơ chốt riêng. Không nhờ Hằng tự chạycommit, không AI co-author/sign-off.
+- Quyền localmerge này không bao gồm push, đổiDraft/updatePR/comment hoặc mergeGitHub. Giữ #84Draft và backendbinaryFAIL cho tới kếtquả/quyếtđịnhhợplệ, không bypasschecker/gate.
+
+### 2026-12-10 22:59 — Vy — Refresh verified backend instructions
+
+- **Request:** Audit BACKEND.md against AGENTS.md, plan §10, the PA#4 rubric, implemented code and verified evidence. Update Vy's setup, F2/F5/F7/F11, Admin bell, payment clocks, migrations and security checks. Distinguish main from integration branches, preserve Hằng/Yến's sections and identify owner follow-ups. Commit and push; do not open a PR or merge.
+- **Baseline:** Separate worktree `vy-backend-docs`, branch `vy/backend-docs-refresh`, from published PR #84 head `7d945ffed266e9f2ed2a0d7e9045bf84a65113a7`. Main at inspection is `4239197898bc8e597bc9faee8e18beb17b60e6e7`.
+- **Scope:** BACKEND.md and this task's entry/evidence files only. No source, API, checker, test, seed or dependency change. Existing teammate implementation/evidence paragraphs remain historical records; add clearly dated corrections where they describe obsolete release state.
+- **Acceptance:** Match every documented environment variable to config; exercise install, seed, migrate, startup and selected HTTP instructions on a disposable database with Node 22 and PostgreSQL 17. Cite prior test results with their actual SHA and limitations; do not present them as runs of a newer tree. Run format/lint and relevant documentation checks. No new live gateway, manual full-flow or complete PA#4 success claim.
+
+### 2026-12-10 23:09 — Hằng — Verify the remaining customer focus and catalogue notice cases
+
+Bạn kiểm bổ sung các khoảng trống đã ghi rõ trong hồ sơ UI khách. Đây là lượt kiểm thử và ghi evidence, **không sửa product source**, không triển khai tính năng mới hoặc sửa checker để làm xanh CI. Nếu thấy lỗi, báo finding và cách tái hiện để Codex review trước khi quyết định sửa.
+
+## Baseline and boundaries
+
+- Đọc CODEX.md ở workspace cha và AGENTS.md. Làm tuần tự tại D:/BaiTapKi1Nam4/Web/Project/grad-studio, branch hang/pa4-staff-gallery-api. Baseline source **7d945ffed266e9f2ed2a0d7e9045bf84a65113a7**, đã push #84; brief sẽ được commit tiếp trước khi giao bạn. Xác minh actual HEAD, baseline ancestor, tracked/index sạch và không MERGE_HEAD. Chỉ client/dist untracked phải giữ nguyên, hash đầu/cuối.
+- #77 và #86 đã tích hợp thật; O1/refresh/F1–F5/expiry đã chốt scope. Không làm lại các việc đó. #84 đang OPEN/Draft chờ Vy review; CI của7d945ff: server652/652, gatesSUCCESS, PA4strict174/175 across13/14 files, duy nhất gallery.md:443 binaryFAIL. Giữ API/contract/checker/gate và trạng thái báo FAIL, không đổi workflow, không push/update PR/comment.
+- Không assistant/agent thứ hai, không dùng worktree hoặc DB-lease của phương án song song đã hủy. Không sửa source/shared hooks/components/server/mock/contract/seed của Hằng, Vy hay Yến. Chỉ thêm harness/fixture/evidence/report/AI-LOG trong nhóm checks và docs entries của lượt này.
+- Tham khảo checks/customer-po36-ui-fix-20261210.md (decline focus và chuyển view khi answer đang gửi chưa runtime-check), checks/customer-request-prefill-refresh-20261210.md (notice mới ở Chrome32px và extra xuất hiện lại chưa runtime-check), harness checks/customer-po36-ui/customer-po36-ui.browser.mjs và fixtures trong checks/customer-request-prefill/.
+- Kết quả cũ đã có: customer regression94/94,33/33,153/153; O1prefill86/86,race17/17,gone34/34,refresh41/41. Đây là Claude chạy trước, Codex đối chiếu, không phải bạn mới chạy. Không lặp toàn bộ để tạo thêm số liệu nếu không có thay đổi hoặc concern mới.
+
+## Focused cases
+
+1. **Từ chối bằng bàn phím.** Trên Express thật, tạo một proposal pending qua luồng hợp lệ của Admin, khách mở chat, Tab tới Từ chối rồi Enter. Kiểm một POST với decision=declined đúng proposalId, response và trạng thái hợp lệ, hai nút trả lời không còn, focus vào heading của đúng thẻ vừa từ chối với trạng thái đọc được, visible/uncovered. Kiểm360/768/1280 ởChrome fontpref16/32px thật; mỗi decline cần pending proposal/seed riêng, không ép click nút disabled. Không gọi POST thay thao tác của khách. Nếu phải dùng Admin API để setup thì ghi rõ, không gọi toàn luồng là Admin UI.
+2. **Rời view trong khi trả lời đang chờ.** Giữ response POST /proposal-answers thật bằng CDP Fetch (không fabricate/change JSON/body/status); khách thao tác Đồng ý hoặc Từ chối rồi (a) rời sang route khác, (b) đổi hội thoại trên cùng trang, (c) đăng xuất trước khi thả response. Không được kéo focus, điều hướng hoặc đổ trạng thái/notice của hội thoại cũ vào view/session mới. Server có thể đã lưu trả lời; GET khi quay lại phải phản ánh sự thật, không tự gửi lại POST. Ghi rõ request hay response stage, status thật và đường UI/history nào đã dùng. Nếu seed chỉ có một hội thoại thì chọn đúng demo account có nhiều thread hoặc fixture test riêng; không tạo link/product feature giả để chuyển thread. Không coi pushState là thao tác app nếu phải dùng nó.
+3. **Thông báo dịch vụ vừa bị gỡ ở chữ32px.** Dùng cùng trigger UI thật Tải lại danh sách gói trên form đang mount như scenario prefill-refresh: fixture checks/ trên DBtest thay đổi catalogue, server trả lỗi gói, khách tự tải lại. Ở360/768/1280 và Chrome fontpref32px, kiểm tên/tác động trong notice đọc được, không cuộn ngang/cắt chữ; Tab/Shift+Tab tới nút Bỏ…/Gửi yêu cầu không bị header che. Gửi khi còn selected-missing-extra phải không tạo POST và focus đúng nút xử lý; khách tự bỏ thì focus note đúng và draft ngày/giờ/gói/headcount/lời nhắn giữ nguyên. Lưu ảnh và hình học/elementFromPoint, không chỉ đo focus khácbody.
+4. **Extra xuất hiện lại — nếu tái dùng được trigger thật.** Sau khi khách đã tự bỏ extra bị gỡ, fixture có thể đưa lại đúng extra vào catalogue DBtest, rồi kích hoạt reload catalogue thật trên cùng form. Notice hết báo mất extra, checkbox xuất hiện nhưng không tự tick lại, những trường khách đã sửa vẫn giữ. Không full reload để che trạng thái, không gọi hook/reload nội bộ bằng script để giả trigger UI. Nếu không có đường UI hợp lệ tiếp theo, ghi rõ giới hạn/đường không tới được, không tự chế API hoặc mở rộng sản phẩm.
+
+## Harness, data and evidence
+
+- Ưu tiên harness riêng **checks/customer-final-verification/**, tái dùng/copy CDP helpers có sẵn thay vì sửa nhiều assertion cũ. Chỉ Node built-ins và dependency đã có; không cài thêm test/browser package. Không overwrite hoặc format lại evidence cũ trong customer-po36-ui, customer-request-prefill, pr77/pr86 review/integration.
+- Nếu cần SQL fixture, chỉ ở checks/customer-final-verification/, chỉ phục vụ setup catalogue/threads hợp lệ trong DBtest; không shared seed/schema/server changes. Không sửa message/proposal/decision thực để làm check pass. Fixture phục hồi extra nên lấy đúng bản ghi catalogue đã capture trước khi gỡ, không tự đổi tên/giá/semantics.
+- Output có results.json, request/response summaries không chứa token, focused target/geometry, ảnh, rendered HTML/Nu manifests cho state mới. Phân biệt UI thật, API setup/GET inspection, CDP-interfered network và fixture DB. Nếu check/harness sai, sửa harness và chạy lại từ seed mới; giữ mô tả lỗi và không đổ lỗi sản phẩm.
+- Local Nu/AX có thể dùng tool đã có, không tải/cài mới. AX/role/status không phải người dùng screenreader, Accessibility pane hoặc kiểm tay. Không ghi hoàn tất manual accessibility/contrast/zoom/cross-browser chỉ vì các check này xanh.
+- Build temp ngoài repo. Không chạy full server/PA3/PA4 hay full Admin/F9 lại: lượt này không product-source change. Chạy npm run check, node --check và whitespace của artifacts; raw HTML giữ byte/hashes và ghi đúng ngoại lệ whitespace/final-newline.
+
+## Environment and handover
+
+- DB duy nhất **127.0.0.1:55437/gradstudio_test**, containergradstudio-hang-pg17-test; dừng Express/mock và kiểm sessions trước mỗi reset, chạy tuần tự. Không DBdeploy, gateway thật, SMTP hoặc secret/token output. Các profile/build/uploads/temp paths riêng ngoài repo; dọn đúng process/file bạn tạo và báo container ở trạng thái nào, có xác minh sessions hay chưa.
+- Report **checks/customer-final-verification-20261210.md**: hash/tree/môi trường/harness, từng case và before/after/đường thật, counts theo scenario, findings theo mức độ với source file/dòng/trigger/tác động, phần chưa chạy hoặc không reachable, bảng manual checks vẫn cần người làm. Nếu phát hiện defect trong source người khác thì chỉ soạn tin lịch sự/có cảm ơn để Hằng gửi.
+- Bạn tự Claude AI-LOG thật theo clockAsia/Saigon; Request chỉ brief này và commit chứa brief. Ghi đúng ai chạy các check, không nhận CI hoặc số liệu cũ của người khác. Không AI-LOG cho Codex, không rootlogs/brief/logs:build, không rewrite entry cũ.
+- **Dừng trước stage/commit/push và trước sửa product source.** Bàn giao nhóm harness/fixture/evidence/report và AI-LOG cùng English messages ASCII để Codex review/chốt khi được duyệt. Không nhờ Hằng tự chạy commit, không AI co-author/sign-off. Lượt này chỉ thu hẹp các giới hạn đã ghi, không tự mở thêm roadmap tính năng.
+
+### 2026-12-10 23:38 — Hằng — Keep request-form focus and catalogue notices inside the large-text layout
+
+Bạn sửa riêng hai finding F1/F2 được kiểm trên Express trong checks/customer-final-verification-20261210.md. Đây là CSS của Hằng, không cần sửa header hoặc source của Vy/Yến. Không triển khai lại O1/refresh/F5/expiry/#77/#86, không sửa checker hoặc scope nghiệp vụ.
+
+## Baseline and preserved red evidence
+
+- Đọc CODEX.md ở workspace cha và AGENTS.md. Branch hang/pa4-staff-gallery-api; HEAD trước các commit evidence/brief là **6b573f029ee933d2ba1fb1fbd08946b48f2a8f91**, source bằng published7d945ff. Brief phải được commit sau evidence đỏ rồi mới giao bạn; kiểm actualHEAD/baselineancestor/indexsạch/noMERGE_HEAD. Không reset/stash/checkout/merge, không agent khác. Giữ nguyên client/dist và hash đầu/cuối.
+- Red evidence: checks/customer-final-verification/results/. Claude chạy decline70/70,pending-leave38/38,catalogue-3267/69, Nu18HTML0errors0warnings. Codex đối chiếu source/JSON/hash/ảnh và check, không rerunbrowser. HarnessSHA2565424aff79032fee405efc2116eb5df27900b95a8ece11c55df8b47654e5fc2fc, fixtureb9bfec03b88ee1071ea0b38814a4b1e103a31a658a9f953f7a8af35f59ca47c7. Giữ nguyên results/ và report cũ; output mới riêng.
+- Published#84head7d945ff đang Draft/chờVy, CI652/652/gatesSUCCESS/PA4174/175onlybinary443FAIL. Lượt sửa mới chưa nằm trongCIđó; không claimCIcũkiểmCSSmới. Khôngpush/updatePR/comment hoặc mergeGitHub.
+
+## Required CSS-only change
+
+1. **F1: focus bị header che.** Trên /yeu-cau ở360px với Chromefontpref32px, Shift+Tab từ Gửi yêu cầu đưa checkbox Thuê áo cử nhân tới y160 trongkhiheader kếtthúc209. Mở rộng scroll-padding hoặc giải pháp CSS customer-scoped thích hợp cho form, không sửa public.css/sharedheader. Giữ rule .cu-chat đang có để không làm hỏng F5. Không setTimeout/focus cưỡng ép, thu nhỏ chữ hoặc dùng root-font/zoom giả để né lỗi.
+2. **F2: fieldset dịch vụ tràn nội bộ.** Khi notice mới có mặt, fieldset215px chứa253pxcontent; callout/button lấnviền form dù document khôngscrollngang. Sửa track/min-size/wrapping trong **client/src/components/customer/customer.css**, ưu tiên selector scopedrequest. Có thể dùng minmax(0,1fr) hoặc wrapping nếu đúng computedlayout; không gán giả định giải pháp là đã pass trước khi đo. Không dùng overflowhidden/clip để giấu phần tràn, không !important/fixedlayoutwidth hoặc xóa/thay lời cảnhbáo.
+3. Chỉ sửaCSS. Nếu thật cần JSX/JS thì báo lýdo và dừng phần đó, không tự mởscope. Giữ nguyên labels/semantics, POSTguard, explicitremoval, dynamiccatalogue lists, draft fields, focusheading/notice, O1sourceprecedence, view/session guards và server/contract/mock/seed. Stalethread-list observation làlimit đãghi, không thêmrealtime/polling.
+4. Khi Tab/Shift+Tab hoặc focus chươngtrình, control/focusring/đầu dòng thôngbáo phải đọc được dướiheader. Với đoạnthôngbáo cao hơn vùngnhìn, cần cuộnđọc đầyđủ; không yêu cầu toàn đoạn nằm đồngthời trênmàn hình. Kiểm cả focus đầu note sau Bỏ… vì checkcentre cũ cóthểpassdù dòngđầu nằm dướiheader.
+
+## Verification
+
+- Dùng chính harness final-verification và fixture đã commit, giữ hai assertion đỏ và ýnghĩa geometry/occlusion/fieldsetoverflow. Không đổi viewport360×900/font32 hoặc bỏstop để xanh. Mọi assertion cũ phải còn; nếu thêmcheck/diffharness thì nêu rõcounts và nguyênnhân, không rewritebaseline.
+- Chạy catalogue-32, decline và pending-leave tuần tự với freshseed, output **checks/customer-final-verification/results-after-form-css/** hoặc một thư mục riêng tương đương, không đè results/. Kỳvọng các177checks cũ đềuqua (70+38+69), báo sốthật nếu thêmcheck. Kiểm catalogue restore vẫn không tựtick extra, draft/state vàblockedPOSTgiữ.
+- Kiểm layoutform có/khôngnotice ở360/768/1280 và16/32px, đặcbiệt Tab/Shift+Tab và focusnote firstline/controlvisibility. Bổ sung control16px nếu scenario hiện chỉ32px. Xem lại chat F5/decline matrix để chắc root scrollpadding mới không làmregression; không cần lặp toàn bộ O1/Admin/fullserver/PA3/PA4 cho CSS-only khi không cóconcernmới.
+- Buildtemp ngoài repo; Express thật vàUI/click/key thật, APIharnesschỉGETinspection, fixtureschỉDBtest. Nu local cho HTMLstates mới, version/hash/manifests; giữ rawHTMLbytes/whitespace chínhxác. AX/CDP không phải manualscreenreader/Accessibilitypane/contrast.
+
+## Environment and handover
+
+- DB duy nhất127.0.0.1:55437/gradstudio_test,containergradstudio-hang-pg17-test. DừngExpress/mock/kiểmsessions trướcreset, khôngparallelreset/test, khôngdeployDB/gateway/SMTP/secret/tokenoutput. Tempbuild/uploads/profilesngoàirepo,giữdist99hash,cleanupđúngtài nguyên bạn tạo vàbáocontainerstate thật.
+- Report mới **checks/customer-request-large-text-css-fix-20261210.md**: source/harness/treehash,commands/beforeaftercounts/red→green,geometry/screenshots,limitsmanualvàlỗiharnessnếucó. Khôngrewrite report/evidencecũ, chỉ datedUpdate khi cần.
+- Bạn tựClaudeAIlogthực theo clockAsia/Saigon; Request chỉ brief này và commitchứabrief, ghi đúng ai chạy vsCodexreview/CIcũ. KhôngCodexAIlog/draft,rootlogs/brief/logs:build.
+- Chạy npmruncheck/syntax/whitespace. **Dừng trước stage/commit/push**, bàn giao nhómCSSsource,harness/evidence/report,ClaudeAIlog vàEnglishmessagesASCII. Không nhờ Hằng tựchạycommit,khôngAIcoauthor/signoff. Nếu còn lỗi thì report, không claimform32acceptanceallgreen.
+
+### 2026-12-10 23:51 — Vy — Prepare backend documentation review
+
+- **Request:** Open the backend documentation PR for Hằng and read recent teammate PR discussions for review/fix requests. The user additionally confirmed: “mình quét sandbox và được rùi nhen”, then clarified “zalopay á, vnpay làm được cái nhập thẻ ngân hàng á”.
+- **Scope:** Continue `vy/backend-docs-refresh`; update only Vy's manual-check status in BACKEND.md and its report, preserving previous automated/historical results. ZaloPay QR is user-confirmed usable; VNPay's card-entry path is user-confirmed usable. The user did not specify payment/booking IDs, tested SHA, final API/booking status or a full G1–G11 check; do not invent these.
+- **Acceptance:** Run check before commit, push, open one focused PR against the still-unmerged #84 integration branch and request Hằng. Read teammate PR descriptions, reviews and inline discussions, separating actionable current requests from superseded ones. Do not merge a Draft/red PR, change course checker policy, or implement unrelated #87/#89 fixes in this branch.
+
+### 2026-12-11 00:06 — Hằng — Review PR #90 and publish a Vietnamese comment for Vy
+
+## Request and authorization
+
+Bạn review PR https://github.com/NhatVy177/grad-studio/pull/90 bằng diff, code và bằng chứng thật, rồi đăng một GitHub review dạng **COMMENT**, viết tiếng Việt và tag **@NhatVy177** trong phần tổng kết. Hằng đã yêu cầu rõ việc đăng review; bạn được đăng kết quả review sau khi kiểm chứng, không cần hỏi lại quyền đăng. Không Approve, Request changes, merge, đổi base/Draft, sửa mô tả PR hoặc push code lên bất kỳ nhánh nào.
+
+Đọc CODEX.md ở workspace cha và AGENTS.md trước. Không gọi thêm agent. Bạn không triển khai tính năng hoặc sửa tài liệu/source của Vy trong lượt review này. Không thêm dòng Created by agent, AI co-author hoặc sign-off vào review hay commit message.
+
+## Pinned target and local state
+
+- PR #90: Refresh backend documentation with verified integration and sandbox scope; tác giả NhatVy177; OPEN, không Draft khi Codex đọc metadata.
+- Head: **8bfd59cd6dbe5cc9d8ecb7390a428346689feaa3**, nhánh vy/backend-docs-refresh.
+- Base: hang/pa4-staff-gallery-api tại **7d945ffed266e9f2ed2a0d7e9045bf84a65113a7**.
+- Ba commit của PR: f2d6be253a533bce1a669a52772b71fcd5de31e9, a6bdb340a0757b7ef30b4f478518fe86b1d9bb5c, 8bfd59cd6dbe5cc9d8ecb7390a428346689feaa3.
+- Workspace chính: D:/BaiTapKi1Nam4/Web/Project/grad-studio, branch hang/pa4-staff-gallery-api, HEAD trước commit brief **79ea6c01d55063579bac24629389b3e061ed0857**. Tracked tree/index sạch, không MERGE_HEAD, chỉ client/dist/ untracked. Brief phải được Codex commit trước khi giao bạn.
+- Local đã có các commit verification/CSS mới sau published base. Không gán kết quả của PR #90 hoặc CI trên 7d945ff cho CSS mới. Không coi tài liệu pin một SHA cũ có chủ đích là sai chỉ vì local đã tiến thêm.
+- Không checkout PR, merge, reset, stash, amend hoặc rebase. Đọc qua gh/Git objects; nếu cần export target để kiểm tra, dùng thư mục tạm ngoài repo, không đổi working tree. Không tạo worktree hay agent song song.
+
+Kiểm lại head/base và review/comment hiện có khi bắt đầu, rồi kiểm lại ngay trước khi đăng để tránh review nhầm SHA hoặc đăng trùng. Nếu head thay đổi, đọc đủ phần mới, cập nhật target/kết luận; nếu chưa thể hoàn tất review head mới thì báo rõ và dừng trước đăng kết luận cho bản cũ.
+
+## Read all 13 changed files
+
+- BACKEND.md.
+- checks/backend-docs-20261210/: README.md, clock-tests.tap, contract-results.json, focused-tests.tap, pr84-review-tests.tap, root-tests.tap, smoke.json, smoke.mjs.
+- docs/ai-log/entries/pa4/2026-12-10T23-12-vy-backend-docs-refresh.md và 2026-12-10T23-54-vy-backend-docs-pr.md.
+- docs/brief/entries/pa4/2026-12-10T22-59-vy-backend-docs-refresh.md và 2026-12-10T23-51-vy-backend-docs-pr.md.
+
+Lấy diff thật so với base, đọc full nội dung cần thiết tại target, không chỉ dựa mô tả PR/ảnh hoặc tóm tắt của Codex. Xác nhận danh sách file; nếu PR thay đổi thêm file phải review phần thêm trước khi kết luận.
+
+## Questions the review must answer
+
+1. **Phân biệt release và bằng chứng.** Đối chiếu main4239197, integration7d945ff, historical benchmark7503ebf/#88, S4aeffe7c cùng test riêng #89, và #87 chưa tích hợp. Kiểm ancestry khi câu chữ khẳng định đã có commit; không coi tài liệu nhắc một PR là đã merge PR đó. Kiểm các số 97/97, 224/224, 46/46, 652/652, 174/175 và 13/14 theo đúng transcript, SHA, môi trường và người chạy. Historical local-only wording được giữ thì dated owner note có đủ rõ, không mâu thuẫn với trạng thái hiện hành không?
+2. **Phần thuộc Hằng.** Gallery/staff expiry phải dùng paymentExpired/gatewayDeadline, actual time sau khóa cho thao tác chờ khóa, read-time cho chỉ đọc; APP_NOW dùng hạn nghiệp vụ. Legacy VNPay fallback từ URL server đã xác thực, fixture chỉ mô phỏng shape cũ, không chứng minh có trên DB deploy. Settlement giữ received time trước khóa. #77 legacy extras và #86 focus guard đã ở published tree; không ghi còn thiếu chúng hoặc nhận browser evidence của Hằng là Vy/Claude tự chạy. Đọc code thật khi kiểm những mô tả này.
+3. **Thanh toán/sandbox.** Phân biệt ZaloPay QR và VNPay nhập thẻ theo xác nhận người dùng, không suy ra VNPay QR, mọi nhánh gateway hay G1–G11 đạt. Kiểm trích dẫn trong brief có khớp câu kết luận. Thiếu tested SHA, payment/booking IDs và final app status phải còn là giới hạn; không yêu cầu hoặc in credentials. Hai đồng hồ và migration009/010 phải khớp code hiện hành.
+4. **Setup và môi trường.** Đối chiếu package scripts, server/.env.example, cấu hình server, UPLOAD_DIR, auth, migrations và Vite proxy với lệnh trong BACKEND.md. Không đọc/in private .env. smoke.mjs reseed DB, kiểm suffix _test nhưng không pin host; cleanup dùng process group Linux. Kiểm README có nêu đúng giới hạn và các lệnh ứng dụng PowerShell có đúng không. Không chạy nguyên smoke.mjs trên Windows hoặc trên DB bất kỳ chỉ để làm review.
+5. **CI và binary.** Lần Codex đọc metadata: run48599046029, gates149339781892 SUCCESS, backend149339782820 FAILURE. Bạn tự đọc log đúng head để xác định lỗi thật; không mặc định mọi backend FAIL đều binary chỉ vì run cũ như vậy. Ghi line gallery.md theo log thực tế, lưu ý mapping historical442/current443 thay vì kết luận sai do lệch một dòng. Không sửa checker/runner/API/contract, không bỏ strict hoặc chốt ngoại lệ thay môn học/nhóm. #84 và #90 chưa được phép merge trong lượt này.
+6. **Ownership và hồ sơ.** Tài liệu có tách ghi chú cần Yến rà Admin reschedule/cancel DB/Node/legacy với lỗi HTTP đã tái hiện hay chưa? Có claim main hoặc integration đã đạt kiểm tay/browser/full sandbox ngoài bằng chứng không? Brief/AI-LOG có mô tả thực tế PR đã mở và đúng ai chạy không? Không nhận review/build/test của người khác làm kiểm tra mới của bạn.
+
+## Verification scope
+
+Đây là documentation/evidence review. Ưu tiên đọc source, manifests, raw transcripts, JSON và CI; không cần lặp full server/PA3/PA4/browser hoặc gọi gateway thật. Bạn có thể chạy syntax/format/lint cần thiết, ghi đúng cây và lệnh. Không chạy fixture/reseed hay script side effect nếu không cần để kết luận. Nếu thấy thiếu bằng chứng, nêu là chưa kiểm hoặc hỏi Vy trong review, không tự lấp bằng suy đoán.
+
+Nếu thực sự cần DB để kiểm một finding, chỉ dùng 127.0.0.1:55437/gradstudio_test, container gradstudio-hang-pg17-test; kiểm process/session trước, chạy tuần tự, không đụng DB của Vy/deploy và không reset song song. Không gateway/SMTP/network sandbox thực. Không in token, secret, private environment hoặc dữ liệu nhạy cảm vào report/review. Giữ nguyên client/dist/ và so hash đầu/cuối; chỉ dọn tài nguyên tạm bạn tạo.
+
+## Publish the review
+
+- Viết tiếng Việt, lịch sự, rõ, có lời cảm ơn Vy. Mở đầu tag @NhatVy177 và nêu SHA đang review.
+- Findings có mức độ, file/dòng tại head, trigger hoặc câu chữ sai, bằng chứng và đề nghị cụ thể. Phân biệt lỗi thật, thiếu bằng chứng và nit. Không gán finding theo các gợi ý trên nếu code/log không chứng minh.
+- Tổng kết nêu kết luận trong phạm vi review, kiểm nào bạn tự chạy, kiểm nào chỉ đọc của Vy/CI/Hằng, giới hạn và trạng thái binary. Nếu không thấy lỗi chặn thì nói đúng phạm vi, không hứa CI xanh hay tự Approve.
+- Có thể dùng inline comments cho finding có vị trí rõ và một review summary duy nhất; không đăng cùng một finding trùng cả inline lẫn nhiều comment. Không tạo thêm issue hoặc nhắn ở PR khác.
+- Dùng gh pr review 90 --repo NhatVy177/grad-studio --comment --body-file <file UTF-8 thực> hoặc API tương đương. Nếu dùng inline review phải gắn đúng commit_id và diff lines. Không dùng string shell nội suy body nhiều dòng.
+- Đăng xong đọc lại review qua API, xác nhận nội dung/tag/SHA/trạng thái COMMENTED và lưu URL/id. Nếu tool bị từ chối quyền, ghi rõ chưa đăng, giữ body đã soạn; không báo đăng thành công khi chỉ mới lưu file.
+
+## Local handover
+
+- Report mới trong checks/, tên theo ngày clock thực tế: pr90-backend-docs-review-YYYYMMDD.md. Ghi target/base, findings, file đã đọc, lệnh tự chạy, CI run/job, kết luận, giới hạn và URL review đã đăng. Không lưu toàn bộ log trùng hàng nghìn dòng nếu chỉ cần trỏ nguồn/đoạn bằng chứng.
+- Bạn tự ghi Claude AI-LOG thực tế theo clock Asia/Saigon, Request chỉ trỏ brief này và commit chứa brief. Ghi việc đăng review và ai chạy kiểm tra đúng thực tế; không viết Codex AI-LOG/draft, không sửa root logs hoặc logs:build.
+- Chạy npm run check và git diff --check cho hồ sơ của bạn. Dừng trước stage/commit/push code. Bàn giao report/AI-LOG, findings, review URL thật và gợi ý nhóm file/English commit message ASCII. Chỉ hành động đăng review nêu trên đã được duyệt; không push nhánh79ea6c0/brief mới lên #84.
+
+### 2026-12-11 00:11 — Yến — Bookings Admin payment expiry audit
+
+Tool: OpenAI Codex (GPT-6.1-sol).
+
+Tôi là Yến. Vy đã review lại PR #84 tại `7d945ff` và nhờ tôi rà cách xử lý hạn thanh toán khi Admin **đổi lịch** hoặc **hủy lịch**. Vy chưa kết luận hai endpoint này có lỗi. Hãy audit cả hai luồng, sửa nếu tái hiện được lỗi, rồi bàn giao trực tiếp trên GitHub. [Review của Vy trên #84](https://github.com/NhatVy177/grad-studio/pull/84#pullrequestreview-6284419875)
+
+
+
+**1. Xác nhận nhánh và ghi brief trước khi làm.** Làm ở `D:\Temp\gs-yen-bookings`, nhánh `yen/bookings-admin` của #77. Kiểm tra `git status`, giữ các thay đổi local đang có, fetch và đối chiếu head mới nhất của #77 và #84. Mốc Vy đã review là #84 `7d945ff`, đã chứa #77 `7503ebf` và #86 `4d2495d`. Đọc quy ước PA4 của repo. Tạo entry riêng trong `docs/brief/entries/pa4/`, ghi đúng giờ, tên Yến, công cụ/model thực tế và **nguyên văn prompt này**. Commit brief riêng trước khi audit, viết test hoặc sửa source. Chỉ ghi prompt Yến gửi vào phiên thực thi này, giữ lịch sử trao đổi của phiên điều phối ngoài brief và AI-LOG.
+
+
+
+**2. Rà cả hai endpoint trên cây tích hợp.** Lần theo từng luồng từ lúc nhận request, chờ khóa booking, đọc payment, xét hạn đến lúc ghi dữ liệu. Trên #77, bắt đầu từ `server/src/repositories/bookings-admin.js` với `gateway_expires_at <= CURRENT_TIMESTAMP` và `server/src/services/bookings-admin.js` với `new Date()`. Đối chiếu với contract, quy tắc thời gian nghiệp vụ và hai helper `paymentExpired` / `gatewayDeadline` trên #84. Xác định thời điểm thực sự được dùng sau khi lấy khóa, liệu SQL và Node có thể kết luận khác nhau về cùng payment, và cách xử lý bản ghi cũ có `gateway_expires_at` rỗng nhưng URL VNPay hợp lệ chứa deadline.
+
+
+
+**3. Kiểm bằng HTTP thật và PostgreSQL riêng.** Chạy cho **cả đổi lịch lẫn hủy lịch**. Với mỗi endpoint, kiểm payment còn hạn, đúng tại biên hết hạn, request đến trước hạn nhưng lấy được khóa sau hạn, và bản ghi legacy chỉ có deadline trong URL VNPay. Với ca chờ khóa, dùng transaction riêng giữ khóa booking, xác nhận request đang chờ rồi mới nhả khóa sau deadline. Ghi kết quả mong đợi theo contract, HTTP status/body thực tế và trạng thái booking/payment sau request. Ca bị từ chối phải được kiểm cả việc dữ liệu có bị thay đổi hay không.
+
+
+
+**4. Nếu xác nhận lỗi, sửa trên #77.** Đưa phần tích hợp cần thiết từ #84 vào nhánh A theo cách merge commit nhóm đã thống nhất. Theo quy trình review test của Yến, cho thấy test hồi quy đỏ vì đúng lỗi và commit test trước commit sửa source. Giới hạn bản sửa ở Admin bookings, tái sử dụng helper chung khi phù hợp. Giữ nguyên quy tắc dùng thời điểm nhận trước khóa của settlement. Chạy lại các test liên quan, toàn bộ server suite, contract `bookings-admin.md` trên seed mới và các gate theo quy ước repo. Nếu audit cho thấy hành vi đã đúng, kết thúc bằng bằng chứng của từng endpoint và SHA cây đã kiểm.
+
+
+
+**5. Ghi AI-LOG và bàn giao.** Tạo entry riêng trong `docs/ai-log/entries/pa4/` cho lượt này, kể cả khi kết quả chỉ là audit. Ghi đúng model, SHA cây đã kiểm, phát hiện, SHA test và bản sửa nếu có, lệnh đã chạy, kết quả thật và phần còn mở. Commit AI-LOG, push thường lên `yen/bookings-admin`, giữ Draft và đối chiếu CI đúng head vừa push. Báo riêng kết quả local và CI.
+
+- **Nếu có bản sửa**, comment trực tiếp trên **PR #77**, tag **@NhatVy177** để review và **@TrucHang676** để ghép lại vào #84. Ghi rõ endpoint nào bị ảnh hưởng, ca tái hiện, **SHA commit đã sửa lỗi**, head đã push, kết quả cho cả đổi và hủy lịch, cùng link CI.
+- **Nếu audit xác nhận hành vi đúng**, comment trực tiếp trên **PR #84**, tag **@NhatVy177** để trả lời đúng yêu cầu review. Ghi **SHA cây tích hợp đã kiểm**, kết quả HTTP và trạng thái dữ liệu của từng endpoint, kèm link đến entry AI-LOG trên #77. Nếu còn ca chưa kiểm được, nói rõ ca nào và lý do.
+
+Sau khi đăng, gửi lại tôi **link bình luận GitHub**, SHA đã kiểm, SHA bản sửa nếu có và kết luận ngắn cho từng endpoint.
+
+### 2026-12-11 00:13 — Vy — Preserve read warnings across header remounts
+
+- **Request:** Continue `vy/admin-bell-followup`, PR #87, using Yến's latest review. A failed read receipt must still navigate to booking/conversation, retain a dismissible alert on the destination despite the pathname-keyed StudioHeader, and keep mark-all focus behavior. Commit a red regression before implementation, check 360/768/1280, push and request Yến again. No new PR or merge.
+- **Baseline:** `e38834f74991d3dfec86151a45f1cf0a67a79220`; review `https://github.com/NhatVy177/grad-studio/pull/87#pullrequestreview-6282035037`. Clean separate worktree `vy-admin-bell-followup` on the existing branch.
+- **Scope:** Strengthen the existing Chromium harness to use production Layout and its keyed header. Lift same-tab failed-receipt feedback to the persistent layout, wiring through the header; preserve local popover/mark-all errors, API calls and PostgreSQL read semantics. No endpoint, contract, server, seed or dependency change.
+- **Acceptance:** Existing focus case remains green; booking and conversation failures are red before source changes, then retain one visible alert after the actual header remount. Dismiss on the destination without marking a notice read or retrying PUT. Check exact request count and unread state, responsive widths and no horizontal overflow; run related client tests, build and check. Record actual checks and limitations in a new AI-LOG entry.
+
+### 2026-12-11 00:20 — Hằng — Correct the PR #90 review publication record
+
+## Request and scope
+
+Tôi yêu cầu bạn đính chính hai điểm không nhất quán trong hồ sơ review PR #90. Bạn đối chiếu lịch sử thao tác thật của phiên review trước; không tạo thêm lần thử đăng để kiểm tra lại lỗi. Lượt này chỉ sửa hồ sơ local và ghi nhận công việc thực tế, chưa thử đăng lại review. Quyền COMMENT tôi đã cấp trước đây vẫn giữ nguyên; việc thử lại để sau khi hồ sơ được kiểm.
+
+Đọc CODEX.md ở workspace cha, AGENTS.md và brief review gốc `docs/brief/entries/pa4/2026-12-11T00-06-hang-review-backend-docs-pr90.md` tại commit `75cce910ea7dafd460cd0d00cd054dbaed5308ab`. Không gọi thêm agent.
+
+## Starting evidence
+
+- Local branch `hang/pa4-staff-gallery-api`, HEAD `75cce910ea7dafd460cd0d00cd054dbaed5308ab` khi Codex kiểm trước khi viết brief này. Brief này phải được commit trước khi giao bạn; kiểm HEAD thực tế khi bắt đầu.
+- Hồ sơ review đang untracked: `checks/pr90-backend-docs-review-20261211.md`, `checks/pr90-backend-docs-review-20261211/review.json`, `checks/pr90-backend-docs-review-20261211/review-body.md` và `docs/ai-log/entries/pa4/2026-12-11T00-09-hang-review-backend-docs-pr90.md`. Giữ các file này để đính chính, không xóa hoặc ghi đè hồ sơ bằng bản dựng lại từ trí nhớ.
+- Codex đã đọc source của PR và hai log CI được trích: cả hai báo `gallery.md:443`; run `48599046029` có server 652/652, PA4 13/14 file và backend FAILURE. Đây là kết quả CI được đọc lại, không phải test Codex chạy mới. Không giao review lại toàn bộ PR hoặc chạy lại suite.
+- Lần Codex đọc GitHub gần nhất: head `8bfd59cd6dbe5cc9d8ecb7390a428346689feaa3`, base `7d945ffed266e9f2ed2a0d7e9045bf84a65113a7`; chưa có review, inline review comment hoặc issue comment. Đây là snapshot, không bảo đảm trạng thái tương lai.
+- Codex kiểm ba inline comment trong JSON, summary khớp `review-body.md` và Prettier của bốn file hồ sơ đạt. Không suy ra lỗi HTTP 500 đã được Codex tái hiện.
+
+## Required corrections
+
+1. Trong report, mục **Who** ghi “posted from Hằng's GitHub account” trong khi **Publication** ghi chưa đăng. Sửa mô tả hiện trạng để nói rõ đã review/chuẩn bị nội dung nhưng chưa đăng được, chưa có URL. Giữ đúng người/tool đã thực hiện. Không biến các lần thử thất bại thành thao tác đăng thành công.
+2. Phần **Publication** liệt kê bốn lần gửi payload đầy đủ, một pending, một probe, một GraphQL và một REST cuối: cộng thành tám lần. Bàn giao và AI-LOG lại nói sáu lần. Bạn đối chiếu transcript/tool history thực tế để xác định các mục có trùng hay không, phân biệt số lần gọi tool với số HTTP request nếu có retry tự động. Ghi cách đếm và bằng chứng đủ để người đọc hiểu; không tự chọn sáu hoặc tám. Nếu lịch sử không còn đủ để xác định, ghi rõ không xác minh được tổng chính xác, giữ các lỗi đã có bằng chứng và bỏ khẳng định tổng chưa chứng minh khỏi mô tả hiện trạng.
+
+Bạn tự đính chính AI-LOG của Claude bằng dòng **Update** có ngày giờ thực tế theo Asia/Saigon, tuân thủ AGENTS.md §8 và `docs/ai-log/README.md`: giữ nguyên nội dung lịch sử, không viết lại hoặc xóa entry cũ để che mâu thuẫn. Dòng đính chính phải chỉ rõ phát biểu cũ nào cần sửa và kết quả đối chiếu thật. Report cũng ghi rõ lý do đính chính. Không sửa hoặc dự thảo AI-LOG cho Codex.
+
+Giữ nguyên findings và hai file payload review trong lượt này. Nếu phát hiện một sai sót khác ảnh hưởng nội dung chuẩn bị đăng, báo riêng cùng bằng chứng trước khi sửa payload. Không khẳng định đã có URL, không đoán nguyên nhân lỗi GitHub và không nhận kiểm tra của người khác là bạn tự chạy.
+
+## Boundaries and verification
+
+- Không đăng review/comment hoặc probe; không Approve, Request changes, merge, push hay sửa PR. Không sửa source sản phẩm, source của Vy/Yến, checker, runner, contract hoặc CI.
+- Không checkout, reset, stash, amend hoặc rebase. Không chạy smoke, reseed, DB, gateway, SMTP hay browser. Không tạo worktree hoặc công việc song song.
+- Giữ nguyên `client/dist/`; so danh sách/hash đầu và cuối bằng cùng cách tính. Không so aggregate hash khác thuật toán rồi kết luận file thay đổi. Không in secret hoặc private environment.
+- Chạy Prettier cho file hồ sơ sửa, `npm run check` và kiểm whitespace cho đúng nội dung bàn giao. Lưu ý `git diff --check` thông thường không kiểm nội dung file untracked: dùng cách kiểm được các file đó mà không stage. Ghi đúng lệnh/kết quả bạn tự chạy.
+
+## Handover and stop
+
+Bàn giao diff/nội dung đính chính cụ thể, bằng chứng/cách đếm số lần thử đăng hoặc giới hạn không xác minh được, các file thay đổi và kết quả kiểm tra thực tế. Xác nhận hai file payload và `client/dist/` giữ nguyên. Bạn tự ghi nhận công việc thực tế của Claude; Request của phần ghi nhận lượt này chỉ trỏ brief này và commit chứa brief, không chép lại hội thoại.
+
+Dừng trước stage, commit và push. Tôi sẽ kiểm hồ sơ trước khi duyệt commit hồ sơ; lượt này không bao gồm thử đăng lại review.
+
+### 2026-12-11 00:30 — Vy — Strengthen S4 review controls on the merged base
+
+- **Request:** Continue `vy/s4-audit`, PR #89. Follow Hằng's review and later correction: merge the newest #84 base without rebase, add Tuấn/Thảo preview controls, 401/403 error codes and exact provider IDs plus unchanged database snapshots. Retain old assertions and evidence, rerun the same 20 files, update the report and clarify the user's later request to open #89. Push/request Hằng again; no new PR or merge on GitHub.
+- **Baseline:** Existing audit head `e878b4e3d11cb4b0f001ca015b7c4f31c404ff8a`, originally based on `aeffe7c`. Latest fetched #84 head is `7d945ffed266e9f2ed2a0d7e9045bf84a65113a7`. Review `6283400182` and correction comment `7592179654` on #89. Separate worktree `vy-s4-audit` is clean before this task.
+- **Scope:** Bring the published base through a merge commit; do not hand-edit application source, contract, seed, checker, gate or dependencies. Extend only the existing S4 coverage file, retaining every existing assertion. Add dated report/brief/log updates and a new raw TAP file while preserving the old 308/308 record.
+- **Acceptance:** Node 22/PostgreSQL 17 on a separate disposable database; the same 20 files run without skip or weakened expectations. Provider GET leaves the database/files snapshot unchanged; GS-1024 assignee reads actual PNG bytes and Admin is refused. Reconcile the 42 protected endpoint inventory against the merged routers and report the binary failure separately. Coverage that starts green is not a red-test implementation claim. Run check before commits and request re-review on the existing PR.
+
+### 2026-12-11 09:01 — Vy — Address backend documentation review accuracy
+
+- **Request:** The user asked to review new PRs/comments and perform requested work before B5 planning. Hằng's PR #90 review 6284912483 has two accuracy notes and two nits, with no blocking document defect. Continue the existing documentation branch/PR.
+- **Scope:** Correct current binary line references to gallery.md:443, preserving historical :442 records. Clarify that copying .env.example proves readability only and that npm scripts resolve server/.env from their cwd. Require a clean source copy without that private file for the documented reproduction; document the database guard's suffix-only/host limitation. Explain that the historical root-tests.tap file contains spec-reporter output. No helper implementation, source, API, contract, seed, checker, dependency, new benchmark or existing evidence rewrite.
+- **Acceptance:** Wording matches smoke.mjs, npm scripts and actual parent CI; retain raw artifacts and counts, run check before commit, push/update #90 and request Hằng again. Do not infer approval or merge from a COMMENT review. The separate #77 read-only review is reported on its own PR without changing Yến's branch.
+
+### 2026-12-11 09:08 — Hằng — Follow up tagged PR comments and review requests
+
+## Request and authorization
+
+Tôi giao bạn đọc và xử lý các comment tag `@TrucHang676`, các yêu cầu nhờ tôi review và phản hồi mới liên quan đồ án PA#4 trên repo `NhatVy177/grad-studio`. Bạn review bằng code, diff, transcript và CI đúng SHA; không chỉ xác nhận theo lời bàn giao hoặc ảnh. Ưu tiên các cập nhật mới ở #77, #89, #90 và yêu cầu ở #86, #84 được liệt kê dưới đây. Nếu có yêu cầu liên quan khác, lập danh sách và phân loại trước khi mở rộng kiểm tra.
+
+Tôi cho phép bạn đăng phản hồi tiếng Việt dạng comment hoặc review **COMMENT** vào đúng PR/thread liên quan sau khi kiểm chứng. Khi reply Vy, tag **@NhatVy177**; khi reply Yến, tag **@liberosis121**. Nếu phản hồi cần cả hai cùng phối hợp thì tag cả hai. Viết lịch sự, thân thiện, có cảm ơn; không dòng ghi công agent, co-author hoặc sign-off. Không hứa tôi đã chạy hoặc duyệt việc chưa xảy ra.
+
+Quyền này không bao gồm Approve, Request changes, resolve thread, merge GitHub, merge vào nhánh local, push, đổi base/Draft, sửa mô tả PR hoặc tự sửa source của Vy/Yến. Khi một comment đề nghị ghép nhánh, bạn review và bàn giao SHA/nhóm file/điều kiện để tôi quyết định bước tích hợp. Không coi đề nghị của người khác là quyền push/merge tôi đã cấp.
+
+## Read first and preserve the workspace
+
+Đọc CODEX.md ở workspace cha, ưu tiên bàn giao mới nhất và quy tắc bắt buộc từ 11/12/2026; sau đó AGENTS.md, các brief/report liên quan. Không gọi agent khác.
+
+- Workspace: `D:/BaiTapKi1Nam4/Web/Project/grad-studio`.
+- Local branch lúc Codex kiểm: `hang/pa4-staff-gallery-api`, HEAD `0afecf3e5c7ec93f9236162ce581006d3e716f0a`. Brief này cần được commit trước khi giao bạn; kiểm HEAD thực tế và index khi bắt đầu.
+- Hai file đang modified từ lượt đăng review #90 đã hoàn tất: `checks/pr90-backend-docs-review-20261211.md` và `docs/ai-log/entries/pa4/2026-12-11T00-09-hang-review-backend-docs-pr90.md`. Codex đã kiểm diff và đọc lại review trên GitHub; chưa được duyệt commit hai file này. Giữ nội dung có sẵn, không quy nó thành thay đổi do lượt mới của bạn. Nếu cần bổ sung, chỉ thêm phần có ngày giờ/phạm vi rõ và bàn giao delta riêng.
+- `client/dist/` untracked phải giữ nguyên. So danh sách/hash đầu và cuối bằng cùng cách tính; không so aggregate hash từ thuật toán khác rồi kết luận file thay đổi.
+- Không checkout/reset/stash/amend/rebase. Dùng Git objects/API/export tạm để đọc target; không tạo worktree hoặc chạy song song. Dùng `safe.directory` theo command, không sửa config toàn cục. Không in secret/private environment.
+
+## Intake and current snapshots
+
+Các SHA dưới đây là snapshot Codex đọc từ GitHub khoảng 09:08–09:10 ngày 11/12/2026 (+07). Kiểm lại head/base, review và comment khi bắt đầu từng mục, rồi trước khi đăng. Nếu head đổi, review phần mới trước khi kết luận; không đăng kết luận cho SHA cũ như thể áp dụng head mới. Kiểm comment/review của tài khoản tôi để tránh đăng trùng. Không chỉ dùng search mentions vì kết quả search có thể thiếu; đọc issue comments, review summaries và inline threads của các PR liên quan, gồm phân trang.
+
+### PR #89 — refreshed S4 assertions and report
+
+- OPEN, không Draft; head `87886057023009a651cb46ef440052386754616f`, base `7d945ffed266e9f2ed2a0d7e9045bf84a65113a7`, 8 file theo metadata.
+- Yêu cầu của Vy: https://github.com/NhatVy177/grad-studio/pull/89#issuecomment-7594891052.
+- Đọc review/đính chính trước và bốn inline comments `4875194165`, `4875194172`, `4875194182`, `4875194197`. Hướng cập nhật nền đúng là merge commit, không rebase pushed history; câu rebase cũ đã được đính chính.
+- Đối chiếu merge `223c52fd210d6ad1ddd3610ffb8a81f1fa1371a8`, assertions `60f0ef2dac95371f261928e3b301e345c5e08203`, report/log `8788605` với head đã review trước. Kiểm assertion cũ có được giữ; Tuấn đọc PNG đúng bytes, Thảo 403; error.code cho 401/403; đúng hai provider IDs; snapshot DB/files trước/sau GET. Kiểm claims về source/contract/seed/dependency không đổi theo diff thật.
+- Kiểm transcript mới có đúng 20 file, 308/308, không skip/todo và nguồn SHA; không biến số case không tăng thành kết luận chưa thêm assertion. Giữ historical TAP và attribution. Đối chiếu brief/AI-LOG có update giải thích việc mở PR đúng thực tế.
+- Reply @NhatVy177 bằng kết quả từng góp ý, findings còn lại nếu có, checks bạn tự chạy so với chỉ đọc. Không tự tích hợp #89.
+
+### PR #77 — new Admin reschedule/cancel expiry fix
+
+- OPEN/Draft; head `c0ce3490ec1b26f3d506f0e7f2b992bc49dfd894`. Base main `4239197898bc8e597bc9faee8e18beb17b60e6e7`. PR có cả cây tích hợp, nên review delta mới so với nền liên quan, không coi toàn bộ PR là source mới của Yến.
+- Yến bàn giao: https://github.com/NhatVy177/grad-studio/pull/77#issuecomment-7595012319.
+- Vy vừa phản hồi: https://github.com/NhatVy177/grad-studio/pull/84#issuecomment-7607280799. Vy báo replay đỏ 9/21, 12 fail; sau sửa 5 file R7/R8 57/57; đó là checks của Vy, không nhận là bạn tự chạy.
+- Lần tích hợp cũ #77 head `7503ebf` đã xong bằng `4c67cfd`. Phần mới cần review là test-first `60f7b7b`, source `8a4602e6e7e41cb893aa945370bf972d7f36b15e` và hồ sơ tới `c0ce349`. Không giao merge lại phần cũ hoặc coi fix mới đã nằm #84.
+- Đọc code/test/evidence/AI-LOG đầy đủ của phần mới; kiểm đúng ownership service/repository Admin, dùng shared `paymentExpired`/`gatewayDeadline`, lấy cùng một actual time sau booking lock cho cả quyết định và persistence. Settlement vẫn giữ thời điểm receipt trước lock. Không sửa shared helper.
+- Kiểm HTTP/DB cho schedule/cancel, cọc và remaining theo eligibility thật; biên bằng deadline; request chờ khóa qua hạn; legacy null metadata với URL server đã xác thực; lỗi 409 đúng deadline và dữ liệu bất biến khi từ chối. Phân biệt fixture HMAC test với giao dịch sandbox thật.
+- Đọc test đỏ và bằng chứng sau sửa; xác minh CI đúng head (Yến trỏ run `48606320229`), server 673/673 và binary còn FAIL theo log thật. Đọc giới hạn runner Windows, không tự sửa test/runner để xanh. Không bắt buộc lặp full suite chỉ để xác nhận transcript.
+- Lập đề xuất tích hợp local bằng merge commit, nêu ancestry/delta/conflict nếu kiểm được read-only và checks cần sau merge. Dừng trước thực hiện merge. Reply Yến tag @liberosis121; nếu cần Vy xác nhận phối hợp thì tag thêm @NhatVy177. Nêu rõ đã review gì và còn chờ tôi duyệt ghép, không báo đã tích hợp fix mới.
+
+### PR #90 — follow up the posted review after documentation corrections
+
+- OPEN, không Draft; head mới `e63351bf4419103bebc879144f4cb39c99ee8c36`, base `7d945ff`, 15 file theo metadata. Review cũ tại `8bfd59c` đã đăng thành công: https://github.com/NhatVy177/grad-studio/pull/90#pullrequestreview-6284912483.
+- Vy nhờ review lại: https://github.com/NhatVy177/grad-studio/pull/90#issuecomment-7607294090.
+- Đọc diff `8bfd59c..e63351b`, đủ file mới, và đối chiếu bốn góp ý cũ: hai dòng current CI dùng `gallery.md:443`; README nói đúng env copy/server env; ghi rõ guard `_test` không pin host và yêu cầu DB cô lập; chú thích `root-tests.tap` là spec reporter nhưng giữ bytes/tên lịch sử.
+- Kiểm không relabel/rerun số liệu cũ, không đổi smoke helper/checker/contract nếu báo chỉ sửa tài liệu. Không đòi sửa nit bằng code nếu cách ghi rõ giới hạn đã giải quyết góp ý.
+- Không đăng lại review payload cũ hoặc lặp ba inline cũ. Reply @NhatVy177 nêu góp ý nào đã được giải quyết theo diff thật, phần nào còn mở. Không Approve trong lượt này.
+
+### PR #86 and #84 — close the communication gap using existing evidence
+
+- #86 vẫn OPEN/Draft tại `4d2495db7b72b5b0a3cfca48e34e0bd27dafc151`. Yến nhờ ghép/kiểm Express: https://github.com/NhatVy177/grad-studio/pull/86#issuecomment-7590311612.
+- Việc này đã làm: merge #86 bằng `47d75bc`; đọc `checks/pr86-focus-guard-review-20261210.md` và evidence `checks/pr86-focus-guard-review/`. Guard Express 48/48 và các kết quả khác thuộc lượt Claude cũ, không phải rerun hiện tại. Xác minh ancestry và URL/blob evidence có thể truy cập trước khi trỏ nguồn.
+- Nếu chưa có reply đáp đúng yêu cầu này, phản hồi @liberosis121 rằng đã tích hợp và kiểm trên cây nào, dẫn commit/report thật cùng giới hạn. Không chạy lại harness/merge chỉ vì comment chưa được trả lời; không đóng các minor Admin F2/F3/F4 bằng suy đoán.
+- Published #84 vẫn OPEN/Draft tại `7d945ff`, khác local chứa CSS/evidence mới. Chưa được duyệt push local. Không dẫn file local chưa publish như thể người khác đã đọc được trên GitHub; nêu commit local và trạng thái chưa push nếu cần.
+- Phản hồi yêu cầu mới của Vy ở #84 về Admin expiry sau khi review #77; phân biệt fix #77 mới chưa tích hợp với gallery/staff expiry và focus đã xong. Không coi comment cũ nhờ push là quyền push tôi đã cấp.
+
+## Verification and communication rules
+
+Bạn ưu tiên review source/diff, raw transcripts và CI đúng SHA. Có thể chạy syntax/format/lint và targeted tests khi cần để phân xử finding. Chỉ dùng DB test `127.0.0.1:55437/gradstudio_test`, container `gradstudio-hang-pg17-test`; kiểm process/session trước, tuần tự, không reset DB đang được dùng. Không chạy full suite nhiều lần, gateway/SMTP thật hoặc script smoke Linux reseed trên Windows. Nếu cần export target hoặc temp artifacts, giữ riêng, dọn đúng tài nguyên do bạn tạo.
+
+Giữ binary `gallery.md:443` là FAIL theo log thực tế. Không sửa course checker/runner/API/contract/seed, bỏ strict hoặc tự chốt ngoại lệ. Coverage xanh và docs được sửa không làm toàn PA4/CI xanh. Không nhắc một fix đã kiểm trên nhánh khác như thể đã ở local/main/published #84.
+
+Mỗi phản hồi chỉ đăng sau khi có bằng chứng, tag đúng người, nêu SHA/phạm vi/giới hạn rõ. Bạn được dùng reply inline hoặc một summary COMMENT phù hợp, nhưng không lặp cùng nội dung ở nhiều nơi. Dùng UTF-8 body-file/structured API, kiểm head ngay trước post, đọc lại sau post và lưu URL/id thật. Nếu lỗi server, kiểm có tạo kết quả hay chưa trước khi quyết định retry; không probe/spam hoặc báo thành công khi chưa có readback.
+
+## Local handover for my review
+
+- Report mới trong `checks/`, tên theo clock thực tế. Lập bảng từng yêu cầu: URL gốc, người gửi, SHA được review, đã hoàn tất từ trước hay việc mới, bằng chứng, kết luận, reply URL và phần còn cần tôi quyết định. Nếu chưa xử lý hết, ghi đúng mục còn mở và lý do.
+- Nêu riêng đề xuất Approve nào đủ điều kiện về nội dung để tôi cân nhắc, cùng trạng thái CI; không thực hiện Approve. Nêu riêng đề xuất merge local #77/#89/#90 và thứ tự/phụ thuộc nếu phù hợp; chưa thực hiện. Không hứa CI xanh hoặc quyết định binary thay tôi.
+- Bạn tự ghi Claude AI-LOG thực tế với clock Asia/Saigon; Request chỉ trỏ brief này và commit chứa brief. Ghi đúng ai chạy checks và ai chỉ đọc evidence. Không viết/dự thảo Codex AI-LOG, không sửa root logs/logs:build.
+- Chạy `npm run check`, kiểm whitespace đúng file bàn giao (kể cả untracked), giữ byte/hash payload cũ và `client/dist/`. Ghi delta lượt mới riêng với hai file modified có sẵn.
+- Bàn giao để tôi review: findings theo mức độ, kết quả checks, reply URLs, danh sách file/English commit messages và các quyết định còn mở. Dừng trước stage/commit/push và mọi merge.
+
+### 2026-12-11 09:31 — Hằng — Integrate reviewed PA#4 updates and verify the final local tree
+
+## Request and authorization
+
+Tôi giao bạn tích hợp local các bản đã review của #77, #89, #90 và main đã có #87, sau đó kiểm cây kết quả bằng test/evidence thật. Bạn được tạo các merge commit local theo quy trình dưới đây; quyền này chỉ áp dụng cho các SHA đã pin, trên `hang/pa4-staff-gallery-api`. Không triển khai thêm tính năng hoặc tự sửa source của Vy/Yến khi phát hiện lỗi.
+
+Tôi chưa cho phép push, merge GitHub, sửa PR/base/Draft, đăng thêm comment/review hoặc quyết định ngoại lệ binary trong lượt này. Không Approve thêm PR. Bàn giao local để tôi và Codex review trước khi chốt hồ sơ và bước push #84.
+
+Đọc CODEX.md ở workspace cha, AGENTS.md, brief `docs/brief/entries/pa4/2026-12-11T09-08-hang-follow-up-tagged-pr-comments.md` tại `2660b76` và report `checks/tagged-pr-followup-20261211.md` tại `43c44c8`. Không gọi agent khác, không tạo worktree hoặc chạy song song.
+
+## Starting state and pinned targets
+
+- Workspace: `D:/BaiTapKi1Nam4/Web/Project/grad-studio`.
+- Local trước commit brief: branch `hang/pa4-staff-gallery-api`, HEAD `43c44c86a0efa2aac6fda24e47608202ee0dd800`; tracked tree/index sạch, chỉ `client/dist/` untracked. Brief này phải được commit trước khi giao bạn; kiểm HEAD và status thực tế lúc bắt đầu.
+- Published #84 vẫn OPEN/Draft ở `7d945ffed266e9f2ed2a0d7e9045bf84a65113a7`, chưa có các commit local mới và fix Admin mới. Không nhầm CI published với kết quả local.
+- #77 OPEN/Draft, head `c0ce3490ec1b26f3d506f0e7f2b992bc49dfd894`; source mới `8a4602e6e7e41cb893aa945370bf972d7f36b15e`, test-first `60f7b7b`. Phần cũ tới `7503ebf` đã tích hợp bằng `4c67cfd`; không làm lại.
+- #89 OPEN, head `87886057023009a651cb46ef440052386754616f`, base `7d945ff`. Tôi đã duyệt nội dung; Approve thực tế: https://github.com/NhatVy177/grad-studio/pull/89#pullrequestreview-6291917880.
+- #90 OPEN, head `e63351bf4419103bebc879144f4cb39c99ee8c36`, base `7d945ff`. Approve thực tế: https://github.com/NhatVy177/grad-studio/pull/90#pullrequestreview-6291918239.
+- Main snapshot `1ace55b6a31abda883b072bff6515f0f76e6b971`, đã có #87. Delta sản phẩm từ main cũ `4239197` gồm AdminNotifications, Layout, StudioHeader và studio-chrome.css; không coi là docs-only.
+- Codex đã đọc lại hai Approve: đúng tài khoản `TrucHang676`, trạng thái APPROVED và SHA nêu trên. Không viết lại thành Claude đã đăng hoặc có merge exception. Các COMMENT/reply trước và attribution được ghi ở report follow-up.
+
+Kiểm lại remote metadata/head/base và ancestry trước thao tác. Tích hợp đúng SHA đã pin; nếu nhánh remote có commit mới ngoài scope này, ghi rõ và dừng phần phụ thuộc để tôi quyết định, không tự lấy tip mới. Fetch objects được phép, không đổi nhánh hoặc sửa cấu hình Git toàn cục. Giữ lịch sử published, không rebase/amend/force-push.
+
+## Local merge sequence
+
+Tích hợp theo thứ tự: #77 `c0ce349` → #89 `8788605` → #90 `e63351b` → main `1ace55b`. Trước mỗi bước, xác minh phần chưa có trong local và đọc delta thật; không merge lại SHA đã là ancestor. Không cherry-pick/squash hoặc tạo synthetic commit thay lịch sử thật.
+
+Mỗi bước dùng `git merge --no-ff --no-commit <full-SHA>`, kiểm danh sách staged paths và diff trước khi chốt. Nếu sạch, chạy `npm run check` ngay trước **từng merge commit**, kiểm staged whitespace rồi commit dưới tên tác giả thật đang cấu hình (Truc Hang), message tiếng Anh mô tả nhánh vừa ghép; không AI co-author/sign-off. Đây là các merge commit được giao trong brief; các file report/docs mới của lượt này để chưa stage và chưa commit khi bàn giao. Chưa tạo các file hồ sơ lượt mới trước khi hoàn tất các merge, để tránh vô tình đưa chúng vào merge commit.
+
+Nếu có conflict, check fail hoặc xuất hiện delta ngoài dự kiến, không tự giải bằng cách lấy nguyên ours/theirs, sửa helper/source người khác hoặc đổi test/contract để xanh. Giữ trạng thái và báo file/trigger/evidence; dừng trước commit bước lỗi. Không tự reset/stash/abort để xóa dấu vết. Report follow-up đã thử merge-tree sạch, nhưng đó không bảo đảm working copy và targets hiện tại còn giống nhau.
+
+Sau mỗi merge, ghi parents/tree/hash thật và xác nhận blob/source của target được giữ. Các thay đổi O1/catalogue refresh, expiry gallery/staff, CSS form chữ lớn và focus #86 cũ phải được bảo toàn. Main #87 chạm shared header/layout; đọc kỹ giao thoa với CSS scroll-padding và header offset, không tự viết lại source nếu thấy regression.
+
+## Test environment and final verification
+
+Chỉ DB test `127.0.0.1:55437/gradstudio_test`, container `gradstudio-hang-pg17-test`. Kiểm URL host/port/database thực tế và process/session trước mọi seed/test; không in credentials. Được khởi động container test hiện có nếu Docker engine đã sẵn sàng và không có người/session khác dùng. Nếu Docker Desktop/engine chưa chạy hoặc DB chưa sẵn sàng, báo rõ phần nào chưa chạy; không thay bằng DB của Vy/Yến, deploy hay cổng khác và không ghi PASS. Không tự đổi cấu hình host để né vấn đề môi trường.
+
+Gateway/SMTP thật không được gọi. Dùng env test rõ ràng, random signing keys, `APP_NOW` đúng fixture và `UPLOAD_DIR` tạm ngoài source; không để lệnh npm vô tình nạp merchant/SMTP private từ `server/.env`. Chạy tuần tự; dừng Express/browser trước reset; không có nhiều test runner cùng reset DB. Đọc helpers/scripts trước khi chạy vì runner contract có reseed.
+
+Trên **cây đã có đủ các merge**, chạy một vòng kiểm có phạm vi rõ:
+
+1. Targeted server tests: `R7-admin-payment-expiry.test.js`, `R7-change-cancel.test.js`, `R7-gateway-expiry.test.js`, `R8-clock-backfill.test.js`, `R8-provider-policy.test.js`, `gallery-expiry-clock-regression.test.js`, `gallery-expiry-clock-controls.test.js`, `gallery-gateway-expiry-boundary.test.js`, `gallery-staff-payment-expiry.test.js` và `S4-rubric-gaps.test.js`. Dùng `--test-concurrency=1`; kiểm tên file tồn tại sau merge. S4 phải được chạy cùng source Admin mới, không chỉ trích 308/308 của Vy trên cây riêng.
+2. Full server suite **một lần** với DB riêng nói trên; giữ raw output/exit code, fail/cancel/skip/todo và SHA/tree nguồn. Đối chiếu count thực tế sau khi thêm cả 21 test Admin và 7 test S4, không ép khớp 673 hoặc 659 của các nhánh riêng. Root `npm test` và runner tests liên quan cũng chạy theo script thực tế. Không lặp full suite nếu không có thay đổi/failure cần xác minh.
+3. PA#4 full strict qua `checks/run-server-contract.mjs --output <report-path>` trên fresh seed/Express riêng từng file. Giữ runner/checker/contract nguyên bản. Chạy PA#3 normal bằng runner hiện có để kiểm tương thích. Lưu JSON/log và số example/file thật; nếu vẫn chỉ binary `gallery.md:443`, ghi FAIL rõ ràng. Không viết toàn PA4/CI xanh, không tự chốt merge exception.
+4. Client build ra thư mục tạm hoặc đường dẫn output riêng bằng Vite `--outDir` tuyệt đối, giữ `client/dist/` nguyên byte/hash. Kiểm regression các giao thoa thực tế của main #87: Admin bell đóng/mở/keyboard/focus và điều hướng qua menu/hash; header và request-form focus/notice khi chữ lớn; guard Admin proposal/create booking với response chờ. Ưu tiên harness có sẵn và output mới riêng, không ghi đè evidence cũ hoặc giảm assertion. Chọn các ca liên quan ở 360/768/1280 và chữ 200% theo phạm vi harness. Nếu cần mở rộng harness để ghi check mới, tách rõ khỏi source sản phẩm, giữ predicates cũ và báo delta. Không nhận headless AX là kiểm tay screen reader/contrast/cross-browser.
+5. `npm run check`, whitespace đúng file mới/sửa và per-file hashes của `client/dist/` đầu/cuối. Dừng resources do bạn tạo; chỉ stop container nếu bạn đã khởi động và không có session khác dùng.
+
+Nếu có lỗi mới ngoài binary, lưu red evidence, phân biệt lỗi thật với môi trường và báo owner; không tự sửa tính năng hoặc test/contract/checker. Nếu một điều kiện khiến test không thể chạy, hoàn tất các kiểm độc lập còn làm được rồi bàn giao rõ phần blocked, không dùng số liệu nhánh riêng thay kết quả tích hợp.
+
+## Documentation and handover
+
+Sau khi các merge đã chốt, thêm ghi chú tích hợp có ngày/giờ và SHA nguồn vào `BACKEND.md` để làm rõ: ghi chú Admin reschedule/cancel DB/Node/legacy tại các dòng 615/630 của bản #90 mô tả cây cũ `7d945ff`; cây local hiện đã có fix `8a4602e` qua #77. Nêu kết quả mới chỉ theo checks thật, local chưa push và #84 published còn ở SHA nào. Giữ đoạn lịch sử/câu chữ của người khác, dùng dated note để đính chính; không sửa nội dung seed/contract/source hoặc tự tuyên bố full sandbox/manual acceptance. File docs này chưa stage/commit khi bàn giao.
+
+Bạn tự tạo report mới và evidence trong `checks/`, đặt tên theo clock Asia/Saigon thực tế; ghi các targets, từng merge commit/parents/tree, delta chính, lệnh/môi trường/kết quả/SHA nguồn, checks chưa chạy, binary, giới hạn và các quyết định còn mở. Ghi nhận hai Approve #89/#90 là thao tác Codex đã thực hiện theo tôi duyệt, không phải bạn thực hiện. Không làm thêm thay đổi GitHub trong lượt này.
+
+Bạn tự ghi Claude AI-LOG thực tế, Request chỉ trỏ brief này và commit chứa brief. Ghi các merge commit thật, những checks bạn chạy và những kết quả chỉ đọc của Vy/Yến/CI, không viết Codex AI-LOG/draft và không sửa root logs/logs:build. Không sửa log lịch sử hoặc đổi SHA chứng cứ cũ để gán cho cây mới.
+
+Bàn giao các merge hashes thật, findings theo mức độ, report/evidence/docs/AI-LOG còn chưa stage, đề xuất nhóm file và English commit messages. Chạy check cuối cho hồ sơ; ghi rõ local verification không phải CI của published #84. Dừng trước stage/commit các file hồ sơ mới và mọi push/merge GitHub. Tôi sẽ review cây tích hợp và hồ sơ rồi mới quyết định bước tiếp theo.
+
+### 2026-12-11 10:08 — Hằng — Correct the integration record, report the flaky test and complete Nu validation
+
+## Request and scope
+
+Tôi giao bạn đính chính hồ sơ tích hợp sau review của Codex, báo cho Yến về test bị chập chờn và bổ sung Nu trên HTML đã lưu. Giữ nguyên source/test và bằng chứng đỏ của lượt tích hợp. Không push, merge, Approve hoặc sửa PR trong lượt này. Không chạy agent khác.
+
+Đọc CODEX.md ở workspace cha, AGENTS.md và brief tích hợp `docs/brief/entries/pa4/2026-12-11T09-31-hang-integrate-reviewed-pa4-updates.md` tại `7169561`. Kiểm branch/HEAD/index thực tế trước khi làm. Snapshot lúc Codex viết brief: branch `hang/pa4-staff-gallery-api`, HEAD `5a9d40d3b45383ca476f46bcb4c01b1dad09cc44`, `BACKEND.md` modified; report/evidence `checks/pa4-integration-20261211*` và Claude AI-LOG `docs/ai-log/entries/pa4/2026-12-11T09-57-hang-integrate-reviewed-pa4-updates.md` untracked; `client/dist/` untracked. Brief này phải được commit trước khi giao bạn.
+
+## Correct two descriptions
+
+1. Report và ghi chú mới trong `BACKEND.md` đang kết luận nguyên nhân chắc chắn là clock resolution/race, report còn nói “not a product failure”. Sửa để phân biệt fact với nhận định: full suite thực tế **FAIL 679/680**, tại assertion `Node actual clock also passed before release`, `R7-admin-payment-expiry.test.js:173`, trong callback giữ khóa và trước khi nhả khóa. Ba rerun file đạt 21/21. Các điều đó ủng hộ giả thuyết timing ở phần chuẩn bị test, chưa chứng minh chắc nguyên nhân và không biến full suite thành PASS. Nếu giữ số đo margin/offset, dẫn raw evidence và cách đo thực tế; nếu không có raw có thể đối chiếu, ghi rõ là chẩn đoán của phiên trước chưa được Codex xác minh. Không bịa số đo hoặc tái hiện lỗi để lấp dữ liệu thiếu.
+2. Report ghi “26 customer HTML” nhưng Codex đếm thực tế **18 HTML khách + 8 HTML guard Admin**, cộng 4 output công cụ, tổng **30 file raw có trailing whitespace**. Sửa đúng phân bố. Tạo danh sách chính xác 30 path trong report hoặc manifest riêng để lần kiểm staged chỉ exclude đúng các path đó. Bốn output là `client-build.txt`, `runner-tests.txt`, `customer-catalogue-16.txt`, `customer-catalogue-32.txt` trong thư mục evidence. Không sửa byte raw hoặc bật blanket exclusion.
+
+Giữ lịch sử kết quả, thêm mục đính chính có clock Asia/Saigon. Bạn tự thêm dòng **Update** vào Claude AI-LOG hiện có, giữ nội dung lịch sử, ghi kết quả/nhận định được sửa và Request chỉ trỏ brief này cùng commit chứa brief. Không viết hoặc dự thảo Codex AI-LOG.
+
+## Inform Yến, with evidence and the correct tag
+
+Tôi cho phép bạn đăng **một issue comment** trên PR #77 về test chập chờn này, sau khi đọc comment/review mới để tránh đăng trùng. Tag **@liberosis121**; có thể tag thêm **@NhatVy177** vì Vy đang phối hợp review. Viết tiếng Việt lịch sự, dễ thương, có cảm ơn, không agent attribution/co-author/sign-off.
+
+Nội dung cần có: source/test SHA đang kiểm; cây tích hợp `5a9d40d`; tên test và vị trí assertion; targeted 86/86, full suite 679/680 và ba rerun 21/21 với attribution đúng là các checks Claude chạy trong lượt tích hợp trước; lỗi xảy ra trước release, timing là nghi vấn cần Yến xác minh. Nhờ Yến kiểm sự đồng bộ giữa giờ Node và điều kiện chờ DB, giữ nguyên mục tiêu regression chờ khóa qua deadline. Không yêu cầu bỏ assertion/skip test hoặc sửa checker để xanh. Không hứa đã xác minh sản phẩm không có lỗi. Không tự sửa file test/shared fixture của Yến/Vy.
+
+Các file evidence chưa publish: nếu dẫn commit/path local, ghi rõ **chưa push, người khác chưa đọc được trên GitHub**, không tạo link blob giả. Có thể trích ngắn lỗi/summary đã khử dữ liệu nhạy cảm để Yến hiểu ngay. Đăng qua UTF-8 body-file hoặc structured API, đọc lại xác nhận tài khoản/nội dung/tag và lưu URL thật. Nếu đã có phản hồi phù hợp mới hơn, ghi lại thay vì đăng lặp. Nếu lỗi tool, không spam/probe.
+
+## Complete Nu on saved documents
+
+Lỗi cũ là runtime Java được gọi không tương thích. Codex kiểm `java` đang trỏ Temurin 11.0.33; hai đường dẫn lịch sử `C:/Program Files/Android/openjdk/bin/java.exe` và `C:/Program Files/Android/Android Studio/jbr/bin/java.exe` không có. Không suy ra đã kiểm hết mọi runtime trên máy.
+
+Tìm runtime Java 17+ đã có ở các vị trí tooling phù hợp trước. Nếu chưa có, được dùng archive runtime chính thức trong thư mục tạm để chạy checker: lấy từ nguồn nhà phát hành, xác minh checksum và version. Không cài installer/toàn cục, sửa PATH/JAVA_HOME hệ thống hoặc thêm dependency repo. Nếu không tải/xác minh/chạy được, báo hạn chế thật, không đánh dấu Nu PASS.
+
+Dùng đúng `vnu.jar` đã dùng cho evidence cũ nếu còn, xác minh version/hash và gọi Java bằng đường dẫn tuyệt đối hoặc PATH chỉ trong process. Validate **26 HTML đã lưu** (18 khách, 8 guard), giữ file đầu vào và hash nguyên vẹn. Không cần DB, Docker, browser hoặc chạy lại full suite để kiểm HTML có sẵn. Không cần gateway/SMTP. Nếu checker hoặc config đòi network ngoài phạm vi, ghi rõ; không dùng dịch vụ công khai để upload dữ liệu tùy tiện.
+
+Lưu kết quả bổ sung ở thư mục mới riêng trong `checks/pa4-integration-20261211/`, gồm danh sách input path/hash, runtime/checker version/hash, lệnh, exit code và errors/warnings từng file. Không sửa `results.json` cũ từ 47/48 thành 48/48 hoặc thêm check vào các lần 78/78, 77/77 đã chạy không Nu. Report tách lần Nu bổ sung khỏi browser evidence cũ. Nếu HTML có lỗi thật, lưu finding, không sửa HTML snapshot/source để làm xanh.
+
+## Preserve and hand over
+
+- Giữ toàn bộ 224 file evidence gốc byte/hash, payload review cũ và 99 file `client/dist/`. So danh sách/hash đầu-cuối bằng cùng thuật toán; file Nu/manifest mới phải tách rõ khỏi danh sách gốc.
+- Không sửa sản phẩm, test, shared helper, contract, seed, checker, runner hoặc các merge commit. Không rebase/amend/reset/stash. Không tác động DB hay tự khởi động Docker trong lượt này.
+- Binary `gallery.md:443` vẫn FAIL; server full suite vẫn FAIL theo lần chạy đã lưu. Nu bổ sung không thay thế test server hoặc CI published #84.
+- Chạy Prettier cho hồ sơ chỉnh/bổ sung, `npm run check`, kiểm whitespace đúng các file mới/sửa, giữ đúng 30 raw exclusions. Không format lại evidence gốc hoặc root logs/logs:build.
+- Bàn giao diff đính chính, Nu report/raw results, URL comment Yến hoặc lý do chưa đăng, findings và danh sách file/English commit messages. Dừng trước stage, commit và push; tôi sẽ review hồ sơ rồi quyết định bước tiếp theo. Bạn chỉ dọn runtime/thư mục tạm do bạn tạo khi đã lưu đủ evidence cần thiết.
+
+### 2026-12-11 10:26 — Hằng — Complete the remaining PA#4 verification and readiness work
+
+## Request and boundaries
+
+Tôi giao bạn xử lý trong một lượt các việc PA#4 còn mở mà có thể làm độc lập, đồng thời chuẩn bị đầy đủ phần cần tôi kiểm tay hoặc cần phối hợp Vy/Yến. Đọc toàn bộ brief, lập checklist rồi làm tiếp các mục không phụ thuộc khi một mục bị chặn; không dừng cả lượt chỉ vì đang chờ Yến. Không giao lại những kiểm tra đã hoàn tất chỉ để tạo thêm số liệu.
+
+Đọc CODEX.md ở workspace cha (ưu tiên bàn giao và quy tắc bắt buộc mới nhất), AGENTS.md, `docs/requires/PA4-rubric-express-back-end.md`, rubric milestones, `docs/team/KE-HOACH.md` §10, `docs/ai-log/README.md`, report tích hợp và các phần đính chính. Không gọi thêm agent, không tạo worktree hoặc reset/test song song.
+
+Lượt này là verification, documentation và chuẩn bị quyết định. Tôi chưa cho phép push, Approve thêm, merge local/GitHub, đổi PR/base/Draft, submit, tạo tag hoặc gửi nội dung cho môn học. Không tự sửa tính năng, test/fixture, helper, contract, seed, checker/runner hoặc CI để làm xanh. Phát hiện lỗi thì lưu evidence, xác định owner và đề nghị cụ thể. Với shared/source của Vy/Yến, phối hợp ownership trước khi có thay đổi.
+
+Tin gửi Vy/Yến trong lượt này **chỉ soạn để tôi gửi**; khi reply Vy phải tag @NhatVy177, reply Yến tag @liberosis121, cần cả hai thì tag cả hai, lịch sự/có cảm ơn. Không đăng nhắc lại khi đã có comment đúng nội dung. Không gửi cho người khác hoặc môn học.
+
+## Baseline: preserve completed work
+
+- Workspace `D:/BaiTapKi1Nam4/Web/Project/grad-studio`, branch `hang/pa4-staff-gallery-api`; trước commit brief này HEAD `34c1001fc063bc0eaa8ded2a82496ba3c03b87ce`. Tracked tree/index sạch, chỉ `client/dist/` untracked. Kiểm thực tế khi bắt đầu; brief phải commit trước khi giao bạn.
+- Bốn nhánh đã tích hợp local: #77 `c0ce349` qua `39035d2`; #89 `8788605` qua `04e1268`; #90 `e63351b` qua `c03373b`; main `1ace55b` (#87) qua `5a9d40d`. Không merge lại.
+- Hồ sơ đã commit: `26031cb` (BACKEND note), `808c12f` (report/evidence/Nu), `34c1001` (Claude AI-LOG). Đọc `checks/pa4-integration-20261211.md` tới cuối phần Correction, không dùng mô tả cũ đã bị rút lại làm kết luận.
+- Published #84 snapshot vẫn OPEN/Draft ở `7d945ff`; local chưa push. #89/#90 đã có Approve của Codex theo tôi duyệt: review IDs `6291917880`, `6291918239`. Không đăng thêm Approve hoặc nhận thao tác đó là bạn đã làm.
+- Targeted 10 server files 86/86; full suite **FAIL 679/680**; ba rerun file R7 Admin 21/21; PA4 **FAIL 174/175, 13/14 file**, binary `gallery.md:443`; root 224/224, PA3 162/162; Windows runner 6/7 do signal, không gán thành kết quả Ubuntu.
+- Browser tích hợp: bell 9/9, guard 47/48 (Nu step lỗi runtime), catalogue-32 78/78, catalogue-16 77/77. Nu bổ sung sau đó đã kiểm đúng 26 HTML, exit 0, 0 errors/warnings, input hashes khớp, control 3 errors. Không chạy lại Nu các HTML nguyên byte hoặc đổi browser JSON cũ để cộng check Nu.
+- Report/test/browser từng lượt có SHA và attribution riêng. Kết quả headless/AX/Nu không thay thế kiểm tay, screen reader, giao dịch sandbox hoặc CI trên local HEAD.
+
+## 1. Check the live coordination state, without changing it
+
+Đọc metadata, comment/review/inline threads mới của #77/#84 và các yêu cầu còn mở liên quan; phân trang và tránh search-only. Kiểm actual remote head trước kết luận. Snapshot 10:26: #77 `c0ce349`, #84 `7d945ff`, #89 `8788605`, #90 `e63351b`, main `1ace55b`, #88 OPEN head `9556f33`/base `7503ebf`; chưa có reply Yến mới sau comment sau đây.
+
+Comment đã báo test: https://github.com/NhatVy177/grad-studio/pull/77#issuecomment-7608524281. Nếu Yến đã trả lời hoặc push fix, review phần mới bằng code/diff/evidence, kiểm không bỏ assertion/skip và có giữ mục tiêu chờ khóa qua deadline. Không tự merge hoặc sửa file để áp dụng. Bàn giao SHA/delta/test cần chạy và đề xuất bước tích hợp riêng. Nếu chưa có, ghi đang chờ; không ping lại hoặc rerun full suite liên tục.
+
+Giữ kết luận test hiện tại đúng mức: assertion ở `R7-admin-payment-expiry.test.js:173` xảy ra trước release, timing là nghi vấn chưa chứng minh; không khẳng định đã loại trừ lỗi sản phẩm. Số đo đọc được từ raw chỉ là 14 margin `observed − deadline`, không phải offset PostgreSQL−Node của lần fail.
+
+## 2. Accessibility, browser and interaction gaps on the current integration
+
+Từ report cũ và diff main #87 chạm shared chrome, chọn matrix cần kiểm trên build hiện hành: khách F1/F3/F6/F9, Admin chat/booking và bell, staff/gallery ở các luồng giao thoa. Kiểm keyboard toàn tuyến, Tab/Shift+Tab, focus sau thành công/lỗi, thứ tự focus, focus visible/không dưới header, dialog/menu Escape và focus return, direct route/reload/Back, sign-in next/sai role, loading/error/retry/empty, cảnh báo/field errors, draft khi chuyển route và hành vi selection/payment conflict.
+
+Chạy những scenarios còn thiếu trên cây đã tích hợp: guard `main`, `text-200`, `extra`; khách `decline`, `pending-leave` bằng harness cũ và output mới riêng. Không sửa predicates hoặc thay fixtures cho xanh. Ưu tiên đúng ca thiếu, không chạy lại toàn bộ các suite đã có evidence nếu không có thay đổi liên quan. Liệt kê từng check chưa chạy hoặc không áp dụng, giữ các failure có sẵn theo tên để tránh lẫn regression mới.
+
+Kiểm 360/768/1280, text 200% và browser zoom thực sự theo khả năng môi trường; nêu rõ text enlargement khác browser zoom. Có thể kiểm geometry/AX/computed contrast tự động, nhưng báo đúng phương pháp và giới hạn (background/image/gradient/hover/disabled). Screenshot chỉ cho biết phần nhìn thấy, không chứng minh screen reader announcements.
+
+Admin minor **F2/F3/F4** từ `checks/yen-legacy-extras-admin-focus-review-20261210.md` vẫn là việc mở: F2 log chỉ nói nơi focus, trạng thái gửi ở màn rộng; F3 focus sau send/create lỗi; F4 callback `onBooked` trong try. Đối chiếu source hiện hành và chứng cứ hiện có, phân loại mức độ/owner; không sửa source Yến hoặc biến nit thành lỗi sản phẩm khi chưa có trigger thật. Soạn một tin tổng hợp ngắn để tôi gửi Yến nếu còn cần phối hợp.
+
+Chuẩn bị checklist kiểm tay ngắn, cụ thể từng route/control/kết quả mong đợi cho tôi: screen reader thông báo đề xuất/lỗi/alert, DevTools Accessibility pane, contrast khó đo tự động, cross-browser và thiết bị touch. Nếu có browser/AT khác sẵn và bạn thực sự chạy được, ghi tool/version và kết quả riêng; không cài hệ thống chỉ để đáp đủ danh sách. Không ghi tôi đã kiểm khi chưa nhận xác nhận.
+
+## 3. Main flow, payment and reminder acceptance
+
+Lập matrix G1–G11/F1–F11 cùng R1–R9/S1–S5: từng bước, role, API/route, điều kiện, evidence SHA/nguồn, còn thiếu gì. Dùng evidence đang có, bổ sung offline walk-through trên Express test cho khoảng trống thật (booking dùng chung, deposit/resource clash, shoot/upload/selection, remaining, final link/receive; sai owner/role và retry/reload ở các ranh giới). Các thay đổi trong DB chỉ qua API/fixture test hiện có có attribution rõ; không dựng state không hợp nghiệp vụ rồi nhận là luồng UI thật. Fixture-paid/offline gateway stub không phải sandbox settlement.
+
+Không tự gọi VNPay/ZaloPay/SMTP thật, không đọc/in merchant secrets, không gửi e-mail người thật. Chuẩn bị **một gói thao tác sandbox cho người dùng**: local app/build SHA, preconditions, vai trò, cách ghi booking/payment IDs, provider, thời điểm, amount, kết quả gateway và trạng thái app/DB sau refresh; lưu ý mất return/retry/expiry/replay, selection lock và nhận ảnh. Không đòi tôi gửi credentials qua chat. ZaloPay QR và VNPay nhập thẻ đã có lời xác nhận của Vy nhưng thiếu SHA/IDs/final status; không suy ra VNPay QR hay whole flow đạt.
+
+Bạn có thể hỏi tôi một lần các phần kiểm tay/sandbox cần tôi thực hiện và cách gửi kết quả đã bỏ dữ liệu nhạy cảm, rồi tiếp tục các phần độc lập. Nếu chưa có trả lời, giữ checklist chờ người làm, không suy elapsed time thành xác nhận và không chặn mọi việc khác. Không tự mở gateway order để thử lúc người dùng chưa thao tác.
+
+R9/SMTP thuộc Yến: audit evidence/code/config hướng dẫn, nhắc lịch theo earliest milestone/APP_NOW, idempotency và persistence sau restart. Chỉ chạy local capture/mock Mailpit nếu đã có môi trường test cô lập và cách chạy rõ; không đổi cấu hình host, không install service hoặc gửi ra Internet. Thiếu thì ghi owner/evidence cần bổ sung, không nhận R9 đạt qua code đọc.
+
+## 4. Binary checker evidence and decision packet
+
+Chuẩn bị một hồ sơ ngắn trong `checks/` về binary `gallery.md:443`: source example/request/response headers/bytes được kiểm bởi test nào, log strict FAIL đúng SHA/run, README của checker cho phép gì và code strict thực hiện gì, hai kết quả mâu thuẫn ở đâu. Giữ nguyên checker/runner/API/contract/strict; không đề xuất tắt gate, đổi ảnh sang JSON hoặc tự cấp ngoại lệ.
+
+Soạn sẵn nội dung để tôi/Vy gửi phía môn học, trỏ file/dòng/version/hash, cách tái hiện bằng test DB, expected/actual và câu hỏi xin xác nhận/correction chính thức. Không đăng/gửi. Nếu đã có quyết định thật mới của nhóm/môn học, trích đúng nguồn/phạm vi, không suy lời đề xuất cũ thành quyết định đã duyệt. Quyết định binary và merge vẫn mở nếu chưa có bằng chứng mới.
+
+## 5. Performance, reproducibility and course evidence
+
+Đọc tiêu chí thời gian/tài nguyên trong rubric PA4 thật. Benchmark #88 thuộc `7503ebf`, không phải cây có 680 tests. Full suite local gần 386 giây không phải benchmark 1 CPU/1 GiB. Audit nguồn SHA, commands, Node/PG, CPU/RAM/clock, test count và giới hạn, lập khoảng trống hiện hành; không chép số 265.770 giây của cây cũ thành số cây mới.
+
+Không tối ưu hoặc đổi test/concurrency/runner để đạt ngưỡng. Vì full suite đang có failure đã giao Yến, chưa chạy lại full suite/benchmark chỉ để thử may mắn. Chuẩn bị lệnh/kế hoạch benchmark cô lập để dùng sau khi owner giải quyết; nếu có kiểm reproducibility nhẹ không đụng DB thì làm. Chưa tự tích hợp #88 hoặc gọi đây là benchmark mới.
+
+Audit setup scripts, env.example, Node/PG versions, migration/seed/restart không seed và storage persistence theo evidence hiện hành. Bổ sung checks thật khi cần cho yêu cầu PA4, DB riêng tuần tự. Phân biệt cài locked dependencies `--ignore-scripts` với môi trường đang có node_modules; không phá working copy bằng reinstall tùy tiện.
+
+## 6. Documentation, self-assessment and hand-in readiness
+
+Audit tất cả 10 tiêu chí PA4 bằng file/test/commit/evidence cụ thể. Root `SELF_ASSESSMENT_REPORT.md` hiện còn PA#3: chuẩn bị **bản nháp PA4 riêng trong checks/**, đúng rubric, chưa thay root hoặc chốt điểm thay nhóm. Chỉ chấm provisional theo evidence nếu đủ cơ sở, còn thiếu ghi pending; không báo % hoàn thành hoặc tổng điểm tùy ý.
+
+Rà consistency của README/FRONTEND/BACKEND với cây local và published: main #87, S4 đã tích hợp, Admin expiry đã sửa, local checks thật, các kết quả FAIL và manual gaps. Giữ đoạn lịch sử của người khác; chỉ thêm dated local note nếu cần, không viết lại theo trạng thái tương lai sau push. Không chạm docs/requires, docs/pa1, docs/pa2, AGENTS/rules hoặc source người khác.
+
+Kiểm dossier entry/brief trỏ đúng commit thật, attribution ai chạy, test-before-code/contract history; lập checklist logs:build/logs:check cho lúc hand-in. Không rebuild root `AI-LOG.md`/`brief.md` trong lượt này. Nếu cần kiểm generated output, dùng bản export tạm, không đổi root logs hoặc tạo lịch sử giả.
+
+Chuẩn bị checklist release để Vy/nhóm quyết định: final tree/CI đúng SHA, build `client/dist/` lúc được giao release riêng, working .git/history, exclude node_modules/.env/uploads, marking.env private handoff, migrations/demo accounts/contract commands, self-assessment và zip name đúng rubric. **Không rebuild/chạm `client/dist/`, tạo zip nộp chứa secrets, tạo marking.env, tag hoặc submit.** Không tạo thêm top-level folder. Với items thuộc người khác, nêu owner và soạn tin tổng hợp cho tôi gửi.
+
+## 7. Push and CI: prepare, do not execute
+
+Kiểm local/remote ancestry và số commit chưa publish thực tế, có remote commit ngoài scope không. Chuẩn bị nội dung cập nhật #84 và tin gửi Vy/Yến, nêu local failure 679/680, runner Windows, Nu bổ sung và binary còn đỏ, nguồn evidence đã commit, phạm vi các Approve. Không cập nhật PR hoặc push; lần đề xuất push trước **chưa được tôi duyệt**.
+
+Nêu rõ hai đường tiếp: chờ Yến sửa rồi kiểm; hoặc xin tôi duyệt push Draft để lấy CI Ubuntu và publish evidence. Không tự chọn làm thay tôi. Merge GitHub và ngoại lệ binary là các quyết định riêng.
+
+## Environment, verification and stop
+
+Chỉ DB `127.0.0.1:55437/gradstudio_test`, container `gradstudio-hang-pg17-test`; không dùng cổng/DB khác. Kiểm session trước reset, không DB/test song song. Tôi đã cho phép mở Docker Desktop và container test để tiếp tục kiểm: chỉ khi cần và không có session khác, không đụng container người khác. Khi xong chỉ dừng những tài nguyên bạn đã khởi động; không tắt Docker nếu có công việc khác dùng.
+
+Dùng wrapper/env test không vô tình nạp gateway/SMTP private, random test signing keys và uploads tạm. Build client ra output riêng. Nếu cần Java 17+ cho **HTML mới**, ưu tiên runtime đã có hoặc archive chính thức tạm với checksum/version, không installer/PATH hệ thống; không validate lại 26 HTML cũ chỉ để thêm một lần PASS. Không đưa runtime/dependencies vào repo.
+
+Giữ nguyên byte/hash của `client/dist/` 99 file, evidence gốc/Nu trước và review payloads; lưu output mới vào thư mục riêng có tên theo clock. Kiểm hash đầu/cuối cùng thuật toán. Không giữ token/session/secret trong evidence; kiểm redact trước bàn giao, không in dữ liệu nhạy cảm ra console.
+
+Tạo **một report tổng hợp** trong `checks/`, matrix done/open/blocked theo bằng chứng, owner, tác động, việc cần tôi thao tác và các quyết định cần duyệt. Tách kết quả cũ được đọc với checks mới thực sự chạy; ghi đầy đủ failures và chưa kiểm. Bàn giao các draft tin nhắn/checklist trong file cùng report, không đăng.
+
+Bạn tự ghi Claude AI-LOG thực tế theo Asia/Saigon, Request chỉ trỏ brief này và commit chứa brief. Không viết/dự thảo Codex AI-LOG. Chạy `npm run check`, syntax cần thiết và whitespace đúng các file mới/sửa; raw evidence cần giữ byte thì liệt kê **exact paths** và lý do, không blanket exclude.
+
+Bàn giao trong một lượt: findings theo mức độ, matrix còn mở, report/evidence/drafts, checks thực tế, nhóm file/English commit messages và đề xuất bước tiếp theo. Dừng trước stage, commit, push hoặc mọi thao tác GitHub. Mục cần người/owner mà chưa có kết quả vẫn ghi pending rõ; không nhận đã hoàn tất toàn bộ PA4 khi còn dependencies.
+
+### 2026-12-11 10:34 — Yến — R7 clock synchronization
+
+Tool: OpenAI Codex (gpt-6.1-sol).
+
+Tôi là Yến. Hãy xử lý phản hồi mới của Hằng trên PR #77 về ca `R7 Admin cancel deposit persists expiry after waiting across the gateway deadline`. Làm trên nhánh `yen/bookings-admin`, worktree `D:\Temp\gs-yen-bookings`. Đọc [bình luận của Hằng](https://github.com/NhatVy177/grad-studio/pull/77#issuecomment-7608524281) trước khi bắt đầu.
+
+**1. Ghi brief.** Kiểm tra `git status`, fetch và xác nhận head #77. Mốc Hằng kiểm là `c0ce349`, source `8a4602e`, commit test đỏ `60f7b7b`. Cây `5a9d40d` chỉ có trên máy Hằng, nên dùng head đã push của #77 và ghi rõ SHA thực sự kiểm. Tạo entry brief PA4 theo quy ước repo, ghi nguyên văn prompt thực thi này, đúng giờ và model, rồi commit brief riêng trước khi sửa. Giữ lịch sử phiên điều phối ngoài brief và AI-LOG.
+
+**2. Xác minh điểm chập chờn.** Đọc `afterLockWait`, `waitUntilActualTimePasses` và assertion ở `server/test/R7-admin-payment-expiry.test.js:173` tại SHA Hằng nêu. Chạy lặp ca hủy cọc trên Node 22/PostgreSQL riêng. Quan sát lúc request thực sự bị chặn, deadline, `clock_timestamp()` của PostgreSQL và thời gian Node ngay trước khi nhả khóa. Giữ độ chính xác gốc khi đối chiếu timestamp. Ghi rõ lần nào tự tái hiện được, lần nào là kết quả Hằng báo. Ba lượt xanh riêng lẻ chưa giải thích được lần full suite đỏ.
+
+**3. Sửa đúng phạm vi.** Nếu xác nhận điều kiện chờ có thể kết thúc khi PostgreSQL đã qua deadline mà Node chưa tới, tôi đồng ý cho sửa riêng phần đồng bộ thời gian của test đã commit. Giữ khóa cho tới khi **cả hai đồng hồ đã quan sát tới hoặc qua deadline**, dùng điều kiện chờ có timeout và ghi giá trị quan sát được nếu timeout. Giữ bằng chứng request đã chờ khóa từ trước deadline, các assertion HTTP và trạng thái payment lưu trong DB sau khi nhả khóa. Không dùng sleep cố định, retry cả test để lấy kết quả xanh, skip hoặc nới kỳ vọng. Commit phần ổn định test riêng để Vy và Hằng thấy chính xác thay đổi so với `60f7b7b`. Nếu bằng chứng chỉ ra lỗi sản phẩm, tách ca tái hiện và bản sửa source theo quy trình test trước code.
+
+**4. Kiểm sau sửa.** Chạy lặp các ca chờ khóa cho đổi lịch, hủy cọc và hủy khoản 70%, sau đó chạy cả file R7 và full server suite với `--test-concurrency=1`. Ghi số lượt và mọi lần fail. Trên bản sao riêng, kiểm rằng regression sau khi chỉnh bước chờ vẫn bắt được hành vi sai của source trước `8a4602e`. Chạy `npm run check` và các gate liên quan.
+
+**5. Ghi AI-LOG và bàn giao ngay trên #77.** Tạo và commit entry AI-LOG PA4, ghi môi trường, SHA, kết quả trước/sau, giới hạn tái hiện và lý do chỉnh test đã commit. Push thường lên chính #77, giữ Draft, đối chiếu CI của head vừa push. Sau đó **comment trên PR #77, tag `@TrucHang676` và `@NhatVy177`**. Nêu nguyên nhân đã xác minh, **SHA commit giải quyết vấn đề**, head đã push, số lượt chạy, kết quả full suite và link CI. Nhờ Hằng lấy đúng head mới rồi chạy lại full suite trên cây tích hợp của Hằng. Nếu chưa xác minh được nguyên nhân hoặc chưa có bản sửa, báo trung thực SHA đã kiểm, số lượt chạy và dữ liệu còn cần từ Hằng. Gửi lại tôi link bình luận và SHA.
+
+### 2026-12-11 11:50 — Vy — Booking review contract
+
+Tool: Codex, GPT-6.
+
+Request (verbatim, line wrapping normalised):
+
+> Làm contract cho chức năng đánh giá sau booking trên nhánh vy/booking-reviews từ bản tích hợp mới nhất. Chưa code API/UI.
+>
+> Đọc AGENTS.md, kế hoạch và contract hiện có trước.
+> Quy định:
+> - Chỉ khách sở hữu booking Hoàn thành được đánh giá.
+> - Mỗi booking một đánh giá: 1–5 sao và nhận xét.
+> - Server lấy người đánh giá từ tài khoản đăng nhập.
+> - Khách xem lại đánh giá sau khi tải lại trang.
+> - Ghi rõ việc hiển thị công khai, dữ liệu trả về, validation và lỗi quyền, chưa hoàn thành, đánh giá trùng.
+> - Bổ sung ví dụ request/response và bảng endpoint.
+>
+> Giữ nguyên Chi tiết booking. Giao diện sau này chỉ thêm “Trải nghiệm của bạn” và modal theo hình 2 đã duyệt.
+> Chưa thêm sửa/xóa đánh giá hoặc phản hồi của Admin.
+> Không sửa phần catalogue của Hằng.
+>
+> Ghi brief trước, AI-LOG sau bằng kết quả thật.
+> Chạy check, commit riêng contract và push.
+> Báo contract để mình duyệt trước khi viết test/code.
+> Chưa tạo PR, không tự merge.
+
+Scope and starting point:
+
+- Separate worktree `D:/Nam4/Web/Project/grad-studio/vy-booking-reviews`, branch `vy/booking-reviews`, starting from published `origin/yen/bookings-admin` at `b325a1f` (contains the #84 integration at `7d945ff`). This is not a claim that #77 or #84 has merged into main. Main was inspected at `1ace55b`.
+- Read the repository rules, plan §5 and §10, PO decisions, and the current customer booking, gallery, catalogue and API index contracts before drafting. The external B5 proposal is context, not an approved endpoint specification.
+- This explicit request authorises drafting the B5 contract now, before the plan §5 date of 17 December. Keep it on this unmerged branch until Vy approves the contract and later implementation is checked. Do not change gates to conceal the currently missing endpoints.
+- Write a separate review resource and update only the shared API index. Leave `catalogue.md`, catalogue code, mock, seed, migrations, tests and client/server source unchanged.
+- No booking is completed in the current seed. Success examples must complete an existing eligible booking through the documented final-link and receipt operations, not a seed edit or an invented completed fixture.
+- Run `npm run check` before each commit; verify example syntax and endpoint coverage without claiming runtime success for an unimplemented contract. Record actual checks in a separate AI-LOG entry, commit and push. No PR or merge.
+
+- **Update (2026-12-11 11:52):** Source inspection found that GS-1022 belongs to the already seeded customer An (`u-an`), not `customer2`. The checker resolves token placeholders only from the demo tables in FRONTEND.md/BACKEND.md. Announced the minimal additional documentation change to Vy: add An's existing credentials as a row in Vy's BACKEND.md demo table so fresh-seed success examples can use `{{token:an}}`. Do not change the seed, authentication or the other members' resource contracts.
+
+### 2026-12-11 12:07 — Vy — Implement approved booking reviews
+
+Tool: Codex, GPT-6.
+
+Request (verbatim, line wrapping normalised):
+
+> mình duyệt contract reviews.md. Tiếp tục nhánh vy/booking-reviews, triển khai API và giao diện review.
+>
+> Theo contract đã commit:
+> - Chỉ chủ booking Hoàn thành được đánh giá một lần.
+> - Lưu PostgreSQL; server xác định người đánh giá.
+> - Triển khai gửi, xem lại và danh sách công khai.
+> - Chặn gửi trùng, kể cả nhiều yêu cầu đồng thời.
+> - Giữ kín các trường booking/tài khoản không công khai.
+>
+> Giữ nguyên toàn bộ Chi tiết booking. Chỉ thêm khối “Trải nghiệm của bạn” và modal theo hình 2 đã duyệt.
+> Gửi thành công thì hiện đánh giá đã lưu; tải lại vẫn còn.
+> Có tải/lỗi/thử lại, giữ nội dung nhập khi gửi lỗi.
+> Không sửa catalogue của Hằng.
+>
+> Đọc AGENTS.md và contract trước. Ghi brief trước; viết và commit test đỏ rồi mới triển khai.
+> Không thêm dependency, sửa seed hoặc hạ kỳ vọng test.
+> Nếu cần đổi contract/phạm vi thì báo tôi trước.
+>
+> Chạy check, test liên quan, strict contract reviews.md, build và kiểm giao diện 360/768/1280.
+> Chuẩn bị GS-1022 của An thành Hoàn thành qua API gửi link ảnh và Nhận ảnh hiện có, không sửa seed.
+> Khởi động web, gửi link và tài khoản để tôi test review.
+>
+> Ghi AI-LOG bằng kết quả thật; commit và push.
+> Báo phần đạt/chưa đạt. Chưa tạo PR, không tự merge.
+
+Scope:
+
+- Continue the existing isolated worktree/branch at `1d9a377`. Contract `dbcde73` is approved by this request; do not change endpoint behaviour or add catalogue work.
+- Commit this brief before tests. Add HTTP/database regression tests, run against the unimplemented endpoints, record failures and commit tests before implementation. Use a separate disposable test database.
+- Add a separate booking-review table/migration, routes/controllers/services/repository and API client/card/modal only. Preserve the existing booking-detail sections and Hằng's catalogue. No dependency, seed or course checker changes.
+- Run the relevant checks, tests and the strict review contract; test the new UI at 360/768/1280 including errors, keyboard behaviour and persisted reads. Record actual results afterwards.
+- Prepare a separate demo database by the existing seed command, then complete GS-1022 via final-link/receive HTTP. Leave the review unsubmitted for Vy to test. Start the actual app with its own ports/database; report URL and account. Commit/push without a PR or merge.
+
+### 2026-12-11 12:31 — Hằng — Integrate the R7 clock synchronization and fix customer gallery and hero focus
+
+## Request and permissions
+
+Tôi giao bạn ghép bản ổn định test R7 mới của Yến vào cây tích hợp local, kiểm lại server, rồi sửa hai lỗi bàn phím thuộc phần tôi: F-C focus ảnh F9 bị thanh đáy che và F-E chấm hero F1 nằm ngoài màn hình khi chữ lớn. Giữ nguyên evidence đỏ và tạo kết quả sau sửa riêng, đối chiếu bằng cùng checks.
+
+Bạn được tạo **một merge commit local** cho đúng head #77 đã pin bên dưới, theo quy trình check trước commit. Source UI của lượt này và hồ sơ mới phải để chưa stage/commit khi bàn giao. Tôi chưa cho phép push, merge GitHub, Approve, sửa PR/base/Draft hoặc đăng thêm phản hồi. Tin gửi Vy/Yến chỉ soạn để tôi gửi, tag đúng @NhatVy177/@liberosis121, lịch sự và có cảm ơn.
+
+Đọc CODEX.md ở workspace cha, AGENTS.md, brief tổng hợp `docs/brief/entries/pa4/2026-12-11T10-26-hang-complete-remaining-pa4-verification.md` tại `01944cf` và ba report PA4 mới. Không gọi agent khác hoặc tạo worktree/song song.
+
+## Baseline and scope already completed
+
+- Workspace `D:/BaiTapKi1Nam4/Web/Project/grad-studio`, branch `hang/pa4-staff-gallery-api`. Trước commit brief này HEAD `dd0aa3840263cca1344058e20c4fa7a8753ce852`; tracked tree/index sạch, chỉ `client/dist/` untracked. Brief này phải được commit trước khi giao bạn; kiểm HEAD/status thực tế lúc bắt đầu.
+- #77 cũ `c0ce349`, #89 `8788605`, #90 `e63351b` và main `1ace55b` đã tích hợp qua `39035d2`, `04e1268`, `c03373b`, `5a9d40d`. Không merge lại các phần này hoặc giao review lại toàn bộ.
+- Hồ sơ verification mới đã commit: `59c7cd5cd6777bc152b0981d58c6ce1cbb48950a` (381 evidence files, giữ cả 45 ảnh failure), `be4b811fc73b7cdfeb43c0b3073843182fce545b` (ba report), `dd0aa38` (Claude AI-LOG).
+- Report: `checks/pa4-remaining-verification-20261211.md`; red evidence: `checks/pa4-remaining-verification-20261211/`. Matrix 431/447: F-C 5 cấu hình, F-E 1, F-D 10 (native date/time ring, cần người). Full server cũ vẫn **FAIL 679/680** trên cây trước bản đồng bộ test mới. Không xóa/relabel các kết quả đó.
+- Published #84 gần nhất vẫn OPEN/Draft tại `7d945ff`, local chưa push. Binary strict `gallery.md:443` vẫn FAIL, chưa có exception. Nu/guard/khách/F9 acceptance, offline walk-through và các manual gaps giữ attribution/SHA gốc.
+
+## A. Integrate Yến's exact synchronization update
+
+Target #77: **`b325a1f9656019d697e04914a8fa3f7b0d46c5ab`**. Delta từ `c0ce349`: brief `1801e56994f9dd11eedca863221f01886dcb6595`, test `f3c80e8bd60cdcc873649425efb5d243d5f63a73`, hồ sơ `b325a1f`. Chỉ test đồng bộ và ba file brief/AI-LOG thay đổi; product source vẫn `8a4602e`.
+
+Đọc phản hồi mới: https://github.com/NhatVy177/grad-studio/pull/77#issuecomment-7609312726. Yến cho phép rõ việc chỉnh riêng đồng bộ của test đã commit trong brief của Yến; không dùng quyền đó để sửa test/shared fixtures khác. Đối chiếu diff/head thật trước merge, nhất là timeout đơn điệu, giữ độ chính xác microsecond của deadline, điều kiện cả Node/PostgreSQL qua deadline, bằng chứng request bị chặn trước hạn và assertions HTTP/payment không bị nới.
+
+Codex đã đọc CI run `48709448723` đúng `b325a1f`: server 673/673, gates SUCCESS, backend FAIL chỉ `gallery.md:443`, 13/14 file. Đây là CI trên nhánh Yến, không thay kết quả cây tích hợp có 680 tests. Raw local probe/repetition của Yến nằm ignored theo AI-LOG; số 30/30 và old-source 0/3 là Yến báo, chưa được Codex chạy lại. Không nhận đã tái hiện đúng assertion fail 679/680 trên máy tôi chỉ từ probe của Yến.
+
+Kiểm lại metadata/remote head trước thao tác. Nếu remote có SHA mới ngoài scope hoặc target đã có trong local, báo và xử lý theo ancestry, không tự đổi sang tip chưa pin. Fetch được phép, không checkout/reset/stash/rebase/amend. Trước khi sửa UI hoặc tạo hồ sơ mới, merge đúng full SHA bằng `--no-ff --no-commit`, kiểm staged paths/blobs/parents/tree; chạy `npm run check` và staged whitespace ngay trước merge commit. Author thật Truc Hang, message tiếng Anh, không AI co-author/sign-off. Nếu conflict/check fail/delta bất ngờ, giữ trạng thái và báo trước khi tự giải. Sau commit ghi hash thật; không đưa source UI hoặc report mới vào merge commit.
+
+Chạy file R7 Admin sau sửa, rồi **full server một lần** với `--test-concurrency=1` trên cây có S4 và source tích hợp. Ghi count thực tế, mọi fail/cancel/skip/todo, duration/SHA/tree và clock logs nếu lỗi. Không ép count, không retry cả suite để lấy xanh; không sửa test/helper nếu fail. Có thể chạy lại targeted ca cụ thể để chẩn đoán, ghi đầy đủ số lượt và lý do. Nếu full suite xanh, đó là kết quả mới riêng; evidence FAIL 679/680 cũ vẫn giữ. Không cần lặp full PA3/PA4 vì chỉ thay đồng bộ test, trừ khi có delta ngoài dự kiến hoặc finding khiến thực sự cần; kết quả strict binary hiện có vẫn FAIL.
+
+## B. Fix customer-owned F9 focus under the sticky bottom bar
+
+Red evidence F-C: matrix `shell-matrix/results.json`, `shell-matrix.txt`, ảnh `016-linh-chon-anh-GS-1020-w768.png`, `032-linh-chon-anh-GS-1020-text200-w1280.png` và các failing stop liên quan. Focus checkbox hoặc nút xem lớn của ảnh bị `.cu-g-bar` che hoàn toàn khi Tab; đang trong viewport không có nghĩa là nhìn thấy.
+
+Đọc source `client/src/components/customer/gallery/ChoosePhotosView.jsx`, `gallery.css`, logic `useBarSticks` hiện có và CSS scroll-padding của khách. Ưu tiên CSS nhỏ, scope trang chọn ảnh. Nếu cần đo chiều cao bar động hoặc thay JSX/logic trong component F9 của tôi, chỉ làm phần tối thiểu có chứng cứ; không đổi shared hook/helper của Vy/Yến, ScrollManager/shared header hoặc behavior thanh toán.
+
+Giải pháp phải giữ focus nhìn thấy khi Tab **và Shift+Tab**, ở cả checkbox và zoom button, khi bar cao thay đổi do message/wrap/font, khi bar chuyển static vì quá cao và khi tới cuối grid. Không giả định một chiều cao px cố định cho mọi trạng thái, không dùng overflow hidden hoặc giảm kích thước chữ/tap targets để giấu lỗi. Nếu dùng observer/root style, cleanup khi route rời đi, không làm hỏng header offset của chat/request hoặc các trang khác. Không bỏ sticky/action, xóa control khỏi tab order hoặc tự scroll khi user đang chủ động tương tác khác để né test.
+
+Giữ selection/draft, limit, dialog ảnh, payment lock/conflict/retry, API calls và label/semantics nguyên nghiệp vụ. Không sửa docs/api, mock, server hoặc thêm dependency.
+
+## C. Fix customer-owned F1 hero dot focus at large text
+
+F-E: `shell-matrix/stop-shots/001-public-text200-w360.png`, probe focus `.f1-hero-dot` “Ảnh 1” lệch trái khoảng -127px, bị clip toàn bộ ở text 200%/360px. Đọc `client/src/components/catalogue/HomeHero.jsx` và `catalogue.css` (dots/play/list layout), tái hiện từ đúng config trước sửa.
+
+Ưu tiên CSS layout giữ dots/play trong vùng nhìn thấy khi text lớn/narrow, không đổi ảnh/nội dung hoặc thiết kế ngoài phạm vi cần thiết. Giữ tên accessible, current-slide indication, play/pause, keyboard/autoplay policy; không che control bằng display:none, bỏ tabindex hoặc shrink target để hết failure. Kiểm pause/play chỉ xuất hiện khi focus vẫn dùng được và không che dots. Không mở rộng sang refactor carousel/shared chrome.
+
+F-D native date/time ring và Admin F2/F3/F4 chưa được giao sửa: giữ là open/needs manual đúng report, không sửa source Yến hoặc diễn giải headless thành kiểm tay. Nếu phát hiện lỗi khác, lưu và báo riêng trước khi mở rộng source.
+
+## D. Verify the UI fix without weakening the baseline
+
+Giữ nguyên 381 file evidence cũ và predicates/checks của `shell-matrix.browser.mjs`. Lưu before/after vào thư mục mới riêng; dùng red baseline committed nếu môi trường/source khớp, nêu rõ không phải rerun trước sửa khi chỉ đọc baseline. Rebuild client ra output tạm sau sửa, không chạm `client/dist/`.
+
+- Rerun cùng matrix 19 routes × 7 configs và các flow checks. Đối chiếu 447 check names/predicates; nếu cần thêm check chỉ bổ sung có mục tiêu, không giảm/xóa/đổi chuẩn pass để né failure. Sáu nhóm check thuộc F-C/F-E cần được đối chiếu sau sửa; mười F-D vẫn có thể đỏ và phải report, không hứa matrix full PASS. Zoom emulation vẫn gọi đúng là emulation, không phải Ctrl+ zoom thật.
+- Bổ sung targeted reverse-Tab/end-of-grid cho F9, thông báo bar wrap, font 16/32 và bar static; F1 360/768/1280, text200/narrow, pause/play + dots. Kiểm geometry cùng ảnh failure trước/sau, không dựa một điểm hit-test để kết luận toàn bộ control visible. Giữ điều kiện không tràn ngang, focus ring/target/name.
+- Rerun F9 acceptance `unpaid`, `paid-link`, `final-link` (baseline 80/80, 38/38, 40/40), đặc biệt dialog close/focus, chọn ảnh/lưu, live payment/draft và receive. Dùng offline test/stub đã có, không gọi gateway thật.
+- Kiểm regression request/chat scroll-padding ở chữ 32px khi root styles F9 có thay đổi và sau navigation ra/vào F9; dùng scenarios phù hợp từ harness có sẵn, không lặp mọi full browser suite nếu source không liên quan.
+- Nu trên HTML mới thôi, lưu hashes/runtime/version thật. Java 21.0.8 **đã tìm thấy** ở `C:/Program Files/Android/openjdk/jdk-21.0.8/bin/java.exe`; kiểm lại version lúc chạy. Không dùng `openjdk/bin/java.exe` không tồn tại để kết luận máy chỉ có Java11. vnu.jar cũ hash `92b0cb70…` được dùng nếu xác minh khớp.
+- Chạy syntax phù hợp, `npm run check`, build output riêng và staged/unstaged whitespace theo phạm vi thực tế. Test đỏ môi trường không biến thành sản phẩm PASS.
+
+## Environment, evidence and handover
+
+Chỉ DB test `127.0.0.1:55437/gradstudio_test`, container `gradstudio-hang-pg17-test`. Không dùng DB 5432 của Yến hoặc nguồn remote. Được mở Docker Desktop/container test khi cần và không có session khác; kiểm process/session trước mỗi reset, chạy tuần tự, chỉ dừng tài nguyên bạn tạo khi không có người khác dùng. Gateway/SMTP private không nạp vào server test; random JWT/signing keys, APP_NOW theo fixture, uploads tạm. Không secrets trong report/evidence.
+
+Giữ toàn bộ `client/dist/` 99 file và evidence/payload cũ byte/hash; so đầu/cuối cùng thuật toán. Chỉ cleanup tài nguyên tạm bạn tạo. Không sửa root logs/logs:build, contract, fixtures shared hoặc snapshots cũ.
+
+Tạo report mới theo clock Asia/Saigon, source UI diff nhỏ và giải thích cause chỉ theo evidence, merge hash/source tree, server TAP mới, before/after matrix/ảnh/Nu, check nào còn đỏ/chưa chạy và nhóm file/English commit messages. Snapshot thông tin “đang chờ Yến” trong report cũ giữ lịch sử; report mới ghi Yến đã xử lý tại `b325a1f` và kết quả cây tích hợp mới theo thực tế. Không chép số 673/673 từ CI Yến thành kết quả local 680 tests.
+
+Bạn tự ghi Claude AI-LOG thực tế; Request chỉ trỏ brief này và commit chứa brief. Không viết/dự thảo Codex AI-LOG. Gợi ý chia commit UI F9, UI F1, harness/evidence/report và Claude AI-LOG; chưa stage/commit các nhóm đó. Chỉ merge commit ở mục A được giao tạo trong lượt này. Bàn giao để tôi/Codex review rồi dừng trước push và mọi thao tác GitHub.
+
+### 2026-12-11 12:43 — Vy — Review spacing and star entry
+
+Tool: Codex, GPT-6.
+
+Request (verbatim, line wrapping normalised):
+
+> khoảng cách giữa các form đang lệch nhau nhen , form đánh giá bị thấp hơn khá là nhiều
+> hiện 5 ngôi sao nma k cho nhấn chọn, bạn cho nhấn chọn luôn nha, khi nhấn chọn x là hiện form đánh giá lên, (lúc này số sao đã đánh được lưu từ ban đầu nhen)
+
+Scope:
+
+- Continue `vy/booking-reviews` from `cc94aca` in the same isolated worktree. Read AGENTS.md and the current approved contract/component/styles before changes.
+- Remove only the review card's additional top margin; its existing parent already supplies the same spacing token as the other cards. Do not rearrange existing booking-detail sections or change shared spacing tokens.
+- Make the five eligible empty-state stars genuine labelled buttons. Activating a star opens the existing dialog with that exact rating selected. Keep the existing write-review button and preserve modal focus restoration to the control that opened it.
+- Selection is a local draft, not a stored review. No POST or PostgreSQL change until the customer submits the form. Keep completed-owner eligibility, current validation, error handling and existing submitted-review rendering.
+- No contract/API, dependency, catalogue or shared seed changes. Do not reset the human's running demo or delete any submitted review for UI verification.
+- Commit the brief before changes. Add a focused browser regression for the star-entry interaction before changing production code; use browser-only interception for safe UI fixtures and observe that no POST occurs. Check 360/768/1280, build, and the updated browser states. Record actual results in a separate AI-LOG entry. Commit/push on the same branch; no PR or merge.
+
+### 2026-12-11 13:43 — Hằng — Correct the customer focus fix after code review
+
+## Request and preserved work
+
+Tôi giao bạn hoàn tất hai điểm review của bản sửa focus F9/F1 trước khi tôi duyệt commit source. Đọc CODEX.md ở workspace cha, AGENTS.md và brief gốc `docs/brief/entries/pa4/2026-12-11T12-31-hang-integrate-r7-sync-and-fix-customer-focus.md` tại `15f4af0`. Không gọi thêm agent.
+
+Snapshot trước commit brief này: branch `hang/pa4-staff-gallery-api`, HEAD `365673bf554c496d4d64fb989c708949f2c963e1`. Ba file UI đang modified: `client/src/components/customer/gallery/useBarSticks.js`, `gallery.css` và `client/src/components/catalogue/catalogue.css`; report/evidence `checks/pa4-r7-sync-customer-focus-20261211*` cùng Claude AI-LOG `docs/ai-log/entries/pa4/2026-12-11T13-40-hang-integrate-r7-sync-and-fix-customer-focus.md` untracked. Không xóa hoặc ghi đè phần đã làm. Brief này phải được commit trước khi giao bạn.
+
+Codex đã đọc TAP xác nhận full server mới **680/680**, không fail/cancel/skip/todo, 346.535 s; matrix **437/447** còn 10 F-D; targeted **55/86 → 86/86**, check names khớp. Đó là checks bạn đã chạy, Codex đọc lại, không phải Codex rerun. Giữ nguyên merge `365673b`, evidence cũ 679/680, matrix đỏ và toàn bộ kết quả đã bàn giao. Không cần rerun full server/DB vì các sửa tiếp dưới đây chỉ là UI/harness, trừ khi có lỗi mới chứng minh cần kiểm thêm.
+
+## 1. Guard the F9 focus handler when the bar is hidden
+
+Review tĩnh: `useBarSticks.js:23` trả null khi bar.offsetHeight bằng 0 nên không đổi state `sticks`; initial state là true. Effect mới ở dòng 68 chỉ kiểm `bar` và `sticks`. Tại desktop (CSS `min-width:80rem`, bar display:none), listener có thể vẫn hoạt động. Rectangle của bar ẩn có top 0; điều kiện dòng 83 `box.bottom > bar.getBoundingClientRect().top` có thể dẫn tới `scrollIntoView({block:'end'})` cho control đang hiển thị bình thường. Report/harness hiện chỉ xác nhận control nhìn thấy và property unset hoặc 0px, chưa chứng minh không có cuộn thừa. Codex chưa chạy browser để tái hiện riêng trigger này.
+
+Bạn kiểm trigger thật trước khi kết luận, lưu before probe: mở F9 ở cấu hình bar ẩn (bao gồm 1280 px/text16), focus control đang nằm hoàn toàn giữa header và đáy viewport, kiểm scroll trước/sau và điều kiện handler thực tế. Kiểm cả resize từ mobile đang sticky sang desktop ẩn, và quay lại; kiểm bar static. Nếu tái hiện được, sửa tối thiểu để logic tránh đáy bar chỉ dùng bar đang thật sự hiện và đang dính. Không coi `sticks === true` là đủ chứng minh visibility. Nếu không tái hiện, giải thích bằng code/trạng thái/probe đủ để loại trừ điều kiện trên, không dùng 86/86 cũ làm câu trả lời.
+
+Giữ khả năng đưa control dưới header vào vùng nhìn thấy khi cần; không đổi một lỗi thành việc bỏ guard header. Khi control đã hoàn toàn visible thì không ép cuộn; khi bị sticky bar/header che thì vẫn reveal. Đo/cleanup property, observer/listener đúng khi hide/static/unmount/route change; không tác động source/shared hooks của người khác hoặc global header. Không tự cuộn mouse/touch khi không cần.
+
+Thêm check có mục tiêu cho visible control không bị cuộn thừa, hidden/static bar và resize transitions, trong harness mới hoặc phần bổ sung riêng. Giữ nguyên 447 matrix checks và 86 targeted checks/predicates cũ; không đổi chuẩn pass để che lỗi. Lưu before/after mới riêng, không sửa ảnh/JSON hoặc raw evidence đã bàn giao.
+
+## 2. Replace the F1 magic-number threshold
+
+`catalogue.css:406` dùng `clamp(0rem, (5 * var(--tap-size) + 2 * var(--space-4) - 100%) * 1000, var(--tap-size))` để giả lập thêm một hàng khi dots wrap. Tôi chưa duyệt ngoại lệ đối với “no magic numbers” trong AGENTS.md. Bạn thay hệ số 1000 bằng cách bố trí/điều kiện CSS dễ hiểu và đúng trạng thái thực tế, ưu tiên để normal layout dành chỗ cho nội dung hoặc một query có lý do rõ. Không chỉ đổi 1000 thành custom property để che công thức.
+
+Giữ thiết kế ở các cấu hình vốn đúng, đủ chỗ cho dots và play/pause khi wrap; không che dòng hero cuối hoặc control, không bỏ control khỏi tab order, giảm target/text hoặc hide overflow để giấu lỗi. Giữ accessible names/current slide/autoplay/pause behavior. Nếu không có giải pháp nhỏ thỏa các ràng buộc, bàn giao phương án và trade-off cụ thể trước khi coi là xong; không tự cấp ngoại lệ.
+
+## Checks, evidence and handover
+
+Rerun targeted F9/F1 (giữ 86 checks, cộng check guard mới), matrix cùng 447 names, F9 acceptance ba phases và request/chat cleanup checks có liên quan. Không phải chạy lại mọi suite không liên quan hoặc full server. Nu chỉ cho HTML mới khi cần; Java 21.0.8 thực tế ở `C:/Program Files/Android/openjdk/jdk-21.0.8/bin/java.exe`. Build output riêng, DB test chỉ `127.0.0.1:55437/gradstudio_test` tuần tự nếu harness cần; quyền mở Docker/container test và các giới hạn gateway/SMTP vẫn như brief gốc. Không gateway thật hoặc secret trong evidence.
+
+Giữ 10 F-D native date/time ở trạng thái cần người kiểm, không sửa Admin/source của Yến. Binary `gallery.md:443` vẫn FAIL theo kết quả strict cũ, không rerun/đổi checker cho xanh. Không push, Approve, merge thêm hoặc thao tác GitHub.
+
+Giữ nguyên 99 file `client/dist/`, evidence trước và payload cũ byte/hash. Thư mục evidence đang 141 MB: chưa xóa/format lại ảnh để giảm size. Nếu đề xuất commit subset, cung cấp danh sách path cụ thể gồm trước/sau đại diện cho từng finding/config/transition, file nào được report tham chiếu phải có cách truy cập thật; manifest của file bị bỏ không thay thế chính ảnh đó. Tôi sẽ duyệt lựa chọn sau khi review.
+
+Bạn bổ sung dated review/correction section trong report và dòng **Update** vào Claude AI-LOG hiện có, giữ nội dung lịch sử và Request lượt này chỉ trỏ brief cùng commit chứa brief. Không viết/dự thảo Codex AI-LOG. Ghi đúng code reviewer đã chỉ ra rủi ro gì, trigger bạn tự tái hiện được hay không, checks thực tế và kết quả còn đỏ.
+
+Chạy `npm run check`, Prettier/syntax thích hợp và whitespace đúng file mới/sửa. Raw cần giữ byte thì liệt kê exact paths cho lần stage sau, không blanket exclude. Bàn giao diff nhỏ, source/evidence/report/AI-LOG mới, checks before/after và English commit groups. Dừng trước stage, commit, push; merge R7 đã xong, không tạo thêm merge commit trong lượt này.
+
+### 2026-12-11 14:58 — Vy — Display public booking reviews
+
+Tool: Codex, GPT-6.
+
+Request (verbatim, line wrapping normalised):
+
+> Tiếp tục nhánh vy/booking-reviews, chưa tạo PR.
+>
+> Hiển thị review thật trong mục đánh giá của trang dịch vụ và chi tiết gói chụp, theo giao diện hiện có.
+>
+> Dùng GET /api/reviews?serviceId=... với serviceId từ API, không hard-code. Mỗi review hiện tên, số sao, nhận xét và ngày gửi. Khách chưa đăng nhập vẫn đọc được. Không trộn quote mẫu thành đánh giá booking thật.
+>
+> Cho phép sửa riêng phần hiển thị review trong UI catalogue; báo Hằng phạm vi file trước khi sửa. Giữ nguyên API catalogue, bố cục và chức năng khác. Không thêm Admin phản hồi.
+>
+> Đạt: đúng review của dịch vụ tương ứng; review vừa gửi xuất hiện khi đọc lại; không lộ dữ liệu booking/tài khoản. Có tải, lỗi kèm Thử lại và trạng thái chưa có đánh giá. Nội dung review hiển thị dạng văn bản an toàn.
+>
+> Đọc AGENTS.md và reviews.md. Ghi brief trước, AI-LOG sau. Không thêm dependency hoặc sửa seed/contract để qua kiểm tra. Chạy check, test liên quan, build và kiểm 360/768/1280. Chạy web để tôi test; commit và push cùng nhánh. Báo đạt/chưa đạt. Chưa tạo PR, không tự merge.
+
+Starting point and boundaries:
+
+- Continue the existing isolated `vy/booking-reviews` worktree at `ce43419`; do not change the user's checkout or incorporate teammates' unrelated new commits.
+- Read AGENTS.md, plan §10, reviews.md and the current public page/review components. Public routes are `/`, `/goi` (service groups) and `/goi/:packageId`; there is no separate service-detail route to invent.
+- Before editing Hằng's UI, notified `@TrucHang676` on #84: https://github.com/NhatVy177/grad-studio/pull/84#issuecomment-7613992194. Announced PublicHome.jsx, PackagesPage.jsx, PackageDetailPage.jsx, Testimonials.jsx and new review-specific hook/component/CSS. FacesGrid only receives real-review props; its effect/source stays unchanged. This is not a review or merge action for #84.
+- Use only the existing public review API and service IDs returned by catalogue/package APIs. Share aggregate real-review data between the home testimonials and initials grid, and fetch each service's own reviews for list/detail views. Do not combine legacy catalogue quotes with real booking reviews.
+- Preserve package pricing, extras, gallery, chat/booking actions, existing layouts, backend/contract/seed, dependencies and Admin scope. Render rating/name/date/text safely and independently of catalogue loading, with loading/error/Retry/empty states.
+- Commit this brief first. Add a focused browser regression before changing the display. Use an isolated QA database/API to create a real review through the existing receipt/submission endpoints; never reset or overwrite the human's running demo. Browser-only response control may test errors/loading/races, not production success simulation.
+- Run check, relevant tests, build and 360/768/1280 verification. Update the existing manual preview, write a factual AI-LOG entry, commit/push without a PR/merge.
+
+### 2026-12-11 15:42 — Vy — Correct binary response handling in the PA4 CI harness
+
+Tool: Codex, GPT-6.
+
+Request (verbatim):
+
+> là sao, ý là lỗi do mình k, nếu có thì mình sửa lại để CI được xanh, chớ nói gì z
+
+Starting point and scope:
+
+- Continue `vy/booking-reviews` at `311a1df`, PR #91. CI run 48743908533 passed gates and 692 server tests but failed one of 196 PA4 examples: the successful image response in gallery.md. All 21 review examples passed.
+- Read AGENTS.md, plan §10, the current PO decisions, CI, the team's runners and the original course checker/README. The README documents a bodyless example for non-JSON answers. The original strict checker instead treats every nonempty response body as a value failure, including image bytes.
+- Preserve `docs/requires/` byte-for-byte, every contract example, seed, API and existing strict JSON assertion. Do not omit an example, reinterpret a recorded failure as success, or disable strict mode. PA3 continues using the original checker.
+- Add a transparent PA4 compatibility adapter under `checks/`, using an ephemeral copy of the pinned course checker. Scope the correction to an explicitly declared non-JSON response without a textual example body. Check status, declared media type, and JPEG/PNG signatures; preserve failures for wrong status/type/bytes, empty images, malformed or mismatching JSON, and checker crashes/missing reports. Refuse unsupported checker versions rather than silently applying a broad patch.
+- Commit this brief before changes. Commit a failing regression before implementation, retain the original false failure as evidence, run focused tooling tests, full fresh-seed PA4 contracts and check. Record honest results, commit/push into #91 and verify the actual GitHub CI result before reporting green. No new dependency or PR and no self-merge.
+- This is a team-owned CI compatibility correction, not an official replacement issued by the course or a claim about the external grader. Document the distinction and the unchanged upstream limitation.
+
+### 2026-12-11 16:18 — Vy — Restore the original PA4 checker on PR 91
+
+Tool: Codex, GPT-6.2 Astra.
+
+> Trên PR #91, hoàn tác riêng thay đổi khiến CI dùng adapter. Khôi phục runner PA4 gọi trực tiếp checker gốc như ở 311a1df. Gỡ adapter và test riêng của adapter. Giữ nguyên chức năng review, test nghiệp vụ, API ảnh, contract và seed.
+>
+> Chạy lại checker gốc và báo đúng kết quả, kể cả khi CI đỏ. Đính chính trên PR rằng 196/196 là kết quả chạy bằng adapter. Nếu phát hiện lỗi ứng dụng, báo file, cách tái hiện và đề xuất sửa để mình duyệt trước. Không tự đổi luật kiểm.
+>
+> Ghi brief trước khi sửa, AI-LOG sau khi kiểm. Commit và push vào PR #91, giữ lịch sử Git, không tự merge.
+
+### 2026-12-11 16:54 — Vy — Address PR 91 review on the integrated base
+
+Tool: Codex.
+
+Request: Continue vy/booking-reviews and PR #91. Read Hằng's latest review. Correct stale PR/public-display statements in reviews.md and add a Changes entry in a documentation commit before code. Add a regression before hiding the review invitation for cancelled bookings, preserving existing cases. Include BookingDetailPage.jsx in the PR scope. Merge the latest #84 base with a merge commit; stop for approval if a conflict requires teammate source changes.
+
+Run check, all server tests, original-checker contracts, build and browser checks at 360/768/1280, including completed/cancelled bookings, submission and reload. Preserve rules, harness, checker, workflow and seed. Report the binary failure honestly. Write the factual AI-LOG afterwards, commit/push to #91 and request Hằng's review; do not merge the PR.
+
+### 2026-12-11 17:46 — Yến — R9 Admin HTTP integration
+
+Tool: OpenAI Codex (gpt-6.1-sol).
+
+Base: 1a01e62873d93edc6ba41e574c43bf34fecf96f9 (#84, hang/pa4-staff-gallery-api). Main: 1ace55b6a31abda883b072bff6515f0f76e6b971; #84 remains open. Worktree: D:/Temp/gs-yen-r9-admin-http; branch: yen/r9-admin-http.
+
+Tôi là Yến. Hãy hoàn tất mục 10b của PA4: kiểm e-mail nhắc lịch R9 khi Admin hủy hoặc đổi giờ booking qua HTTP thật. Fetch, kiểm head của #84 và main. Tạo worktree và nhánh task riêng của Yến từ head #84 mới nhất (dùng main nếu bản tích hợp đã merge). Ghi SHA nền. Đọc AGENTS.md, contract bookings-admin/reminders và các test R9 hiện có. Ghi nguyên văn prompt thực thi này vào entry brief PA4 và commit trước khi sửa. Chỉ ghi prompt được giao cho phiên thực thi.
+
+Trên PostgreSQL test riêng, dùng hai booking đủ điều kiện và bộ nhận SMTP test sẵn có. Gọi POST /api/admin/bookings/{code}/cancel, xác nhận hủy thành công rồi chạy npm run reminders lúc đến hạn: booking đã hủy gửi 0 e-mail. Với booking kia, gọi PATCH /api/admin/bookings/{code}/schedule, xác nhận đổi giờ thành công. Kiểm lịch nhắc tính từ mốc sớm nhất mới (kể cả makeup nếu có): đến hạn cũ gửi 0, đến hạn mới gửi đúng 1, chạy lại vẫn chỉ có 1. Đối chiếu người nhận, nội dung giờ mới và trạng thái reminder. Điều khiển thời gian và dùng dữ liệu độc lập để bộ test chạy lặp được.
+
+Bổ sung coverage còn thiếu qua hai endpoint thật. Nếu test xanh ngay, ghi đúng là test tích hợp. Nếu đỏ, xác minh fixture và contract, giữ bằng chứng rồi xử lý lỗi thuộc phần Yến theo quy trình test trước code. Chạy bộ R9, toàn bộ server suite và check của repo. Ghi AI-LOG PA4 với SHA, lệnh, kết quả và phần chưa kiểm. Push nhánh task của Yến, mở PR vào đúng nhánh nền để diff chỉ có phần R9. Comment trên PR đó, tag @NhatVy177 review và @TrucHang676 nếu cần ghép vào #84, kèm SHA test/bản sửa, SHA nền, kết quả hai luồng và link CI. Trả tôi link PR, bình luận và SHA.
+
+### 2026-12-11 18:06 — Hằng — Review PR #92 Admin HTTP reminder coverage
+
+## Request and permissions
+
+Tôi giao bạn review PR #92 bằng diff, code, contract/rubric, raw evidence nếu có và log CI đúng SHA. Đọc lời Yến tag tôi để xác định phần cần phối hợp nhận vào #84. Lượt này chỉ review local và soạn phản hồi để tôi duyệt; chưa đăng comment/review, Approve, Request changes, resolve thread, merge local/GitHub, sửa PR/base/Draft hoặc push.
+
+Đọc CODEX.md ở workspace cha, AGENTS.md và context hiện tại trước. CODEX.md đầu file vẫn là snapshot 00:11; trạng thái Git/GitHub thực tế và các cập nhật của tôi trong phiên này được ưu tiên. Không giao lại expiry/focus hoặc review #91 chỉ vì đọc snapshot cũ. Không gọi agent khác.
+
+## Actual starting state and target
+
+- Repo `D:/BaiTapKi1Nam4/Web/Project/grad-studio`, branch `hang/pa4-staff-gallery-api`. Trước commit brief này local HEAD **`93e0ff3bac62c70ed04b801ec80fa7b51a1f5bfb`**, tracked tree/index sạch. Brief phải được commit trước khi giao bạn; kiểm trạng thái thực tế khi bắt đầu.
+- Published #84 là `1a01e62873d93edc6ba41e574c43bf34fecf96f9`, OPEN/Draft. Local chỉ thêm AI-LOG review #91 ở `93e0ff3` so với published tree, không có source/test mới. `93e0ff3` chưa được duyệt push. Kiểm lại thay vì mặc định.
+- Giữ nguyên `client/dist/` 99 file và 360 PNG untracked của evidence focus được tôi chọn giữ local, không stage hoặc xóa. So per-file hash đầu/cuối cùng thuật toán. Không sửa global Git config, checkout/reset/stash/amend/rebase hoặc tạo worktree. Đọc qua API/Git objects/export tạm nếu cần, không sửa working tree của PR.
+- PR: https://github.com/NhatVy177/grad-studio/pull/92 — Add HTTP reminder coverage for Admin cancellation and rescheduling; tác giả `liberosis121`, OPEN/**Draft** khi Codex đọc.
+- Head **`d2b300784afcca776de32928e439c11d7c8dc30e`**, branch `yen/r9-admin-http`; base `hang/pa4-staff-gallery-api` tại **`1a01e62873d93edc6ba41e574c43bf34fecf96f9`**.
+- Comment Yến tag tôi/Vy: https://github.com/NhatVy177/grad-studio/pull/92#issuecomment-7618289645. Yến nhờ Vy review và tôi phối hợp nhận coverage R9 vào #84. Đây chưa phải quyền tôi cấp cho bạn merge hoặc Approve.
+- Ba commit: `a6fc8e2147566cb8b9f596e095da1c124b43a360` (brief), `c614acbe4734c775db82c0b9b3f81ed4fdf34f6e` (test), `d2b3007` (AI-LOG). API compare Codex đọc: ahead 3, behind 0, merge base đúng `1a01e62`. Không áp nhận định “thiếu 51 commit base/không CI cây gộp” của #91 sang #92 khi ancestry khác nhau.
+- #91 lúc viết brief vẫn `ff3bdf2` trên base `1a01e62`, chưa tích hợp; tôi đã đồng ý phạm vi chỉ thêm import và thẻ BookingReview vào BookingDetailPage, chưa Approve/merge #91. Không suy #92 đã được kiểm chung với source #91 hoặc tự ghép #91 vào lượt này.
+
+Kiểm lại head/base, commit/file list và toàn bộ comments/reviews/inline threads lúc bắt đầu, có phân trang. Nếu head đổi, đọc phần mới và cập nhật target/report trước kết luận. Nếu xuất hiện yêu cầu mới ngoài R9, ghi riêng phạm vi và owner, không tự mở rộng sửa code.
+
+## Read all three files and dependencies
+
+1. `server/test/R9-reminder-mail.test.js`: delta +126 dòng, gồm hai test mới và helper local; đọc full file để hiểu beforeEach/afterEach, clock, setup, SMTP receiver, MIME decoding và cách chạy CLI thật.
+2. `docs/brief/entries/pa4/2026-12-11T17-46-yen-r9-admin-http.md`.
+3. `docs/ai-log/entries/pa4/2026-12-11T17-59-yen-r9-admin-http.md`.
+
+Xác minh source/helper/test cũ/contract/seed/dependency/workflow không đổi theo diff thật. Đọc `docs/requires/PA4-rubric-express-back-end.md` phần kiểm SMTP qua hủy/đổi giờ (mục 10b theo PR), R4/R9 và PO30–31, `docs/api/reminders.md`, bookings-admin contract, code scheduler/mail/booking cancel/reschedule liên quan và helpers test hiện có. Không sửa các file đó.
+
+## Questions to resolve with evidence
+
+- **Hủy qua HTTP:** `POST /api/admin/bookings/GS-1024/cancel` có token Thảo, assert 200 và `Đã hủy` trước khi kiểm zero mail. Reminder chưa gửi phải được thay thế; đến hạn cũ không thư. Booking đủ điều kiện độc lập vẫn gửi đúng một thư cho An, chứng minh zero của booking hủy không phải do CLI/SMTP bị tắt. Replay không gửi thêm; GS-1024 không bị ghi gửi nhầm.
+- **Đổi giờ qua HTTP:** setup có hai booking không trùng; hành vi dưới test là `PATCH schedule`, không phải SQL/helper thay lịch. Assert success, status và items đúng trước khi kiểm mail. Reminder cũ bị replace, mới tính từ **makeup sớm nhất** (26/10 10:00, không phải shoot 11:00), gửi đúng 25/10 10:00 theo APP_NOW. Kiểm zero ở hạn cũ/trước hạn mới; đúng một thư ở hạn mới, recipient/decoded date/time/room/booking chính xác và không còn nội dung lịch cũ. DB status/sent_at, idempotency và bản ghi đã gửi không đổi sau replay.
+- **Độ thật và giới hạn:** lệnh `npm run reminders` thực sự khởi chạy code mail bằng process mới, SMTP receiver test thực sự nhận envelope/data và MIME được decode đúng; không chỉ gọi service giả/mocked transport. Phân biệt SMTP integration với localhost receiver và chứng cứ Mailpit/human delivery: không gọi đây là gửi thư Internet hoặc đã kiểm tay. SQL/helper chỉ chuẩn bị fixture, không thay HTTP action cần chứng minh.
+- **Isolation:** per-test seed/clock, `app.app.locals.now` được restore cả khi fail, mailbox/process/socket/DB được đóng đúng; test không gửi nhầm tới host ngoài hoặc nạp private SMTP/gateway từ env. Không đổi giờ máy và không sửa shared helper. Test xanh ngay từ lần đầu là coverage mới, không phải vòng red-first/source fix.
+- **Scope:** thêm hai test, không bỏ/nới assertion cũ, skip hay retry-to-green. Raw transcript có được commit không hay chỉ nêu số trong AI-LOG? Phân biệt số tự kiểm qua CI với local 2/2 ×3, nhóm 23/23 và full 682/682 do Yến báo. Không yêu cầu lặp full suite chỉ để biến lời báo thành số bạn tự chạy.
+- **Performance:** local 435.728 giây vượt 5 phút và PR ghi rõ giới hạn. Không tự chốt đạt timing target từ CI thường, hoặc sửa test/runner/concurrency để xanh. Không gán 682 tests của #92 cho cây sau ghép #91 chưa được kiểm.
+
+## CI and verification scope
+
+Codex đã đọc run push **`48768809571`** đúng head `d2b3007`: gates SUCCESS; server **682/682**, hai test HTTP mới đều ok; backend FAILURE chỉ bước PA4 strict, `FAIL gallery.md:443`, **13/14 file, 1 failing example**. Metadata đã hoàn tất dù comment Yến lúc Codex đọc còn ghi queued/in progress. Bạn tự đọc log đúng SHA, không nhận đó là test local Codex hoặc bạn đã chạy. Không gán số 174/175 nếu chưa đối chiếu aggregate artifact/log hoặc tổng các resource.
+
+Workflow `pull_request` lọc base main, workflow push chạy trên nhánh; #92 nhắm #84 nên dùng CI push, nhưng head này đã chứa base published. Phân biệt local `93e0ff3` chỉ thêm hồ sơ với source/test CI thực sự đã có. Nếu base/head mới thay đổi, đánh giá lại khả năng áp dụng evidence.
+
+Ưu tiên review đọc source/log; có thể chạy syntax/format/lint cần thiết. Nếu finding cần DB để phân xử, chỉ dùng `127.0.0.1:55437/gradstudio_test`, container `gradstudio-hang-pg17-test`, tuần tự, kiểm session/process trước reset. **Không copy DATABASE_URL localhost:5432/gradstudio_yen_r9_http_test từ hướng dẫn của Yến sang máy tôi.** Không gateway/SMTP thật. Local SMTP receiver test trên cổng ephemeral được phép, nhưng không sử dụng private merchant/SMTP credentials hoặc in secret. Nếu Docker/DB không sẵn, ghi chưa chạy và tiếp tục các phần đọc độc lập; không tự đổi DB/host hoặc nhận kết quả Yến là bạn tự chạy.
+
+Không cần full server/PA3/PA4/browser rerun nếu không có lý do mới. Không sửa test/source/helper/checker/contract/seed/CI hoặc coi binary đã được miễn. Giữ strict FAIL theo bằng chứng cho tới khi có quyết định thật; PR đang Draft không được tự đổi.
+
+## Handover for my review
+
+Tạo report mới trong checks/ theo clock Asia/Saigon: target/base, file đã đọc, từng yêu cầu Yến, findings có mức độ/file/dòng/trigger/evidence, checks tự chạy so với chỉ đọc, giới hạn và CI URLs. Nêu riêng kết luận nội dung test và trạng thái binary/timing; không dùng blocker của #91 một cách máy móc.
+
+Soạn draft reply tiếng Việt tag **@liberosis121**, cần phối hợp thì thêm **@NhatVy177**, thân thiện/có cảm ơn. Nêu đã review gì, mục nào đạt/còn thiếu, và điều kiện nhận vào #84. **Chưa đăng.** Nếu cần đề nghị tác giả cập nhật comment CI đã cũ thì nói rõ đó là trạng thái mới, không kết luận hồ sơ nói dối từ snapshot lúc CI đang chạy.
+
+Có thể thử `git merge-tree` read-only với local HEAD và đưa danh sách delta/conflict, đề xuất thứ tự/checks cần khi tích hợp; không tạo ref/merge commit hoặc sửa branch. Không tự Approve hoặc merge, reviewer chính Yến đã nhờ là Vy.
+
+Bạn tự ghi Claude AI-LOG thực tế, Request chỉ trỏ brief này và commit chứa brief, đúng ai đã chạy checks. Không viết/dự thảo Codex AI-LOG hoặc sửa root logs. Chạy `npm run check`, kiểm whitespace đúng file hồ sơ (kể cả untracked), giữ byte/hash evidence cũ, 360 PNG local và client/dist/. Bàn giao report/AI-LOG/draft reply, findings, đề xuất nhóm file và English commit messages rồi dừng trước stage, commit, push và mọi thao tác GitHub.
+
+### 2026-12-11 18:27 — Hằng — Correct the PR #92 review wording and integration proposal
+
+## Request
+
+Tôi giao bạn chỉnh hồ sơ review #92 trước khi tôi duyệt commit và phản hồi Yến/Vy. Nội dung hai test không có lỗi chặn theo review hiện tại; lượt này sửa cách dẫn rubric và điều kiện phối hợp, không sửa test hoặc sản phẩm. Đọc CODEX.md, AGENTS.md và brief review gốc `docs/brief/entries/pa4/2026-12-11T18-06-hang-review-r9-admin-http-pr92.md` tại `359558e`.
+
+Không gọi agent khác. Snapshot local trước commit brief: branch `hang/pa4-staff-gallery-api`, HEAD `359558e9b6d15a1b20561a693faf407dedd1f717`; tracked tree/index sạch. Ba file hồ sơ untracked: `checks/pr92-r9-admin-http-review-20261211.md`, `checks/pr92-r9-admin-http-review-20261211/reply-draft.md`, `docs/ai-log/entries/pa4/2026-12-11T18-21-hang-review-r9-admin-http-pr92.md`. Giữ 360 PNG local và `client/dist/` nguyên byte/hash. Brief này phải commit trước khi giao bạn; kiểm trạng thái thực tế lúc bắt đầu.
+
+## Corrections
+
+1. **Rubric đúng là tiêu chí 7 — Tests**, không phải criterion/mục 6. Tiêu chí 6 là S1–S5. Sửa dẫn chiếu trong report và draft; trong Claude AI-LOG giữ lịch sử, thêm dòng Update có clock Asia/Saigon nêu đính chính. Không viết/dự thảo Codex AI-LOG.
+2. **Phân biệt coverage bổ sung với test-first của rule.** Không suy từ `c614acb` xanh ngay thành vi phạm đã xác minh hoặc điều kiện bắt buộc phải chốt trước khi nhận coverage. Ghi đây là hai test tích hợp bổ sung trên implementation đã có, không có source fix mới. R9 có commit test gốc `4b12534` trước implementation `530fed3`; Codex đã đối chiếu ancestry và file `server/src/services/reminder-mail.js` còn chưa có ở `4b12534`, chưa tự replay old commit. Đây là evidence lịch sử, không thay bằng lời đã chạy old tree.
+   - Có thể đề xuất BACKEND.md dẫn cả commit gốc lẫn coverage mới để reviewer theo dõi, nhưng gọi đúng là đề xuất bổ sung traceability. Không khẳng định chỉ dẫn hai SHA là đủ bảo đảm điểm test-first, vì rubric còn yêu cầu HTTP/success control và replay đúng lý do. Nếu còn nghi vấn về cách chấm coverage thêm sau, nêu là câu hỏi cần xác nhận, không là lỗi đã chứng minh của Yến.
+   - Không yêu cầu làm test đỏ giả, bỏ/nới assertion, đổi tên để tránh rule ID, hoặc sửa/rewrite lịch sử. Không cần rerun DB/full suite để sửa wording.
+3. **Bỏ điều kiện tự đặt cho Ready và merge.** Report/draft đang nói Yến chuyển Ready khi nhóm chấp nhận binary rồi merge vào #84. Chưa có quyết định chấp nhận ngoại lệ hoặc quyền merge mới nào ở lượt này. Viết rõ: reviewer chính Yến nhờ là Vy; việc chuyển Ready thuộc tác giả/quy trình nhóm; tích hợp local, push, merge GitHub và xử lý binary là các quyết định riêng của tôi/nhóm, chưa thực hiện. Giữ CI backend FAIL thật, không suy “chấp nhận lỗi nền” là CI xanh hoặc được merge. Không biến một đề xuất không chặn thành điều kiện bắt buộc mới.
+4. Hai góp ý readability (lý do hủy GS-1024 trong ca đổi giờ) và optional account channel vẫn ghi không chặn. Không yêu cầu sửa test đã commit hoặc tự thêm assertion trong lượt chỉnh hồ sơ này; nếu cần thay đổi test phải có owner xác nhận và kiểm đúng quy tắc repo. Giữ phân biệt CLI/SMTP receiver test local với Mailpit/human delivery.
+
+Report thêm dated correction section chỉ rõ phát biểu nào được thay thế; draft chưa đăng có thể viết lại gọn. AI-LOG chỉ thêm Update đúng thực tế với Request trỏ brief này và commit chứa brief. Không xóa lịch sử hoặc ghi Codex đã chạy R9/old-source tests.
+
+## Preserve the verified conclusions and stop
+
+Head #92 lúc Codex kiểm vẫn `d2b300784afcca776de32928e439c11d7c8dc30e`, base `1a01e62`, đã chứa đầy đủ published #84. Hai test HTTP/SMTP, CI 682/682 và binary `gallery.md:443` vẫn giữ kết quả/phạm vi cũ. Không áp vấn đề base của #91 sang #92. Nếu đọc mới thấy head thay đổi, ghi riêng trước khi kết luận mới; không tự merge hoặc đăng review.
+
+Draft phản hồi tiếng Việt tag @liberosis121 và @NhatVy177, lịch sự/có cảm ơn, chỉ phản ánh review thật và các mục không chặn đã hiệu chỉnh. Chưa đăng. Không Approve, Request changes, resolve thread, sửa PR/Draft hoặc push.
+
+Chạy `npm run check` và kiểm whitespace cho cả ba file untracked (git diff thông thường không kiểm chúng); nếu dùng Prettier cho Markdown, ghi rõ repo có `*.md` trong `.prettierignore`, không nhận ignored check là format validation thực sự. Có thể dùng lệnh override ignore cho riêng hồ sơ nếu cần, không sửa config toàn repo.
+
+Bàn giao đúng ba file hồ sơ đã đính chính, đoạn sửa cụ thể, checks tự chạy và đề xuất commit `Record the PR 92 Admin HTTP reminder coverage review`. Dừng trước stage/commit/push. Không source/test/helper/contract/checker/DB hoặc GitHub mutation trong lượt này.
+
+### 2026-12-11 23:34 — Vy — Customer account menu and notification bell
+
+Tool: Codex, GPT-6.1 Sol.
+
+Request: Create vy/customer-header-notifications from the latest published integration, leaving PR #91 unchanged. Replace the customer's direct header sign-out with an avatar/name account menu, with Escape/outside closing, keyboard/mobile support and focus restoration. Add a customer bell like Admin: all/unread filters, count, unread dot/bold text, explicit single/all read actions, per-customer PostgreSQL persistence, and booking navigation even when the read write fails, with a dismissible destination warning. Preserve /thong-bao and its mobile menu item, real reminders and every other role's behaviour.
+
+Base: origin/hang/pa4-staff-gallery-api at 1a01e62873d93edc6ba41e574c43bf34fecf96f9. This is a separate worktree, not the review branch. The customer header lives in PublicHeader.jsx; only its customer account/bell branch will change. Customer read state will have a separate resource and migration 013 (012 is reserved by PR #91); existing reminders and Admin endpoints remain unchanged.
+
+Contract before test/code; commit failing regressions before implementation. No dependency, seed or gate changes. Check permissions, isolation, durability, keyboard and 360/768/1280; build and run the web for Vy. Record actual checks in AI-LOG, commit/push, without opening or merging a PR.
+
+### 2026-12-12 10:19 — Hằng — Kiểm tra và phản hồi PR #77, #91, #93, #84
+
+Tôi giao bạn kiểm tra cập nhật mới nhất của PR #77, #91, #93 và #84, trả lời những comment cần phản hồi, và đăng review khi tôi thực sự được nhờ review. Đồng thời xác minh việc binary `gallery.md:443` đã có quyết định chưa, và giải thích phần việc của tôi còn phụ thuộc gì vào quyết định đó.
+
+## Context và quyền thao tác
+
+- Đọc `../CODEX.md`, ưu tiên quy tắc từ 11/12/2026, rồi `AGENTS.md`, `CLAUDE.md`. Các snapshot cũ phải đối chiếu với Git và GitHub hiện tại.
+- Local lúc soạn brief: nhánh `hang/pa4-staff-gallery-api`, HEAD `b574e2607ca8e63c6d49baafe2ec7f0b402cad88`, tracked tree/index sạch. Published #84 là `1a01e62873d93edc6ba41e574c43bf34fecf96f9`. Không coi các commit hồ sơ local chưa push là nội dung đã có trên GitHub.
+- Giữ nguyên `client/dist/` và 360 PNG evidence đang để local; lập danh sách/hash đầu và cuối, không stage hoặc xóa chúng.
+- Tôi cho phép bạn đăng phản hồi tiếng Việt cần thiết trên bốn PR này; với yêu cầu review thực sự, đăng review dạng COMMENT sau khi kiểm code/diff/evidence. Không cần xin lại quyền đăng trong phạm vi này.
+- Tag người đang trao đổi: Vy `@NhatVy177`, Yến `@liberosis121`; khi trả lời cả hai thì tag cả hai. Viết lịch sự, có lời cảm ơn, không có dòng ghi công AI/agent. Xưng hô tự nhiên như tôi đang trả lời đồng đội.
+- Chưa cho phép Approve, Request changes, merge, chuyển Ready, đổi base/mô tả PR, resolve thread, push hoặc tích hợp nhánh vào cây làm việc. Không sửa source, test, contract, seed, checker, runner hay workflow trong lượt review này. Không chạy agent khác.
+- Được fetch/read-only hoặc tạo bản sao riêng để review; không checkout đè cây của tôi, không rewrite history/global Git config. Nếu phát hiện lỗi, đưa bằng chứng và yêu cầu tác giả xử lý.
+
+## Đọc yêu cầu đúng vai trò
+
+Đọc description, issue comments, reviews và inline threads, kể cả nội dung đã edit; phân biệt tag để thông báo/phối hợp với lời nhờ review. Không mặc định mọi tag `@TrucHang676` là yêu cầu review. #92 trước đây nhờ Vy review, còn tôi phối hợp tích hợp; không lặp lại cách hiểu sai đó và không đăng gì lên #92 trong lượt này.
+
+Với comment chỉ báo phạm vi và không cần trả lời, ghi nhận trong report, không tạo câu trả lời rỗng. Với câu hỏi/đề nghị còn mở, trả lời đúng việc, dẫn SHA/kết quả/URL thật. Đọc lại phản hồi của chính tôi trước để tránh đăng trùng. #84 là PR của tôi: không tự review/approve PR này.
+
+## #77 — xác nhận việc tích hợp và phản hồi mới
+
+- Snapshot head `b325a1f9656019d697e04914a8fa3f7b0d46c5ab`, vẫn Draft. Kiểm lại trước thao tác.
+- Đọc comment của Vy `7626378208`: Vy đã review thay đổi đồng bộ `f3c80e8`, xác nhận `b325a1f` có trong published #84 `1a01e62`. Đối chiếu ancestry và hồ sơ đã có, không giao merge lại.
+- Nếu cần trả lời việc Yến nhờ ghép/rerun, dẫn merge `365673bf554c496d4d64fb989c708949f2c963e1`, report R7 hiện có và kết quả 680/680 trên cây tích hợp đúng SHA; tag Yến/Vy, cảm ơn. Không nhận kết quả cũ là lượt bạn vừa chạy.
+- Giữ kết quả FAIL 679/680 cũ trong lịch sử; lần xanh sau không chứng minh nguyên nhân lần FAIL. Không đọc lại toàn bộ hàng nghìn file hay chạy full suite nếu không có delta mới cần xác minh.
+
+## #91 — review lại sau bản sửa
+
+- Snapshot head `66302b995f31217bf4631d3d6a3528782840d943`, base #84 `1a01e62`, có review request cho tôi. Review COMMENT trước ở `ff3bdf2`: https://github.com/NhatVy177/grad-studio/pull/91#pullrequestreview-6296339061.
+- Đọc comment `7626766461`, `7626930648`, diff từ head đã review tới head mới và toàn bộ phạm vi bị ảnh hưởng. Kiểm việc merge base `bd0f48d2`, contract `367464bb` trước code, test cancelled `802fbdac` trước source `82eaf46b`, nội dung docs và câu mời đánh giá booking đã hủy.
+- Tôi đã chấp nhận phạm vi hẹp thêm import/card BookingReview trong `BookingDetailPage.jsx` ở trao đổi trước. Không mở rộng quyền này sang export lịch hoặc các thay đổi màn khách khác. Kiểm diff thực tế có đúng phạm vi không.
+- Đọc CI run `48822202596` đúng SHA: Vy báo server 699/699, gates xanh, PA4 195/196 và 14/15 file, chỉ gallery binary đỏ. Phân biệt push CI, merge-result CI và benchmark local; xác minh base đã nằm trong head, không lặp finding thiếu base nếu đã sửa.
+- Kiểm API ownership/privacy, trạng thái được đánh giá, duplicate/concurrency, field validation và UI loading/error/Retry/empty ở phần thay đổi. Đối chiếu evidence và test, không chỉ đọc tóm tắt.
+- Đăng một review COMMENT cập nhật: góp ý cũ nào đã sửa, finding mới nếu có, giới hạn kiểm chứng và trạng thái CI. Không tự nâng thành Approve vì không có lỗi source chặn.
+
+## #93 — review mới account menu và chuông khách
+
+- Snapshot head `953a3c25dcc3f48e2f9fd64d96d64a15446ad577`, base #84 `1a01e62`, 56 file, có yêu cầu tôi review. Đọc toàn bộ diff và evidence liên quan.
+- Phạm vi gồm PublicHeader/PublicLayout nhánh khách; CustomerAccountMenu, CustomerNotifications/context/CSS/API; contract notifications-customer; routes/controller/service/repository; migration 013; test và hồ sơ. Migration 012 được #91 sử dụng: kiểm khả năng cùng tồn tại, không coi hai PR đã được chạy chung.
+- Kiểm auth/role/ownership, isolation Linh/An, dữ liệu public/SQL, đọc một/tất cả, tính bền vững PostgreSQL và reload; lỗi ghi read vẫn điều hướng đúng và cảnh báo không rò sang tài khoản khác. Kiểm trạng thái unread và request cũ khi đổi tài khoản/unmount.
+- Kiểm keyboard Enter/Tab/Escape, ngoài popup, focus restoration có tôn trọng người dùng đã chuyển focus, nhãn/semantics, 360/768/1280 và chữ lớn. Header mới có thể ảnh hưởng chiều cao header mà F9 đo: đối chiếu `useBarSticks.js` và regression focus hiện có, không sửa hook của tôi hoặc source Admin.
+- Đối chiếu thứ tự contract/test/API/UI và các lần fixture/token correction; giữ các lần FAIL trung gian đúng vị trí, không tính chúng vào acceptance.
+- CI run `48831083026` đã hoàn tất, không còn chỉ là running như description: Codex đọc log thấy server 685/685, fail 0; gates SUCCESS; backend FAILURE ở `gallery.md:443`, 14/15 file. Xác minh thêm tổng ví dụ từ log trước khi dùng số. Browser 48/48/Nu là số tác giả báo cho tới khi bạn tự kiểm.
+- Đăng review COMMENT, tag Vy, nêu finding có path/line và tác động hoặc kết luận không có lỗi chặn trong phạm vi đã kiểm; giữ giới hạn CI và kiểm tay.
+
+## #84 và quyết định binary
+
+- Đọc comment Vy `7626378887` review published `1a01e62`: source chưa thấy blocker mới nhưng giữ Draft/unmerged vì binary và kiểm tay còn mở. Trả lời phần cần xác nhận, không biến COMMENT này thành Approve.
+- Comment `7628079191` báo trước export `.ics` trên nhánh riêng là thông báo phạm vi, không phải review/approve #84. Không đồng ý thay tôi cho sửa màn khách hay tích hợp tính năng mới. Nếu cần quyết định ownership thì soạn câu hỏi để tôi chốt, vẫn tiếp tục các việc độc lập.
+- Tìm và đọc quyết định binary mới trong bốn PR và các issue/tài liệu được dẫn trực tiếp. Báo ai quyết, thời điểm, URL và phạm vi áp dụng. Phân biệt đề xuất nội bộ, ngoại lệ được duyệt và cập nhật checker chính thức; không thấy quyết định thì ghi chưa tìm thấy, không suy từ một lần CI xanh.
+- Đặc biệt đối chiếu lịch sử #91: adapter từng cho 196/196, nhưng comment `7616022841` rút kết quả đó khỏi căn cứ approve và commit `e90ef2b8` đã gỡ adapter. Kết quả hiện tại phải theo checker gốc. Không tự phục hồi adapter, bypass binary, bỏ strict, đổi response ảnh hoặc contract để xanh.
+- Giải thích ngắn cho tôi: code thuộc phạm vi tôi đã hoàn thành đến đâu; binary còn chặn full strict/required CI/merge cuối không; những việc nào vẫn làm độc lập được. Không nói toàn bộ task chỉ còn binary. Đối chiếu checklist hiện có: 10 lỗi F-D native ngày/giờ cần kiểm tay, accessibility thực tế và giao dịch sandbox/evidence còn mở tới khi có xác nhận thật. Không bịa phần trăm tiến độ.
+
+## Kiểm tra, đăng và bàn giao
+
+Ưu tiên read-only và check phù hợp delta. Nếu cần DB, chỉ dùng `127.0.0.1:55437/gradstudio_test`, container `gradstudio-hang-pg17-test`, chạy tuần tự; không dùng DB tác giả, không reset song song. Nếu Docker chưa chạy thì báo giới hạn, không tự bật Docker trong lượt này. Không gọi gateway/SMTP thật, không in secret. Không chạy full suite lặp để lấy xanh.
+
+Ngay trước mỗi lần đăng, kiểm head và comment/review hiện tại. Head đổi thì đọc delta trước; đã có phản hồi tương đương thì không đăng trùng. Gắn review với SHA thật, dùng payload có nội dung rõ ràng. Nếu API lỗi, giữ payload và lỗi thực, không probe/spam hoặc khẳng định đã đăng khi chưa có URL. Sau đăng đọc lại tài khoản, SHA, nội dung và inline positions, báo URL thật.
+
+Viết report tiếng Anh dưới `checks/`, có bảng từng PR: request thực tế, SHA/base, finding, kết quả tự chạy so với đọc của CI/tác giả, đã trả lời hay không và lý do/URL. Có mục riêng kết luận binary và checklist phần tôi còn mở. Nếu có nội dung vượt quyền, chỉ để draft.
+
+Bạn tự ghi AI-LOG thực tế bằng tiếng Anh trong entry riêng theo giờ đọc từ đồng hồ; Request chỉ trỏ brief này và commit chứa nó. Ghi đúng ai chạy kiểm tra, lỗi và cách sửa nếu có. Không viết AI-LOG cho Codex. Chạy `npm run check`, kiểm whitespace cả file untracked; Markdown bị ignore không được gọi là đã format-check nếu chưa dùng cách kiểm riêng. Bàn giao nhóm file/message tiếng Anh và dừng trước stage, commit, push. Không sửa hồ sơ lịch sử hay evidence cũ để thay FAIL thành PASS.
+
+### 2026-12-12 12:21 — Vy — Customer header review follow-up
+
+Tool: Codex, GPT-6.3 Astra.
+
+Request:
+
+```text
+Tiếp tục nhánh vy/customer-header-notifications, PR #93.
+Đọc review mới nhất của Hằng trước khi sửa.
+
+1. Sửa CustomerNotificationsBoundary để tránh dựng lại
+toàn bộ PublicLayout khi xác thực phiên đăng nhập.
+Giữ trạng thái thông báo riêng từng khách.
+Trang K1–K3 tải lại chỉ gửi một request cho mỗi dữ liệu.
+
+2. Sửa hành vi Escape và focus của menu avatar, chuông.
+Khi focus đã ra ngoài menu thì đóng menu và giữ vị trí
+focus hiện tại. Kiểm tra cả bàn phím và điện thoại.
+
+Giữ nguyên API, PostgreSQL và giao diện đã duyệt.
+Thêm regression tái hiện đúng hai lỗi, commit đỏ trước code.
+
+Đọc AGENTS.md, ghi brief trước, AI-LOG sau.
+Chạy check, test liên quan, build, kiểm 360/768/1280.
+Kiểm cả F9 để tránh ảnh hưởng header khi chọn ảnh.
+
+Commit/push vào #93, comment kết quả và nhờ Hằng
+review lại. Không tự merge, không sửa checker hoặc CI.
+```
+
+### 2026-12-12 16:08 — Hằng — Đính chính hồ sơ đánh giá gate ngoài JSON
+
+Tôi yêu cầu bạn đính chính hồ sơ đánh giá binary/ICS theo review dưới đây. Tôi đã giao review lại #93; chỉ làm lượt này sau khi phiên #93 bàn giao và dừng, không chạy hai phiên trong cùng working copy. Không stage hoặc ghi đè hồ sơ #93. Nếu HEAD hay file đã thay đổi, kiểm lại và giữ nguyên thay đổi của lượt khác.
+
+Đọc `../CODEX.md`, quy tắc bắt buộc từ 11/12, `AGENTS.md`, `CLAUDE.md`, brief đánh giá `2026-12-12T16-33-hang-assess-non-json-contract-gate-options.md` tại `0f6b0906cd776462591ec84d61ff17a0ffc70769`, report `checks/pa4-non-json-gate-options-20261212.md`, evidence cùng tên và AI-LOG Claude `2026-12-12T16-00-hang-assess-non-json-contract-gate-options.md`.
+
+## Ba điểm cần sửa
+
+1. **Giới hạn classifier về report thiếu.** Codex đọc `raw/base/strict.json.txt` có 6 ví dụ, gọi `classify` được PASS. Khi sao chép report rồi chỉ giữ `examples.filter(e => !e.ok)` (còn 2 ví dụ), giữ các field khác và exit 1, classifier vẫn PASS. Đây là kiểm tra Codex chạy, không phải kết quả bạn đã chạy. Bạn tái hiện, lưu script và input/output trong một thư mục bổ sung, giữ nguyên raw/evidence cũ. Report cần nói rõ PoC chưa xác minh độc lập tập ví dụ phải có và coverage của report; không được mô tả như đã bảo đảm report thiếu luôn FAIL. Không cần sửa classifier thành gate production trong lượt này. Nêu yêu cầu kiểm đủ tập ví dụ trước khi cân nhắc phương án 3.
+2. **Đánh giá rủi ro PA#4 quá chắc.** Đổi câu "None from the gate" và các câu tương đương thành nhận định có điều kiện: giữ checker gốc giảm thay đổi công cụ nhưng không bảo đảm cách chấm/điểm; máy chấm dùng mode nào vẫn chưa biết. Phương án 1 giữ mã gate nhưng thay chính sách merge bằng ngoại lệ, không phải không thay đổi cơ chế kiểm soát. Không tự dự đoán mức điểm. Giữ khuyến nghị PA1 nếu sau đính chính bạn vẫn thấy phù hợp; nêu rõ chưa được nhóm duyệt.
+3. **Thống kê giá trị JSON.** Checker `compare` dùng `namesOnly || i >= exp.length`: chỉ các phần tử phản hồi vượt số phần tử mẫu mới chỉ so tên trường, không phải mọi phần tử sau phần tử đầu. Sửa giải thích sai ở report/README. Con số 1.392 là kết quả đếm literal leaf tĩnh, không phải số assertion độc lập hoặc số lỗi mất quyền chặn đã chứng minh. Nếu giữ nhãn "upper bound", phải giải thích có căn cứ; nếu chưa chứng minh thì chỉ gọi là thống kê gần đúng. Không cần lập bản đồ toàn bộ test hay chạy server suite để sửa cách diễn đạt.
+
+## Phạm vi và bàn giao
+
+Chỉ sửa report/README của đánh giá này và thêm evidence bổ sung cho điểm 1. Thêm mục Correction có ngày, ghi câu sai, ai phát hiện, kiểm nào chứng minh và nội dung thay thế. Không xóa kết quả cũ. AI-LOG hiện có giữ nguyên, bạn tự thêm dòng Update đúng sự việc, Request của đính chính trỏ brief này và commit chứa nó; không viết AI-LOG cho Codex.
+
+Chưa cho phép thay checker, runner, workflow, contract, API, tests sản phẩm, AGENTS, allowlist production hoặc cấu hình GitHub; chưa áp dụng ngoại lệ merge. Không đăng GitHub/gửi đồng đội hay giảng viên, không Approve/merge/push/stage/commit. Không chạy agent khác.
+
+Không dừng hoặc dùng phiên kiểm tay của tôi: mock 3001, preview 4173. Probe phân loại report không cần DB, Docker hay browser. Giữ nguyên `client/dist/`, 360 PNG local và evidence cũ, kiểm hash đầu/cuối. Không gọi gateway/SMTP thật hoặc in secret.
+
+Chạy kiểm probe bổ sung và syntax/whitespace phù hợp, `npm run check`; phân biệt kiểm tự chạy với đọc kết quả Codex/CI. Không nhận Markdown bị ignore là đã format-check. Bàn giao report/evidence/AI-LOG và nhóm commit/message tiếng Anh để tôi review. Đây chỉ là đính chính hồ sơ, chưa phải quyết định của nhóm về binary.
+
+### 2026-12-12 16:33 — Hằng — Đề xuất phương án xử lý gate cho ảnh và lịch ICS
+
+Tôi gửi bạn phân tích mới của Vy về binary `gallery.md:443` và trường hợp tải lịch `.ics`. Bạn kiểm chứng rồi đề xuất phương án tối ưu cho nhóm ở thời điểm hiện tại: đúng yêu cầu môn, giữ khả năng bắt lỗi, dễ review và vận hành, thay đổi ít và giải trình được. Tôi chưa chọn phương án của Vy; đây là lượt phân tích, không phải lệnh làm CI xanh.
+
+## Đề xuất của Vy cần đánh giá
+
+Vy đưa hai phương án:
+
+1. Giữ checker, strict và CI hiện tại; nhóm duyệt ngoại lệ merge chỉ cho lỗi ngoài JSON đã xác minh, vẫn giữ test HTTP riêng và review của thành viên khác. Ghi rõ hồ sơ và ngoại lệ quy tắc CI xanh. Nhược điểm là CI tiếp tục đỏ, phải phân biệt lỗi mới và có thể vướng branch protection.
+2. Dùng checker gốc ở chế độ mặc định làm gate bắt buộc; chạy strict bổ sung và lưu báo cáo; giữ test HTTP kiểm ảnh/ICS. Nhược điểm là khác biệt giá trị JSON cũng không còn tự chặn merge, có nguy cơ làm yếu gate.
+
+Vy nghiêng về phương án 1 cho PA#4, nêu hạn 16/12 và cân nhắc phương án 2 ở PA#5. Vy chưa có xác nhận máy chấm bật strict hay không. Các nhận định về điểm rubric và thời hạn trong tin nhắn là thông tin cần kiểm chứng, không phải cam kết điểm hay xác nhận chính thức. Đường dẫn Vy gửi thuộc máy của Vy (`D:/Nam4/.../gradstudio-pa2/...`); tìm tài liệu tương ứng trong repo này, không dùng nguyên đường dẫn đó.
+
+## Đọc nguồn và kiểm trạng thái
+
+- Đọc `../CODEX.md`, quy tắc bắt buộc từ 11/12, `AGENTS.md`, `CLAUDE.md`, rồi kiểm Git thực tế. Mốc gần nhất: nhánh `hang/pa4-staff-gallery-api`, HEAD `cdea42834ce3b51467289dbd53a658e681de82b6`; published #84 `1a01e62`. Snapshot không thay kiểm tra đầu lượt.
+- Đọc trực tiếp `docs/requires/contract-check-README.md`, `contract-check.mjs`, rubric PA#3, PA#4, PA#5 và deadline trong nguồn môn hiện có. Không sửa `docs/requires/`. Dẫn path/line và trích ngắn chính xác khi cần; tách điều ghi rõ, diễn giải và điều chưa biết.
+- Codex đối chiếu lúc soạn: README dòng 54 nói response ngoài JSON có thể không có body và chỉ so status; dòng 76 nói strict biến khác biệt giá trị thành FAIL. Checker khoảng dòng 557–567 tạo note khi example không có body mà response có nội dung; strict tính note ngoài `stand-in` vào lỗi. Bạn tự xác minh bằng code và probe, không chỉ lặp lời giải thích.
+- Đọc `checks/run-server-contract.mjs`, các helper/tests mà nó dùng, workflow CI, `HARNESS.md`, `BACKEND.md`, hồ sơ binary hiện có và lịch sử adapter #91. Runner hiện truyền `--strict-values`; tìm toàn bộ nơi gọi và sự khác nhau local/CI.
+- Đọc nguồn GitHub mới liên quan #84/#91 và nhánh/PR calendar hiện tại; xác định SHA, tình trạng CI, ví dụ ảnh/ICS và số ca thực sự ảnh hưởng. Không giả định ICS là binary byte như JPEG: kiểm media type, cách đọc text/JSON, nội dung và lý do FAIL thật.
+- Adapter cũ từng cho 196/196 đã bị gỡ ở `e90ef2b8`; không dùng kết quả đó làm quyết định chính thức hay bằng chứng phương án mới. Tin Vy gửi tôi lần này cũng chưa phải ngoại lệ merge hoặc thay đổi gate được nhóm thông qua.
+
+## Phân tích và thử nghiệm cần làm
+
+Đánh giá hai phương án trên công bằng. Được đề xuất phương án thứ ba nếu tốt hơn, nhưng phải chỉ rõ nó thay đổi chính sách gate như thế nào. Đặc biệt xem khả năng giữ strict cho JSON và xử lý thật hẹp các ví dụ response ngoài JSON đã khai báo, bằng lớp điều phối/báo cáo riêng nếu phù hợp; không sửa checker môn. Không mặc định phương án thứ ba hợp lệ hay được duyệt chỉ vì giữ nguyên file checker: lớp bọc cũng có thể làm yếu gate.
+
+Làm probe trong thư mục tạm, dùng checker nguyên bản và fixture HTTP tối giản, không dùng DB/gateway thật. Lưu script, đầu vào, raw stdout/stderr/JSON và exit code để người khác chạy lại. Chỉ là proof of concept để đánh giá, không gắn vào runner/workflow production hoặc thay đổi chính sách repo trong lượt này.
+
+Ít nhất kiểm chứng:
+
+- JSON đúng; sai số tiền/giá trị; thiếu/thừa field; sai status; response lỗi quyền; body đáng lẽ JSON nhưng trả HTML hoặc text.
+- JPEG và ICS đúng; sai status; rỗng hoặc sai media type/nội dung; nội dung khác contract. Phân biệt checker gốc bắt được gì và HTTP/domain test riêng phải bắt gì; không nhận header/byte/content là thứ checker đã kiểm nếu nó chỉ so status.
+- Nếu có lọc/classify exception: ca được phép chỉ được nhận khi đúng method/path/example/media type và đúng lý do; cùng ví dụ có thêm lỗi khác vẫn FAIL. Một note JSON sai giá trị hoặc lỗi không biết trên resource ngoài JSON không được nuốt. Fail khi report thiếu/hỏng, checker crash, timeout hoặc exit không giải thích được. Đánh giá fingerprint/version, allowlist bị cũ, số ca exception và log lộ nội dung binary.
+- Không hard-code tổng PASS/số file để đổi kết quả; không bỏ qua cả `gallery.md` hoặc `calendar.md`; không gắn `continue-on-error` cho mọi lỗi strict. Nếu một ý tưởng không đáp ứng các yêu cầu thì loại và lưu bằng chứng thất bại.
+- Với phương án 1: việc phát hiện lỗi mới có tự động hay hoàn toàn dựa người đọc log; branch protection/ruleset thực tế có cho merge không; ngoại lệ phải do ai chốt, phạm vi/thời hạn/điều kiện và audit thế nào. Chỉ đọc rule nếu có quyền; không đọc được thì ghi chưa biết, không đề nghị mặc định tắt bảo vệ nhánh.
+- Với phương án 2: liệt kê cụ thể lớp lỗi strict mất quyền chặn và test hiện có có thật sự phủ không. Không khẳng định thêm test nghiệp vụ tương đương mọi kiểm giá trị JSON nếu chưa chứng minh.
+
+## Kết quả tôi cần
+
+Viết report tiếng Anh dưới `checks/`, kèm evidence vừa đủ. Phần trả lời tôi dùng tiếng Việt, dễ hiểu, bắt đầu bằng một phương án bạn khuyến nghị và lý do, rồi bảng so sánh: độ đúng với nguồn môn, lỗi còn tự chặn, mức thay đổi gate, rủi ro PA#4/PA#5, độ phức tạp, ownership, khả năng rollback và khối lượng trước hạn. Không tự chấm điểm hoặc nói một phương án bảo đảm mức điểm.
+
+Nêu rõ:
+
+1. Đâu là lỗi/giới hạn checker và đâu là strict tự bổ sung; chứng minh bằng probe trước/sau và negative controls.
+2. Phương án nên làm ngay, phương án dự phòng, lý do loại các phương án khác; nếu cần hỏi giảng viên thì soạn câu hỏi ngắn kèm ví dụ tối giản, không tự gửi.
+3. Nếu được duyệt triển khai sau này: nhóm file cần đổi, chủ sở hữu, thứ tự commit, checks bắt buộc và điều kiện rollback. Chỉ viết kế hoạch; không áp dụng hay sửa rules để hợp thức hóa.
+4. Quyết định nào cần tôi/Vy/cả nhóm duyệt riêng; cách ghi entry AI-LOG theo quy định, không sửa trực tiếp AI-LOG gốc trong feature branch.
+5. Ảnh hưởng thực tế đến việc hoàn tất phần tôi: code đã có, strict/backend CI/merge còn phụ thuộc gì, kiểm tay nào vẫn làm độc lập. Không bịa phần trăm hoặc gộp CI backend FAIL vào câu tất cả đã đạt.
+
+## Giới hạn và bàn giao
+
+Tôi chỉ cho phép đọc, thử nghiệm cô lập và ghi report/evidence/AI-LOG thực tế. Không sửa source sản phẩm, checker, workflow, runner chính, tests hiện có, contract, seed, AGENTS hoặc cấu hình GitHub. Không đăng comment/review, không Approve, merge, push, stage hoặc commit; tin nhắn gửi đồng đội/giảng viên chỉ để draft. Không chạy agent khác.
+
+Web đang được mở để tôi kiểm tay: mock `localhost:3001`, preview `127.0.0.1:4173`, build tạm `gradstudio-manual-cdea4283` trong TEMP. Không dừng/restart/chiếm port hoặc sửa trạng thái phiên đó. Probe dùng port riêng và dọn đúng process của bạn. Không bật Docker, reset DB, gọi gateway/SMTP thật, tải dependency mới hoặc in secret. Giữ nguyên 99 file `client/dist/`, 360 PNG local và evidence cũ, kiểm hash đầu/cuối.
+
+Bạn ghi AI-LOG thực tế riêng bằng tiếng Anh, giờ từ đồng hồ; Request chỉ trỏ brief này và commit chứa nó. Ghi đúng nguồn số liệu, lỗi thử nghiệm và kiểm đã chạy; không viết AI-LOG cho Codex. Chạy `npm run check`, kiểm syntax/probe và whitespace phù hợp; Markdown ignore không được gọi là đã format-check. Bàn giao report, evidence, AI-LOG và đề xuất nhóm commit/message tiếng Anh; dừng chờ tôi review, chưa áp dụng phương án.
+
+### 2026-12-12 16:34 — Hằng — Review lại hai bản sửa header khách trong PR #93
+
+Tôi giao bạn review lại PR #93 sau khi Vy sửa hai finding của tôi, kiểm code/diff/evidence thật rồi đăng review COMMENT tiếng Việt, tag `@NhatVy177`, lịch sự và có cảm ơn. Quyền này tiếp tục phạm vi review #93 tôi đã giao; chưa cho phép Approve, Request changes, merge, push, resolve thread hoặc sửa PR. Không tự triển khai sửa tính năng.
+
+## Đầu vào
+
+- Đọc `../CODEX.md`, ưu tiên quy tắc bắt buộc từ 11/12, rồi `AGENTS.md`, `CLAUDE.md`; kiểm branch, HEAD, index và GitHub thực tế. Brief binary đang được commit riêng; không trộn quyết định binary vào kết luận sửa UI.
+- Snapshot GitHub khi soạn: https://github.com/hnatzdzy/grad-studio/pull/93, head `36bfe80499bf604a9957a1ba89a8f059f8b5ed25`, base `1a01e62873d93edc6ba41e574c43bf34fecf96f9`, review request `TrucHang676`. Đường dẫn cũ `NhatVy177/grad-studio` hiện trả canonical URL `hnatzdzy/grad-studio`; xác minh repo identity khi dùng API, không nhầm repo khác.
+- Đọc comment Vy `7645665267`, review trước `6310333105` và hai inline `4896657312`, `4896657316`. Hồ sơ local đã commit: `checks/pr-follow-up-20261212.md`, thư mục cùng tên và AI-LOG Claude lượt trước.
+- Review delta từ `953a3c25` tới head hiện tại, đối chiếu đủ phần chịu ảnh hưởng. Vy nêu test đỏ `8b7dc787`, source `7bfc499d`, chỉnh điều kiện chờ Admin `4e260637`, evidence `36bfe804`, trong `checks/customer-header-review-20261212/`. Không mặc định mọi assertion giữ nguyên chỉ vì tác giả nói vậy.
+
+## Nội dung cần xác minh
+
+1. **Không dựng lại trang khi auth hoàn tất:** PublicLayout/header/main và trang K1–K3 giữ identity qua `/api/auth/me`; trang gói chỉ gọi request chi tiết một lần. Kiểm reload có/không token, đăng nhập/đăng xuất/đổi khách; phần notification khởi tạo đúng tài khoản mà không giữ read state hoặc warning của người trước. Đọc và thử lại probe cũ với control base nếu cần; không chỉ tin tổng 87/87.
+2. **Popover và focus:** Tab/Shift+Tab ra ngoài đóng cả menu tài khoản và chuông, giữ focus ở đích mới; Escape bên trong đóng và trả focus đúng trigger. Kiểm chuyển giữa hai menu, click bên trong/bên ngoài, điều hướng, cleanup listeners và desktop/mobile. Không sửa bằng cách chặn Tab hoặc kéo focus ngược khi người dùng đã rời menu.
+3. **Warning/read persistence:** lỗi ghi read vẫn điều hướng tới booking và hiện warning đúng khách; đọc một/tất cả, reload và đổi tài khoản không hồi quy. API/migration/contract được Vy nói giữ nguyên: kiểm diff thật; nếu đúng thì không chạy lại toàn suite backend vô cớ.
+4. **F9 và header:** đối chiếu chiều cao header thật, popover overlay và `useBarSticks.js` hiện có. Đọc lượt relay DB 75/83 và lượt PostgreSQL trực tiếp 86/86, riêng F9 52/52, giữ rõ thất bại/giới hạn từng lượt. Kiểm ca 768×850 gọi `focus()` vào ảnh cuối làm một phần nhãn dưới bar: xác định control, nhãn và vùng nhìn thấy, cách tái hiện bằng bàn phím so với programmatic focus; báo ảnh hưởng thật, không bỏ qua chỉ vì checkbox còn hiện, cũng không tự kết luận lỗi mới nếu thiếu bằng chứng. Không sửa source/hook của tôi.
+5. **Test trước/sau:** đọc predicate, JSON, ảnh/HTML và raw logs. Xác minh 24/39 ở commit đỏ, 87/87 sau sửa; chỉnh wait Admin phải chỉ chờ auth/account thật, không đổi expectation, bỏ ca hay retry toàn test để xanh. Browser cảm ứng giả lập không thay điện thoại thật; Nu không thay kiểm accessibility thực tế.
+
+## CI và binary
+
+Run `48937717568` trên head này hiện hiển thị gates/backend FAILURE. Vy báo jobs chưa chạy do billing/spending limit. Đọc run/job annotations để xác minh; phân biệt lỗi hạ tầng trước thực thi với test FAIL. Không gọi hai jobs là xanh, không suy nguyên nhân binary cho run chưa chạy, không dùng CI `953a3c25` làm kết quả của head mới. Nếu không đủ quyền đọc annotation thì ghi chưa xác minh.
+
+Không retry workflow, đổi cấu hình billing, checker, strict hoặc workflow trong lượt này. Binary và lựa chọn gate có brief riêng, chưa được chốt. Kết luận rõ hai finding UI đã sửa hay chưa và CI đầu vào còn thiếu gì; không tự Approve từ việc local xanh hoặc từ lời đề xuất ngoại lệ của Vy.
+
+## Môi trường và quyền đăng
+
+Web tôi đang kiểm tay phải giữ nguyên: mock `localhost:3001`, preview `127.0.0.1:4173`, build tạm `gradstudio-manual-cdea4283`. Không dừng/restart/chiếm port, đổi trạng thái hoặc tài khoản trên phiên đó. Nếu cần browser/build/probe, dùng bản sao/thư mục tạm và port riêng, không chạm `client/dist/`.
+
+DB duy nhất được phép là `127.0.0.1:55437/gradstudio_test`, container `gradstudio-hang-pg17-test`, không reset song song hoặc dùng DB Vy. Nếu Docker tắt thì ghi giới hạn, chưa tự bật trong lượt này. Không gateway/SMTP thật, không in secret. Giữ nguyên 99 file dist, 360 PNG local và evidence cũ, hash đầu/cuối. Không chạy agent khác.
+
+Trước đăng kiểm lại head, review/comment hiện có để tránh trùng. Head đổi thì đọc delta. Đăng một review COMMENT cập nhật đúng SHA, nêu finding nào đã sửa, còn lỗi nào, kiểm tự chạy và kết quả chỉ đọc. Nếu cần inline thì gắn đúng dòng hiện tại. Không thêm dòng ghi công AI/agent. Sau đăng đọc lại author, SHA, body và vị trí inline; báo URL thật. Nếu API lỗi, lưu lỗi/payload, không probe hoặc spam.
+
+Viết report tiếng Anh riêng dưới `checks/` và evidence cần thiết; không rewrite hồ sơ trước. Bạn tự ghi AI-LOG thực tế bằng tiếng Anh với giờ từ đồng hồ, Request chỉ trỏ brief này và commit chứa nó, ghi đúng ai chạy gì. Không viết AI-LOG cho Codex. Chạy `npm run check`, syntax/whitespace phù hợp, nhớ Markdown bị ignore. Đề xuất nhóm file và commit message tiếng Anh, rồi dừng trước stage/commit/push để tôi review.
+
+### 2026-12-12 22:41 — Vy — Temporary PA#4 merge exception
+
+Tool: OpenAI Codex, GPT-6
+
+> Tạo nhánh vy/pa4-ci-exception từ main mới nhất.
+>
+> Đọc AGENTS.md, kế hoạch §10, rubric PA#4, PA#5,
+> HARNESS.md, BACKEND.md và các comment mới nhất trên #84.
+>
+> Đọc bản đánh giá của Hằng tại commit 7830527e,
+> đặc biệt phần 7, 9A và 10.
+>
+> Cả Vy, Hằng và Yến đã đồng ý phương án 1.
+> Đối chiếu lại các comment xác nhận trên #84.
+>
+> Thực hiện cập nhật hồ sơ quyết định ngoại lệ tạm thời
+> cho quy định CI xanh trong AGENTS.md §7.
+>
+> Quy định đã chốt:
+> - Giữ nguyên checker gốc, strict-values, runner, workflow.
+> - Backend CI còn FAIL phải ghi nhận đúng thực tế.
+> - Ngoại lệ chỉ áp dụng khi xét merge.
+> - JPEG tại GET /api/previews/ph-GS-1020-001.
+> - ICS xét riêng khi có PR, SHA và bằng chứng tương ứng.
+> - Chỉ chấp nhận lỗi “the example shows no body,
+>   the answer has …” khi HTTP status hoàn toàn đúng.
+> - Gates, build, server tests và mọi ví dụ khác phải đạt.
+> - Có bằng chứng kiểm quyền, status, Content-Type,
+>   nội dung file thật trên đúng SHA và approve độc lập.
+> - Đổi SHA phải kiểm lại. Có lỗi khác thì dừng merge.
+> - Hết hiệu lực lúc 22:00 ngày 16/12/2026 giờ Việt Nam
+>   hoặc khi có hướng dẫn môn học, tùy mốc nào đến trước.
+>
+> Cập nhật:
+> 1. Quy định ngoại lệ trong tài liệu quản lý của nhóm.
+> 2. HARNESS.md §3, ghi ngày, lý do và phạm vi.
+> 3. BACKEND.md phần hạn chế đã xác minh.
+> 4. Hồ sơ AI-LOG riêng theo cấu trúc hiện tại, ghi rõ
+>    quyết định override §7 và dẫn nguồn xác nhận của cả nhóm.
+>
+> Giữ nguyên bằng chứng FAIL cũ. Phân biệt rõ kết quả
+> lịch sử trên 1a01e62 với head mới 8074641c của #84.
+> Không ghi nhận kết quả chưa kiểm hoặc bảo đảm điểm rubric.
+>
+> Không sửa source, test, contract, seed, checker, harness
+> thực thi, workflow hoặc cấu hình bảo vệ nhánh.
+> Không triển khai adapter, classifier hoặc bỏ strict.
+>
+> Ghi brief trước, AI-LOG sau bằng kết quả thật.
+> Chạy npm run check và kiểm tra diff.
+> Commit, push, tạo PR tài liệu vào main,
+> nhờ Hằng review.
+>
+> Chưa áp dụng ngoại lệ để merge các PR khác.
+> Không tự merge.
+
+### 2026-12-12 23:59 — Hằng — Review và xử lý thông báo #84, #94, #95
+
+Tôi giao bạn đọc cập nhật mới của #84, review PR #94 và #95, xử lý những phản hồi thuộc phạm vi được giao và bàn giao các quyết định còn cần tôi chốt. Đọc code/diff/evidence thật, không chỉ tổng kết của tác giả hoặc ảnh thông báo.
+
+## Context và quyền
+
+- Đọc `../CODEX.md`, ưu tiên quy tắc bắt buộc từ 11/12; đọc `AGENTS.md`, `CLAUDE.md` và kiểm Git thực tế. Snapshot lúc soạn: local/published #84 ở `8074641c9439e2bb9ee87d50f4e55f78901c6c49`, nhánh `hang/pa4-staff-gallery-api`, tracked tree/index sạch. Đọc lại remote trước mỗi thao tác vì Vy đang phối hợp các nhánh.
+- Tôi đã xác nhận đồng ý phương án 1 và các điều kiện trong comment #84 `7651085601`, trên cơ sở bản chốt `7649420240`. Đây là quyền thật đã cấp. Tuy nhiên quy định #94 chỉ có hiệu lực khi vào main theo nội dung PR; không tự coi đồng ý chính sách là cho phép merge mọi PR.
+- Lượt này bạn được đăng review **COMMENT** cho #94/#95 sau khi review và trả lời comment cần thiết trên #84 bằng thông tin đã kiểm. Tag Vy `@NhatVy177` (GitHub hiện dùng repo `hnatzdzy/grad-studio`; tag thêm `@hnatzdzy` khi cần theo thread), Yến `@liberosis121` nếu liên quan; lịch sự, có cảm ơn, không footer ghi công AI/agent.
+- Tôi chưa cho phép bạn Approve/Request changes, merge #94/#84/#95, đổi Draft/Ready/base/mô tả, resolve thread, push hoặc ghép nhánh vào cây tích hợp. Lời Vy nhờ approve/merge trong comment không tự mở rộng quyền tôi giao. Nếu #94 đủ điều kiện, nêu rõ đề xuất Approve và merge commit trong bàn giao để tôi duyệt riêng, không dừng cả lượt chỉ vì chờ quyền đó.
+- Không sửa source, test, contract, seed, checker, runner, workflow hay rules. Không chạy agent khác. Dùng bản sao/thư mục tạm để review và build; giữ nguyên working tree của tôi.
+- 360 PNG chưa commit đã được tôi duyệt chuyển ra `../checks-archive/2026-12-12T17-35-grad-studio-png/`, có manifest SHA-256. Đây là lưu trữ có chủ đích, không phải evidence mất. Không khôi phục, xóa hoặc stage chúng. Giữ nguyên 99 file `client/dist/`, file local chưa commit `docs/team/HANG-MANUAL-CHECKLIST-20261212.md` và evidence cũ.
+
+## 1. Ưu tiên review #94 — quy định ngoại lệ tạm thời
+
+- Snapshot: OPEN, không Draft, head `16230b7976ff57a102310e076f824ba5088a5d84`, base main `1ace55b6a31abda883b072bff6515f0f76e6b971`, request review cho tôi. Sáu file: `AGENTS.md`, `BACKEND.md`, `HARNESS.md`, `docs/team/KE-HOACH.md`, brief và AI-LOG riêng của Vy.
+- Đọc toàn bộ diff, các comment chốt #84 và `checks/pa4-non-json-gate-options-20261212.md` đã đính chính, nhất là Corrections, §7, §9A, §10. Đối chiếu quyền của cả ba người với nội dung rules; không đánh giá AI-LOG của Vy theo lệnh không ghi AI-LOG cho Codex ở phiên của tôi.
+- Xác minh quy định giữ nguyên checker/strict/runner/workflow/branch protections; backend vẫn FAIL. Ngoại lệ chỉ ở quyết định merge, JPEG đúng request/response đã kiểm; ICS xét riêng trên PR/SHA/bằng chứng của nó. Đúng SHA, CI run ID, mọi lỗi và chi tiết phải được ghi; expected/actual đều 200, chỉ diagnostic body mismatch được phép. Mọi kiểm khác phải đạt, có log HTTP sạch kiểm quyền/header/nội dung và approve độc lập; đổi SHA kiểm lại, thiếu bằng chứng/lỗi khác thì dừng.
+- Kiểm thời điểm có hiệu lực khi policy vào main, hết hạn 22:00 ngày 16/12/2026 giờ Việt Nam hoặc khi có hướng dẫn môn học, tùy mốc sớm hơn; sau đó trở lại quy tắc CI xanh. Không có ngoại lệ vô hạn, không suy CI đỏ là đã PASS, không hứa điểm rubric.
+- Tài liệu phải phân biệt Yến kiểm `1a01e62` với CI/HTTP mới trên `8074641c`; không đổi mọi kết quả lịch sử sang head mới. Kiểm SHA dẫn trong HARNESS/AI-LOG tồn tại và đúng thay đổi, lịch sử docs/brief trước triển khai.
+- CI snapshot: push `48993386144`, PR `48993391038`, gates SUCCESS. Đọc run/steps thực tế trên đúng SHA. Đây là nhánh tài liệu từ main chưa có backend job: không bịa một lượt backend cho #94, và không dùng ngoại lệ để bỏ yêu cầu CI xanh của chính PR này.
+- So sánh read-only với #84 nếu cần. Vy báo `git merge-tree` dự báo conflict `BACKEND.md` mục Not done; ghi cách giữ cả note tích hợp hiện có lẫn bằng chứng/policy mới, không thực hiện merge/resolve trong lượt này.
+- Đăng COMMENT tổng kết phạm vi review, finding nếu có, checks tự chạy/CI chỉ đọc và kết luận đủ hay chưa đủ để đề xuất Approve. Giữ quyền merge/Approve chờ tôi chốt.
+
+## 2. Review #95 — tải lịch iCalendar
+
+- Snapshot: OPEN/Draft, head `af941c69e8152016dc17c4eebdc07bc4edb9085f`, base #84 `8074641c`; nhánh tách từ `1a01e62`, chưa ghép nền mới. Có request review cho tôi. Đọc description, comments, contract, server/test, UI và evidence, không bỏ qua file vì đã từng đọc calendar trong task binary.
+- Kiểm ancestry và delta thực: phân biệt 14 commit hồ sơ của base chưa vào nhánh với code bị thiếu hoặc xung đột. Có thể dùng `git merge-tree` read-only/bản sao để đánh giá cây kết hợp. Không tuyên bố CI head là CI cây kết hợp, cũng không lặp finding thiếu base nếu chỉ khác hồ sơ mà chưa phân tích tác động.
+- API `GET /api/bookings/:code/calendar`: auth/role/ownership và thứ tự kiểm, chỉ booking Đã đặt lịch, request chỉ đọc không đổi DB/reminder/payment; kiểm 401/403/409/404 theo contract, không rò dữ liệu booking người khác. Không tự sửa contract để hợp thức hóa khác biệt.
+- ICS là text UTF-8, không phải ảnh binary. Kiểm `text/calendar; charset=utf-8`, disposition/filename an toàn, cache/nosniff, CRLF, escaping và line folding theo octet, DTSTART/DTEND UTC và giờ Việt Nam, UID/DTSTAMP, trường hợp không makeup/đổi lịch. Không thêm dữ liệu khách, thanh toán hay link ảnh riêng. Nếu cần xác nhận quy tắc iCalendar, dùng nguồn chuẩn có dẫn chiếu thay vì nhớ mang máng; không thêm dependency vào repo.
+- Đối chiếu file tải thật/ảnh và hash, không chỉ regex BEGIN:VCALENDAR. Description nêu 723 byte, SHA-256 `d7af858161e53e9fed052d1638b626263400081efabbbcab1b17e29aca2a2400`; makeup GS-1020 08:30–09:00, shoot 09:00–10:00 ngày 17/10/2026 giờ Việt Nam. Tự xác minh số nào dùng trong kết luận.
+- UI `BookingCalendarExport` ngay dưới Milestones trong `BookingDetailPage.jsx`: đúng booking/trạng thái, relative API, loading/error/thử lại, xử lý blob và cleanup object URL, không tải/gửi lặp, label/focus/keyboard, 360/768/1280 và chữ lớn. Kiểm diff K8 đúng phần thêm card, không đụng thanh toán/gallery/lịch hiện có. Việc review vị trí nút không tự cấp quyền cho thay đổi màn khách ngoài phạm vi này hoặc triển khai thêm tính năng.
+- Đây là bản tải snapshot nhập thủ công; chưa xác minh import Google Calendar thật, không OAuth/sync hay hứa Google tự cập nhật theo UID. Không tự đăng nhập tài khoản lịch thật/tạo sự kiện bên ngoài. Nếu chưa import thật thì ghi giới hạn, có thể soạn checklist cho người kiểm.
+- Kiểm contract commit trước test đỏ/API/UI, predicate và raw evidence 7/7 riêng, 687/687 full, browser 30/30, Nu, snapshot DB. Phân biệt số tác giả báo, CI đọc được và lượt tự chạy. Không tính lượt fixture/setup sai là acceptance.
+- CI run `48835518171` đúng `af941c69`: snapshot gates SUCCESS, backend FAILURE. Vy báo server 687/687 và strict 178/180, 13/15 file: chỉ calendar và gallery body mismatch, mỗi ví dụ expected/status 200, problems trống và một note. Đọc JSON/log từng lỗi; không chỉ nhìn tổng số, không dùng #94 để tuyên bố strict PASS. Đọc HTTP riêng trên cùng SHA: chủ booking tải file, người khác/role sai bị từ chối, trạng thái sai bị chặn, JPEG vẫn đúng.
+- Đăng review COMMENT với finding có path/line/tác động hoặc kết luận không có lỗi chặn trong phạm vi kiểm, giới hạn import/CI/cây kết hợp và điều kiện trước xét nhận. Chưa Approve, không đổi Draft, không tích hợp #95.
+
+## 3. #84 — trả lời phối hợp tích hợp
+
+- Đọc comment Vy `7655219248` và `7655949502`, các phản hồi mới của Yến/Vy kể từ đó. Tôi đã đồng ý ngoại lệ trên `7651085601`, không xin lại đồng ý cùng nội dung. Kiểm #94 đã merge chưa trước khi nói policy có hiệu lực.
+- Vy đã báo trên `8074641c`: hai CI push `48970972339`/PR `48970977636` gates xanh, server 680/680, backend FAIL đúng JPEG; chạy độc lập 680/680 trong 228,66 giây và HTTP JPEG bytes/roles. Đọc log/JSON/bằng chứng thật, tách kết quả Vy chạy khỏi lượt bạn chạy. Không nhận CI lịch sử là kết quả sau ghép #92 hoặc sau conflict resolution.
+- Đối chiếu #77/#86 đã có; #92 `d2b30078` được Vy approve, vẫn Draft/chưa vào #84 tại snapshot. Không merge lại nhánh đã có; không tự ghép #92, main hoặc #94. Trả lời thông tin đúng phạm vi và ghi rõ thiếu gì trên SHA cuối.
+- Được đăng phản hồi thực tế: source của tôi đã push đến SHA nào, còn file local nào, review #94/#95 có URL nào và kiểm tay còn mở. File checklist local là tài liệu, không phải source tính năng chưa push. Không nói mọi acceptance hoàn tất: native date/time, ảnh F9 bị bar che, screen reader/cross-browser/touch/sandbox vẫn cần kết quả người kiểm.
+- Vy đề nghị nhận tích hợp còn lại trên nhánh #84 và xin tôi xác nhận sẵn sàng. Soạn một draft trả lời bàn giao để tôi chốt, nêu HEAD và file local; không tự nhân danh tôi giao quyền thay nhánh hoặc nhận sửa phần khác khi chưa có quyết định riêng. Có thể đăng phần trả lời sự kiện đã kiểm trước, ghi phần bàn giao đang chờ tôi xác nhận. Lời Vy mở quyền sửa source của Vy là thông tin ownership, không phải yêu cầu tôi giao bạn code trong lượt review này.
+- #84 đang tự trỏ description cũ `7d945ff`: ghi nhận drift trong report, đề xuất cập nhật sau khi chốt cây; không tự sửa PR description.
+
+## Kiểm, đăng và bàn giao
+
+Ưu tiên kiểm vừa đủ delta. Nếu cần DB, chỉ `127.0.0.1:55437/gradstudio_test`, container `gradstudio-hang-pg17-test`, chạy tuần tự, không reset song song. Nếu Docker tắt thì ghi giới hạn, chưa tự bật. Không DB tác giả, gateway/SMTP thật, token/secret trong output. Không chạy lại full suite nhiều lần để lấy xanh. Nếu dựng web kiểm riêng, dùng port/bản sao riêng, không chiếm hoặc dừng 3001/4173 nếu tôi đang kiểm tay.
+
+Kiểm head, comment/review hiện có trước mỗi lần đăng, tránh phản hồi trùng; head đổi thì đọc delta. Review gắn đúng commit, inline đúng dòng. Sau đăng đọc lại author, body, SHA và inline positions rồi báo URL thật. API lỗi thì lưu lỗi/payload, không probe/spam; không ghi đã đăng khi chưa có URL. Không mark toàn bộ inbox đã đọc hoặc tắt notification.
+
+Viết report tiếng Anh riêng dưới `checks/`, một bảng ba PR: yêu cầu thật, SHA/base, finding, checks tự chạy so với tác giả/CI, đã phản hồi gì/URL và quyết định nào còn chờ. Lưu evidence cần thiết, không chép thêm hàng trăm ảnh khi không phục vụ finding. Bạn tự ghi AI-LOG thực tế tiếng Anh trong entry riêng, giờ từ đồng hồ, Request chỉ trỏ brief này và commit chứa nó; ghi lỗi/cách sửa và đúng ai chạy gì. Không viết AI-LOG cho Codex hoặc sửa entry cũ.
+
+Chạy `npm run check`, syntax/whitespace phù hợp cho file mới; không coi Markdown bị ignore là đã format-check. Đề xuất nhóm file và message tiếng Anh, dừng trước stage/commit/push. Bàn giao riêng: #94 có đủ để xin duyệt Approve/merge không, #95 còn finding hay giới hạn nào, draft bàn giao #84 và checklist việc tôi còn mở.
+
+### 2026-12-13 01:03 — Vy — Google Calendar invitations
+
+Tool: OpenAI Codex, GPT-6
+
+- **Request (summary):** Implement B5 studio-organized invitations on vy/google-calendar-invitations from integrated main or the integration branch if #84 is open. Keep #95 downloads and R9 separate. Vy chose Node 22 fetch and crypto without new dependencies.
+- **Scope:** Superadmin OAuth connect/disconnect, least privileges, encrypted credentials and one-use expiring browser state. Queue one event per confirmed booking in its transaction, process independently, update on reschedule, cancel with notifications, prevent duplicate sends and recover safely. Show truthful status and retry. Never send for pending, late, failed or conflicting deposits. Only the stored customer's address may attend.
+- **Acceptance:** Contract commit then failing tests then implementation. Exercise roles, failures, retries, booking transitions, offline provider, checks, contracts, build and three widths. No live invitation without recipient approval. Report unverified work, log results, push a draft for Hằng and do not merge.
+
+### 2026-12-13 09:38 — Vy — Complete the integration handoff
+
+- **Request:** Prioritize #84 and finish the integration and merge per [Hằng's handoff](https://github.com/hnatzdzy/grad-studio/pull/84#issuecomment-7656493222).
+- **Scope:** Confirm #92 evidence, bring in main with #94, retain both dated records in BACKEND.md, verify the resulting SHA and report on the PR. Keep the original gates and stop for any failure outside the temporary policy.
+
+### 2026-12-13 14:05 — Vy — Integrate PR #91 with main after #93 and #88
+
+Tool: Codex GPT-6.
+
+Request: Read Hằng's review and §7. Merge main into vy/booking-reviews with a merge commit, retaining both the booking review routes and the customer notification routes in server/src/routes/index.js. Verify the merged API index and report any other conflict before resolving it. Correct stale wording in reviews.md and BACKEND.md separately. Update the PR base description and results.
+
+Check customer notifications and public reviews, submission, reload and cancellation at 360, 768 and 1280 px. Run check, build, server and mock tests, the original strict checker and the JPEG probe on the final SHA. Record the results, push, monitor CI and ask Hằng for independent review, approval and merge if §7 permits. Preserve the checker, seed, workflow and rules. Do not merge the PR or touch #95 or #96.
+
+### 2026-12-13 14:37 — Vy — Address the Google Calendar invitation review
+
+Tool: Codex GPT-6.
+
+Request: Continue Draft PR #96 on vy/google-calendar-invitations. Read Hằng's review and inline comments, target main and merge it by merge commit. Fix F1–F6 covering invitation wording, dates and full time span, recipient restrictions, revoked access and recovery without duplicate sends, retry focus and mobile text at 200%. Check polling, external deletion, studio changes and OAuth errors. Propose any business change first. Verify late and conflicting deposit error codes. Commit contract edits separately before regression tests, commit failing tests before implementation and record actual results in the AI log. Run checks, tests, build, strict contracts and 360/768/1280 checks. Mock Google and send no real invitations. Keep dependencies, seed, checker and workflow intact. Push and request Hằng's review without merging.
+
+### 2026-12-13 21:50 — Vy — Invitation retry keyboard focus on PR #96
+
+- **Tool:** OpenAI Codex, GPT-6.
+- **Request:** Vy asked to address Hằng's three F5 findings on 56a771f7, preserve the retry guard and recovery, and request another review on the same Draft PR. Leave migration 015 and Google 403 handling for separate decisions. Use mocked Google only, no mail, no changes to existing databases.
+- **Acceptance:** Commit the failing browser regression before the component fix. Check pending and rejected retries, successful handoff and focus moved outside the invitation at 360/768/1280. Run check, tests and build. Record the results, push and keep the PR unmerged.
+- **Original request:**
+
+> Tiếp tục #96, đọc review mới nhất của Hằng.
+>
+> Sửa ba lỗi focus F5 của thao tác Thử lại.
+> Giữ vị trí khi đang gửi hoặc gặp lỗi.
+> Không kéo focus lại khi người dùng đã chuyển ra ngoài.
+> Vẫn chặn request trùng và giữ hành vi phục hồi hiện có.
+>
+> Trước khi sửa migration 015 hoặc xử lý 403,
+> trình phương án riêng cho hai nhận xét đó.
+> Không tự reseed hoặc xóa dữ liệu cũ.
+>
+> Đọc AGENTS.md, ghi brief, regression đỏ trước code,
+> AI-LOG kết quả thật. Chạy check, test, build
+> và kiểm 360/768/1280.
+> Mock Google, không gửi lời mời thật.
+> Push vào #96, nhờ Hằng review lại.
+> Giữ Draft, không tự merge.
+
+### 2026-12-13 22:04 — Vy — Reconcile legacy Calendar jobs and classify 403 responses
+
+- **Tool:** OpenAI Codex, GPT-6.
+- **Request:**
+
+> Tiếp tục PR #96, nhánh vy/google-calendar-invitations.
+> Đọc review mới nhất của Hằng và AGENTS.md.
+> Duyệt sửa cả hai nhận xét còn lại.
+>
+> 1. Migration 015
+> - Xử lý dữ liệu cũ từ migration 014, kể cả sự kiện đã gửi rồi đổi giờ về pending.
+> - Đối chiếu bằng event ID ổn định. Nếu không xác định được sự kiện đã từng gửi thì xử lý an toàn, tránh tự tạo lại sự kiện đã bị xóa trên Google.
+> - Không mặc định revision > 1 là đã gửi.
+> - Bổ sung migration mới nếu cần, giữ dữ liệu cũ.
+> - Không reset, reseed hoặc xóa database hiện có.
+>
+> 2. Google Calendar trả 403
+> - Phân loại theo error.errors[].reason.
+> - rateLimitExceeded và userRateLimitExceeded được thử lại có exponential backoff và giới hạn số lần.
+> - Lỗi quyền hoặc nguyên nhân không xác định vẫn chuyển attention.
+> - Giữ nguyên xử lý invalid_grant, chống gửi trùng, giới hạn người nhận và phục hồi sau kết nối lại.
+>
+> Bổ sung regression cho cả hai vấn đề, gồm dữ liệu 014 chuyển lên schema mới, sự kiện bị xóa, 403 tạm thời, 403 thiếu quyền và retry thành công.
+>
+> Giữ nguyên ba lỗi focus F5 đã sửa.
+> Không ảnh hưởng thanh toán, booking, R9 hoặc #95.
+>
+> Ghi brief trước, contract đổi thì commit riêng trước code. Commit test đỏ trước triển khai.
+> AI-LOG kết quả thật. Chạy check, build, toàn bộ server tests, strict contract bằng checker gốc.
+> Kiểm migration trên DB thử nghiệm riêng.
+>
+> Không thêm dependency, sửa seed, checker, workflow hoặc hạ kỳ vọng test.
+> Mock Google, không gửi lời mời thật.
+>
+> Commit/push vào #96, theo dõi CI đến khi hoàn tất.
+> Đăng kết quả lên PR và nhờ Hằng review lại.
+> Giữ Draft, không tự merge.
+> Báo phần đạt/chưa đạt và prompt cho bước tiếp theo.
+
+### 2026-12-13 22:36 — Vy — Google customer sign-in and payment receipts
+
+- **Tool:** OpenAI Codex, GPT-6.
+- **Request:**
+
+> Triển khai hai chức năng B5 còn lại của GradStudio trên cùng nhánh vy/b5-google-login-payment-receipts, từ main mới nhất. Gộp chung một PR, tách commit theo từng chức năng.
+>
+> Đọc AGENTS.md, kế hoạch, rubric PA#4, PA#5, PA#6, PO-DECISIONS và contract auth, payments, bookings. Kiểm tra phần tích hợp Google Calendar tại #96 để tránh xung đột cấu hình OAuth.
+> A. Đăng nhập và đăng ký bằng Google
+>
+> - Thêm nút “Tiếp tục với Google” tại màn Đăng nhập và Đăng ký.
+> - Dùng Google Identity Services và OAuth Client riêng cho Google Login, dùng chung Google Cloud
+>   Project với Calendar.
+> - Chỉ yêu cầu thông tin định danh cần thiết.
+> - Server xác minh Google ID token, chữ ký, issuer, audience, thời hạn và email_verified.
+> - Dùng Google sub làm định danh liên kết ổn định.
+> - Khách mới tạo tài khoản customer và bổ sung thông tin bắt buộc còn thiếu.
+> - Khách đã liên kết thì đăng nhập vào tài khoản cũ.
+> - Nếu email trùng tài khoản mật khẩu chưa liên kết, yêu cầu xác minh quyền sở hữu tài khoản hiện có trước khi liên kết.
+> - Không cho Google Login tạo hoặc chiếm quyền tài khoản Admin, Staff, Superadmin.
+> - Giữ nguyên đăng nhập bằng mật khẩu, JWT, đăng xuất và chuyển hướng next hiện có.
+> - Xử lý khi khách hủy đăng nhập, token sai, hết hạn hoặc Google gặp lỗi.
+>
+> B. Biên nhận thanh toán
+>
+> - Trong Chi tiết booking, tại từng khoản đã thanh toán, thêm nút “Xem biên nhận” và “Tải biên nhận”.
+> - Giữ nguyên bố cục và các chức năng hiện có.
+> - Thiết kế biên nhận theo nhận diện GradStudio, có giao diện xem trước và hỗ trợ lưu PDF.
+> - Hiển thị mã biên nhận ổn định, mã booking, tên khách, gói chụp, loại thanh toán cọc 30% hoặc còn lại 70%, số tiền, cổng thanh toán, mã giao dịch phù hợp và thời gian thanh toán.
+> - Ghi rõ đây là biên nhận thanh toán, không phải hóa đơn VAT.
+> - Dữ liệu lấy từ giao dịch đã được server xác minh.
+> - Chỉ chủ booking và Admin có quyền phù hợp được xem hoặc tải biên nhận.
+> - Không tạo biên nhận thanh toán thành công cho khoản chờ, thất bại hoặc chưa xác minh.
+> - Rà PO 34–39 để xử lý đúng khoản nhận sau hạn, booking đã hủy và cọc được bảo lưu do trùng lịch. Trình phương án trước khi triển khai các ca này.
+> - Tải lại nhiều lần không tạo thêm giao dịch, không thay đổi booking hoặc dữ liệu thanh toán.
+> - Không lộ token, chữ ký gateway, thông tin thẻ
+>   hoặc dữ liệu riêng tư không cần thiết.
+> - Ưu tiên giao diện in và Save as PDF của trình duyệt để tránh thêm dependency và lỗi checker binary. Nếu cần API PDF riêng thì trình tôi duyệt trước.
+>
+> Quy trình thực hiện
+>
+> 1. Kiểm tra main, các PR đang mở và phạm vi giao với Hằng/Yến. Không sửa #95 hoặc #96.
+> 2. Ghi brief trước khi sửa.
+> 3. Viết và commit contract riêng cho từng chức năng trước test và code.
+> 4. Trình phương án OAuth, liên kết tài khoản, biên nhận và dependency để tôi duyệt trước.
+> 5. Viết và commit test đỏ trước triển khai.
+> 6. Triển khai từng chức năng bằng các commit riêng.
+> 7. Migration bảo toàn dữ liệu hiện có, kiểm tra số migration để tránh trùng với #95, #96.
+> 8. Ghi AI-LOG bằng kết quả thật.
+>
+> Kiểm thử
+>
+> - Google Login mới, đăng nhập lại, email trùng,
+>   sai quyền, tài khoản khóa, token giả và hết hạn.
+> - Biên nhận cọc, thanh toán 70%, VNPay, ZaloPay,
+>   sai chủ, khoản thất bại và tải nhiều lần.
+> - Mock Google trong automated tests, chạy offline.
+> - Kiểm Google Login thật bằng tài khoản tôi chỉ định.
+> - Kiểm giao diện 360/768/1280, bàn phím,
+>   bản in PDF và tiếng Việt có dấu.
+> - Chạy npm run check, build, toàn bộ server tests
+>   và strict contract bằng checker gốc.
+> - Không sửa seed, checker, harness, workflow
+>   hoặc hạ kỳ vọng test để CI xanh.
+> - Không reset DB hiện có, không làm lộ secret.
+>
+> Chạy web và chuẩn bị tài khoản để tôi kiểm tay
+> cả hai chức năng.
+>
+> Commit, push và tạo một Draft PR vào main.
+> Nhờ Hằng review phần Google Login,
+> Yến review phần biên nhận thanh toán.
+> Ghi kết quả từng chức năng riêng trong PR,
+> phân biệt phần đạt và chưa kiểm.
+>
+> Không tự merge.
+
+### 2026-12-14 00:55 — Vy — Google sign-in review on PR #97
+
+- **Tool:** OpenAI Codex, GPT-6.
+- **Request:**
+
+> tiếp tục, với đọc xem comment mới nhất của Hằng nhé
+
+Continue [the B5 task](2026-12-13T22-36-vy-google-login-payment-receipts.md) against [Hằng's four findings](https://github.com/hnatzdzy/grad-studio/pull/97#pullrequestreview-6320883944). The Calendar variable entry is already fixed locally in 3dd222af. Reproduce concurrent key fetch failure, password link retry and background focus loss before correcting them. Keep the approved scope and both Calendar branches intact.
+
+### 2026-12-14 01:45 — Vy — Calendar upgrade and recovery guide
+
+- **Tool:** OpenAI Codex, GPT-6.
+- **Request:**
+
+> Tiếp tục PR #96, xử lý nhận xét tài liệu mới nhất
+> của Hằng trên dcb5e35a.
+>
+> Cập nhật migration 014–016, retry 403 rate limit
+> và hướng xử lý dữ liệu cũ chuyển sang attention.
+>
+> Rà khả năng tích hợp với main và #97.
+> Không thay đổi nghiệp vụ đã đạt.
+>
+> Ghi brief, AI-LOG, chạy check, commit và push.
+> Nhờ Hằng review lại. Không tự merge.
+
+[Review on #96](https://github.com/hnatzdzy/grad-studio/pull/96#discussion_r4904912305). Check the guide against the existing migrations, worker and HTTP contract. Inspect potential conflicts without merging branches.
+
+### 2026-12-14 11:47 — Vy — Preserve ZaloPay identifiers and Google sign-in focus
+
+- **Tool:** OpenAI Codex, GPT-6.
+- **Request:**
+
+> Tiếp tục PR #97, nhánh vy/b5-google-login-payment-receipts.
+>
+> Đọc toàn bộ review mới nhất của Hằng và Yến
+> trên 0bf70e41.
+>
+> 1. Sửa lỗi mã giao dịch ZaloPay bị làm tròn.
+> - Giữ nguyên từng chữ số từ JSON gateway đến DB
+>   và biên nhận.
+> - Hỗ trợ ID dạng chuỗi và số nguyên vượt
+>   Number.MAX_SAFE_INTEGER.
+> - Không dùng String() sau khi số đã mất độ chính xác.
+> - Không suy đoán hoặc tự sửa mã giao dịch lịch sử.
+> - Regression đi từ phản hồi gateway qua queryOrder,
+>   lưu DB đến API biên nhận.
+> - Giữ nguyên nghiệp vụ thanh toán và đối soát.
+>
+> 2. Sửa lỗi focus Google Login.
+> - Lỗi nền không lấy focus khỏi trường đang nhập.
+> - Lỗi sau thao tác chủ động đưa focus về nút
+>   Thử lại với Google nếu focus đang ở body
+>   hoặc trong khối Google.
+> - Không kéo focus khi khách đã chuyển ra ngoài.
+> - Kiểm đủ B6, B3d, B3e, R1 và R2 của Hằng.
+> - Giữ hành vi sửa mật khẩu sai đã đạt.
+>
+> Đọc AGENTS.md, ghi brief trước.
+> Contract đổi thì commit riêng trước test/code.
+> Commit regression đỏ trước triển khai.
+> Tách commit sửa hai chức năng.
+> Ghi AI-LOG bằng kết quả thật.
+>
+> Không thêm dependency, sửa seed, checker,
+> workflow hoặc hạ kỳ vọng test.
+>
+> Chạy check, build, server tests, strict contract,
+> kiểm 360/768/1280 và chữ phóng 200%.
+> Mock Google và gateway, không giao dịch thật.
+>
+> Push vào #97, theo dõi CI, trả lời từng nhận xét
+> và nhờ Hằng, Yến review lại.
+> Giữ Draft, không tự merge.
+
+[Receipt review](https://github.com/hnatzdzy/grad-studio/pull/97#issuecomment-7685356152) and [focus review](https://github.com/hnatzdzy/grad-studio/pull/97#discussion_r4907685461). The receipt contract already specifies a text transaction ID. No endpoint change.
+
+### 2026-12-14 13:30 — Vy — Place Google actions below the password forms
+
+- **Tool:** OpenAI Codex, GPT-6.
+- **Request:**
+
+> để mjucj này xuống dưới ngay chỗ tạo tài khoản á
+> để "Đăng ký bằng google", với "Đăng nhập Google" á
+
+Use the official Vietnamese Google button variants on the two screens. Keep the account switch below the Google action and keep the profile and link forms independent.
+
+### 2026-12-14 13:36 — Vy — Make authentication errors visible on the dark form
+
+- **Tool:** OpenAI Codex, GPT-6.
+- **Request:**
+
+> tạo 1 pr chung để chỉnh những lôi vặt ở giao diện nhen. Để sau này có sửa gì để lên hết pr đó duyệt 1 lần nhen
+> tại sao phải làm khung nhập như vậy hả, với lại lỗi thì để màu đỏ nehn
+
+Include the pending Google button layout in a shared UI draft. Show field errors in red, including when the invalid input has focus. Keep registration requirements and account linking unchanged.
+
+### 2026-12-14 13:43 — Vy — Show validation errors directly below the affected controls
+
+- **Tool:** OpenAI Codex, GPT-6.
+- **Request:**
+
+> làm 1 cuộc rà soát ở toàn bộ các trang nhé. Nếu báo lỗi thì hiển thị màu đỏ ngay dưới ô nhập sai nhen. Không để cùng màu
+
+Audit form fields across roles. Make field errors red and local to their input, preserving focus, hints and accessible associations. Keep failures without an identified input at form or page level. Preserve existing API and validation rules.
+
+### 2026-12-14 13:44 — Vy — Match the customer bell and account menu to the studio header
+
+- **Tool:** OpenAI Codex, GPT-6.
+- **Request:**
+
+> mình muốn định dạng mục thông báo cũng như ô chọn đăng xuất bên khách sao cho giống bên quản lý nhen. Định dạng số trên chuông cộng với khoảng trống ô bên khách đang khác với nvql á
+
+Match the badge, menu, spacing and account label while keeping customer data and actions separate.
+
+### 2026-12-14 13:53 — Vy — Return customers to the homepage after sign-in
+
+- **Tool:** OpenAI Codex, GPT-6.
+- **Request:**
+
+> Tiếp tục PR #98, nhánh vy/ui-polish.
+>
+> Điều chỉnh chuyển hướng sau đăng nhập của khách hàng:
+> - Đăng nhập trực tiếp hoặc từ Trang chủ → Trang chủ.
+> - Đăng ký tài khoản mới thành công → Trang chủ sau khi xác thực thành công.
+> - Nếu có next hợp lệ thì ưu tiên quay lại trang trước đó, giữ nguyên đường dẫn và tham số.
+> - Áp dụng cho cả đăng nhập mật khẩu và Google.
+>
+> Giữ nguyên chuyển hướng của Admin, Staff, Superadmin.
+> Không thay đổi đường dẫn menu “Lịch chụp của tôi”, phân quyền, JWT hoặc cơ chế kiểm tra safeNext.
+> Không cho phép chuyển hướng ra website bên ngoài.
+>
+> Kiểm tra cả đăng nhập, đăng ký, đăng xuất rồi đăng nhập lại, truy cập trang yêu cầu đăng nhập và next không hợp lệ.
+>
+> Đọc AGENTS.md, ghi brief trước, AI-LOG sau.
+> Bổ sung regression trước khi sửa.
+> Chạy check, build và kiểm tra liên quan.
+>
+> Commit riêng, push chung PR #98.
+> Giữ Draft để tiếp tục gom các chỉnh sửa giao diện.
+> Chưa yêu cầu review, không tự merge.
+
+### 2026-12-14 14:11 — Vy — Keep the auth field background during autofill
+
+- **Tool:** OpenAI Codex, GPT-6.
+- **Request:**
+
+> khi chọn sẵn mail đề xuất thì thay vì chỉ điền vào thì nó còn bị màu trắng bôi lên chữ z á, sừa giúp mình, chỉ điền chữ vào thui nhen
+
+Preserve browser suggestions and the existing translucent input surface, text, focus and error styling. Limit changes to authentication fields on PR #98.
+
+### 2026-12-14 19:34 — Vy — Customer request history in Admin chat
+
+```text
+Sau khi #97 đã merge, chuyển base #98 sang main.
+Merge main vào vy/ui-polish bằng merge commit khi cần.
+Giữ các chỉnh sửa giao diện đã có.
+
+Đọc comment Yến đồng ý thêm thẻ “Yêu cầu của khách”.
+Trong mỗi tin bookingRequest, hiển thị từ m.request:
+gói, loại chụp, ngày giờ mong muốn, số người nếu có
+và toàn bộ dịch vụ thêm.
+Giữ lời nhắn và thời gian gửi.
+Gói null hiện “Chưa chọn gói”.
+Tin cũ thiếu request vẫn hiện lời nhắn.
+
+Kiểm hai yêu cầu khác nhau trong cùng hội thoại.
+Chỉnh đề xuất bên phải không làm thay đổi các thẻ cũ.
+Kiểm tên dịch vụ dài tại 360/768/1280 và chữ phóng 200%.
+
+Ghi brief trước sửa, AI-LOG sau bằng kết quả thật.
+Chạy check, build và kiểm tra liên quan.
+Không sửa API, seed, checker hoặc workflow.
+Commit/push vào #98, giữ Draft, chưa yêu cầu review.
+```
+
+### 2026-12-14 20:59 — Vy — Package makeup in the Admin planner
+
+```text
+Duyệt phương án 2. Tiếp tục PR #98.
+Bổ sung includesMakeup vào API catalogue từ dữ liệu
+PostgreSQL hiện có, giữ nguyên nghiệp vụ PO 32, 36.
+
+Cho phép cập nhật contract và backend trong phạm vi này.
+Commit contract trước, test đỏ trước triển khai.
+Không hard-code, sửa seed, checker hoặc workflow.
+
+Thực hiện checkbox trang điểm như yêu cầu trước.
+Kiểm tra ảnh hưởng PA#3, PA#4 và strict contract.
+
+Ghi brief, AI-LOG, chạy check, test, build,
+kiểm 360/768/1280 và 200%.
+Commit/push chung #98, giữ Draft.
+phần của ai trước đó thì báo người đó giúp mình nhen
+```
+
+The read-only checkbox follows the selected package or the customer's latest request. Explain the reason and preserve staffing, duration, availability checks and proposal submission.
+
+### 2026-12-14 22:57 — Vy — A5 payment receipts
+
+```text
+Tiếp tục PR #98 vy/ui-polish.
+
+Hoàn thiện biên nhận theo phong cách biên lai thực tế,
+tận dụng bản A5 đã làm trên localhost:5173.
+
+Thêm thông tin studio, khách hàng, bảng dịch vụ,
+tổng giá trị booking, số tiền đã thu, còn lại,
+số tiền bằng chữ và dấu ĐÃ NHẬN CỌC/ĐÃ THANH TOÁN.
+
+Giữ đúng dữ liệu giao dịch, phân quyền và nghiệp vụ.
+Không giả lập hóa đơn VAT. Kiểm bản in PDF thực tế.
+
+Đọc AGENTS.md, ghi brief, contract đổi commit trước,
+test trước code, AI-LOG sau. Chạy check, test, build,
+kiểm 360/768/1280. Commit/push chung #98.
+Cập nhật localhost:5173 để tôi test. Chưa merge.
+```
+
+Use the existing booking price split and verified receipt. Preserve historical balances at each payment stage. No change to API, payment processing, authorization or Calendar.
+
+### 2026-12-14 23:05 — Vy — Restore the earlier receipt
+
+```text
+mình thấy cái cũ đẹp hơn, mình giữ cái cũ, xóa đi phần mới sửa nhé
+```
+
+Restore the compact A5 preview from 22:23. Leave unrelated changes and prior evidence intact.
+
+### 2026-12-14 23:06 — Vy — Customer Google Calendar sync
+
+- **Tool:** Claude Code, Claude Opus 5.5.
+- **Request:**
+
+> Đóng #95, giữ lịch sử và comment lý do chuyển sang
+> đồng bộ Google Calendar tự động.
+>
+> Tiếp tục #96, merge main mới nhất, xử lý conflict
+> và triển khai phương án 3.
+>
+> Khách kết nối Google Calendar một lần bằng OAuth.
+> Tự động thêm lịch khi cọc thành công, cập nhật khi
+> đổi giờ, xóa khi hủy. Đồng bộ cả booking tương lai
+> đã đặt trước khi kết nối. Không cần tải .ics.
+>
+> Tạo lịch GradStudio riêng, chống trùng, mã hóa token,
+> retry an toàn. Không ảnh hưởng thanh toán và R9.
+>
+> Trình kiến trúc và hướng dẫn tôi cấu hình Google
+> Cloud trước khi code. Chờ duyệt trước khi test Google thật.
+>
+> Đọc AGENTS.md, ghi brief, commit contract trước,
+> commit test đỏ trước code, AI-LOG sau.
+> Chạy check, test, build, strict contract, kiểm responsive.
+>
+> Cập nhật localhost:5173 với đầy đủ chức năng.
+> Commit/push #96, nhờ Hằng review. Chưa merge.
+
+Follow-up after the architecture proposal:
+
+> Mình chốt:
+>
+> 1. Dùng calendar.app.created, tạo lịch GradStudio
+> riêng, không truy cập lịch cá nhân khác.
+>
+> 2. Ngắt kết nối thì giữ lịch và sự kiện đã tạo,
+> dừng đồng bộ, xử lý token an toàn. Kết nối lại
+> không tạo lịch hoặc sự kiện trùng.
+> Kiểm tra việc revoke OAuth không làm ảnh hưởng
+> Google Login cùng Google Cloud Project.
+>
+> 3. Đồng ý gỡ luồng Studio organizer, giao diện
+> Superadmin kết nối và gửi lời mời cũ.
+> Báo Hằng về việc đổi hướng.
+>
+> Tuy nhiên migration 014–016 đã chạy trên DB demo.
+> Giữ lịch sử migration, bổ sung migration mới sau
+> 017 nếu cần để chuyển đổi an toàn.
+> Không reset DB, không xóa dữ liệu cũ tùy tiện.
+> Giữ các test còn phù hợp và thay thế test nghiệp vụ
+> cũ bằng regression tương ứng với phương án mới.
+>
+> Tận dụng worker, retry, mã hóa token và cơ chế
+> chống trùng đã được review nếu còn phù hợp.
+>
+> Tiếp tục triển khai theo quy trình đã thống nhất.
+
+### 2026-12-15 00:51 — Vy — Google Calendar icon and confirmation dialog
+
+- **Tool:** Claude Code, Claude Sonnet 5.5.
+- **Request:**
+
+> Tiếp tục PR #96, chỉnh riêng giao diện Google Calendar.
+>
+> - Bỏ khung Google Calendar lớn hiện tại.
+> - Chỉ hiện icon lịch nhỏ cạnh “Xem bản đồ”,
+>   đồng bộ phong cách giao diện GradStudio.
+> - Có tooltip và huy hiệu trạng thái: chưa kết nối,
+>   đang đồng bộ, đã đồng bộ, lỗi.
+>
+> Khi bấm icon:
+> - Chưa kết nối: mở modal xác nhận, giải thích ngắn
+>   về đồng bộ tự động và quyền riêng tư.
+>   Có nút “Đồng ý và kết nối” và “Để sau”.
+> - Đã kết nối: hiện modal trạng thái, cho phép
+>   mở Google Calendar hoặc ngắt kết nối.
+> - Lỗi: cho phép thử lại hoặc kết nối lại.
+>
+> Chỉ yêu cầu xác nhận kết nối khi chưa kết nối.
+> Booking Chờ cọc vẫn hiện icon, ghi trong modal
+> “Sẽ tự thêm sau khi đặt cọc thành công và lịch
+> được xác nhận”.
+>
+> Giữ nguyên nghiệp vụ đồng bộ tự động.
+> Không sửa server, API hoặc thêm dependency.
+> Hỗ trợ bàn phím, Escape, focus và responsive.
+>
+> Đọc AGENTS.md, ghi brief trước, AI-LOG sau.
+> Chạy check, build, test và kiểm 360/768/1280.
+> Cập nhật localhost:5173 để tôi kiểm tra.
+> Chưa commit/push đến khi tôi duyệt giao diện.
+
+Client only. The brief file is written first but committed together with the work after Vy approves the screen (her instruction: no commit before approval).
+
+Follow-up after Vy reviewed the first version on localhost:5173:
+
+> Tiếp tục PR #96, chỉnh giao diện Google Calendar.
+>
+> 1. Thẻ booking tại Lịch chụp của tôi
+> - Dùng logo Google Calendar và Google Maps chính thức,
+>   kích thước 20–24px, lưu asset cục bộ đúng quy định.
+> - Hai mục nằm ngang, căn giữa, ngăn cách bằng
+>   đường dọc mảnh, không có khung viền.
+> - Chữ màu nâu, đồng bộ nhận diện GradStudio.
+> - Mobile thiếu chỗ thì xếp thành hai dòng.
+>
+> Nội dung theo trạng thái:
+> - Chưa kết nối: “Kết nối Google Calendar”.
+> - Đã đồng bộ: “Xem trên Google Calendar” kèm dấu tích.
+> - Đang đồng bộ: “Đang đồng bộ…” kèm vòng xoay.
+> - Lỗi: “Thử lại đồng bộ”.
+>
+> 2. Modal Google Calendar
+> - Đưa tiêu đề và nút X lên cùng một hàng,
+>   tiêu đề bên trái, nút X bên phải.
+> - Bỏ khoảng trắng dư phía trên tiêu đề.
+> - Căn chỉnh padding, khoảng cách và kích thước chữ
+>   đồng nhất với modal thanh toán hiện có.
+> - Đưa hai nút hành động về góc dưới bên phải,
+>   “Để sau” bên trái, “Đồng ý và kết nối” bên phải.
+> - Rút gọn nội dung giải thích, giữ đủ thông tin
+>   về đồng bộ tự động và quyền riêng tư.
+> - Áp dụng bố cục thống nhất cho tất cả modal Calendar.
+>
+> Giữ nguyên nghiệp vụ, API, phân quyền và hành vi focus.
+> Không thêm dependency.
+>
+> Ghi brief, AI-LOG theo AGENTS.md.
+> Chạy check, build, kiểm 360/768/1280 và zoom 200%.
+> Cập nhật localhost:5173 để tôi xem trước.
+> Chưa commit/push đến khi tôi duyệt giao diện.
+
+### 2026-12-15 11:43 — Vy — Fix the five findings of Hằng's review of #96
+
+- **Tool:** Claude Code, Claude Sonnet 5.5.
+- **Request:**
+
+> Duyệt cả 6 quyết định theo đề xuất của Hằng.
+>
+> Tiếp tục sửa đầy đủ 5 finding trên PR #96.
+> Thực hiện đúng thứ tự contract, test đỏ, code
+> và kiểm chứng như Hằng đề nghị.
+>
+> Giữ dữ liệu cũ, chống trùng lịch, không ảnh hưởng
+> Google Login và các chức năng đã đạt.
+>
+> Hướng dẫn mình tạo Google Cloud Project riêng
+> cho Calendar để mình thực hiện song song.
+>
+> Ghi brief, AI-LOG, chạy đầy đủ kiểm tra.
+> Commit/push, nhờ Hằng review lại.
+> Không tự merge.
+
+Source: [Hằng's review of 2026-12-15 04:02 on 6662ccd1](https://github.com/hnatzdzy/grad-studio/pull/96#pullrequestreview). The six decisions Vy approved as Hằng proposed: (1) the calendar left in the old Google account stays and is no longer updated, said in the contract and the dialog; (2) `known_calendars` in migration 019 so A → B → A creates no second calendar; (3) a separate Google Cloud project for Calendar, and the client id in the encrypted token's associated data; (4) a `confirm` step with the bearer token after the callback; (5) no automatic revoke in the callback, only when the customer disconnects; (6) past sessions are not written into a new calendar after switching account.
+
+### 2026-12-15 15:01 — Hằng — PR #96 Calendar review fixes
+
+## Tôi giao bạn
+
+Tôi giao bạn sửa N1–N6 của PR #96 trên nhánh local riêng `hang/pr96-calendar-review-fixes`, trong `D:/BaiTapKi1Nam4/Web/Project/grad-studio`. Nhánh bắt đầu tại `6e8b8673d489c3c1c759248478c0094a61c43470`, là head PR lúc soạn brief; main lúc đó là `0f00df6194d020567e1b24fccb3cb9b9b7b97aa6`. Bạn triển khai, Codex đối chiếu source/diff/evidence sau khi bạn bàn giao. Không chạy agent khác.
+
+Đọc CODEX.md ở workspace cha, AGENTS.md/CLAUDE.md và các hướng dẫn áp dụng trong thư mục bạn sửa. Kiểm branch, HEAD, index, working tree, head PR và phản hồi mới trước khi bắt đầu. Không tự đổi branch, merge main hoặc đưa code lên nhánh `vy/google-calendar-invitations`. Nếu Vy đã sửa trùng phần nào, đọc delta và báo để phối hợp; không chép đè hoặc làm lại máy móc.
+
+Tôi cho phép bạn triển khai các sửa trong brief này trên nhánh riêng. Quyền này không bao gồm commit, push, đăng comment/review, mở PR, đổi Draft, resolve thread, Approve hoặc merge. Chưa có tin thông báo nhận phần sửa gửi cho Vy trong lượt chuẩn bị này; trước khi sửa source, xác nhận việc phối hợp đã được thông báo, hoặc soạn tin ngắn để tôi gửi, không tự gửi thay tôi. Bạn vẫn có thể đọc source, xác định patch và chuẩn bị contract/test trong lúc chờ phối hợp.
+
+## Bằng chứng và phạm vi
+
+- Report: `../review-pr96-6e8b8673/REPORT.md` và toàn bộ probe/evidence cùng thư mục.
+- Review: https://github.com/hnatzdzy/grad-studio/pull/96#pullrequestreview-6346292124, gồm sáu inline N1–N6.
+- Các hồ sơ `../review-pr96-6662ccd1/` và `../review-pr96-6662ccd1-proposal/` là lịch sử. Đề xuất trong đó chưa phải mọi chi tiết thiết kế đều đúng hoặc đã được tôi chốt.
+- F1–F5 đã qua kiểm ở phạm vi đã báo; giữ guard generation/revision, confirm đúng khách và trình duyệt, project Calendar riêng, AES-GCM với client ID trong AAD, chống request trùng, focus và chặn redirect muộn.
+- CI trên baseline: push `49468897085`, PR `49468906727`, server 764/764, strict 214/215, 18/19 file, Calendar 8/8; chỉ diagnostic JPEG. Đó không phải CI của bản sửa mới. Backend vẫn FAIL.
+
+Không mở rộng sang Google Login, ZaloPay/biên nhận, nghiệp vụ thanh toán, R9, Admin booking, icon Google hay các tính năng khác. Shared helper ngoài phạm vi chỉ được đọc; nếu cần đổi thì báo dependency cụ thể trước. Giữ dữ liệu thật và lịch sử migration; không sửa 018/019 đã chạy để che thiếu sót schema.
+
+## Nghiệp vụ tôi chọn cho lượt sửa này
+
+Giữ đúng mục tiêu đồng bộ: booking bị hủy phải được dọn event khi quay lại lịch cũ, kể cả sau giờ; buổi đã qua không được tạo vào lịch mới. Không sửa contract thành cho phép giữ event hủy hoặc thêm buổi quá khứ chỉ để đóng finding. Tách thao tác tìm lịch, kiểm quyền và tạo lịch để đường xóa không tạo tài nguyên rỗng. Không gọi một booking là synced trên tài khoản hiện tại khi chưa có bằng chứng phù hợp.
+
+Nếu cách biểu diễn trạng thái kết thúc cho booking quá khứ cần bổ sung contract/API, bạn đề xuất một phương án nhỏ, nhất quán và trình bày rõ trước khi triển khai phần dùng contract mới. Không để hàng đợi pending vô hạn, không dùng removed với nghĩa sai, và không tự dùng synced cho một event không tồn tại. Các phần độc lập còn lại tiếp tục được thực hiện trong phạm vi đã cho phép.
+
+## N1 — Dọn booking đã hủy khi quay lại tài khoản cũ
+
+Sửa `queueFuture` và các điểm gọi cần thiết để booking đã hủy có dòng đồng bộ được kiểm lại bất kể mốc cuối đã qua. Không tăng revision chỉ vì kết nối lại. Kiểm A synced → B synced → hủy và removed ở B → APP_NOW qua giờ → quay lại A: event A phải bị xóa. Giữ đối chứng hủy khi đang ngắt, quay lại trước giờ và hủy khi response cũ đang bay. Mọi kết quả ghi DB phải giữ chặn generation và revision.
+
+## N2 — Không tạo event quá khứ từ dòng pending có sẵn
+
+Không chỉ lọc các dòng do queueFuture đưa lại vào hàng đợi; worker phải kiểm thời điểm theo APP_NOW trước khi tạo lịch hoặc tạo event cho booking chưa hủy. Phân biệt tạo event mới với cập nhật/dọn event đã có, và xác định rõ trạng thái cuối theo contract. Kiểm synced ở A → ngắt → đổi giờ thành pending → APP_NOW qua hết buổi → nối B: không tạo lịch/event quá khứ. Kiểm biên bằng giờ kết thúc, nhiều mốc, qua nửa đêm và pending sinh trước khi kết nối lại.
+
+## N3 — Lỗi đọc lịch không được tự biến thành lịch mới
+
+Bỏ suy luận mọi 403 không phải rate limit nghĩa là lịch của tài khoản khác. 403 quyền/quota/không rõ phải đi theo chính sách lỗi tương ứng, không tự tạo lịch thay thế; lỗi thuần rate limit giữ retry/backoff hiện có. 404/410 cũng cần phân biệt đúng ngữ cảnh, không bỏ guard marker/quyền sở hữu.
+
+Đối chiếu tài liệu Google chính thức về scope `calendar.app.created`, metadata lịch và quyền thực tế. GET calendar 200 không tự chứng minh lịch thuộc đúng tài khoản hiện tại. Chọn cơ chế kiểm lịch phù hợp với scope đang có, không xin thêm scope/dependency hoặc dùng email/Google subject chưa xác minh từ client. Nếu cần contract/schema mới, trình bày thiết kế và dependency trước. Nếu tài liệu chưa đủ chứng minh cách xác định chủ lịch, ghi rõ blocker cho phần đó và không giả lập kết quả thành đã xác nhận Google thật.
+
+Thêm test riêng cho 403 quota/permission không tạo lịch thứ hai, rate limit không tạo trùng, lịch reader/writer/marker lạ bị xử lý an toàn và A → B → A dùng lại đúng lịch. Các fake về lịch chia sẻ phải ghi là giả định có kiểm soát; không gọi đó là hành vi Google đã xác minh. Không mở rộng quyền truy cập lịch của khách để vượt blocker.
+
+## N4 — Xóa event không tạo lịch rỗng
+
+Với booking đã hủy, tìm lịch phù hợp nếu có; không có lịch thì chốt đã không còn event theo contract mà không POST tạo calendar. Nếu có lịch cũ thì xóa đúng event, không xóa cả calendar hoặc dữ liệu không thuộc GradStudio. Kiểm trường hợp nối B mà chỉ có booking hủy, và kết hợp với N1 để tránh sửa N4 làm mất đường xóa trong A.
+
+## N5 — Thành công phải đến từ response confirm
+
+Sửa `CalendarResultNotice` và đường dùng query để `?google-calendar=connected` không tự hiển thị thành công hoặc thay trạng thái. Chỉ response confirm hợp lệ mới tạo thông báo thành công. Giữ denied/failed/confirm theo contract, xử lý confirm lỗi, replay và callback cũ/đổi phiên. Không xóa thông báo thành công thực sự sau confirm và không giật focus do query giả.
+
+## N6 — Dọn token tạm hết hạn
+
+Thêm cleanup consent hết hạn của mọi khách ở điểm chạy phù hợp, không phụ thuộc chính khách đó quay lại begin/confirm/disconnect. Cleanup phải chạy cả khi không có job đồng bộ; không đọc/in ciphertext vào log. Không revoke Google để dọn DB, không xóa consent còn hạn hoặc phá callback đang đổi code. Kiểm ranh giới hạn 10 phút, callback bị giữ qua expiry, người khác bắt đầu kết nối, confirm/cleanup đồng thời và trạng thái worker idle. Hướng dẫn nêu rõ quyền đã cấp ở Google có thể còn tới khi khách tự gỡ, dù token tạm đã bị xóa cục bộ.
+
+## Thứ tự thực hiện và Git
+
+1. Đọc source/probe, xác nhận phạm vi phối hợp, báo ngắn thiết kế dự kiến và contract có cần đổi không.
+2. Nếu contract cần đổi, soạn thay đổi contract/hướng dẫn trước, dừng để tôi duyệt commit contract qua Codex. Không sửa code dùng contract mới trước commit đó. Nếu không cần đổi contract, sửa hành vi theo contract đã có.
+3. Viết regression có trigger thật trên baseline; chạy đỏ, lưu tên assertion và kết quả. Giữ các assertion cũ, không sửa seed hay fixture hợp lệ để làm xanh.
+4. Chuẩn bị nhóm test đỏ để Codex review/commit khi tôi duyệt; không tự stage/commit. Nếu cần tách nhiều mốc commit theo AGENTS.md, dừng đúng mốc và bàn giao nhóm file; không bỏ qua thứ tự để làm một diff khổng lồ.
+5. Sau các mốc đã được commit phù hợp, triển khai patch nhỏ theo nhóm server/client, kiểm xanh và guard hồi quy. Mutation chỉ trong bản sao test, phục hồi và kiểm hash; không để mutation trong working tree bàn giao.
+6. Claude tự ghi AI-LOG thực tế của phần triển khai theo AGENTS.md vào entry riêng, Request trỏ brief và commit thật. Đây là task triển khai mới; ngoại lệ không AI-LOG của các lượt review cũ không áp sang phần triển khai. Không viết AI-LOG cho Codex, không sửa lại entry cũ.
+
+Tôi chưa cấp quyền bạn commit/push; mọi commit do Codex thực hiện sau khi tôi duyệt, chạy `npm run check` trước từng commit, stage đúng nhóm, không AI co-author/sign-off. Không tự dùng tài khoản của tôi để đăng hay đưa patch lên nhánh Vy. Bản sửa sẽ được bàn giao để review và phối hợp cách tích hợp sau, chưa phải PR #96 đã cập nhật.
+
+## Kiểm chứng và môi trường
+
+- Targeted regression N1–N6 đỏ/xanh, giữ các control A → A, A → B → A, generation/revision, confirm, backoff, invalid_grant, focus và redirect muộn. Dùng probe cũ làm đối chứng, ghi mọi thay đổi harness và lỗi setup riêng.
+- `npm run check`, test gốc, test Calendar/upgrade phù hợp, build client ra thư mục tạm ngoài `client/dist`. Sau khi patch ổn, chạy full server suite và strict một lượt tuần tự; lỗi mới phải điều tra, không bỏ test hoặc giảm kỳ vọng. Không chạy full suite lại vô cớ khi không đổi patch.
+- UI targeted cho N5/confirm và các control focus/redirect ở 360/768/1280, chữ 16/32px. Chữ lớn, deviceScaleFactor, AX/headless không phải zoom trình duyệt thật, kiểm tay hoặc trình đọc màn hình.
+- Chỉ Google giả lập trong tiến trình; không OAuth/revoke/GIS/Google thật, không tạo project/test user, nhập secret hoặc gọi gateway/SMTP thật. Đọc tài liệu công khai được phép. Giới hạn semantics chưa kiểm thật phải ghi rõ, không gán kết quả của Vy trên bản trước cho patch này.
+- DB duy nhất `127.0.0.1:55437/gradstudio_test`, container `gradstudio-hang-pg17-test`; kiểm phiên khác trước mỗi reseed/migration, chạy tuần tự. Không tự restart Docker/WSL, đổi DB hay chiếm/dừng tiến trình khác. Kiểm port/PID, chỉ đóng tiến trình bạn mở. Bàn giao schema, dữ liệu seed và số phiên cuối.
+- Giữ byte/hash của evidence cũ ngoài repo, `checks-archive`, `client/dist` 99 file, checklist và hồ sơ #93 chưa commit. Không dùng `git clean`, reset, rebase, amend, force-push hoặc restore đè dữ liệu.
+- Evidence/report mới để ngoài repo, thư mục riêng cho task; chỉ thêm test/harness thực sự cần vào đúng thư mục repo. Không stage cả checks hoặc toàn bộ untracked.
+
+Checker/strict-values/runner/workflow/branch protection giữ nguyên. Backend vẫn FAIL nếu chỉ còn diagnostic JPEG; patch local không có CI mới cho tới khi có quyền publish. Ngoại lệ §7 hết hạn 22:00 ngày 16/12/2026 giờ Việt Nam hoặc khi có hướng dẫn môn học, tùy mốc sớm hơn; không sửa hoặc tự áp dụng ngoại lệ để tuyên bố đủ merge.
+
+## Bàn giao
+
+Báo từng N1–N6 đã sửa/đang chờ bằng chứng gì, source và test đổi, kết quả đỏ/xanh, guard cũ, contract/state mới cần duyệt và giới hạn Google thật. Tách rõ Claude chạy, Codex đối chiếu, Vy báo, CI chạy. Đề xuất nhóm commit/message tiếng Anh để tôi duyệt, rồi dừng trước stage/commit/push/comment/Approve/merge. Nếu bị chặn ở một phần thiết kế hoặc contract thì hoàn tất các phần độc lập đã có quyền, không tự mở rộng scope.
+
+### 2026-12-15 15:22 — Vy — PA#4 fix plan for the team (round 1)
+
+- **Tool:** Claude Code, Claude Opus 5.5.
+- **Request:** the audit question, then the two orders that followed it, verbatim:
+
+> hãy dựa vào tất cả các tài liệu trong @grad-studio/docs/ , kiểm tra lại toàn bộ hệ thống xem đã đầy đủ tất cả các yêu cầu đề bài của các PA hay chưa hay còn các điểm thiếu sót/lỗi gì cần chỉnh sửa, cải thiện lại để đạt được 100/100 điểm hay không. kiểm tra các test đã bao quát toàn bộ project chưa và có đủ các loại test như unit test, integration test,... phủ đủ các edge case, boundary value... chưa, có test UI UX full flow trên giao diện web chưa nhé
+
+> bạn chia cho 2 bạn kia cùng sửa nhen, viết thành 1 plan ndung sửa + người sửa giúp mình
+
+> tạo thành file cho đợt 1 trước, mình chốt theo ddeeef xuất của bạn, r push lên để 2 bạn kia sửa nhen
+
+### 2026-12-15 15:29 — Vy — Rebuild BACKEND.md in the ten PA#4 sections (V3)
+
+- **Tool:** Claude Code, Claude Opus 5.5.
+- **Request:**
+
+> Thực hiện V3 theo docs/team/SUA-PA4-DOT-1.md.
+> Tạo nhánh vy/pa4-fixes từ main mới nhất,
+> dùng chung một PR cho các nhiệm vụ đợt 1 của Vy.
+>
+> Dựng lại BACKEND.md đúng 10 mục rubric PA#4,
+> không trùng mục, chuyển ghi chú lịch sử xuống cuối.
+>
+> Hoàn thiện mục 1–4, 7–10 và các hàng R1, R3,
+> R4, R8, S1–S4 của mục 5. Kiểm từng request
+> trên seed mới, ghi đúng kết quả và nguồn PO.
+>
+> Chừa đúng vị trí H1, Y1 cho Hằng và Yến.
+> Đẩy khung trước, mở Draft PR và tag hai bạn
+> để bắt đầu viết phần của mình.
+>
+> Đọc AGENTS.md, ghi brief trước, AI-LOG sau.
+> Không sửa nghiệp vụ, seed hoặc luật kiểm.
+> Chạy check, commit và push. Chưa tự merge.
+
+### 2026-12-15 15:58 — Vy — Remove the BOM of one AI-LOG entry (V1) and run the course checker on gallery.md (V2)
+
+- **Tool:** Claude Code, Claude Opus 5.5.
+- **Request:**
+
+> Tiếp tục PR #100, nhánh vy/pa4-fixes.
+> Thực hiện V1 và V2 theo docs/team/SUA-PA4-DOT-1.md.
+>
+> V1: Xóa duy nhất ký tự BOM đầu entry AI-LOG
+> 2026-12-11T23-57-vy-customer-header-notifications.md.
+> Chạy logs:check, chưa chạy logs:build.
+>
+> V2: Chạy contract-check.mjs gốc cho gallery.md
+> trên Express với DB riêng, seed mới, không bật
+> --strict-values. Đối chiếu với kết quả strict,
+> kiểm HTTP và byte JPEG thực tế.
+>
+> Ghi lệnh, SHA và kết quả thật vào BACKEND.md
+> mục Not done và HARNESS.md.
+>
+> Không sửa checker, runner, workflow, seed,
+> contract hoặc hạ kỳ vọng để qua kiểm tra.
+>
+> Đọc AGENTS.md, ghi brief trước, AI-LOG sau.
+> Chạy check, commit riêng từng việc,
+> push chung PR #100. Chưa merge.
+
+### 2026-12-15 19:45 — Vy — Address Yến's review of BACKEND.md on PR #100
+
+- **Tool:** Claude Code, Claude Opus 5.5.
+- **Request:**
+
+> Tiếp tục PR #100, nhánh vy/pa4-fixes.
+>
+> Đọc review của Yến và kiểm tra head mới nhất.
+> V1, V2, V3 đã làm, không thực hiện lại phần đã đạt.
+>
+> Sửa đầy đủ 7 nhận xét của Yến và các góp ý còn lại
+> trong BACKEND.md. Cập nhật bằng chứng CI đúng SHA.
+>
+> Ghi rủi ro npm test vượt 300 giây vào Not done.
+> Rà nguyên nhân chậm và đề xuất hướng tối ưu,
+> chưa sửa test hoặc source khi chưa được duyệt.
+>
+> Chốt PR con theo AGENTS.md §7 và kế hoạch #99.
+> Cập nhật mô tả #100 cho đúng, thông báo Hằng và Yến.
+> Review phần thay đổi riêng của #101 ngay,
+> chờ #100 merge rồi mới chuyển #101 sang main.
+>
+> Ghi brief trước, AI-LOG sau. Chạy check và kiểm
+> các lệnh hướng dẫn thực tế trên DB riêng.
+> Không sửa seed, checker, workflow hoặc hạ kỳ vọng.
+>
+> Commit/push vào #100, trả lời review của Yến.
+> Giữ Draft, không tự merge.
+
+### 2026-12-15 20:10 — Vy — Speed up `npm test` with option (a): hash the demo password once
+
+- **Tool:** Claude Code, Claude Opus 5.5.
+- **Request:**
+
+> Duyệt tối ưu thời gian npm test theo phương án A trước.
+>
+> Chỉ tối ưu việc băm mật khẩu demo lặp lại trong test.
+> Giữ nguyên bcrypt cost 10, bảo mật thật, dữ liệu seed
+> và tính độc lập của từng test.
+>
+> Đo trước và sau trên cùng môi trường Node 22,
+> PostgreSQL 17, 1 CPU, 1 GB RAM, DB trống, offline.
+>
+> Nếu chưa đạt dưới 240 giây thì đề xuất chi tiết
+> phương án B, giữ kiểm tra lệnh npm run reminders thật
+> và báo Yến trước khi sửa phần R9.
+>
+> Chưa thực hiện C và D.
+> Không bỏ test, sửa assertion, giảm bcrypt cost,
+> thay checker, workflow hoặc luật chấm.
+>
+> Đọc AGENTS.md và rubric PA#4.
+> Ghi brief trước, AI-LOG sau bằng kết quả thật.
+> Chạy check, toàn bộ server tests và kiểm seed.
+>
+> Commit riêng, push chung #100, giữ Draft.
+> Báo thời gian trước/sau và ảnh hưởng rubric.
+> Không tự merge.
+
+### 2026-12-15 20:11 — Yến — Address Vy’s review of PR #101
+
+Tool: OpenAI Codex (gpt-6.3-astra).
+
+Tôi là Yến. Tiếp tục xử lý toàn bộ phản hồi của Vy trên #101 trong worktree yen-pa4-fix-round-1, nhánh yen/pa4-fix-round-1. Tôi đính chính chỉ dẫn cũ trong phiên này. Mọi lượt triển khai, kể cả sửa tài liệu và tích hợp nhánh, phải ghi brief và AI-LOG. Chỉ lượt thuần review PR mới được miễn. Đọc AGENTS.md §7–8, docs/ai-log/README.md, review mới nhất của Vy, trạng thái #100, #101 và lịch sử nhánh. Fetch trước khi làm. Giữ thay đổi đang có của người khác.
+
+**1. Bổ sung hồ sơ cũ và ghi brief mới trước khi sửa.** Đối chiếu commit 11ab5307 với các tin giao việc thực tế trong phiên triển khai này. Bổ sung entry brief PA4 cho các prompt triển khai còn thiếu, giữ nguyên văn cả chỉ dẫn cũ nếu có. Ghi rõ đây là bản bổ sung sau 11ab5307, dùng thời điểm ghi thực tế. Bổ sung AI-LOG cho việc đã làm tại 11ab5307 theo bằng chứng có thật, nêu rõ việc bỏ sót brief trước commit, cách phát hiện và cách khắc phục. Ghi riêng nguyên văn prompt hiện tại vào entry brief và commit trước khi sửa BACKEND.md. Nếu thiếu nguyên văn prompt cũ, chỉ rõ đoạn cần Yến cung cấp, tiếp tục phần có đủ dữ liệu. Không suy đoán lời giao việc, chép phiên điều phối hay lấy nội dung review làm prompt. Không lùi ngày, amend, rebase hoặc force-push.
+
+**2. Sửa BACKEND.md trong phạm vi Yến.** Ở mục 10 Not done, cập nhật hai hàng Task Y1 và Task Y2 theo bằng chứng trên #101. R2 đạt 5/5, R7 đạt 6/6, R9 đạt 9/9 cùng kiểm tra Mailpit. R7 từ 0/16 tại 5ddacdc9 lên 16/16 tại dfe85f34. R9 từ 0/8 tại 4b125347 lên 8/8 tại 530fed30. Nêu rõ phần Vy tự kiểm và phần Yến đã kiểm. Giữ H1 và rủi ro vượt 300 giây. Thêm một câu ở R9 trỏ tới [R4](https://file+.vscode-resource.vscode-cdn.net/d%3A/HK7/WAD/PA%20-%20GradStudio/gradstudio-team/KE-HOACH-CA-NHAN-YEN-PA4.md#r4), phân biệt GS-1023 có sẵn cọc và GS-1024 cần cọc sandbox thành công. Không nhận đã chạy sandbox. Không sửa test, seed, contract hay phần khác của nhóm.
+
+**3. Kiểm và bàn giao.** Dùng docs/brief/entries/pa4/ và docs/ai-log/entries/pa4/, tên file và tiêu đề đúng giờ thực tế, UTF-8 không BOM. Không sửa hai file tổng hợp ở gốc, không chạy logs:build. Chạy npm run check trước mỗi commit. Kiểm diff, liên kết, git diff --check và test liên quan. Phân biệt kết quả cũ với lần chạy mới. Commit riêng phần BACKEND.md rồi commit AI-LOG cho lượt này cuối cùng, ghi đúng công cụ, model, SHA, thay đổi, sai sót và kết quả. Push cùng nhánh #101, xem CI đúng head mới. Phản hồi Vy một lần trên #101, dẫn SHA và phần đã sửa, nói rõ brief cũ được bổ sung sau 11ab5307, nhờ Vy review lại. Không đăng lại Y3. Trả tôi link phản hồi, SHA và mục còn vướng. Chưa đổi đích hay merge PR. Nếu #100 chưa merge thì chờ tin tiếp của tôi trước khi đồng bộ main.
+
+### 2026-12-15 20:13 — Yến — PA4 booking checks and documentation (added after 11ab5307)
+
+Tool: OpenAI Codex (gpt-6.3-astra).
+
+Retrospective entry recorded after commit `11ab5307`. The heading gives the time of recording. The original request follows verbatim.
+
+> Tôi là Yến. Làm trọn Y2, Y3 và Y1 theo PR #99 của GradStudio và hướng dẫn mới của Vy trên #100. Không ghi prompt hay nội dung phiên này vào brief, AI-LOG hoặc các file entry, không chạy logs:build. Fetch origin, kiểm tra GitHub và worktree. Đọc AGENTS.md, rubric PA#4, docs/team/SUA-PA4-DOT-1.md từ #99 nếu chưa vào main và checks/pa4-self-assessment-draft-20261211.md. Tạo yen/pa4-fix-round-1 từ origin/vy/pa4-fixes trong worktree riêng. Nếu nhánh Yến đã có, dùng lại và tích hợp khung từ vy/pa4-fixes, giữ thay đổi đang làm. Đọc khung ngay trên nhánh của Vy, không chờ #100 merge.
+
+> **Y2 · Kiểm test viết trước.** Checkout tạm từng SHA thêm test ở detached HEAD. Dùng Node 22, PostgreSQL test riêng và cấu hình của đúng phiên bản. Trong server/ chạy npm ci --ignore-scripts rồi chạy node --env-file-if-exists=.env --test với file tương ứng.
+>
+> - R7 tại 5ddacdc9 chạy test/R7-change-cancel.test.js. Đối chiếu commit triển khai dfe85f34.
+> - R9 tại 4b125347 chạy test/R9-reminder-mail.test.js. Đối chiếu commit triển khai 530fed30.
+>
+> Kiểm thứ tự commit, diff test và chạy lại trên bản đã có code. Với mỗi luật, trả SHA, lệnh, số đạt/trượt, tên và nguyên nhân của ít nhất một test bắt đầu bằng R7 hoặc R9 bị đỏ tại commit đầu nếu có. Lỗi môi trường không chứng minh test viết trước. Nếu xanh ngay hoặc chưa xác minh được thì nói rõ. Không sửa test, seed, contract hay lịch sử. Soạn kết luận riêng cho tiêu chí 7 (Tests) và 10 (Commit history).
+>
+> **Y3 · Trả ngay một tin nhắn để tôi gửi Vy.** Gồm kết luận Y2 và đúng 7 dòng bằng chứng cho F4 hội thoại Admin, F5 màn kiểm lịch, F6 tạo booking phía Admin, F10 quản lý booking, R2, R7, R9. Mỗi dòng nêu hành vi và link GitHub theo SHA tới file, test có tên cụ thể hoặc commit. Tra ConversationsPage.jsx, Planner.jsx, BookingDetailPage.jsx trong client/src/pages/admin/, các service và test liên quan. Phân biệt bằng chứng code với kết quả đã chạy. Kiểm lại các nhận định cũ trong bản nháp SAR ngày 11/12. Để Vy gộp SELF_ASSESSMENT_REPORT.md.
+>
+> **Y1 · Hoàn thiện BACKEND.md.** Sau khi trả Y2 và Y3, làm luôn Y1 theo #100. Trong mục 5 Rules and checks, điền tất cả ô Y1 ở ba hàng R2, R7, R9 với file thực thi và tên test thật. Viết các cặp request/response HTTP như contract tại ba mục con tương ứng. Điền mục 8 › Reminders. Tra phần History để tận dụng ví dụ cũ, giữ nguyên nội dung của Vy và Hằng. Trước từng bài kiểm, dừng Express, seed mới rồi khởi động lại. Tạo trạng thái còn thiếu qua API. Chạy lại đúng từng request đã viết, đối chiếu mã HTTP, nội dung và dữ liệu sau thao tác.
+>
+> - **R2** · Chưa đồng ý thì tạo booking trả 409. Sau khi khách đồng ý, booking liên kết đúng hội thoại và ở trạng thái Chờ cọc 30%.
+> - **R7** · Đổi giờ trùng phải nêu lý do và giữ lịch cũ. Thử đổi sang giờ trống rồi xác minh hủy giải phóng cả nhân sự lẫn phòng.
+> - **R9** · Đối chiếu nhắc trong tài khoản với thư nhận ở Mailpit. Kiểm người nhận, mã booking, giờ, địa điểm và mốc sớm nhất. Chạy lại không gửi trùng, hủy không gửi, đổi giờ nhắc theo lịch mới. Chạy lại cả hai ca Admin HTTP trong R9-reminder-mail.test.js. Ghi cách chạy npm run reminders từ server/, APP_NOW, SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, MAIL_FROM và cách xem thư. Đặt hướng dẫn ở mục 8 › Reminders và dẫn tới đó từ R9.
+>
+> Chạy npm test trong server/ và npm run check ở gốc. Báo rõ lỗi, bước chưa kiểm và phần cần Vy ghi vào Not done. Kiểm diff chỉ gồm phần Yến trong BACKEND.md. Khi kiểm tra đạt, commit và push nhánh. Mở hoặc cập nhật duy nhất một PR từ nhánh Yến vào vy/pa4-fixes theo #100. Kiểm lại base và diff trước khi nhờ Vy review. Trả tôi link PR, SHA, kết quả từng luật và bản tin SAR cập nhật nếu có thêm bằng chứng. Không tự merge.
+
+### 2026-12-15 20:13 — Yến — PA4 SAR comment on PR #101 (added after 11ab5307)
+
+Tool: OpenAI Codex (gpt-6.3-astra).
+
+Retrospective entry recorded after commit `11ab5307`. The heading gives the time of recording. The original request follows verbatim.
+
+Hoàn tất Y3 theo phân công PR #99. Tổng hợp kết quả Y2 đã kiểm và đúng 7 dòng bằng chứng SAR cho F4, F5 màn hình, F6 phía Admin, F10, R2, R7, R9. Mỗi dòng nêu đóng góp, hành vi đã kiểm và link GitHub cố định theo SHA tới file, test hoặc commit tương ứng.
+
+Kiểm tra nội dung và bình luận hiện tại của PR #101 để tránh trùng lặp. Comment trực tiếp lên PR #101 bằng tiếng Việt, tag @NhatVy177, trình bày gọn để Vy có thể lấy đưa vào SAR. Nhắc Vy về kết quả 721/721 test nhưng thời gian chạy local vượt 300 giây và đề nghị kiểm lại khi làm V6. Phân biệt kết quả đã xác minh với phần chưa kiểm.
+
+Không sửa code, không commit, không ghi brief hay AI-LOG. Đăng comment xong trả tôi link.
+
+### 2026-12-15 20:27 — Vy — V4: the PA#4 self-assessment from the evidence so far
+
+- **Tool:** Claude Code, Claude Opus 5.5.
+- **Request:**
+
+> Trong lúc chờ benchmark, chuẩn bị V4 theo kế hoạch.
+>
+> Đọc SELF_ASSESSMENT_REPORT.md và bằng chứng mới nhất
+> của Vy, Hằng, Yến. Bổ sung phần đã có đủ bằng chứng,
+> ghi rõ SHA, kết quả và phần chưa kiểm.
+>
+> Chưa điền kết quả benchmark đang chạy.
+> Không dùng lần đo thiếu client/ làm kết quả đánh giá.
+> Giữ các việc chưa đạt trong danh sách còn mở.
+>
+> Chỉ sửa tài liệu, không chạy thêm test/build/container
+> trong lúc đo để tránh tranh tài nguyên.
+>
+> Đọc AGENTS.md, ghi brief trước và AI-LOG đúng thực tế.
+> Chuẩn bị diff V4; chờ benchmark xong mới chạy check
+> và commit riêng. Không tự merge.
+
+### 2026-12-15 20:59 — Vy — Update the self-assessment after the review of PR #101
+
+- **Tool:** Claude Code, Claude Opus 5.5.
+- **Request:**
+
+> Duyệt cập nhật SAR trong #100 theo kết quả review
+> #101 tại 18a1feac: đã kiểm R9 ca A/B bằng Mailpit,
+> chống gửi trùng và quyền đọc JPEG.
+> Dẫn link review, SHA và kết quả thực tế.
+>
+> Ghi rõ 341 và 309 giây là số đo trước tối ưu A,
+> giữ nguyên bằng chứng lịch sử.
+> Chưa thực hiện phương án B.
+>
+> Ghi brief trước sửa, AI-LOG sau, chạy check,
+> commit tài liệu riêng và push vào #100.
+>
+> #101 giữ nguyên đích hiện tại, chưa merge.
+> Sau khi #100 merge mới chuyển #101 sang main,
+> kiểm lại diff, CI và hiệu lực approve trước khi merge.
+
+### 2026-12-15 21:05 — Hằng — H1 BACKEND rules and uploads
+
+## Tôi giao bạn
+
+Tôi giao bạn làm H1 của đợt sửa PA#4: hoàn thiện phần R5, R6, S5 và Uploads trong BACKEND.md, dựa trên khung V3 của Vy ở PR #100. Đây là viết tài liệu kèm kiểm chứng HTTP thật trên Express/PostgreSQL, không triển khai tính năng hoặc sửa test/source để ví dụ đạt.
+
+Workspace: `D:/BaiTapKi1Nam4/Web/Project/grad-studio`. Nhánh local đã tạo: `hang/pa4-backend-h1`, từ `b2792a3dbd1f233fe285a09ccf931726d282e78f` của `vy/pa4-fixes` lúc soạn brief. Đọc CODEX.md ở workspace cha, AGENTS.md/CLAUDE.md và hướng dẫn theo thư mục trước khi làm. Không chạy agent khác.
+
+Kiểm branch, HEAD, index, working tree và head #100 trước khi bắt đầu. Nếu Vy thay khung, đối chiếu delta và chỉ ra tác động tới H1; không tự pull/reset/rebase hay merge nhánh mới. Giữ nguyên nhánh Calendar `hang/pr96-calendar-review-fixes` và Draft PR #102 đã bàn giao; không ghép Calendar chưa merge vào tài liệu H1.
+
+## Nguồn và cách tích hợp hiện hành
+
+- PR #100: https://github.com/hnatzdzy/grad-studio/pull/100. Comment chốt cách ghép: https://github.com/hnatzdzy/grad-studio/pull/100#issuecomment-7736003279.
+- Kế hoạch #99: https://github.com/hnatzdzy/grad-studio/pull/99; file `docs/team/SUA-PA4-DOT-1.md` ở nhánh `vy/pa4-fix-plan`, head đọc lúc chuẩn bị `e8013d6c92badc6f69c8e02e9d786c2edf2822be`. File này chưa có trên baseline #100, không tự tạo một bản sao trong repo. Đọc qua GitHub nếu vẫn chưa có local.
+- Quy tắc mới thay mô tả cũ: H1 bắt đầu từ khung Vy, nhưng chỉ mở PR vào **main sau khi #100 merge**; lấy main bằng **merge commit**, không rebase. Không mở PR H1 vào `vy/pa4-fixes` theo lời giao cũ, không tự đổi đích PR hay merge #100.
+- H2 (bằng chứng SAR) và H3 (review #96 trước 12:00 ngày 16/12) là việc riêng. Không tự làm H2/H3 hoặc review toàn PR #100 trong lượt này. Deadline H3 vẫn cần theo dõi riêng, không coi PR #102 đã hoàn thành quyết định nhận #96.
+
+## Phạm vi BACKEND.md được sửa
+
+Chỉ sửa các vùng H1 trong khung hiện hành:
+
+1. Mục 5, ba hàng R5/R6/S5 trong bảng: điền các ô H1 ở cột `Enforced in` và `Test that proves it` (hai ô mỗi hàng); giữ owner, link Requests và các hàng khác.
+2. Các mục con `### R5`, `### R6`, `### S5`: thay marker H1 bằng nội dung đã kiểm chứng, giữ anchor `r5`, `r6`, `s5`.
+3. Toàn bộ `## 6. Uploads`: thay marker H1 bằng loại file, giới hạn, lưu trữ và quyền đọc theo code/contract thật.
+
+Giữ đúng 10 mục rubric, không thêm mục cấp 2 hoặc định dạng lại toàn BACKEND.md. Không sửa phần Y1 (R2/R7/R9, Reminders), phần Vy, History, phần benchmark/seed optimization, SAR, HARNESS, contract, source, mock, migration hoặc script hiện có. Nếu phát hiện phần ngoài scope sai, ghi report để phối hợp thay vì tự sửa.
+
+Lấy nội dung Hằng cũ từ History: `Rules table and examples before the rebuild`, `Security table before the rebuild` và phần có liên quan, rồi đối chiếu source và chạy lại; không coi lịch sử là kết quả của baseline hiện tại. Nội dung mới trong BACKEND.md viết tiếng Anh theo repo; thông điệp response tiếng Việt giữ đúng byte/nội dung thực tế.
+
+## Cách viết và kiểm R5/R6/S5
+
+Mỗi rule cần chỉ rõ file/hàm server ép luật, route liên quan, file và tên test thật, cùng cặp request/response HTTP hoặc lệnh curl upload tái hiện được. Đọc `docs/requires/PA4-rubric-express-back-end.md`, contract gallery/staff-jobs/payments liên quan, services/repositories và test hiện tại trước khi chọn ví dụ. Không suy tên file là bằng chứng test đã chạy.
+
+Mỗi nhóm kiểm bắt đầu từ fresh seed của chính nhánh H1, dừng server trước seed rồi khởi động lại. Các bước trong một nhóm chạy theo đúng thứ tự ghi trong tài liệu. Đăng nhập qua API để lấy bearer; không ghi token thật vào tài liệu/evidence. Những trạng thái seed chưa có phải dựng qua chuỗi API hợp lệ, không UPDATE SQL cho tiện hoặc gọi service trực tiếp rồi mô tả là luồng API. Seed dùng đúng script của nhánh; không sửa seed.
+
+- R5: xác minh quyền chủ booking, điều kiện được chọn ảnh, giới hạn số ảnh theo gói, ảnh phải thuộc booking, lưu/đọc lại và khóa lựa chọn theo trạng thái hiện tại. Chọn các ca phù hợp rubric và contract; ghi expected status/code/details thực tế cho ca từ chối, không lấy ví dụ ở nhánh Calendar khác.
+- R6: chứng minh server chặn các bước sai thứ tự, gồm điều kiện thanh toán phần còn lại/nhận ảnh hoặc chuyển trạng thái liên quan đúng phạm vi gallery/staff. Đọc test `R6-steps`, `R6-remaining-payment`, `R6-PO37-remaining-checkout` và integration selection/payment/final-link để chọn ví dụ nhỏ, có thể tái hiện. Không gửi request sandbox/gateway thật. Nếu ca thành công cần chữ ký gateway, chỉ dùng provider giả lập/local và ghi rõ, hoặc chọn ca từ chối phù hợp rubric; không gọi fake là nghiệm thu sandbox thật.
+- S5: gửi upload HTTP multipart thật tới Express; kiểm loại và magic bytes, giới hạn số byte/số file/trường lạ, quyền staff đúng job/booking, và đọc ảnh theo assignment. Dùng fixture tạm có nguồn xác định; không nhầm MIME/đuôi file là đủ bảo vệ. Ghi response lỗi JSON thực tế và bằng chứng không để lại file/rác khi từ chối nếu claim điều đó. Dùng GS-1020/GS-1022 hoặc booking thực sự phù hợp seed, không giả định GS-1024 đã có job/ảnh.
+
+Chỉ ghi các request đã tự chạy và khớp. Nếu ví dụ thất bại do bug/source khác contract, giữ log, báo blocker, không sửa source hoặc viết lại expected cho qua. Có thể hoàn tất các mục H1 độc lập còn lại; không bịa trạng thái thành công.
+
+## Mục Uploads
+
+Xác minh từ source và contract: định dạng được nhận, giới hạn chính xác theo byte và số file, multipart field, tên file do server tạo, cấu hình UPLOAD_DIR và đường dẫn tuyệt đối ngoài repo, validation trước/sau ghi file, metadata DB, cách seed copy ảnh và quyền đọc ảnh. Ghi đủ customer chủ booking, staff shoot/edit được phân công, makeup-only, staff khác, Admin/Superadmin, chưa đăng nhập theo status thực tế. Không hứa quyền theo role staff chung nếu code kiểm assignment. Đường đọc phải nêu Content-Type, private/no-store, nosniff nếu đã kiểm.
+
+Phân biệt HTTP JPEG 200 đúng nội dung với diagnostic checker strict bodyless; không đổi backend FAIL thành PASS. Không sửa checker/runner/workflow hoặc xin ngoại lệ mới. Ngoại lệ §7 hiện có hạn 22:00 ngày 16/12/2026 giờ Việt Nam hoặc khi có hướng dẫn môn học, tùy mốc sớm hơn; tài liệu H1 không phải quyết định merge.
+
+## Môi trường và evidence
+
+- DB duy nhất `127.0.0.1:55437/gradstudio_test`, container `gradstudio-hang-pg17-test`; kiểm không có phiên khác trước mỗi reseed/test, chạy tuần tự. Không tạo/sử dụng DB 64555, gradstudio demo hoặc gradstudio_check_test chỉ vì tài liệu Vy có nêu trên máy khác. Nếu runner bắt buộc DB khác, báo dependency thay vì đổi DB.
+- DB gần nhất từ task Calendar có migration tới 020; trước khi test H1, chuẩn bị lại schema bằng test helper/seed đúng nhánh H1. Ghi trạng thái trước/sau, không reset DB trong lúc phiên khác đang dùng. Không tự restart Docker/WSL hoặc chiếm/dừng tiến trình khác.
+- UPLOAD_DIR và build/temp data đặt ngoài repo, riêng task, không đè file seed/evidence cũ. Không in env secret, JWT, credential, token Google hoặc signed URL nhạy cảm. Không gateway/SMTP/Google/OAuth thật.
+- Kiểm port/PID trước khi mở Express. Chỉ dừng đúng tiến trình bạn tạo, không đóng preview người dùng đang kiểm tay. H1 không cần browser/full UI suite hoặc build lại client/dist.
+- Report/evidence ngoài repo tại thư mục riêng như `../hang-backend-h1-b2792a3d/`: sanitized request/response, tên case, SHA, timestamp, setup sequence, JSON/TAP/log nếu chạy test và nguồn/hash file fixture. Giữ mọi lượt FAIL, phân biệt lỗi setup với lỗi sản phẩm. Không đưa raw token/secret vào evidence.
+- Không tạo test chỉ để mirror văn bản. Targeted R5/R6/S5 nếu cần xác nhận; không chạy full suite/strict nhiều lượt khi task chỉ tài liệu và chưa có lý do. Kiểm whitespace; Markdown bị ignore bởi npm run check nên kiểm riêng baseline/changed lines. Không định dạng lại phần của Vy/Yến để làm Prettier toàn file xanh.
+- Giữ 162 file đang lưu: client/dist 99 file, checklist và report/evidence #93; giữ checks-archive và mọi report review ngoài repo. Không stage những file này.
+
+## AI-LOG, quyền thao tác và bàn giao
+
+Claude tự ghi một entry AI-LOG thực tế cho task H1 theo quy tắc repo, Request trỏ brief và commit thật sau khi brief được commit; không dựng lại log/check và không viết entry cho Codex. Thời gian entry đọc từ đồng hồ, giờ Việt Nam. Bản thân người dùng chưa tự chạy kiểm tay trong lượt này, nên ghi đúng Claude chạy, Codex đối chiếu, Vy báo hoặc CI chạy.
+
+Bạn không được stage/commit/push, đăng comment/review, mở PR, sửa đích PR, Approve/merge hay dựng lại AI-LOG.md/brief.md gốc. Sau khi tôi duyệt commit, Codex chạy npm run check trước từng commit và stage đúng nhóm. Nếu #100 chưa merge, chỉ bàn giao local; việc tích hợp main/PR là bước riêng cần tôi duyệt.
+
+Bàn giao diff BACKEND.md chỉ đúng vùng H1, source/test links, từng chuỗi HTTP đã chạy với kết quả, report/evidence, giới hạn/blocker và entry AI-LOG. Nêu chính xác request nào seed đã có trạng thái, request nào phải tạo qua API, phần nào dùng giả lập thanh toán. Đề xuất nhóm commit/message tiếng Anh để tôi duyệt rồi dừng. Không tự đánh dấu H1 hoàn tất chỉ vì văn bản đã điền đủ marker.
+
+### 2026-12-15 21:09 — Vy — Mark PR #100 ready for review and ask Yến to approve and merge
+
+- **Tool:** Claude Code, Claude Opus 5.5.
+- **Request:**
+
+> Giúp mình Chuyển #100 sang Ready for review và nhờ Yến approve, merge. Đây là việc mở khóa quan trọng nhất. Theo quy tắc đã chốt, PR của Hằng và Yến chỉ vào được main sau khi #100 merge. #100 còn Draft lâu thì cả nhóm phải chờ, nhất là khi hạn nộp là 22:00 ngày 16/12. Phần H1 Hằng có thể làm thẳng trên main sau đó.
+> nhớ khi làm việc luôn tuân thủ quy định về brief, ai-log nhen
+
+### 2026-12-15 21:51 — Vy — Merge Hằng's Calendar review fixes (PR #102) into the Calendar sync branch
+
+- **Tool:** Claude Code, Claude Opus 5.5.
+- **Request:**
+
+> giúp mình thực hiện Merge #102 vào nhánh #96 bằng merge commit.
+> Trả lời Hằng trên #102: đã merge; N3b chấp nhận là giới hạn; nhờ Hằng review và approve #96 trên SHA mới.
+> Ghi brief trước và AI-LOG sau cho lượt này, trên nhánh #96
+> mình cũng vừa thấy yến comment trên pr. Bạn kiểm tra giúp mình nhé
+> nếu mọi thứ đã hoàn thành thì mình có thể giao tiếp các V sau theo kế hoạch được chưa,
+
+### 2026-12-15 22:03 — Vy — Extend the PA#4 JPEG exception to the new hand-in time
+
+- **Tool:** Claude Code, Claude Opus 5.5.
+- **Request:**
+
+> giúp mình Gia hạn ngoại lệ JPEG và cập nhật hạn 23/12 vào kế hoạch #99. Cả 3 bạn đã đồng ý với mình ở ngoài rồi nhé
+
+- **Answers to the assistant's questions:** new PA#4 hand-in time and end of the exception: 22:00 on 23 December 2026; in plan #99 change only the main deadline and drop the 16/12 times of H3 and V5; change only `AGENTS.md` and #99, not `KE-HOACH.md` or `YEU-CAU.md`.
+
+### 2026-12-15 22:06 — Vy — Move the round 1 plan to the new PA#4 hand-in time
+
+- **Tool:** Claude Code, Claude Opus 5.5.
+- **Request:**
+
+> giúp mình Gia hạn ngoại lệ JPEG và cập nhật hạn 23/12 vào kế hoạch #99. Cả 3 bạn đã đồng ý với mình ở ngoài rồi nhé
+
+- **Answers to the assistant's questions:** new PA#4 hand-in time and end of the exception: 22:00 on 23 December 2026; in plan #99 change only the main deadline and drop the 16/12 times of H3 and V5; change only `AGENTS.md` and #99, not `KE-HOACH.md` or `YEU-CAU.md`.
+
+### 2026-12-15 22:19 — Vy — V6: run the hand-in like the marker
+
+- **Tool:** Claude Code, Claude Opus 5.5.
+- **Request:**
+
+> Thực hiện V6 theo kế hoạch PA#4 trên bản tích hợp mới nhất.
+> Đọc AGENTS.md, kế hoạch #99, rubric và BACKEND.md.
+> Ghi rõ nhánh, SHA và phần chưa merge trước khi kiểm.
+>
+> Dùng bản sao sạch, DB riêng, Node 22, PostgreSQL 17,
+> 1 CPU, 1 GB RAM và điều kiện mạng theo đề.
+> Không reset hoặc reseed DB demo tôi đang dùng.
+>
+> 1. Chuẩn bị marking.env đúng yêu cầu rubric từ cấu hình
+> sandbox hiện có. Không đưa secret vào Git, log hoặc chat.
+> Thiếu thông tin thì báo cụ thể.
+>
+> 2. Chuẩn bị GS-1024 và hướng dẫn tôi thanh toán sandbox thật.
+> Chờ tôi thực hiện bước trả tiền. Kiểm server xác minh,
+> số tiền, mã giao dịch và trạng thái booking cuối.
+> Ghi bằng chứng đã loại thông tin nhạy cảm trên đúng SHA.
+>
+> 3. Build client/dist mới và kiểm G1–G11 trên Express.
+> Bạn chạy ca kỹ thuật, hướng dẫn tôi kiểm giao diện.
+> Ghi rõ từng bước đạt, lỗi hoặc chưa kiểm.
+>
+> 4. Kiểm phiên đăng nhập sau khi đổi JWT_SECRET trên
+> môi trường riêng: token cũ bị 401, giao diện về đăng nhập,
+> đăng nhập lại hoạt động đúng.
+>
+> 5. Chạy check, build, npm test và contract bằng checker gốc.
+> Ghi thời gian, pass/fail/skip; đối chiếu hạn 300 giây.
+> Báo riêng lỗi JPEG và lỗi môi trường.
+>
+> Không sửa code, test, seed, checker, workflow hoặc luật kiểm.
+> Phát hiện lỗi thì báo cách tái hiện và đề xuất trước khi sửa.
+> Nếu SHA thay đổi, xác định phần cần kiểm lại.
+>
+> Ghi brief trước; lưu bằng chứng và AI-LOG kết quả thật.
+> Không ghi bước tôi chưa kiểm là đạt.
+> Chạy check trước khi commit/push hồ sơ vào nhánh phù hợp.
+> Chưa tạo PR mới, không tự merge.
+>
+> 2\. ngoài ra thì mình đã thực hiện việc tạo Google Cloud project riêng theo docs/team/google-calendar-sync.md, rồi thử ba luồng tạo, đổi giờ, hủy lịch trên bản cuối rồi nhen
+
+### 2026-12-15 22:45 — Yến — Integrate main into PR 101 and clarify the Y2 timings
+
+Tool: OpenAI Codex (gpt-6.3-astra).
+
+Tôi là Yến. Tiếp tục #101 trong worktree yen-pa4-fix-round-1, nhánh yen/pa4-fix-round-1. Đây là lượt tích hợp có sửa tài liệu, phải ghi brief và AI-LOG theo AGENTS.md §7–8 và docs/ai-log/README.md. Fetch origin, xác minh #100 đã merge, origin/main chứa merge commit đó và #101 vẫn mở. Kiểm trạng thái worktree, nhánh và thay đổi mới, tránh làm trùng. Nếu #100 chưa merge thì chỉ báo chờ.
+
+Ghi nguyên văn prompt này vào entry docs/brief/entries/pa4/ và commit trước khi tích hợp. Dùng thời điểm thực tế, UTF-8 không BOM. Merge origin/main vào nhánh Yến bằng merge commit, không rebase, amend hay force-push. Kiểm trước khi hoàn tất merge commit. Giữ phần của Vy, Hằng và Yến, đặc biệt các mục 5, 8, 10 của BACKEND.md. Theo review của Vy, sửa riêng hàng Y2 để ghi rõ 341.287 s và 308.947 s là số đo trước phương án (a). Giữ số liệu gốc và dẫn đến kết quả sau tối ưu ở mục 10. Không thay test R9, không làm phương án (b), không đăng lại Y3.
+
+Chạy npm run check trước mỗi commit, git diff --check, kiểm diff so với origin/main, các entry, liên kết và ca R2/R7/R9 liên quan trên DB test riêng. Kiểm lại CLI với Mailpit nếu thay đổi ảnh hưởng tới luồng nhắc lịch. Commit riêng phần tài liệu. Ghi entry docs/ai-log/entries/pa4/ cuối lượt với prompt tham chiếu, công cụ, model thật, SHA, diff, kiểm tra và phần chưa xác minh. Không sửa brief.md hay AI-LOG.md gốc, không chạy logs:build.
+
+Push đúng nhánh hiện tại. Kiểm CI trên head mới, comment một lần ở #101 kèm SHA, kết quả và nhờ @NhatVy177 chuyển đích sang main nếu cần, kiểm lại diff và duyệt SHA mới. Nếu đổi đích tạo CI mới, phân biệt kết quả theo base. Không tự đổi đích, mở PR khác hay merge #101. Trả tôi SHA, link bình luận, CI và việc còn chờ.
+
+### 2026-12-15 23:49 — Vy — Plan option 2 for the contract:pa3 examples, verify Vy's ZaloPay payment
+
+- **Tool:** Claude Code, Claude Opus 5.5.
+- **Request:**
+
+> Dựa trên kết quả V6, chuẩn bị phương án 2 cho contract:pa3.
+>
+> Liệt kê chính xác 9 request và các khối cần chuyển.
+> Đối chiếu bản trong docs/api/mock/pa3/ để bảo đảm
+> giữ đầy đủ request, response và kỳ vọng PA#3.
+>
+> Đề xuất diff để docs/api/*.md dùng trực tiếp với Express
+> và checker gốc; tài liệu PA#3 vẫn kiểm được bằng mock.
+> Không làm Express giả lập mode=error.
+>
+> Gửi phương án lên PR liên quan, nhờ Hằng/Yến kiểm
+> phạm vi trước khi thực hiện. Chưa sửa contract hoặc runner.
+>
+> Giữ nguyên kết quả V6 đã ghi.
+> Chuẩn bị lại hướng dẫn kiểm G1–G11 trên localhost:4173,
+> ghi rõ SHA và DB v6_ui để tôi không kiểm nhầm.
+> Không seed lại DB này.
+>
+> Mình đã thanh toán ZaloPay sandbox thật thành công.
+>
+> Kiểm giao dịch trong môi trường mình đã dùng,
+> đối chiếu mã booking, số tiền, mã giao dịch,
+> trạng thái cuối và SHA nếu xác định được.
+> Không đưa secret vào bằng chứng.
+>
+> Ghi đây là kiểm tay của mình, bạn xác minh dữ liệu.
+> Nếu khác bản V6 thì giữ bằng chứng riêng,
+> không tính thành đã kiểm trên SHA V6.
+> Không yêu cầu thanh toán lại nếu bằng chứng đã đủ.
+
+### 2026-12-16 00:36 — Yến — Record the missing PR #99 entries for Yến
+
+Tool: OpenAI Codex (gpt-6.3-astra).
+
+> Tôi là Yến. Xử lý phần Hằng vừa tag tôi trong review PR #99 liên quan commit e8013d6c. Đọc toàn bộ phản hồi mới nhất và kiểm tra lịch sử nhánh PR.
+>
+> Lượt trước có sửa tài liệu nên cần bổ sung brief và AI-LOG. Tìm lại prompt thực tế đã giao trong phiên này, ghi nguyên văn và bổ sung hồ sơ theo AGENTS.md §8, tương tự cách đã xử lý thiếu hồ sơ ở #101. Ghi rõ bổ sung sau commit gốc, dùng thời gian thực tế, không dựng lại lịch sử. Ghi brief cho lượt triển khai hiện tại trước khi sửa và AI-LOG cuối lượt.
+>
+> Chỉ bổ sung entry của Yến, giữ nguyên phần Vy và Hằng đang xử lý. Đồng bộ đúng head mới nhất của nhánh #99, chạy các kiểm tra cần thiết, commit và push. Không rebase, amend hoặc force-push. Sau đó reply trực tiếp review của Hằng, tag Hằng và Vy, dẫn SHA bổ sung và nhờ kiểm lại. Không tự approve hay merge. Trả tôi link phản hồi và kết quả.
+
+### 2026-12-16 00:37 — Yến — PA4 merge order and V6 checks on PR #99 (recorded after e8013d6c)
+
+Tool: OpenAI Codex (gpt-6.3-astra).
+
+Recorded retrospectively on 16 December 2026 after [e8013d6c](https://github.com/hnatzdzy/grad-studio/commit/e8013d6c92badc6f69c8e02e9d786c2edf2822be), committed on 15 December 2026 at 15:56:50 UTC+7. The heading shows when this record was added. The three original messages follow verbatim in conversation order.
+
+Initial review request (15:47:30 UTC+7)
+
+> Tôi là Yến. Review PR của Vy theo kế hoạch PA#4 đợt 1. Không ghi prompt hay nội dung phiên này vào brief, AI-LOG hoặc các file entry, không chạy logs:build. Hôm nay kiểm #99 trước. Khi tôi báo Vy đã mở V7, tìm đúng PR dựng lại hồ sơ của Vy và chỉ review V7. Bỏ qua PR đã xử lý, báo chờ nếu V7 chưa mở. Đọc diff, trao đổi, head SHA và CI mới nhất của từng PR cần review. Không tạo nhánh sửa riêng, không sửa file.
+>
+> - **#99** · Đối chiếu docs/team/SUA-PA4-DOT-1.md với rubric, phân công, thứ tự phụ thuộc và phạm vi diff. Kiểm cả hai entry của Vy. Nếu Hằng đã xử lý thì bỏ qua.
+> - **V7** · Đọc docs/ai-log/README.md, chạy npm run logs:check tại đúng head. Kiểm diff chỉ thay phần giữa các marker của AI-LOG.md và brief.md, đếm heading so với entry từng phần, kiểm thứ tự và đối chiếu ít nhất ba entry với commit thật. Báo nếu còn BOM, thiếu entry hoặc có thay đổi ngoài marker.
+>
+> Áp dụng AGENTS.md §7 tại thời điểm review. Nếu backend FAIL, ghi đúng trạng thái, run ID, số test, từng lỗi và kiểm đầy đủ điều kiện ngoại lệ còn hiệu lực trên đúng SHA, kể cả bằng chứng HTTP và nội dung JPEG. HTTP 200 riêng lẻ chưa đủ để duyệt. Nếu SHA đổi thì kiểm lại. Trả tôi kết luận từng PR, link CI, lỗi kèm file/dòng và nội dung đề xuất approve hoặc yêu cầu sửa. Chưa đăng, approve hay merge thay tôi.
+
+Instruction to edit the plan (15:53:55 UTC+7)
+
+> Vy báo là có lỗi gì thì yêu cầu tôi sửa giúp luôn. Tiến hành sửa
+
+Instruction to publish the findings and changes (15:56:25 UTC+7)
+
+> đăng lên kết quả review đi, kết quả lỗi gì đó, và sửa gì đó sau khi sửa xong luôn
+
+### 2026-12-16 00:59 — Vy — Answer Hằng's review of the round 1 plan and correct the #96 SHA in two comments
+
+- **Tool:** Claude Code, Claude Opus 5.5.
+- **Request:**
+
+> giúp mình Sửa SHA sai trong hai comment trên #96 và #102 (mình làm).
+>
+> #99, trả lời Hằng ba điểm:
+>
+> Dòng "Tối 16/12 … V6" mâu thuẫn với V5.
+> Nguồn thông báo dời hạn sang 23/12. Rubric trong repo vẫn ghi 16/12, nên bạn cần đưa link hoặc ảnh thông báo trên Classroom. Nếu không có thì ghi rõ "hạn theo Vy thông báo". Chỉ bạn cung cấp được nguồn này.
+> Cập nhật mô tả PR.
+> Sau đó yêu cầu Hằng approve và merge #99.
+
+- **Context:** the three points are those of [Hằng's review](https://github.com/hnatzdzy/grad-studio/pull/99#pullrequestreview-6355138531) on `17bf0fc3`. Vy gave no link or picture of a course announcement with this request, so the plan names the 23 December deadline as announced by Vy.
+
+### 2026-12-16 01:12 — Vy — Name Hằng as the V7 reviewer in the round 1 plan
+
+- **Tool:** Claude Code, Claude Opus 5.5.
+- **Request:** the assistant reported that the V7 row of the plan still names Yến as reviewer; Vy answered:
+
+> dòng V7 trong kế hoạch vẫn ghi "Yến review". Nếu bạn đã chuyển việc review V7 sang Hằng thì cần sửa dòng này. Mình chưa sửa vì nằm ngoài ba điểm Hằng nêu.: sửa thành Hằng review luôn nhé
+
+### 2026-12-16 01:32 — Vy — Drop the late brief commit and correct the AI-LOG of the PR #101 merge and PR #104 review
+
+- **Tool:** Claude Code, Claude Opus 5.5.
+- **Request:**
+
+> Kiểm tra commit 5c391460 có thực sự chưa push
+> và có nằm trên nhánh đang làm không.
+>
+> Nếu đúng, bỏ riêng commit này nhưng giữ lại thay đổi
+> để rà soát; không làm mất công việc khác.
+> Nếu đã push hoặc có commit phía sau cần xử lý,
+> báo phương án trước.
+>
+> Gỡ nội dung brief bù không phản ánh yêu cầu thật.
+> Ghi nguyên văn prompt này cho lượt sửa hiện tại,
+> không ghi lùi ngày hoặc nhận là đã có brief từ trước.
+>
+> Sửa AI-LOG bằng dòng Update theo AGENTS.md §8,
+> ghi đúng lỗi và cách xử lý. Giữ bằng chứng lịch sử thật.
+>
+> Chạy npm run check, commit riêng brief và tài liệu.
+> Chưa push, báo diff và lịch sử mới để tôi kiểm.
+> Không sửa code hoặc phần #96 trong lượt này.
+
+### 2026-12-16 09:39 — Vy — Record N3b as an accepted PA#4 limitation in the Calendar sync documents
+
+- **Tool:** Claude Code, Claude Opus 5.5.
+- **Request:**
+
+> Làm trên nhánh vy/google-calendar-invitations (PR #96). Chỉ sửa tài liệu.
+>
+> Bối cảnh: Hằng đã review #96 trên d027ba28f4bc1adfbaf812118fdb273eee363854 và
+> chấp nhận N3b là giới hạn cho PA#4 (comment 7740221042). Vy cũng chấp nhận.
+> Hằng nhờ sửa tài liệu cho thống nhất.
+>
+> Việc cần làm:
+> 1. docs/api/calendar-sync.md và docs/team/google-calendar-sync.md: thay câu
+>    "not yet accepted by the team" bằng giới hạn đã chấp nhận cho PA#4. Ghi ngày
+>    15/12/2026 và chỉ hai người xác nhận là Vy và Hằng. Giữ rõ "chưa kiểm với
+>    Google thật".
+> 2. Cũng ở hai file đó: câu "đổi tài khoản thì lịch/event ở tài khoản cũ không
+>    còn được cập nhật hoặc xóa" phải thêm ngoại lệ N3b, nêu cả cập nhật lẫn xóa.
+> 3. Entry AI-LOG docs/ai-log/entries/pa4/2026-12-15T21-53-vy-merge-pr102.md đã
+>    commit: giữ nguyên nội dung, chỉ thêm dòng Update có ngày giờ lấy từ date.
+>
+> Ràng buộc:
+> - Không đổi server/, client/, test, seed, checker, runner, workflow.
+> - Không đổi endpoint, field, status hay luật trong contract; chỉ đổi câu chữ N3b.
+> - Thứ tự commit: brief nguyên văn prompt này, rồi commit contract riêng, rồi
+>   commit hướng dẫn, rồi AI-LOG. Không amend, không force-push.
+> - Không ghi secret. Không thêm Co-Authored-By.
+>
+> Cách kiểm xong: npm run check trước mỗi commit; git diff chỉ gồm hai file docs
+> và các entry; chạy checker môn cho calendar-sync.md; chưa push, báo diff và
+> lịch sử mới cho Vy kiểm. Sau khi push thì lấy SHA đầy đủ từ API và báo CI.
+
+### 2026-12-16 10:09 — Vy — Take the PA#3-only examples out of the PA#4 contract files
+
+- **Tool:** Claude Code, Claude Opus 5.5.
+- **Request:**
+
+> Tạo nhánh vy/pa4-contract-pa3-scope từ origin/main mới nhất. Chỉ sửa contract.
+>
+> Bối cảnh: V6 chạy checker gốc docs/requires/contract-check.mjs như người chấm
+> và thấy checker không hiểu dấu <!-- contract:pa3 -->, nên 9 ví dụ chỉ dành cho
+> mock PA#3 bị gửi tới Express và trượt (không strict 7, strict 9). CI không thấy
+> vì runner bỏ các khối đó. Vy chọn phương án 2 trong
+> checks/pa4-v6-20261215/pa3-scope-plan.md (nhánh vy/pa4-v6-check, 350630db).
+>
+> Việc cần làm:
+> 1. Bỏ 4 khối contract:pa3 khỏi docs/api/bookings-customer.md, catalogue.md,
+>    staff-jobs.md; mỗi chỗ thay bằng một câu trỏ tới docs/api/mock/pa3/. Bỏ cặp
+>    dấu contract:pa4 không còn cần quanh ví dụ GS-1020. Sửa câu nói về dấu trong
+>    docs/api/README.md. Mỗi file thêm một dòng ## Changes nêu lý do. Xác định
+>    khối theo dấu, không theo số dòng; có thể dùng pa3-move.diff làm đối chiếu.
+> 2. Trước khi sửa, so nguyên văn cả 9 request và response với docs/api/mock/pa3/
+>    và kiểm manifest.json; nếu thiếu cái nào thì dừng và báo.
+>
+> Ràng buộc:
+> - docs/api/ là contract của PA#4; chỉ bỏ ví dụ của mock PA#3 (?mode=error,
+>   ?mode=empty, route thanh toán giả), không đổi endpoint, status, field hay
+>   luật R1–R9, S1–S5 nào.
+> - Không sửa test, seed, checker, runner, workflow, mock/pa3; không cho Express
+>   giả lập ?mode= hay route của mock. Nếu thấy cần đổi một ví dụ PA#4 nào khác
+>   để qua checker thì dừng và báo, không sửa để cho qua.
+> - Thứ tự commit: brief nguyên văn prompt này, rồi một commit contract riêng,
+>   rồi AI-LOG. Không amend, không force-push. Không ghi secret.
+>
+> Cách kiểm xong:
+> - node --test checks/contract-targets.test.mjs đạt 4/4.
+> - Checker gốc trên Express (Node 22, PostgreSQL 17 tạm, .env từ .env.example,
+>   npm ci --ignore-scripts), seed và khởi động lại trước mỗi file, chạy README.md,
+>   bookings-customer.md, catalogue.md, staff-jobs.md, không strict và
+>   --strict-values: tất cả đạt.
+> - npm run check trước mỗi commit; git diff chỉ gồm 4 file docs/api và các entry.
+> - Chưa push, báo diff và lịch sử mới cho Vy kiểm. Sau khi Vy đồng ý thì push,
+>   mở PR vào main ghi Hằng là reviewer, báo Hằng vì có staff-jobs.md của Hằng.
+
+### 2026-12-16 10:44 — Vy — Bring the V6 evidence in and finish the V4 follow-up documents
+
+- **Tool:** Claude Code, Claude Opus 5.5.
+- **Request:**
+
+> Làm trên nhánh vy/pa4-v4-followup (từ main 39b90eb7). Chỉ sửa tài liệu.
+>
+> Việc cần làm:
+> 1. Merge origin/vy/pa4-v6-check vào nhánh này bằng merge commit (không rebase),
+>    để hồ sơ checks/pa4-v6-20261215/ và 4 entry V6 vào cùng PR. Kiểm trước rằng
+>    nhánh đó chỉ có thư mục đó và các entry, không có code.
+> 2. BACKEND.md, bảng S4: request của Linh tới PUT /api/admin/bookings/GS-1020/
+>    final-link dùng { "finalFileUrl": … } đúng contract bookings-admin.md thay
+>    cho { "url": … }. Chạy lại request trên seed mới và ghi kết quả thật.
+> 3. Theo góp ý 1–3 của Yến (review 6353036729 trên #100):
+>    - SAR: bỏ cách đếm tên test bằng dấu nháy; dẫn tên ca đại diện hoặc đếm test
+>      thực chạy. Đếm lại số entry và số entry có "Went wrong" trên main hiện tại,
+>      không suy ra mỗi entry là một lỗi; dẫn ít nhất hai lỗi thật kèm cách phát
+>      hiện và xử lý ở dòng tiêu chí 9.
+>    - SAR dòng tiêu chí 5: thêm link Y3 (comment 7732417307 trên #101) cho F4,
+>      F5, F6 Admin, F10, vẫn ghi chờ G1–G11 thực tế.
+>    - BACKEND.md mục 10: gắn run ID và SHA cho khoảng CI 153–169 s.
+>    - HARNESS.md: thêm link các run CI đỏ mới dưới ca V2.
+> 4. BACKEND.md mục 10 và SAR: ghi kết quả V6 từ README.md của V6, nói rõ đo trên
+>    cây tích hợp 9446da8b chưa phải bản nộp, giao diện chưa kiểm trên SHA này,
+>    ZaloPay 14/12 là bằng chứng riêng, contract:pa3 xử lý ở PR riêng.
+>
+> Ràng buộc:
+> - Không đổi server/, client/, test, seed, contract, checker, runner, workflow.
+> - Không điền hàng H1, H2 hay tổng điểm; không đổi điểm nếu chưa có bằng chứng.
+> - Số liệu nào chưa chạy lại thì ghi nguồn và ngày đo, không viết như vừa kiểm.
+> - Thứ tự commit: brief nguyên văn prompt này, rồi merge commit, rồi mỗi phần
+>   tài liệu một commit, rồi AI-LOG. Không amend, không force-push. Không ghi secret.
+>
+> Cách kiểm xong: npm run check trước mỗi commit; mọi link mở được và trỏ đúng
+> SHA; git diff so với main chỉ gồm BACKEND.md, SELF_ASSESSMENT_REPORT.md,
+> HARNESS.md, thư mục V6 và các entry. Chưa push, báo diff và lịch sử mới cho Vy.
+
+### 2026-12-16 11:38 — Vy — Integrate H1 and H2 into the PA4 assessment
+
+- **Tool:** Codex, GPT-6.3 Astra.
+- **Request:**
+
+> Tiếp tục nhánh vy/pa4-v4-followup tại 5a8443c1.
+>
+> #104 đã merge vào main tại f7625971.
+> Merge main bằng merge commit, giữ toàn bộ bằng chứng cũ.
+>
+> Cập nhật H1 đã nghiệm thu trong BACKEND.md.
+> Gộp đủ H2 của Hằng vào SAR theo comment #100,
+> dùng link F1 đã đính chính trong review #104.
+>
+> Cập nhật các mô tả lỗi thời, giữ đúng giới hạn
+> kiểm thử và những việc còn chờ V5, V6, V7.
+>
+> Đọc AGENTS.md, ghi brief trước, AI-LOG sau.
+> Chạy check, kiểm link và diff.
+> Commit, push, mở PR vào main nhờ Yến review.
+> Không tự merge.
+
+### 2026-12-16 12:27 — Vy — Reconcile V4 with the merged PA3 contract separation
+
+- **Tool:** Codex, GPT-6.
+- **Request:**
+
+> Tiếp tục PR #106, nhánh vy/pa4-v4-followup.
+>
+> Đọc review mới nhất của Hằng trên #105.
+> Cập nhật main bằng merge commit.
+>
+> Sửa các câu trong BACKEND.md và SAR còn ghi
+> #105 chưa merge. Giữ nguyên bằng chứng lịch sử V6.
+>
+> Đính chính mô tả PR #105 về người phụ trách catalogue.md.
+> Rà góp ý về request Admin đọc GS-1020 trong staff-jobs.md,
+> báo phương án trước nếu cần sửa contract.
+>
+> Đọc AGENTS.md, ghi brief trước, AI-LOG sau.
+> Chạy check, kiểm link và diff.
+> Commit/push vào #106, nhờ Hằng review lại.
+>
+> Không sửa checker, seed, workflow hoặc tự merge.
+
+### 2026-12-16 12:40 — Vy — Check the UI changes against the merged Calendar and catalogue contracts
+
+- **Tool:** Codex, GPT-6.
+- **Request:**
+
+> Tiếp tục PR #98, nhánh vy/ui-polish.
+> Đọc AGENTS.md và cập nhật main mới nhất
+> bằng merge commit, không rebase.
+>
+> Rà toàn bộ thay đổi giao diện trên #98,
+> bao gồm đăng nhập Google, autofill, lỗi biểu mẫu,
+> header khách, chuyển hướng đăng nhập, biên nhận A5,
+> thẻ yêu cầu khách và checkbox trang điểm.
+>
+> Kiểm tương thích với Google Calendar #96
+> và contract catalogue sau #105.
+> Rà lỗi tràn giao diện khi phóng chữ 200%.
+>
+> Giữ nguyên các giao diện đã duyệt.
+> Nếu phát hiện lỗi thì báo phương án trước khi sửa.
+>
+> Ghi brief trước, AI-LOG sau.
+> Chạy check, build, server tests, mock tests,
+> strict contract và kiểm 360/768/1280, 200%.
+> Không sửa checker, seed hoặc workflow.
+>
+> Cập nhật mô tả PR, commit/push, theo dõi CI.
+> Nếu đủ điều kiện thì chuyển Ready và nhờ Hằng
+> review, approve và merge theo AGENTS.md §7.
+> Không tự merge.
+>
+> Báo kết quả và gửi prompt cho việc tiếp theo.
+
+### 2026-12-16 12:51 — Vy — Follow up on the enlarged text review
+
+- **Tool:** Codex, GPT-6.
+- **Request:** [Integration review](2026-12-16T12-40-vy-ui-integration.md). Two choices made during that review, before editing the UI.
+
+> Mình tái hiện Trang chủ tràn ngang 96 px ở 1280 px khi chữ tăng 200%. Cột chat rộng cố định 35rem trong file catalogue.css của Hằng. Bạn duyệt sửa riêng CSS để tự xếp một cột khi thiếu chỗ, giữ bố cục cũ khi đủ chỗ, báo Hằng trước và thêm kiểm tra hồi quy trên #98 không?
+
+> Duyệt sửa CSS và kiểm tra hồi quy, báo Hằng trước
+
+> Khi chữ 200%, bản in A5 đẩy dòng xác nhận và lưu ý VAT sang trang thứ hai ở cả ba chiều rộng. Dòng “Bằng chữ” còn dùng dấu · trái §5. Bạn duyệt chỉnh riêng khoảng cách khi in và thay dấu · bằng dấu hai chấm, giữ nguyên thiết kế màn hình không?
+
+> Duyệt chỉnh bản in và dấu câu
+
+### 2026-12-16 14:36 — Vy — Answer Hằng's review of PR #106: who ran each check, H1/H2 and #105 evidence, Calendar limits
+
+- **Tool:** Claude Code, Claude Opus 5.5.
+- **Request:**
+
+> Tiếp tục PR #106, nhánh vy/pa4-v4-followup.
+>
+> Đọc AGENTS.md và review mới nhất của Hằng
+> trên f739259e.
+>
+> Sửa đủ ba nhận xét trước khi approve:
+> - SAR, HARNESS ghi đúng người và công cụ thực hiện
+>   kiểm thử, đối chiếu với AI-LOG.
+> - Đính chính bằng chứng H1, H2 và các SHA kiểm #105.
+> - BACKEND và SAR ghi đủ giới hạn Google Calendar
+>   theo review #96. Tách bằng chứng kiểm tay cũ
+>   khỏi kết quả chưa xác minh trên SHA cuối.
+>
+> Rà thêm các run CI còn thiếu và tên model
+> không thống nhất giữa brief và AI-LOG.
+> Chỉ đính chính khi có bằng chứng, dùng Update
+> theo §8, không viết lại lịch sử.
+>
+> Giữ nguyên bằng chứng V6 cũ.
+> Chưa chốt tổng điểm hoặc nhận V6 cuối đã đạt.
+>
+> Ghi brief trước, AI-LOG sau.
+> Chạy check, kiểm link, diff và CI.
+> Commit/push vào #106, trả lời review,
+> nhờ Hằng kiểm lại và approve.
+>
+> Không sửa source, test, seed, checker hoặc workflow.
+> Không tự merge.
+>
+> Báo kết quả và gửi prompt cho việc tiếp theo.
+
+### 2026-12-16 15:19 — Vy — Fix the two blocking points of Hằng's review of PR #98 and two small ones
+
+- **Tool:** Claude Code, Claude Opus 5.5.
+- **Request:**
+
+> Làm trên nhánh vy/ui-polish (PR #98) tại 49e2ed76.
+> Đọc AGENTS.md và review mới nhất của Hằng trên 49e2ed76.
+>
+> Sửa hai điểm chặn approve:
+> 1. client/src/components/auth/auth.css: màu lỗi --auth-error phải đạt tương
+>    phản tối thiểu 4.5:1 với nền thật của form Đăng nhập/Đăng ký. Đo tỉ lệ ở
+>    mọi chỗ dùng biến này, ghi số đo trước và sau.
+> 2. Bỏ BOM ở đầu docs/brief/entries/pa4/2026-12-14T19-34-vy-request-history.md,
+>    không đổi chữ nào khác. Chạy npm run logs:check để xác nhận hết lỗi heading.
+>
+> Góp ý nhỏ, làm cùng lượt:
+> 3. Cho docs/api/README.md dòng 7 khớp với catalogue.md: bỏ ba khối
+>    contract:pa4 hoặc sửa câu README, trong một commit contract riêng, không đổi
+>    ví dụ nào. Chạy checker gốc cho catalogue.md cả không strict và strict.
+> 4. checks/ui-text-size.browser.mjs: so chiều rộng có tính thanh cuộn để bắt
+>    được lưới một cột ở 1280. Chạy lại script.
+>
+> Ràng buộc:
+> - Không đổi server, test, seed, checker, runner, workflow; không làm yếu test.
+> - Thứ tự commit: brief nguyên văn prompt này, rồi mỗi phần một commit
+>   (contract riêng trước), rồi AI-LOG. Không amend, không force-push.
+>
+> Cách kiểm xong: npm run check, client build, đo tương phản ở 360/768/1280
+> với chữ 16 và 32 px, logs:check, checker catalogue.md hai chế độ. Chưa push,
+> báo diff và lịch sử mới cho Vy. Sau khi Vy đồng ý thì push, trả lời review,
+> nhờ Hằng kiểm lại theo §7 và approve. Không tự merge.
+
+### 2026-12-16 15:52 — Vy — Fix the points of Hằng's second review of PR #106
+
+- **Tool:** Claude Code, Claude Opus 5.5.
+- **Request:**
+
+> đọc review của hằng trên 106 và sửa những lỗi hằng đưa ra nhé
+
+### 2026-12-16 16:19 — Vy — Audit the PR #106 documents for the mistakes a reviewer catches
+
+- **Tool:** Claude Code, Claude Opus 5.5.
+- **Request:**
+
+> Tiếp tục PR #106, nhánh vy/pa4-v4-followup tại 1a72993d.
+>
+> Tự rà toàn bộ hồ sơ trước khi báo Hằng, tìm đúng những lỗi người
+> review hay bắt, rồi sửa:
+> - Câu có chữ "mọi", "tất cả", "every": liệt kê lại từ nguồn
+>   (GitHub, git), không chép từ bản cũ.
+> - Trạng thái PR, SHA, review và approve: còn đúng với hiện tại không.
+> - Ai chạy kiểm tra và bằng công cụ nào: đối chiếu với AI-LOG,
+>   không ghi tên người khi trợ lý chạy.
+> - Link, anchor, run ID khớp đúng SHA; tên model giữa brief và AI-LOG.
+>
+> Chỉ sửa khi có bằng chứng. Entry đã commit chỉ thêm dòng Update
+> theo §8. Giữ nguyên bằng chứng V6 cũ, chưa chốt tổng điểm.
+> Không sửa source, test, seed, contract, checker, runner, workflow.
+>
+> Thứ tự commit: brief nguyên văn prompt này, rồi mỗi phần một commit,
+> rồi AI-LOG. Không amend, không force-push, không tự merge.
+> Chạy check, kiểm link, diff. Chưa push, báo diff và lịch sử mới.
+
+### 2026-12-16 17:34 — Hằng — Improve focus and error borders on the sign-in and sign-up forms
+
+## Phạm vi tôi giao bạn
+
+Tôi giao bạn sửa phần viền và chỉ báo focus của ô nhập lỗi trên [PR #98](https://github.com/hnatzdzy/grad-studio/pull/98#pullrequestreview-6369342386). Tôi đã [báo Vy](https://github.com/hnatzdzy/grad-studio/pull/98#issuecomment-7767543799) sẽ nhận phần này. Bạn làm trong worktree `D:/BaiTapKi1Nam4/Web/Project/pr98-vy-ui-polish`, nhánh `vy/ui-polish`. Giữ nguyên repo chính, các bản review và hồ sơ của Vy.
+
+Đọc CODEX.md ở workspace cha, AGENTS.md, CLAUDE.md và hướng dẫn áp dụng trong worktree. Kiểm tra branch, HEAD, index, working tree và head GitHub. Mốc đã review là `d357083e5de5886dc729cc071345c4a16e670de3`. Commit brief này nằm sau mốc đó. Nếu có thay đổi khác, đối chiếu và báo tôi trước khi sửa. Không tự đồng bộ nhánh, không chạy agent khác.
+
+## Thay đổi cần làm
+
+- Chỉ sửa source trong `client/src/components/auth/auth.css`. Ở ô có `aria-invalid="true"`, bỏ phần ghi đè `outline-color` để khi dùng bàn phím, `:focus-visible` giữ outline `--paper`. Giữ nguyên độ dày và khoảng cách outline.
+- Làm sáng viền ô lỗi. Ưu tiên dùng lại `--auth-error-text` nếu đạt ở mọi trạng thái kiểm. Rà các chỗ dùng `--auth-error`, chỉ bỏ biến cục bộ hoặc sửa chú thích nếu không còn đúng. Giữ màu chữ lỗi `#ffe0dc`, bố cục, trạng thái thường, hành vi form và luồng xác thực.
+- Không sửa token dùng chung, server, contract, test, checker, workflow hay hồ sơ của người khác.
+
+## Cách kiểm
+
+1. Đối chiếu [góp ý tại dòng CSS](https://github.com/hnatzdzy/grad-studio/pull/98#discussion_r4944387266) và evidence cũ tại `../review-98-d357083e/`. Dùng Chrome headless và dữ liệu cục bộ. Không gọi Google, OAuth, gateway hay SMTP thật. Không truy cập hoặc reset DB cho lượt CSS này.
+2. Trên `/dang-nhap` và `/dang-ky`, kiểm 360, 768, 1280 px với chữ gốc 16 và 32 px. Lần lượt tắt khối Google, giả lập nút sẵn sàng và giả lập lỗi. Xác nhận trạng thái thực sự hiện trên DOM. Dùng bàn phím gửi form trống, kiểm focus ô lỗi đầu, Tab và Shift+Tab, cả lúc ô lỗi mất focus và khi hết lỗi. Kiểm tràn ngang, cắt chữ và vòng focus bị che.
+3. Đo trước và sau trên nền thực tế, đặc biệt ô Họ và tên ở 1280/32. Mục tiêu của tôi là chữ lỗi ít nhất 4,5:1, viền lỗi và outline ít nhất 3:1 với nền kề. Báo riêng viền, outline và vùng khử răng cưa. Khi Google tắt, cùng ảnh cũ cho 2,76:1 nếu tính cả nửa pixel sát mép bo tròn và 3,04:1 khi bỏ vùng đó. Khi Google hiện, một phần outline còn khoảng 2,92–2,96:1. Ghi cách lấy mẫu và trường hợp thấp nhất, không suy rộng một pixel thành kết luận WCAG cho cả trang.
+4. Chạy `npm run check`, build client và `npm run logs:check`. Phân biệt hai file tổng hợp chờ V7 với lỗi entry. Lưu script đo, ảnh và kết quả mới ngoài repo tại `../pr98-auth-focus-evidence/`. Dừng các tiến trình bạn mở. Ghi rõ Chrome headless, cỡ chữ bằng stylesheet và Google giả lập. Không ghi là tôi đã kiểm tay.
+
+## Bàn giao
+
+Báo tôi diff, bằng chứng, lệnh đã chạy và phần chưa kiểm. Bạn không stage, commit, push, đăng GitHub, Approve hay merge. Tôi sẽ duyệt riêng commit CSS sau khi Codex đối chiếu. Khi có hash CSS thật, bạn ghi entry Claude trong ngày cho tôi ở `docs/ai-log/entries/pa4/` theo §8, dùng giờ máy, đúng công cụ và model, dẫn brief này và hash thật. Ghi rõ gợi ý giữ viền ở lượt trước và cách phép đo mới phát hiện vấn đề. Tôi sẽ duyệt commit AI-LOG riêng. Không sửa hai file tổng hợp ở gốc.
+
+Sau khi push, SHA cuối cần được review độc lập, kiểm CI và HTTP JPEG theo §7 trước khi xét Approve và merge. Đây là bước riêng sau lượt sửa CSS.
+
+### 2026-12-16 19:39 — Vy — Run V6 like the marker on the final main, with the corrections decided on 16 December
+
+- **Tool:** Claude Code, Claude Opus 5.5.
+- **Request:**
+
+> Tạo nhánh vy/pa4-v6-final từ origin/main mới nhất (2bb28171), ghi SHA.
+> Chỉ chạy kiểm và sửa tài liệu.
+>
+> Việc cần làm:
+> 1. Chạy V6 như người chấm theo mục V6 của docs/team/SUA-PA4-DOT-1.md và
+>    rubric PA#4, trên bản sạch (git archive) của SHA đó: node:22-slim 1 CPU
+>    1 GB 256 tiến trình, PostgreSQL 17 và Mailpit trên mạng internal, chỉ mở
+>    host sandbox thanh toán; npm ci --ignore-scripts; .env từ .env.example cộng
+>    marking.env (không ghi giá trị nào vào repo, log hay chat).
+>    - npm test trên DB trống: số test, thời gian so với 300 s.
+>    - npm start: thời gian phản hồi so với 30 s.
+>    - Checker gốc cho toàn bộ docs/api/, dừng, seed và khởi động lại server
+>      trước mỗi file, không strict và --strict-values.
+>    - G1–G11 qua API; restart không seed; đổi JWT_SECRET rồi token cũ 401.
+> 2. Build client/dist/ mới, mở http://localhost:4173 chuyển /api tới Express
+>    trên DB riêng. Gửi Vy hướng dẫn đi G1–G11 kèm thanh toán sandbox thật (cọc
+>    và 70%), S4 trên GS-1024 sau khi cọc, và bước 401 trên trình duyệt. Đợi Vy
+>    đi xong rồi đọc DB để xác nhận, không seed lại DB đó.
+> 3. Ghi kết quả vào checks/pa4-v6-final-<ngày>/, BACKEND.md mục 10 và SAR: ghi
+>    đúng ai chạy gì (trợ lý hay Vy, công cụ và model), làm mới mốc CI và số
+>    test theo mã trên SHA này, giữ nguyên hồ sơ V6 cũ. Hàng nào có bằng chứng
+>    thì chấm; hàng 6 (S4) quyết theo kết quả bước 2.
+> 4. Đính chính đã chốt ngày 16/12:
+>    - Thêm dòng Update có ngày giờ vào entry
+>      docs/ai-log/entries/pa4/2026-12-16T15-43-vy-pr98-review-fixes.md: số
+>      3,04:1 của viền ô lỗi chưa đầy đủ (Hằng đo 2,76:1 tính cả mép bo, 2,92–
+>      2,96:1 khi có khối Google), Hằng đã sửa ở d79df23b. Không sửa câu cũ.
+>    - BACKEND.md §10 hàng Y2: "Yến’s two local runs" sửa thành hai lần chạy
+>      Codex làm cho Yến, theo AI-LOG 2026-12-15T20-15.
+>    - HARNESS.md: thêm các run CI đỏ sau 16:00 ngày 16/12, đọc từ log từng run.
+>
+> Ràng buộc:
+> - Không sửa source, test, seed, contract, checker, runner, workflow.
+> - Không tự chốt tổng điểm nếu còn hàng open; không đổi điểm khi chưa có bằng
+>   chứng; phần chưa đạt ghi trung thực vào Not done và SAR.
+> - Thứ tự commit: brief nguyên văn prompt này, rồi mỗi phần một commit, rồi
+>   AI-LOG. Không amend, không force-push, không ghi secret, không tự merge.
+> - Dừng server do mình bật theo PID khi xong, không xóa DB demo của Vy.
+>
+> Cách kiểm xong: npm run check trước mỗi commit; mọi link mở được và đúng SHA;
+> diff chỉ gồm thư mục V6 mới, BACKEND.md, SAR, HARNESS.md và các entry. Chưa
+> push, báo kết quả và lịch sử mới cho Vy. Sau khi Vy đồng ý thì push, mở PR vào
+> main nhờ Hằng review theo §7.
+
+- **Follow-up (2026-12-17, sent before 18:35, after PR #107 merged as `686d4eb9`):**
+
+> Trên nhánh vy/pa4-v6-final (worktree vy-v6-final, chưa push), làm nốt V6 final. Không push, không mở PR, không nhờ ai review cho tới khi mình kiểm xong. Không seed lại DB v6f_ui, không ghi secret vào Git, log hay chat.
+>
+> Merge origin/main (686d4eb9) vào nhánh, không rebase.
+>
+> Ghi kết quả V6 bước 1 vào checks/pa4-v6-final-20261216/, BACKEND §10 và SAR:
+>
+> CI nền;
+> kết quả theo từng id;
+> hàng 6 / S4.
+> Dùng đúng các số đã đo: npm test 793/793 qua 3 lượt; checker 19/19 và 18/19 strict; G1–G11 29/29; restart không seed vẫn giữ dữ liệu; đổi JWT_SECRET thì token cũ bị 401.
+>
+> Thêm vào HARNESS các lượt CI đỏ sau 16:00 ngày 16/12.
+>
+> Commit dòng Update đã có sẵn trong 2026-12-16T15-43-vy-pr98-review-fixes.md (độ tương phản viền ô lỗi #98), không sửa câu cũ.
+>
+> 3b. Ở BACKEND.md §10, hàng Y2, đổi "Yến’s two local runs" thành hai lượt chạy local mà Codex làm cho Yến.
+>
+> Không commit checks/pa4-v6-final-20261216/playwright/. Chuyển thư mục này ra ngoài repo, vào D:\Nam4\Web\Project\grad-studio\v6-final-playwright\. Trong AI-LOG, mục Checks ghi:
+>
+> Vy tự đi tay toàn bộ luồng V6 trên môi trường chấm (4173), qua đó tìm ra 13 lỗi đã sửa ở #107;
+> Codex chạy lại lượt đi và gửi ảnh chụp để Vy đối chiếu; ảnh không nằm trong repo.
+> Thêm vào ui-walk-guide.md hai điều kiện trước:
+>
+> phải xong buổi chụp trước G9;
+> phải đánh dấu ảnh xong và báo trước G10.
+> Thêm dòng Update vào AI-LOG 2026-12-17T01-10-vy-v6-ui-fixes.md: hai lỗi /goi do 877526d7 gây ra, Hằng sửa ở ff33d250, và lượt chạy thử của Claude đã không bắt được lỗi mất bộ lọc.
+>
+> Mỗi phần một commit. Chạy npm run check, npm test ở gốc rồi build. Thêm AI-LOG; để trống Rejected và Went wrong, phần của mình mình gửi sau.
+
+- **Follow-up (2026-12-17, about 21:50, after Yến's reviews of #108):**
+
+> khoan đọc pr của Yến trước đi nhé, yến k tự approve với merge code được,bạn kiểm tra để mình hoàn thiện 108 luôn nhé
+
+  Then, asked whether Claude Code may read the Codex session log to quote the request and the model of the browser walk:
+
+> oke mình cho phép bạn đọc và thực hiện
+
+  Then, on who approves and merges #108:
+
+> ê nma h hằng k tiện lắm thì có thể đặc quyền cho yến được k, yến sửa commit là do yêu cầu của mình mà
+
+> đồng ý và push
+
+### 2026-12-16 23:07 — Vy — Fix the interface and flow errors found in the V6 walk
+
+- **Tool:** Claude Code, Claude Opus 5.5.
+- **Request:**
+
+> gtrong lúc test mình đã liệt kê được lỗi trong link d:\Nam4\Web\Project\grad-studio\grad-studio\..\Loi-giao-dien-va-luong-V6.md. Gồm nội dung cùng với hình ảnh của lỗi. Bạn thực hiện sửa hết những lỗi trên nhé. Mình có hỏi ý kiến hai bạn còn lại, vì mình là leader và đây là việc mình test trước khi nộp nên nếu đụng đến file của bạn khác thì mình có quyền sửa mà không cần hỏi nhen.
+> Làm xong nếu được cho mình ảnh mà bạn đã sửa để mình k mất công chạy lại, nếu mình được phép approve merge thì cho phép luôn, còn nếu yêu cầu phải 1 người khác thì tag Hằng vào nhen. làm trên pr mới về việc sửa giao diện.
+> ngoài ra phần gói chụp ở khách hàng, mình thấy chưa phù hợp lắm khi thiết kế như vậy, việc để cho phần dịch vụ thêm xuống dưới, rồi các gói trong dịch vụ cũng ít làm dư 1 khoảng trống khá nhiều. Đưa đề xuất mình sửa nhé
+> ngoài ra ở mục chọn ảnh cần chỉnh, trường hợp có quá nhiều ảnh thì phải có phân trang nhen
+
+- **Follow-up (2026-12-17 10:06):**
+
+> Trên nhánh vy/pa4-v6-ui-fixes (PR #107, đang draft), tiếp tục sửa theo góp ý của mình. Không push, không gỡ draft, không nhờ ai review; làm xong gửi ảnh ở máy cho mình xem.
+>
+> 1. Thông báo "Phiên đăng nhập đã hết hạn" ở màn đăng nhập: đổi sang kiểu báo lỗi màu đỏ đang có (AuthNotice error), không thêm màu mới. Kiểm độ tương phản chữ trên nền ở 360/768/1280.
+>
+> 2. Màn chọn ảnh cần chỉnh: bỏ phân trang, thay bằng "Xem thêm". Hiện 30 ảnh đầu; nút "Xem thêm 30 ảnh (còn N)" và dòng "Đang xem X/Y ảnh"; bấm thì nối thêm 30 ảnh và focus vào ảnh đầu tiên vừa hiện; ảnh đã chọn không bị ẩn khi bấm xem thêm; bộ lọc "Đã chọn" và chế độ "Từng ảnh" vẫn đi qua đủ ảnh. Số 30 là cố định, không theo giới hạn của gói.
+>
+> 3. Xóa 22 file .png trong checks/pa4-v6-ui-fixes-20261217/ bằng một commit mới, không viết lại lịch sử. Giữ README.md, shots.txt, shots.mjs; sửa README để nói ảnh không nằm trong repo và các ảnh phân trang cũ không còn đúng.
+>
+> Mỗi phần một commit. Thêm dòng Update vào AI-LOG 2026-12-17T01-10 cho ba việc này và cho việc PR đã bị push, nhờ review trước khi mình kiểm (sau đó chuyển về draft). Để trống Rejected/Went wrong phần của mình, mình sẽ gửi sau.
+
+- **Follow-up (2026-12-17 10:30), with two screenshots (the photo choice after Xem thêm, the red expired-session notice):**
+
+> sao ảnh này bị lệch tab header z, bỏ cái dòng xong bạn sẽ quay lại trang vừa mở nha. Với cho cái khung khít với chữ hơn đi
+
+- **Follow-up (2026-12-17 11:00):**
+
+> Trên nhánh vy/pa4-v6-ui-fixes (PR #107): CI gates đỏ vì mock/test/booking-status-counts.test.mjs tạo payment không có type, còn bộ lọc mới đọc type theo contract. Thêm type: 'deposit' vào dữ liệu mẫu, không đổi ý nghĩa test, một commit. Chạy npm test ở gốc và npm run check. Thêm Update vào AI-LOG 2026-12-17T01-10 ghi lỗi quên chạy npm test gốc và CI đỏ từ 0e8c341d. Push rồi báo Hằng head mới.
+
+- **Follow-up (2026-12-17 11:35):**
+
+> Trên nhánh vy/pa4-v6-ui-fixes (PR #107, đang draft), tiếp tục sửa. Không push, không gỡ draft, không nhờ ai review; xong gửi ảnh ở máy cho mình xem.
+>
+> 1. Trang Gói chụp (/goi) theo phương án A: một lưới chung cho mọi gói (3 cột ở 1280, 2 ở 768, 1 ở 360), chip lọc Tất cả / từng dịch vụ có số gói, mỗi thẻ có nhãn dịch vụ; "Dịch vụ thêm" ngay dưới lưới; đánh giá gom thành một mục "Khách đã chụp nói gì", không lặp "Chưa có đánh giá" theo từng dịch vụ. Dữ liệu vẫn từ GET /api/catalogue, không đổi contract. Có trạng thái tải, lỗi có Thử lại, rỗng.
+>
+> 2. Footer hướng 1: giữ footer gọn cho Admin, nhân viên, Superadmin nhưng thêm Liên hệ và giờ mở cửa lấy từ cùng nguồn API như footer công khai; cùng kiểu chữ, màu, khoảng cách với footer công khai.
+>
+> 3. (Nếu muốn) Planner chưa có mốc giờ: thay chỗ trống bằng dòng "Chọn gói, ngày và giờ để xem lịch người và phòng".
+>
+> Mỗi phần một commit. Chạy npm run check, npm test ở gốc, test client, build. Thêm Update vào AI-LOG 2026-12-17T01-10; để trống Rejected/Went wrong phần của mình.
+
+- **Follow-up (2026-12-17 13:48), with screenshots of two agreed conversations and the studio footer:**
+
+> sao cùng là chốt lịch mà mỗi cái lại khác nhua như vậy
+> tất cả các footer dàn đều sang 2 bên nha, căn chod dều với header á, dóng chữ gradstudio của header á m
+
+- **Follow-up (2026-12-17 14:20):**
+
+> Trên nhánh vy/pa4-v6-ui-fixes (PR #107, đang draft): footer của Admin, nhân viên, Superadmin đổi thành mẫu(b) Footer studio cũ trước khi sửa: chữ GradStudio, dòng "Studio ảnh tốt nghiệp", và © 2026 GradStudio bên dưới.", căn trái theo lề header, nền như footer hiện tại; bỏ mục Liên hệ và giờ mở cửa ở footer này. Footer công khai giữ nguyên. Một commit. Kiểm 360/768/1280, không tràn ngang, căn thẳng với chữ GradStudio của header. Chạy npm run check, build. Ghi Rejected/Went wrong mình đã duyệt cho hai lượt trước, sửa dòng footer cho khớp, thêm Update cho việc này vào AI-LOG 2026-12-17T01-10. Sau đó push, nhờ Hằng review; nếu có lỗi thì nhờ Hằng sửa rồi merge luôn.
+
+### 2026-12-17 15:51 — Hằng — Preserve the service filter and fix package list headings on PR #107
+
+## Việc tôi giao bạn
+
+Tôi nhận sửa hai lỗi của trang Gói chụp trong [review #107](https://github.com/hnatzdzy/grad-studio/pull/107#pullrequestreview-6387887025). [Vy đồng ý cho tôi sửa trên nhánh này](https://github.com/hnatzdzy/grad-studio/pull/107#issuecomment-7798715545). Bạn làm trong worktree `D:/BaiTapKi1Nam4/Web/Project/pr107-vy-pa4-v6-ui-fixes`, nhánh `vy/pa4-v6-ui-fixes`.
+
+Đọc CODEX.md ở workspace cha, AGENTS.md, CLAUDE.md và hướng dẫn áp dụng. Kiểm tra nhánh, HEAD, index, working tree và head GitHub. Commit brief này nối tiếp `fb99a14bb3fcf33d7d858eceb6c124eefbdf4d10`. Nếu có thay đổi khác, đối chiếu và báo tôi trước khi sửa. Không tự pull, reset, rebase hay merge. Giữ nguyên repo chính, các worktree khác và evidence cũ. Không chạy agent khác.
+
+## 1. Giữ bộ lọc khi quay lại danh sách
+
+Xem [góp ý về bộ lọc](https://github.com/hnatzdzy/grad-studio/pull/107#discussion_r4959499060). Ở 768 px, mở `/goi?dich-vu=svc-chan-dung`, cuộn xuống, mở gói rồi bấm “Tất cả gói” hoặc “Xem các gói khác”. Hiện cả hai link trả về ba thẻ và áp vị trí cuộn của danh sách một thẻ lên danh sách đầy đủ. Back của trình duyệt vẫn đúng.
+
+- Trong `client/src/pages/public/PackagesPage.jsx`, truyền bộ lọc dịch vụ thực sự đang áp dụng khi mở thẻ gói. Ưu tiên truyền ID đã đối chiếu với các chip hợp lệ qua state của Link.
+- Trong `client/src/pages/public/PackageDetailPage.jsx`, xử lý đủ ba đường về danh sách, kể cả “Xem tất cả gói” ở màn không tìm thấy. Khi có ngữ cảnh hợp lệ, dựng lại `/goi?dich-vu=<serviceId>`. Chỉ giữ tham số cần thiết. Nếu mở chi tiết trực tiếp, đi từ “Tất cả” hoặc state không hợp lệ, trở về `/goi`. Không lấy URL đích tùy ý từ state, không dùng history.back().
+- Giữ `backToList`, anchor `goi-<packageId>`, hành vi khôi phục cuộn của ScrollManager và Back/Forward. Không thay đổi cách lọc, thứ tự thẻ, dịch vụ thêm hay đánh giá.
+
+## 2. Sửa thứ tự heading
+
+Xem [góp ý về heading](https://github.com/hnatzdzy/grad-studio/pull/107#discussion_r4959499075). Sau khi gom các gói vào một lưới, H1 nhảy thẳng xuống H3 của thẻ đầu tiên. Ưu tiên thêm H2 “Danh sách gói” bằng lớp `visually-hidden` sẵn có trước lưới chứa thẻ. Giữ một H1 và bảo đảm H2 có mặt trong cây trợ năng. Giữ bố cục hiện tại và thứ tự heading của các phần phía sau.
+
+## Kiểm chứng và bàn giao
+
+- Ưu tiên giới hạn source trong hai file trên. Không sửa contract, mock, server, CSS dùng chung, checker, workflow hay hồ sơ của Vy. Nếu cần tách helper, giải thích lý do và kèm test riêng. Không làm yếu test hiện có.
+- Đối chiếu bằng chứng trước sửa ở `../review-107-fb99a14b/claude/`. Kiểm sau sửa trên trình duyệt với mock cục bộ. Dùng cả chuột và bàn phím. Kiểm từng chip, “Tất cả”, dịch vụ không tồn tại, đổi bộ lọc, mở trực tiếp, tải lại chi tiết, Back/Forward và cả ba đường về danh sách. Với trang không tìm thấy, ghi rõ cách dựng tình huống. Ghi URL, chip được chọn, số thẻ, vị trí cuộn, thẻ còn nhìn thấy và focus. So sánh hành vi cuộn với trường hợp Back đã đạt.
+- Kiểm thứ tự heading, hiển thị thẻ, tràn ngang và cắt chữ ở 360/768/1280 px với chữ gốc 16/32 px. Kiểm cả trạng thái tải, rỗng, lỗi và Thử lại. Nêu rõ trường hợp dùng headless, stylesheet hoặc giả lập. Không ghi là tôi đã kiểm tay.
+- Chạy `npm run check`, test client và build client ra ngoài repo. Lưu log, ảnh và script mới ở `../pr107-goi-fixes-evidence/`. Không dùng DB, không gọi Google, OAuth, gateway hay SMTP thật. Dừng các tiến trình bạn khởi động.
+- Báo tôi diff, kết quả trước/sau, lệnh đã chạy, giới hạn còn lại và đề xuất cách chia commit. Không stage, commit, push, đăng GitHub, đổi Draft, Approve hay merge. Tôi sẽ duyệt riêng sau khi Codex đối chiếu.
+- Sau khi có hash commit source thật, bạn viết entry AI-LOG của tôi trong ngày theo §8, dẫn brief và hash thật. Ghi đúng Claude Code triển khai và chạy kiểm tra, Codex đối chiếu và thực hiện Git theo quyết định của tôi. Không sửa hai file tổng hợp ở gốc. Việc kiểm CI, HTTP JPEG và review độc lập theo §7 trên SHA cuối sẽ thực hiện riêng sau khi push.
+
+### 2026-12-17 20:34 — Yến — PA4 PR #108 V6 evidence and review
+
+Tool: OpenAI Codex (gpt-6.3-astra).
+
+> Tôi là Trần Kim Yến (liberosis121). Hãy tiếp quản PR #108 của GradStudio, xử lý toàn bộ lỗi còn tồn tại, tự kiểm tra và review lại cho đến khi đủ điều kiện approve và merge.\
+> \
+> PR: https\://github.com/hnatzdzy/grad-studio/pull/108\
+> Review của tôi: https\://github.com/hnatzdzy/grad-studio/pull/108#pullrequestreview-6391941759\
+> Vy đã cho phép sửa trực tiếp và merge tại: https\://github.com/hnatzdzy/grad-studio/pull/108#issuecomment-7806218533\
+> \
+> Đây là phiên triển khai có sửa file nên BẮT BUỘC ghi brief và AI-LOG đầy đủ.\
+> \
+> 1\. Chuẩn bị và ghi brief\
+> \
+> \- Fetch origin, kiểm tra head mới nhất của #108, main, toàn bộ commit, diff, review, comment và CI. Head lúc giao việc là 0ce2f83d.\
+> \- Làm trực tiếp trên nhánh vy/pa4-v6-final trong worktree riêng phù hợp. Không tạo PR mới, không ghi đè thay đổi của người khác.\
+> \- Đọc AGENTS.md, docs/ai-log/README.md, rubric PA4, PA5 và tài liệu V6 liên quan.\
+> \- Trước khi sửa bất kỳ file triển khai nào, tạo entry brief PA4 của Yến trong docs/brief/entries/pa4/, ghi NGUYÊN VĂN toàn bộ prompt thực thi này, không tóm tắt, không chép lịch sử phiên điều phối hoặc review cũ.\
+> \- Đọc thời gian thực tế tại thời điểm ghi, dùng đúng tên file và heading theo AGENTS.md, UTF-8 không BOM.\
+> \- Chạy npm run check và commit riêng entry brief trước khi triển khai. Commit dưới tên thật của Yến.\
+> \- Không sửa brief.md và AI-LOG.md tổng hợp ở thư mục gốc, không chạy logs:build trên nhánh này.\
+> \
+> 2\. Xử lý lỗi G9 báo PASS sai\
+> \
+> \- Đọc checks/pa4-v6-final-20261216/g-api.mjs, g1-g11-api-checks.txt, README.md, docs/api/gallery.md và code server thực tế.\
+> \- Xác minh lỗi script đang đọc sai trường giới hạn ảnh, chỉ xét HTTP 200 nên vẫn PASS khi limit rỗng.\
+> \- Kiểm đúng gallery.photoLimit === 10 đối với GS-1020. Xác nhận phép kiểm thất bại khi trường bị thiếu hoặc giá trị sai.\
+> \- Giữ nguyên bằng chứng lịch sử của lượt V6 gốc. Có thể tạo bản kiểm bổ sung hoặc lưu riêng script và kết quả đã hiệu chỉnh, ghi rõ lượt kiểm mới, SHA, môi trường, người thực hiện và kết quả thực tế. Không sửa kết quả cũ thành kết quả chưa từng chạy.\
+> \- Chạy lại trên Express, PostgreSQL riêng và seed mới. Đối chiếu cả quyền truy cập và dữ liệu thực tế.\
+> \- Phân biệt GS-1020 giới hạn 10 ảnh với GS-1024 giới hạn 30 ảnh.\
+> \- Rà các bước G1–G11 còn lại trong script để phát hiện trường hợp tương tự, nhất là assertion chỉ kiểm status nhưng mô tả kết quả lại khẳng định đã kiểm dữ liệu. Xử lý các lỗi thuộc phạm vi hồ sơ V6 này.\
+> \
+> 3\. Xử lý SAR chưa nhất quán\
+> \
+> \- Đối chiếu SELF_ASSESSMENT_REPORT.md, BACKEND.md, HARNESS.md và toàn bộ bằng chứng V6 trong checks/.\
+> \- Cập nhật tiêu chí 2 và 3, đặc biệt R8, R9, thanh toán VNPay sandbox cọc 30% và 70%, Mailpit, nhắc lịch trong tài khoản, G1–G11 và kiểm tra 401 sau khi đổi JWT_SECRET.\
+> \- Rà cả tiêu chí 7 và những dòng liên quan để tránh còn nhận định cũ mâu thuẫn với kết quả V6 mới.\
+> \- Phân biệt kết quả trên 2bb28171, kết quả sau #107 tại 686d4eb9 và các phép kiểm mới trên #108.\
+> \- Ghi đúng ai thực hiện, công cụ nào chạy, phần nào Vy kiểm tay, phần nào chỉ có bằng chứng tự động.\
+> \- Giữ trung thực các phần chưa kiểm như ZaloPay, những bước chưa chạy lại trên bản mới và các giới hạn môi trường.\
+> \- Không tự nâng điểm, chốt tổng điểm hoặc nhận đã kiểm những việc chưa thực hiện.\
+> \
+> 4\. Kiểm tra toàn bộ PR sau khi sửa\
+> \
+> \- Review lại toàn bộ diff #108 so với main, gồm cả thay đổi ban đầu của Vy và phần mình vừa sửa.\
+> \- Kiểm tính chính xác của số liệu, đường dẫn, SHA, liên kết bằng chứng, script, hướng dẫn chạy, nội dung báo cáo và tính nhất quán giữa các tài liệu.\
+> \- Chạy npm run check trước mỗi commit, git diff --check, các test và kiểm tra liên quan. Chạy lại bộ test server, contract và build khi cần để xác nhận kết quả trên bản cuối.\
+> \- Dùng DB, port và môi trường test riêng. Không đụng DB demo hoặc dữ liệu của thành viên khác.\
+> \- Không sửa source sản phẩm, test đã có, contract, seed, checker gốc hay workflow để làm cho kết quả xanh. Nếu phát hiện lỗi sản phẩm thật ngoài phạm vi PR, báo rõ và không che giấu lỗi.\
+> \- Nếu còn lỗi thuộc phạm vi PR, tiếp tục sửa, kiểm và review lại đến khi đạt. Không dừng sau lần sửa đầu tiên.\
+> \- Mỗi phần sửa một commit riêng, message tiếng Anh cụ thể. Không amend, rebase, squash hoặc force-push.\
+> \
+> 5\. Ghi AI-LOG đúng quy định\
+> \
+> \- Sau khi hoàn tất phần sửa và kiểm tra, tạo entry AI-LOG PA4 của Yến trong docs/ai-log/entries/pa4/.\
+> \- Ghi đúng thời gian, tên, công cụ và model thực tế, link tới brief vừa tạo, các file thay đổi và SHA commit.\
+> \- Ghi đầy đủ Changed, Rejected, Went wrong → caught by → correction, Checks và phần chưa xác minh theo template nhóm. Phân biệt kiểm tra của Codex với kiểm tra của con người. Không bịa lỗi hoặc nội dung bị reject.\
+> \- Ghi nhận hai lỗi review đã phát hiện và cách xác minh, khắc phục thực tế.\
+> \- Không sửa entry của Vy hay Hằng. Nếu cần đính chính hồ sơ, tuân thủ quy định Update có ngày giờ.\
+> \- Chạy npm run check trước khi commit AI-LOG. AI-LOG là commit cuối của lượt triển khai.\
+> \- Nếu sau đó phải sửa tiếp, bổ sung hồ sơ tương ứng theo đúng trình tự, không viết lại lịch sử.\
+> \- Push lên đúng nhánh #108 và theo dõi CI đến khi hoàn tất.\
+> \
+> 6\. Bàn giao sau khi sửa\
+> \
+> Sau khi hoàn thành các sửa đổi, ghi đầy đủ brief và AI-LOG, commit, push và kiểm CI, hãy comment trên #108, tag @NhatVy177, trình bày kết quả sửa và bằng chứng.\
+> \
+> Không tag Hằng hoặc yêu cầu Hằng review. Tôi sẽ giao một phiên Codex khác kiểm tra chéo độc lập.\
+> \
+> Chưa approve hay merge. Trả tôi SHA cuối, link PR, comment, CI, brief và AI-LOG, cùng những điểm phiên review tiếp theo cần lưu ý.
+>
+
+### 2026-12-17 23:14 — Vy — Close every open task before V7: not-weakened audit, BACKEND §5 wording, rubric check results, a seeded review for G1, a time correction
+
+- **Tool:** Claude Code, Claude Opus 5.5.
+- **Request** (verbatim; [G1] and [điểm] were left as placeholders and answered in the follow-ups):
+
+> Trên nhánh mới vy/pa4-pre-v7, tạo từ origin/main mới nhất (ghi SHA), làm hết các việc còn mở trước V7. Chỉ làm ở local: không push, không mở PR, không nhờ ai review cho tới khi mình kiểm xong. Không ghi secret vào Git, log hay chat. Không seed lại v6f_ui, không đụng các container gs-v6f-*. Không sửa test để cho qua, không viết lại lịch sử. Vì có đụng vào hàng của Hằng (R5, R6, S5) và của Yến (R2, R7, R9) trong BACKEND §5, khi mở PR nhớ ghi rõ để hai bạn biết.
+>
+> Ổ đĩa: trước mỗi lần dùng Docker, kiểm ổ C: còn ít nhất 15 GB trống. Mỗi lúc chỉ giữ một bản sao, chỉ chép server/, mock/data và docs/api khi đủ dùng. Xong việc thì xóa container, volume, kể cả volume ẩn danh của Postgres (dùng docker rm -v), rồi báo lại số GB còn trống.
+>
+> 0. Brief. Ghi nguyên văn prompt này, commit riêng.
+>
+> 1. Kiểm "not weakened" (tiêu chí 7).
+>
+> Xác nhận git diff 686d4eb9 HEAD -- server client docs/api rỗng. Nếu không rỗng thì chạy lại phần 5 của việc 1 trên HEAD.
+> Với 19 file test bị đỏ khi chạy ở dạng lúc mới commit trên code cuối (log ở scratchpad\c1\p5-nw.out), xét từng test đỏ:
+> commit nào đã sửa assertion của test đó;
+> có dòng ## Changes trong contract và entry AI-LOG cho thấy chính luật đã đổi không;
+> phân loại vào một trong bốn nhóm: (a) luật đổi, có đủ Changes và AI-LOG; (b) luật đổi nhưng thiếu Changes hoặc AI-LOG; (c) chỉ đổi phần dựng dữ liệu hoặc hạ tầng test, assertion của luật giữ nguyên; (d) test bị làm yếu.
+> Ghi kết quả vào checks/pa4-not-weakened-<ngày>/README.md, kèm script và log.
+> Với nhóm (b): chỉ đề xuất dòng Changes ghi ngày hôm nay và dòng Update cho AI-LOG, ghi đúng sự việc. Gửi mình duyệt trước, không tự thêm.
+> Với nhóm (d): báo lại, không sửa.
+> 2. Sửa cách viết BACKEND §5 (tiêu chí 2, 6), mỗi điểm một commit.
+>
+> R6: viết request PUT /api/bookings/GS-1020/selection thành một cặp ```http đặt trước POST /api/payments.
+> S4 và S5: thêm khối ```http trả lời ngay sau mỗi dòng curl, nội dung theo đúng câu trả lời thật.
+> R3, R4, R8: viết redirectUrl thành "…" để chế độ strict không lệch.
+> Chuyển các bảng request của R5, R6, S4 thành cặp ```http nếu không làm thay đổi ý nghĩa của check.
+> Kiểm lại: chạy checker gốc cho từng check, mỗi lần trên seed mới, ở cả chế độ thường và --strict-values. Ghi số đạt trước và sau khi sửa.
+> 3. Ghi kết quả việc 1 vào checks/pa4-rubric-check-<ngày>/ (script và log, đã chạy Prettier, không có secret), vào BACKEND §10 và SAR (các hàng 1, 2, 4, 5, 6, 7). Ghi đúng ai chạy gì và trên SHA nào:
+>
+> validation: 189 OK, 0 FAIL, 9 ghi chú;
+> §5: kết quả thật sau khi sửa ở bước 2;
+> JWT: token bị sửa payload bị 401, role lúc đăng ký bị từ chối;
+> seed hai lần: 35 bảng, 196 dòng, không khác;
+> written-first: đạt 14/14 id;
+> not-weakened: kết quả của bước 1;
+> không có .skip, .only, todo.
+> Ghi cả lỗi 500 ở lần chạy đầu do ổ đầy, và lần chạy lại đã đạt.
+>
+> 4. G1 không có đánh giá: [G1]
+>
+> A. Thêm vào seed một booking Hoàn thành có đánh giá, theo thứ tự: dòng Changes của contract → test đỏ → seed. Chạy toàn bộ test server và checker. Báo Hằng.
+> B. Ghi vào BACKEND §10 Not done và SAR rằng seed mới không có đánh giá nên G1 chỉ hiện trạng thái rỗng.
+> 5. Đính chính giờ: thêm dòng Update vào entry 2026-12-17T19-21-vy-v6-final.md, ghi rằng dòng ghi "22:20" thật ra viết lúc 22:15.
+>
+> 6. Điểm SAR: [điểm]
+>
+> Đề xuất điểm cho hàng 1, 2, 3, 5, 7, mỗi hàng kèm bằng chứng và phần còn thiếu.
+> Chỉ ghi vào SAR các điểm mình đã duyệt. Hàng 8, 9, 10 và tổng điểm để open cho tới sau V7.
+> 7. Kiểm trước khi xong:
+>
+> npm run check đạt trước mỗi commit;
+> npm test ở gốc;
+> nếu đụng tới seed hoặc server thì chạy toàn bộ test server trên bản sạch (Node 22, 1 CPU, 1 GB);
+> checker gốc cho mọi file trong docs/api/ ở cả hai chế độ;
+> build client.
+> 8. AI-LOG cho việc này, đặt cuối cùng; để trống Rejected và Went wrong cho mình.
+>
+> Báo cáo: bảng kết quả từng bước, danh sách commit, số GB còn trống trên ổ C:, và các đề xuất đang chờ mình duyệt (nhóm (b) ở bước 1, điểm ở bước 6).
+
+- **Follow-up (2026-12-17, before 23:05), on option B of step 4:**
+
+> chọn B thì có bị trừ điểm ở rubic nào k
+
+- **Follow-up (2026-12-17, before 23:08), the choice for step 4:**
+
+> chọn A nhé, mình làm thay Hằng luôn rồi có gì báo hằng sau nhé.
+
+  Step 5 had been agreed before the prompt: "gộp lun nhé" (put the time correction in this branch).
+
+- **Follow-ups on 18 December 2026** (times not recorded unless given), after the step 1 report, the disk check and the choice of group (b):
+
+> bạn dọn ổ đĩa giúp mình nhé, cộng đính chính lun
+> tiếp tục
+
+  After the measured cost of option A (ten seed-dependent tests in five files):
+
+> làm tiếp A, sửa đủ 5 file test, contract và ví dụ theo thứ tự Changes → test → seed, rồi báo Hằng khi mở PR.
+
+  On the point held back for the JPEG example:
+
+> cái dụ JPEG giữ lại 1 điểm là sao á, ghi rõ dụ CI đỏ xanh gì đó ra là được mà , có đoạn yêu cầu nếu k CI xanh thì ghi lí do cụ thể vì sao nó xanh là được đâu bị trừ đâu
+
+> h bạn liệt kê toàn bộ những gì mình bị trừ đi, mình cần tất cả các tiêu chí mà theo rubic mình đều đạt được tối đa, mình sẽ sửa cho tới khi tối đa nhen. Đừng vì các lỗi tự nghĩ ra mà trừ thêm. Bám sát rubic xem thủ lỗi đó được đề cập ntn trong rubic, và nó bị trừ ntn, nếu k nói đến thì coi như k bị trừ. Đánh giá những lỗi mình có có ảnh hưởng phần nào đến lỗi mà rubic nhắc đến, tự đề xuất khả năng bị trừ nhen
+
+- **Follow-up (2026-12-18, about 21:10)**, after that list:
+
+> oke bạn thực hiện các mục 1.2,3 cụ thể Tiêu chí 7: thêm 2 dòng Changes cho jobs-core và seed; ghi giải thích cho 2 test S4 và conversation-core. Gộp vào nhánh hiện tại,  rà toàn bộ ## Changes từ PA#3. Gộp vào nhánh hiện tại. và sửa trường hợp B của R9. Gộp vào nhánh hiện tại.
+
+- **Follow-up (2026-12-18, about 21:40)**, on the proposed marks (row 1: 15, row 2: 15, row 3: open until the walk after the tag, row 5: 10, row 7: 10, rows 8–10 after V7):
+
+> mình duyệt hết nhen
+
+- **Follow-ups of 18–19 December 2026** (Vy's messages, verbatim), after the branch was pushed and #109 opened with Hằng as reviewer:
+
+> mở Pr và tag Hằng review nhé
+
+- **Follow-up (2026-12-19, about 10:15)**, after Hằng's review and comment on #109 (the review of `346cb208`, then a comment offering to do the gallery part of GS-1019 on this branch once Vy confirms):
+
+> đọc comment Hằng trên pr và thực hiện phần Hằng yêu cầu nhé
+
+- **Follow-up (2026-12-19, about 10:50)**, after Claude Code reported that the slowest test file takes 19.8 s of 80 and that the five-minute limit has little room (235 s clean, 300 s under load), and Vy chose to wait for Hằng's push before finishing the records:
+
+> oke thực hiện đo lại thời gian trên bản cuối và tìm file chậm nhất để rút ngắn.
+
+- **Follow-ups of 19 December 2026 not recorded above** (times read from the session transcript). At 10:31, while Claude Code was editing the gallery seed for Hằng's finding 1, Vy stopped it (Hằng had announced she was doing that part):
+
+> khoan dừng xíu, bạn đang làm gì á, đọc cmt mới nhất của Hằng hình như Hằng dang sửa r
+
+  At 10:32, after Claude Code offered A (Vy finishes the R4 reminder and the records locally, Hằng pushes the gallery first, then Vy merges, reruns and pushes):
+
+> chọn A nha, rồi làm tiếp việc đang làm lúc nãy
+
+  Correction: the follow-up above marked "about 10:50" was sent at 10:43.
+
+- **Follow-ups (2026-12-19, 12:41–12:53)**, after Hằng pushed the gallery (`9738d861`):
+
+> check github hình như hằng xong r ha sao á
+
+> h làm gì nx
+
+  and, on Claude Code's question whether row 7 stays at 10 or goes to 9:
+
+> ủa ai làm gì mà bị sai để phải hạ z
+
+### 2026-12-19 09:21 — Hằng — Complete the GS-1019 gallery seed for R5 and R6 on PR #109
+
+## Việc tôi giao bạn
+
+Tôi đã thống nhất với Vy về [phần tôi nhận trên #109](https://github.com/hnatzdzy/grad-studio/pull/109#issuecomment-7859149326). Bạn sửa phần gallery của GS-1019 trong [finding F1](https://github.com/hnatzdzy/grad-studio/pull/109#pullrequestreview-6420948088). Tôi muốn người chấm mở booking của Phúc hoặc việc chỉnh ảnh của Tuấn và thấy dữ liệu khớp với một booking đã hoàn thành. Vy xử lý nhắc lịch R4 và hồ sơ F2–F4.
+
+Đọc CODEX.md ở workspace cha, AGENTS.md, CLAUDE.md và hướng dẫn áp dụng. Chỉ làm trong worktree `pr109-vy-pa4-pre-v7` ở workspace này, nhánh `vy/pa4-pre-v7`. Khi tôi soạn brief, head GitHub là `346cb20823a6c3dd54d9e3ca5721a52cd623edd3`. Kiểm HEAD, commit brief, index, working tree và head GitHub trước mỗi chặng. Nếu Vy có cập nhật, báo tôi delta và nguy cơ đụng file trước khi sửa. Không tự đồng bộ nhánh.
+
+## 1. Đối chiếu và cập nhật contract trước
+
+Ở seed hiện tại, Phúc đã thanh toán phần còn lại qua `pay-9007`, nhận ảnh và đánh giá. Gallery lại trống, còn Tuấn thấy `job-GS-1019-edit` hoàn thành với 0 ảnh. Bạn đối chiếu R5, R6, contract gallery và staff jobs, luồng thanh toán, dữ liệu booking, truy vấn tiến độ và các test liên quan. Xem GS-1022 để hiểu cách lưu lựa chọn, lưu ý GS-1019 đã nhận ảnh còn GS-1022 đang chờ link.
+
+Đề xuất số ảnh, thứ tự chọn, mốc thời gian và danh sách file tối thiểu. Chỉ cập nhật mô tả seed PA#4 và dòng `## Changes` có ngày thực trong các contract bị ảnh hưởng. Ghi rõ phạm vi dữ liệu thay đổi, giữ nguyên luật, quyền, schema và các ví dụ không liên quan. Kiểm cả những ví dụ đang liệt kê việc của Tuấn. Nếu phải đổi hành vi API hay đụng phần Vy đang làm, dừng và báo tôi trước.
+
+**Lượt đầu dừng sau diff contract** để tôi duyệt và cho Codex commit riêng. Chưa viết test hoặc sửa seed trong lượt này.
+
+## 2. Viết test đỏ trước khi sửa seed
+
+Sau khi tôi báo hash contract, thêm test hồi quy qua HTTP trên Express và PostgreSQL bằng helper hiện có. Ưu tiên file test riêng nếu phù hợp, đặt tên theo ID luật. Giữ nguyên độ chặt của test cũ. Chạy trên seed chưa sửa, lưu kết quả đỏ và chỉ ra assertion nào bắt đúng lỗi. Dừng cho tôi duyệt commit test trước khi sửa seed.
+
+- Phúc đọc được ảnh xem trước đúng booking, lựa chọn đã lưu đúng ID và thứ tự, số ảnh chọn trong hạn mức. Lựa chọn đã khóa sau khi thanh toán. Thử sửa phải bị từ chối đúng contract và dữ liệu không đổi.
+- Tuấn thấy đúng các ảnh đã chọn, tất cả ở trạng thái `Đã xong`, số đã xong bằng tổng và lớn hơn 0. Kiểm trạng thái chỉ đọc và tiến độ ở các API khách, nhân viên và Admin có trả các trường này.
+- Đọc JPEG qua API với Phúc và Tuấn, đối chiếu kiểu nội dung và byte mẫu. Kiểm không token, khách khác và nhân viên không phụ trách theo đúng quyền và mã lỗi từng endpoint. Không suy ra quyền đọc ảnh chỉ từ quyền đọc booking.
+
+## 3. Sửa seed và kiểm hồi quy
+
+Sau khi tôi báo hash test, ưu tiên chỉ sửa `server/db/seed/gallery.js`. Dùng lại JPEG mẫu có sẵn, giữ ID ảnh và tên file lưu riêng cho GS-1019. Kiểm cách seed tra file theo ID, cả khi có và không có `UPLOAD_DIR`. Không thêm ảnh người thật, không đổi bộ mock PA#3 và không ghi đè file của booking khác.
+
+Giữ nguyên các khoản thanh toán, công việc, link bàn giao và đánh giá G1. Đặt giờ tải ảnh sau buổi chụp 10/10/2026, lưu lựa chọn sau khi tải và trước khi tạo `pay-9007` lúc 18:00 ngày 11/10/2026 (UTC+7). Tiến độ chỉnh ảnh phải khớp thứ tự thanh toán, hoàn tất và bàn giao. Dùng dữ liệu thật của seed để tính tiến độ, không thêm ngoại lệ trong service hay đổi checker để test qua.
+
+Chạy lại test đỏ, nhóm R5/R6, gallery, staff jobs và các test liên quan. Kiểm GS-1020 vẫn có 12 preview và chưa chọn, GS-1022 vẫn có 3 preview và lựa chọn 003 rồi 001. Kiểm seed hai lần không nhân bản hoặc ghi chéo dữ liệu. Báo chênh lệch số dòng theo bảng để Vy cập nhật hồ sơ. Kiểm toàn bộ server tests, contract PA#4 trên seed mới ở chế độ thường và strict, tách lỗi JPEG đã biết khỏi lỗi mới. Ghi rõ phần chưa chạy. Dừng cho tôi duyệt commit seed.
+
+## Giới hạn và bàn giao
+
+- Chỉ dùng `127.0.0.1:55437/gradstudio_test`, container `gradstudio-hang-pg17-test`. Đọc helper và kiểm đích DB, schema, phiên kết nối trước khi chạy. Hỏi tôi trước mọi lượt có reset, seed hoặc ghi DB, kể cả khi test tự làm. Chạy tuần tự, dùng thư mục upload thử riêng. Không gọi Google, OAuth, gateway, SMTP thật hay in secret.
+- Không sửa R4, SAR, BACKEND, hồ sơ not-weakened, entry của Vy, file tổng hợp, checker hoặc workflow. Giữ nguyên repo chính, worktree khác, client/dist và mọi evidence cũ. Không chạy agent khác. Không stage, commit, push, đăng GitHub, Approve hoặc merge.
+- Từng chặng báo diff, lệnh, kết quả, giới hạn và trạng thái Git. Lưu log đã lọc secret ngoài repo ở `../pr109-gs1019-gallery-evidence/`. Chạy `npm run check` trước khi bàn giao diff. Codex đối chiếu và chạy lại trước từng commit khi tôi duyệt.
+- Sau khi có hash thật của các commit, tôi sẽ giao bạn viết một entry AI-LOG riêng theo §8. Phân biệt việc bạn chạy, Codex đối chiếu, Vy báo, CI chạy và phần tôi thực sự kiểm tay. Không ghi trước kết quả CI hay quyết định về ngoại lệ JPEG.
+
+### 2026-12-19 16:07 — Vy — Set up the marking environment on main 708b6760 for the final G1–G11 walk
+
+- **Tool:** Claude Code, Claude Opus 5.5.
+- **Request:**
+
+> Dựng môi trường chấm PA#4 từ main 708b6760 theo mục "V6 — Chạy thử như người chấm" của docs/team/SUA-PA4-DOT-1.md để mình đi G1–G11 bằng tay. Chỉ ghi kết quả vào checks/, SAR hàng 3, BACKEND §10; không sửa code, test, contract hay seed — nếu một bước lỗi thì dừng và báo. Không đưa secret vào git hay log. Xong thì dọn container theo tên.
+
+- **Follow-ups of 19 December 2026** (Vy's messages, verbatim; times in Vietnam time, read from the session transcript; screenshots not copied):
+  - 16:11, the first report: "xong g1-g11 đạt hết"
+  - 18:45: "ời quên luôn, hiện tại giờ có vài chỗ là đang để theo gs á, thì mình có cần đổi lại thành giờ hiện tại k á m, hay có cài đặt gì để dễ dàng chuyển đổi qua lại k"
+  - 18:49 (two screenshots, customer chat and admin list): "ủa mình đang test g3 với g4 á thì sao mình gửi yêu cầu theo g3 nma g4 k thấy hiện á"
+  - 18:51 (screenshot of "Đề xuất đã vô hiệu"): "ủa ý này là sao"
+  - 18:53: "cụ thể thông tin thẻ ở đâu với"
+  - 18:54: "h9ong phải ý là t đang làm g7 á, t k biết thẻ thanh toán"
+  - 18:59: "ê tuấn khi nào đánh dấu việc là hoàn thành á m"
+  - 19:04 (screenshots of the payment page and the ZaloPay result): "mình đã nhấn xác nhận hủy r nma vẫn để zalopay sandbox hả m"
+  - 19:05: "ủa nma màn đã báo là giao dịch k thnahf công rùi mà m, sao phải chờ nx"
+  - 19:07: "ủa sau khi khách gửi lại ảnh cần chỉnh á thì chỗ nào để nv tuấn gửi link ảnh"
+  - 19:24: "mình đã test đầy đủ g1-g11 rùi nhé, nếu có gì sai thì bạn báo lại mình"
+  - 19:25: "ủa mình gắn link r mà"; then 19:27: "xong hết rùi nha, check lại giúp mình"
+  - 19:28 (after pasting the assistant's four steps of option A): "ủa 4 việc này mình làm r mà má, mình làm trên booking ms nhất của Linh đó, làm lại chi nx"
+  - 19:30: "xong cái 1 rùi nha"
+  - 21:44 (screenshot of `30/30`): "sao nhấn lưu lựa chọn r nma k thanh toán 70% được"
+  - 21:46 (after pasting option A again): "mình xonhg r nha"
+  - 21:48: "1,xác nhận nhen 2. sẵn sàng"; 21:49: "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại."
+  - 21:55: "đề xuất các dòng đi, ủa vy check thì ghi rõ nãy chừ t đã làm gì"
+  - 21:56: "mình đã xem trong tài khoản linh rùi nhé"
+  - 22:13, after reading `d49df76f` and the draft AI-LOG entry: "1, đã đọc, chốt theo ý bạn / 2, chốt theo đề xuất của bạn / 3, oke giữ hàng 3 = 19"; corrected at 22:13: "3 = 10"
+  - 22:17–22:20, on the next task (SAR rows 8–10 and the total) and its order: "cho prompt ở câu 1 được khoog m"; "ủa bth việc chấm điểm sẽ dựa vào rubic r chấm chớ sao là mình prompt r đánh giá điểm được m"; "không phải ý mình là bạn sẽ dựa vào rubic và chấm cho mình chớ đâu phải mình tự ghi điểm vào prompt hiểu k. Nếu bạn thầy các tiêu chí đang thỏa, k sai gì so với rubic thì cứ chấm max điểm mục đó nhé"; "mà sao k làm v7 trc r có đủ ai-log với brief r hẳn chấm á m"
+  - 22:22, V7: "l.à sao bạn chạy luôn các mục để thực hiện v7 được không. Sau đó nếu có cần sửa gì thì mình sửa và làm vào ai-log với brief đã dựng luôn k cần tạo entry nữa, entry là giúp làm k xung đột thoi, đợt này chỉ có 1 người làm, k làm cùng lúc"
+
+### 2026-12-19 22:26 — Vy — Score SAR rows 8, 9 and 10 and write the total, by the PA#4 rubric
+
+- **Tool:** Claude Code, Claude Opus 5.5.
+- **Request** (verbatim, 22:25):
+
+> Trên nhánh vy/pa4-final (worktree vy-pre-v7, sau commit rebuild V7), chấm SAR hàng 8, 9, 10 và ghi Total theo docs/requires/PA4-rubric-express-back-end.md. Chấm hàng 8 và 9 trên AI-LOG.md và brief.md ở gốc repo, vì đó là thứ người chấm đọc; chỉ dẫn tới docs/\*/entries/ khi cần chỉ ra dòng gốc.
+
+- **The rest of the prompt.** Vy pasted only the sentence above, as Claude Code had suggested at 22:20 ("giữ bản trước, thay câu đầu"). The rest is the prompt Claude Code drafted at 22:20 at Vy's request (the second draft, after Vy's 22:19 message), with the line Claude Code added in its next reply (22:20):
+
+> Bạn tự chấm theo rubric: hàng nào thỏa hết các ý của mức cao nhất thì cho điểm tối đa; thiếu ý nào thì cho mức rubric ứng với chỗ thiếu và ghi rõ thiếu gì. Mỗi điểm phải có bằng chứng (file:dòng, commit hoặc log trong checks/).
+>
+> Chỉ sửa SELF_ASSESSMENT_REPORT.md và thêm checks/pa4-sar-final-20261219/ (script, log). Không sửa code, test, contract, seed, AGENTS.md hay entry cũ của brief/AI-LOG; nếu thiếu thứ rubric đòi thì không bổ sung bù, dừng và báo mình. Không push, không mở PR, không đưa secret vào git hay log.
+>
+> 0. Brief: ghi nguyên văn prompt này, commit riêng.
+> 1. Hàng 8: so từng ý ở mức 5 điểm của rubric với docs/brief/entries/pa4 và AGENTS.md, lập bảng ý ↔ file:dòng.
+> 2. Hàng 9: viết script đọc docs/ai-log/entries/pa4: đếm entry, entry thiếu Tool/Request, entry có Changed/Rejected chỉ "none"; kiểm mọi commit id nhắc trong entry có tồn tại trong git. Chỉ ra ít nhất 2 lỗi thật của trợ lý kèm test/request bắt được và điều đã nói với nó, và chỗ log cho thấy test không bị làm yếu.
+> 3. Hàng 10: kiểm bằng lệnh git, lưu log: contract và test trước code, chỉ merge commit, tác giả là tên thật, message nói rõ thay đổi, commit brief trước mỗi task giao trợ lý.
+> 4. Total: bằng tổng cột Claimed, không còn ô "open"; thêm một câu hàng nào có rủi ro bị chấm thấp hơn.
+> 5. npm run check trước mỗi commit, mỗi phần một commit dưới tên mình, không Co-Authored-By. Entry AI-LOG cuối cùng, để trống Rejected, Went wrong và Vy checked cho mình điền. Sau entry AI-LOG, chạy lại npm run logs:build và npm run logs:check, commit riêng "Rebuild AI-LOG.md and brief.md from the entries (no new text)".
+>
+> Đạt khi: hàng 8, 9, 10 có điểm kèm bằng chứng; script hàng 9 báo 0 commit id không tồn tại (khác 0 thì dừng và báo); Total bằng tổng Claimed; git diff --stat ce023d39..HEAD chỉ có SAR, checks/pa4-sar-final-20261219/, brief entry, AI-LOG entry; npm run check qua; chưa push.
+
+- **Earlier messages on how to score** (verbatim): 22:19 "không phải ý mình là bạn sẽ dựa vào rubic và chấm cho mình chớ đâu phải mình tự ghi điểm vào prompt hiểu k. Nếu bạn thầy các tiêu chí đang thỏa, k sai gì so với rubic thì cứ chấm max điểm mục đó nhé". The diff condition `ce023d39..HEAD` was written before V7; since then `c1355666` (brief) and `f6a7c01f` (V7 rebuild) are also on the branch.
+- **Follow-ups** (verbatim, times read from the session transcript):
+  - 22:42, after Claude Code stopped at 17 ids absent from a fresh clone and offered A (list them with their line and reason) or B: "oke mình chọn đi tiếp, hêm vào checks/pa4-sar-final-20261219/ một danh sách 17 id, mỗi id kèm dòng AI-LOG và lý do như bảng trên. Script đọc danh sách đó và báo "0 id chưa giải thích". Sau đó mình chấm tiếp hàng 9, hàng 10 và Total. Không entry nào bị sửa."
+  - 23:09, on the proposed Rejected, Went wrong and Vy checked lines and on row 10 = 4, Total = 99: "ok giữ đề xuất"
+  - 23:13, on row 10 = 4: "giải thích kĩ hơn được k, mình luôn làm theo quy trình mà sao bị trừ z" (after quoting the assistant's reasons)
+  - 23:15: "3 ngoại lệ gì z m, ủa mà h push z là tạo file self_assessment ch á m, z hằng chấm lại thì bảo hằng chỉnh sửa sao cho đạt điểm rồi viết entry ai-log rồi tự build lại để có ai-log hả m"
+  - 23:18, after pasting the assistant's table of the three exceptions (`6c19a32c`, `936ec533`, `7de23406`): "k có cách chỉnh lại à m / này bảo chủ yếu sửa những mục nhỏ á, t vẫn chọn 100, r note đầy đủ những lý do mình chọn 100 dù có 3 lỗi này nhé, bảo là 3 so với 1000 commit, rồi chỉ là việc nhỏ như việc sửa chủ yếu cách hiển thị, k đụng đến luồng cũng như các luật, chức năng chính,"
+
+### 2026-12-20 11:16 — Vy — Act on Hằng's review of #110
+
+- **Tool:** Claude Code, Claude Opus 5.5.
+- **Request:**
+
+> đọc comment mới nhất của Hằng và sửa theo yêu cầu của Hằng nhen. Test kĩ rồi push lại
+
 <!-- brief:pa4:end -->
 
 ## PA#5 — task prompts

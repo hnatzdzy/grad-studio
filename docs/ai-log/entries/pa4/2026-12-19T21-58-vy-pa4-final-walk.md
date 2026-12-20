@@ -1,0 +1,52 @@
+### 2026-12-19 21:58 — Vy — Final G1–G11 walk by hand on main 708b6760 in the marking environment
+
+- **Who / Tool:** Nguyễn Nhật Vy / Claude Code, Claude Opus 5.5.
+- **Request:** the [brief](../../../brief/entries/pa4/2026-12-19T16-07-vy-pa4-final-walk.md) (`baeb4a60`, follow-ups `582e9545`, `3ae95de5`): set up the PA#4 marking environment from `main` `708b6760` as in "V6 — Chạy thử như người chấm" of `docs/team/SUA-PA4-DOT-1.md` so that Vy walks G1–G11 by hand. Record results only in `checks/`, SAR row 3 and BACKEND §10. Change no code, test, contract or seed, and stop and report if a step fails. Put no secret in Git or a log. Remove the containers by name when done.
+- **Changed:**
+  - `d49df76f`:
+    - [walk record](../../../../checks/pa4-final-walk-20261219/README.md), with `db-after-walk.txt`, `restart-jwt.txt` and the scripts that ran;
+    - SAR row 3: Claimed `open` → 10, new evidence, new "Not checked yet";
+    - BACKEND.md §10: status line and the row *Final walk by hand*.
+  - `582e9545`, `3ae95de5`: Vy's follow-ups in the brief.
+  - No code, test, contract or seed changed.
+- **Rejected:**
+  - Option B was not taken: record the limit of 30 and the reminder mail as covered only by V6 and the server tests. Vy walked both on GS-1024 instead.
+  - The optional end of GS-1024 was not done: Tuấn finishes the shoot, Linh pays 70%, Nhận ảnh. GS-1025 had already been taken to `Hoàn thành`, so GS-1024 stays at `Đã đặt lịch` with its shoot job `Đang làm`.
+- **Went wrong → caught by → told it:**
+  - **Walk not on this environment.** Vy's first "xong g1-g11 đạt hết" (16:11) was not on this environment → caught by Claude Code comparing the walk database with a fresh seed at 16:12 (203 rows, 0 differences) → Vy walked again at http://localhost:4173.
+  - **Final link, Nhận ảnh and settings not stored.** Vy reported the final link attached, but at 19:25 GS-1025 had no final link and was not `Hoàn thành`, and the settings were still the seed's → caught by Claude Code reading the database → Vy did those steps again. The cause of the first miss was not established.
+  - **GS-1025 could not show the limit of 30 or a reminder mail.** Its package allows 60 photos and it had 17 previews; its reminder is due on 23/12, after `APP_NOW` → caught by Claude Code reading the database after the walk. Claude Code should have said this when GS-1025 was created → Vy paid GS-1024's deposit, uploaded 31 previews and chose 30.
+  - **Wrong card.** Asked "cụ thể thông tin thẻ ở đâu với", Claude Code explained where the booking-request card is shown, but Vy meant the sandbox test card for G7 → caught by Vy (18:54) → Claude Code gave the NCB test card from BACKEND.md.
+  - **Wrong path in the restart check.** The first restart check asked `/api/packages`, which does not exist (404) → caught by Claude Code reading the server log → repeated on `/api/catalogue` (200).
+- **Checks:**
+  - **Environment, by Claude Code.** `git archive` of `708b6760` into a volume, then `npm ci --ignore-scripts`. `node:22-slim` with one CPU, 1 GB and 256 processes, `postgres:17` and Mailpit, all on an internal Docker network. `server/.env` from `.env.example`, plus a random `JWT_SECRET` and `marking.env`; no value printed. One seed at 16:09:20, never repeated. `client/dist` built from the same commit and served on 4173.
+  - **During the walk, by Claude Code.** Read the database (`SELECT` only) after each of Vy's reports. Ran `npm run reminders` after GS-1024's deposit: `{"sent":1,"failed":0}`, and one mail "Nhắc lịch booking GS-1024" in Mailpit.
+  - **Step 4, by Claude Code.** Restarted without seed: the counts were identical before and after, and the log had no seed line. Then replaced `JWT_SECRET` in the volume's `server/.env` without printing it and restarted (21:48:57).
+  - **Records and cleanup, by Claude Code.** `npm run check` before each commit. Removed the four `gs-fw-*` containers with their volumes, the network `gs-fw` and the volume `gs-fw-src`, and stopped the static server. Ports 3001, 4173 and 64582 free; 69 GB free on C:.
+  - **Vy checked:** walked G1–G11 by hand in a browser at http://localhost:4173 on `main` `708b6760`:
+    - **No stored trace.** Reported passed for G1 and G2, the clash words of G5, `Tạo booking` disabled before agreement (G6), and the refused clashing move of GS-1023 (G10).
+    - **G3.** As Linh, sent a booking request in her open conversation: Kỷ yếu lớp, 24/12/2026 09:45, 30 people, make-up and gown. Saw the old offer marked invalid.
+    - **G4–G6.** As Thảo, found the request in Linh's conversation, saw the four conversation statuses and sent an offer. Linh agreed, and Thảo created GS-1025.
+    - **G7.** Paid the deposits of GS-1025 (3 150 000 đ) and GS-1024 (540 000 đ) with VNPay and the NCB test card, and saw both move to `Đã đặt lịch`. Read the GS-1024 reminder in Mailpit and in Linh's account.
+    - **G8.** As Tuấn, uploaded 17 previews to GS-1025 and finished its shoot. Moved GS-1024's shoot to `Đang làm` and uploaded 31 previews.
+    - **G9.** As Linh:
+      - saved 6 photos for GS-1025;
+      - cancelled one 70% payment on VNPay;
+      - cancelled one on the ZaloPay sandbox page and saw it stay `Chờ thanh toán` until 19:17;
+      - then paid the 70% with VNPay;
+      - in GS-1024's gallery, chose 30, saw the 31st refused and saved `30/30`;
+      - saw "Studio chưa cập nhật buổi chụp đã xong" block GS-1024's 70%.
+    - **Before G10.** As Tuấn, marked GS-1025's chosen photos done and reported the editing with a handoff link.
+    - **G10.** As Thảo, attached GS-1025's final link. Then as Linh pressed Nhận ảnh, and GS-1025 became `Hoàn thành`.
+    - **G11.** As Superadmin, created an admin account and saved the opening hours and the reminder window.
+    - **Step 4.**
+      - After the restart without seed, saw GS-1024 `Đã đặt lịch` and GS-1025 `Hoàn thành` in Linh's account.
+      - After the `JWT_SECRET` change, with the old session on `/lich-chup`, reloaded and clicked to another page. Read "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại."
+    - **Records.** Read `d49df76f` (the walk record, SAR row 3 and the BACKEND §10 row) and this entry, kept SAR row 3 at 10 and accepted the Rejected and Went wrong lines as written.
+  - **Not checked:**
+    - a download from the final link;
+    - a completed ZaloPay payment;
+    - returning to the page after signing in again;
+    - a real phone, zoom, a screen reader and W3C;
+    - CI on the pushed head.
+- **Update (2026-12-20 11:17), the final state of GS-1024** (Hằng's review of #110). The G9 line above describes the state at 21:44: the shoot job `Đang làm`, the 70% blocked. After that, Tuấn's shoot job became `Hoàn thành`, and a 70% VNPay attempt `pay-6` (1 260 000 đ) was created at 21:45 and left `Chờ thanh toán`, as `checks/pa4-final-walk-20261219/db-after-walk.txt` shows. The walk record now gives both moments. No other result changes.

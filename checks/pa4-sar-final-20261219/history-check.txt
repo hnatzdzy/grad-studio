@@ -1,0 +1,87 @@
+commits since 2026-12-03T00:00:00+07:00 on origin's branches and HEAD, by author:
+  707	Nguyễn Nhật Vy <vynhat2k5@gmail.com>
+  221	Truc Hang <truchang20032005@gmail.com>
+  193	Tran Kim Yen <trankimyen7335@gmail.com>
+  20	Trần Kim Yến <trankimyen7335@gmail.com>
+  14	Nguyễn Thị Trúc Hằng <truchang20032005@gmail.com>
+authors that look like an assistant or a bot: 0 
+commits with a Co-authored-by trailer: 0 
+non-merge commits: 1061; messages that do not say what changed: 0
+origin/main first-parent commits since the start: 37; merges: 37; not merges: 0
+commits that look like a squash merge ("… (#N)"): 1
+commits changing docs/api/*.md and server/src together: 0
+commits changing server/test and server/src together: 5
+  6c19a32c	Return the saved opening hours with the public catalogue
+  936ec533	Count the saved selection's edited photos in the Admin booking progress
+  9940703e	Decide gallery and staff payment expiry with the shared payment clock
+  7bd58609	Map the PO36 invalidation reason in customer conversation responses
+  215bb16f	Integrate ZaloPay sandbox orders and verify their settlement
+PA#4 brief entries: 263; added in a commit with no other file: 195
+  2026-12-04T01-21-vy-change-team-rules-for-pa4.md added in c05a59a2 with 3 other file(s): AI-LOG.md, brief.md, docs/ai-log/README.md
+  2026-12-07T01-15-yen-review-bookings-admin-tests.md added in 86f9cc47 with 1 other file(s): docs/ai-log/entries/pa4/2026-12-07T01-15-yen-review-bookings-admin-tests.md
+  2026-12-07T01-15-yen-review-f4-conversation-tests.md added in 5ed43675 with 1 other file(s): docs/ai-log/entries/pa4/2026-12-07T01-15-yen-review-f4-conversation-tests.md
+  2026-12-07T01-15-yen-review-r9-reminder-mail-tests.md added in 00ae3426 with 1 other file(s): docs/ai-log/entries/pa4/2026-12-07T01-15-yen-review-r9-reminder-mail-tests.md
+  2026-12-08T14-41-yen-review-bookings-admin-fixes.md added in 0d641489 with 2 other file(s): docs/ai-log/entries/pa4/2026-12-08T14-41-yen-review-bookings-admin-fixes.md, docs/ai-log/entries/pa4/2026-12-08T15-01-yen-bookings-admin-draft.md
+  2026-12-08T14-41-yen-review-f4-conversation-test-fixes.md added in 4ff1899c with 1 other file(s): docs/ai-log/entries/pa4/2026-12-08T14-41-yen-review-f4-conversation-test-fixes.md
+  2026-12-08T14-41-yen-review-r9-reminder-mail-test-fixes.md added in c2170b94 with 1 other file(s): docs/ai-log/entries/pa4/2026-12-08T14-41-yen-review-r9-reminder-mail-test-fixes.md
+  2026-12-08T15-08-hang-customer-api-review-followup.md added in 8d414f92 with 1 other file(s): docs/ai-log/entries/pa4/2026-12-08T15-11-hang-customer-api-contract.md
+  2026-12-08T15-21-hang-catalogue-red-tests.md added in d3e38663 with 1 other file(s): docs/ai-log/entries/pa4/2026-12-08T15-19-hang-customer-api-review-followup.md
+  2026-12-08T15-38-hang-catalogue-api.md added in 85c401e5 with 1 other file(s): docs/ai-log/entries/pa4/2026-12-08T15-31-hang-catalogue-red-tests.md
+  2026-12-08T16-32-hang-customer-conversation-red-tests.md added in 94834cd1 with 1 other file(s): docs/ai-log/entries/pa4/2026-12-08T16-30-hang-catalogue-api.md
+  2026-12-08T18-19-hang-customer-conversation-api.md added in b172dc74 with 1 other file(s): docs/ai-log/entries/pa4/2026-12-08T16-40-hang-customer-conversation-red-tests.md
+  2026-12-08T18-48-hang-staff-gallery-red-tests.md added in bd83b6bf with 1 other file(s): docs/ai-log/entries/pa4/2026-12-08T18-46-hang-staff-gallery-prep.md
+  2026-12-08T19-07-hang-staff-gallery-api.md added in 857e03ac with 2 other file(s): docs/ai-log/entries/pa4/2026-12-08T18-46-hang-staff-gallery-prep.md, docs/ai-log/entries/pa4/2026-12-08T19-02-hang-staff-gallery-red-tests.md
+  2026-12-08T19-35-hang-report-provenance-fix.md added in 0b472d9a with 1 other file(s): docs/ai-log/entries/pa4/2026-12-08T19-31-hang-editing-report-review-fixes.md
+  2026-12-08T21-34-yen-review-r9-smtp.md added in 5de7bc8d with 1 other file(s): docs/ai-log/entries/pa4/2026-12-08T21-34-yen-review-r9-smtp.md
+  2026-12-08T21-56-yen-review-bookings-admin-code.md added in f389c3b7 with 1 other file(s): docs/ai-log/entries/pa4/2026-12-08T21-56-yen-review-bookings-admin-code.md
+  2026-12-08T21-56-yen-review-f4-conversations-code.md added in 03e27df4 with 1 other file(s): docs/ai-log/entries/pa4/2026-12-08T21-56-yen-review-f4-conversations-code.md
+  2026-12-08T22-41-yen-review-r9-smtp-fixes.md added in aeba3cc9 with 1 other file(s): docs/ai-log/entries/pa4/2026-12-08T22-41-yen-review-r9-smtp-fixes.md
+  2026-12-08T23-09-yen-review-r9-smtp-error-message.md added in e09c58a6 with 1 other file(s): docs/ai-log/entries/pa4/2026-12-08T23-09-yen-review-r9-smtp-error-message.md
+  2026-12-08T23-29-vy-pr80-review.md added in 8a08d212 with 2 other file(s): checks/contract-execution.test.mjs, server/test/R8-clock-backfill.test.js
+  2026-12-08T23-57-yen-review-bookings-admin-late-receipt.md added in 0c16296f with 1 other file(s): docs/ai-log/entries/pa4/2026-12-08T23-57-yen-review-bookings-admin-late-receipt.md
+  2026-12-08T23-57-yen-review-f4-read-snapshot.md added in 59b514a0 with 1 other file(s): docs/ai-log/entries/pa4/2026-12-08T23-57-yen-review-f4-read-snapshot.md
+  2026-12-09T09-07-hang-contract-example-corrections.md added in 89466ff3 with 1 other file(s): docs/ai-log/entries/pa4/2026-12-08T20-37-hang-pr80-api-integration.md
+  2026-12-09T09-10-vy-po36-integration-handoff.md added in 37747962 with 2 other file(s): docs/ai-log/entries/pa4/2026-12-09T09-12-vy-po36-integration-handoff.md, docs/design/po36-conversation-core.md
+  2026-12-09T09-17-vy-f7-po37-payment-guard.md added in eb6aa4d9 with 1 other file(s): docs/api/payments.md
+  2026-12-09T09-36-vy-po37-r8-fixtures.md added in dcb9f986 with 2 other file(s): server/test/R8-gateway.test.js, server/test/R8-zalopay.test.js
+  2026-12-09T10-02-hang-fresh-seed-contract-flows.md added in 46874f70 with 3 other file(s): checks/pa4-contract-diagnosis-20261209.md, docs/ai-log/entries/pa4/2026-12-08T20-37-hang-pr80-api-integration.md, docs/ai-log/entries/pa4/2026-12-09T09-25-hang-contract-example-corrections.md
+  2026-12-09T10-05-vy-f5-availability-note.md added in 6021808c with 1 other file(s): server/test/R1-suggestion-note.test.js
+  2026-12-09T10-42-hang-f9-payment-handoff.md added in 11823d6e with 3 other file(s): checks/pa4-contract-diagnosis-20261209.md, docs/ai-log/entries/pa4/2026-12-09T09-25-hang-contract-example-corrections.md, docs/ai-log/entries/pa4/2026-12-09T10-18-hang-fresh-seed-contract-flows.md
+  2026-12-09T10-46-vy-admin-notifications.md added in 2e585409 with 3 other file(s): checks/run-mock-contract.mjs, docs/api/mock/notifications-admin.md, docs/api/notifications-admin.md
+  2026-12-09T13-37-yen-review-f4-po36-contract-tests.md added in 01e66395 with 1 other file(s): docs/ai-log/entries/pa4/2026-12-09T13-37-yen-review-f4-po36-contract-tests.md
+  2026-12-09T13-48-yen-review-bookings-admin-a5.md added in 605e81be with 1 other file(s): docs/ai-log/entries/pa4/2026-12-09T13-48-yen-review-bookings-admin-a5.md
+  2026-12-09T15-50-vy-bell-read.md added in 1d35cec5 with 3 other file(s): checks/run-mock-contract.mjs, docs/api/README.md, docs/api/notifications-admin.md
+  2026-12-09T16-00-vy-bell-filters.md added in ee4abc02 with 1 other file(s): client/test/notification-reads.test.mjs
+  2026-12-09T16-07-vy-f9-payment-conflict.md added in 0d5e3c1d with 2 other file(s): client/src/components/customer/bookings/usePaymentStart.js, docs/ai-log/entries/pa4/2026-12-09T16-08-vy-f9-payment-conflict.md
+  2026-12-09T19-58-yen-review-bookings-admin-po36.md added in 2a118d36 with 1 other file(s): docs/ai-log/entries/pa4/2026-12-09T19-58-yen-review-bookings-admin-po36.md
+  2026-12-09T19-58-yen-review-f4-po36-lane.md added in 4e745233 with 1 other file(s): docs/ai-log/entries/pa4/2026-12-09T19-58-yen-review-f4-po36-lane.md
+  2026-12-09T20-27-yen-review-bookings-admin-fx9.md added in 9112d22a with 1 other file(s): docs/ai-log/entries/pa4/2026-12-09T20-27-yen-review-bookings-admin-fx9.md
+  2026-12-09T21-48-yen-review-f4-fx9.md added in 0e38365d with 1 other file(s): docs/ai-log/entries/pa4/2026-12-09T21-48-yen-review-f4-fx9.md
+  2026-12-09T23-50-vy-ci-pa4-uploads.md added in 6eb01ffb with 1 other file(s): .github/workflows/ci.yml
+  2026-12-10T14-11-vy-admin-bell-followup.md added in 7f0ca43c with 1 other file(s): checks/admin-bell-review.browser.mjs
+  2026-12-10T15-08-vy-pa4-test-benchmark.md added in e476d060 with 6 other file(s): checks/pa4-benchmark-20261210/README.md, checks/pa4-benchmark-20261210/environment.json, checks/pa4-benchmark-20261210/measure.mjs
+  2026-12-10T19-22-vy-s4-audit.md added in c2817c44 with 1 other file(s): server/test/S4-rubric-gaps.test.js
+  2026-12-10T22-59-vy-backend-docs-refresh.md added in f2d6be25 with 8 other file(s): BACKEND.md, checks/backend-docs-20261210/README.md, checks/backend-docs-20261210/clock-tests.tap
+  2026-12-10T23-51-vy-backend-docs-pr.md added in 8bfd59cd with 4 other file(s): BACKEND.md, checks/backend-docs-20261210/README.md, checks/backend-docs-20261210/pr84-review-tests.tap
+  2026-12-11T00-13-vy-bell-route-alert.md added in d922f7e6 with 2 other file(s): checks/admin-bell-review.browser.mjs, checks/admin-bell-route-alert-20261211/README.md
+  2026-12-11T00-30-vy-s4-review-followup.md added in 60f0ef2d with 1 other file(s): server/test/S4-rubric-gaps.test.js
+  2026-12-11T09-01-vy-backend-review-accuracy.md added in e63351bf with 3 other file(s): BACKEND.md, checks/backend-docs-20261210/README.md, docs/ai-log/entries/pa4/2026-12-11T09-05-vy-backend-review-accuracy.md
+  2026-12-11T16-54-vy-pr91-review.md added in 367464bb with 1 other file(s): docs/api/reviews.md
+  2026-12-11T23-34-vy-customer-header-notifications.md added in 339bee9d with 2 other file(s): docs/api/README.md, docs/api/notifications-customer.md
+  2026-12-12T12-21-vy-customer-header-review.md added in 8b7dc787 with 3 other file(s): checks/customer-header-notifications-20261211/browser.mjs, checks/customer-header-review-20261212/header.mjs, checks/customer-header-review-20261212/red/results.json
+  2026-12-13T09-38-vy-integrate84.md first appears in the merge commit 62194f2a Merge main into the staff and gallery integration and retain both backend evidence records
+  2026-12-13T21-50-vy-invitation-retry-focus.md added in 3622f41b with 1 other file(s): checks/calendar-invitations.browser.mjs
+  2026-12-13T22-04-vy-calendar-legacy-retry.md added in 583543a7 with 1 other file(s): docs/api/calendar-invitations.md
+  2026-12-14T01-45-vy-calendar-handoff.md added in 569f6ba0 with 1 other file(s): docs/team/google-calendar-invitations.md
+  2026-12-14T11-47-vy-receipt-login-review.md added in d047cb85 with 2 other file(s): checks/google-login-review.browser.mjs, server/test/R8-zalopay.test.js
+  2026-12-14T13-30-vy-google-button-placement.md added in 7de23406 with 7 other file(s): client/src/components/auth/GoogleLogin.css, client/src/components/auth/GoogleLogin.jsx, client/src/components/auth/auth.css
+  2026-12-14T13-36-vy-auth-error-color.md added in 7de23406 with 7 other file(s): client/src/components/auth/GoogleLogin.css, client/src/components/auth/GoogleLogin.jsx, client/src/components/auth/auth.css
+  2026-12-14T13-43-vy-inline-field-errors.md added in b58d1a6b with 14 other file(s): client/src/components/auth/AuthScene.jsx, client/src/components/customer/bookings/BookingReview.jsx, client/src/components/customer/bookings/booking-review.css
+  2026-12-14T13-44-vy-customer-header-format.md added in ce836e6e with 4 other file(s): client/src/components/customer/CustomerAccountMenu.jsx, client/src/components/customer/CustomerNotifications.jsx, client/src/components/customer/customer-notifications.css
+  2026-12-14T13-53-vy-customer-landing.md added in 601ac979 with 1 other file(s): client/test/sign-in-destination.test.mjs
+  2026-12-14T14-11-vy-auth-autofill.md added in 01401eb0 with 2 other file(s): client/src/components/auth/auth.css, docs/ai-log/entries/pa4/2026-12-14T14-13-vy-auth-autofill.md
+  2026-12-14T19-34-vy-request-history.md added in 543a7fec with 4 other file(s): client/src/pages/admin/ConversationsPage.jsx, client/src/pages/admin/Planner.jsx, client/src/pages/admin/conversations.css
+  2026-12-14T20-59-vy-makeup-planner.md added in c0bf18c6 with 1 other file(s): docs/api/catalogue.md
+  2026-12-14T22-57-vy-a5-receipts.md added in e8f43725 with 1 other file(s): client/test/receipt-summary.test.mjs
+  2026-12-14T23-05-vy-restore-a5.md added in a839a00f with 6 other file(s): client/src/components/ReceiptActions.css, client/src/components/ReceiptActions.jsx, client/src/components/amountInWords.js
+  2026-12-16T12-51-vy-ui-reflows.md added in fc975393 with 1 other file(s): checks/ui-text-size.browser.mjs
