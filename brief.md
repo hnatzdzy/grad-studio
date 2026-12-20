@@ -11538,6 +11538,13 @@ Chạy lại test đỏ, nhóm R5/R6, gallery, staff jobs và các test liên qu
   - 23:15: "3 ngoại lệ gì z m, ủa mà h push z là tạo file self_assessment ch á m, z hằng chấm lại thì bảo hằng chỉnh sửa sao cho đạt điểm rồi viết entry ai-log rồi tự build lại để có ai-log hả m"
   - 23:18, after pasting the assistant's table of the three exceptions (`6c19a32c`, `936ec533`, `7de23406`): "k có cách chỉnh lại à m / này bảo chủ yếu sửa những mục nhỏ á, t vẫn chọn 100, r note đầy đủ những lý do mình chọn 100 dù có 3 lỗi này nhé, bảo là 3 so với 1000 commit, rồi chỉ là việc nhỏ như việc sửa chủ yếu cách hiển thị, k đụng đến luồng cũng như các luật, chức năng chính,"
 
+### 2026-12-20 11:16 — Vy — Act on Hằng's review of #110
+
+- **Tool:** Claude Code, Claude Opus 5.5.
+- **Request:**
+
+> đọc comment mới nhất của Hằng và sửa theo yêu cầu của Hằng nhen. Test kĩ rồi push lại
+
 <!-- brief:pa4:end -->
 
 ## PA#5 — task prompts
