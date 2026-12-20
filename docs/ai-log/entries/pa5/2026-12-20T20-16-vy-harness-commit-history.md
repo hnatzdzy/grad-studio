@@ -15,11 +15,11 @@
     - `SAR-draft.md` row 6 = 5. It has what holds of the 5-point line, the PA#2 rubric line (`PA2-rubric-responsive-prototype.md:141`), `1b23feb7` and `909518a` (21/11), all 22 commits after PA#2 by name, a Risk line (54 commits, and the 77 commits of the PA#3 hand-in day) and why it cannot be fixed. Total 15 + 25 + 25 + 20 + 10 + 5 = 100, zip name `_100`.
     - `HARNESS.md` §4 has one closing paragraph on how the rules file changed how we commit, with `08c5b7f`, `30814ad`, `909518a` and the count.
   - Not changed: code, tests, contract, seed, gate configuration, `SELF_ASSESSMENT_REPORT.md`, and the root `AI-LOG.md` and `brief.md`. No commit was split or amended.
-- **Rejected:** _(Vy)_
+- **Rejected:** nothing.
 - **Went wrong → caught by → told it:**
   - **The rule date in the brief.** The brief says the brief → work → AI-LOG rule dates from 23/11 and asks to cite the `AGENTS.md` commit. `AGENTS.md` has no commit on 23/11 for it. "One commit per part" and "Commit before each request to the assistant" came in `909518a` on 21/11. Caught by Claude Code reading `git log --follow -- AGENTS.md` and `git show 909518ad:AGENTS.md`. The SAR and HARNESS cite 21/11 and `909518a`, and Vy is told.
   - **A finding the brief did not foresee.** 77 of the 362 PA#3 harness commits fall in the last 24 hours before its due time. That can read as "bunched into its last evening", a point of the 2–4 line. Caught by the script's own count. It is written in the Risk line, with 68 of the 77 messages starting "Record" or "Log".
-  - _(Vy)_
+  - Vy read the two items above and agreed, with nothing to add.
 - **Checks:**
   - By Claude Code:
     - `commit-mix-check.mjs` locally and on a fresh GitHub clone with `vy/pa5` at `e71f7ffd`: the same output.
