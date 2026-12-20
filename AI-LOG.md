@@ -10591,5 +10591,6 @@ New test names:
     - `harness-check.mjs` after the HARNESS change: 107 ids, 0 not found.
     - `npm run check` exit 0 before each commit.
   - **Vy checked:** Vy took and saved `checks/ci-runs.png`.
+- **Update (2026-12-20 22:35), caught by Claude Code before the push:** `HARNESS.md` §2 and SAR row 2 said that the commits after `75ad1ba5` add only the report, `gates-final.txt`, the screenshot, entry files and the rebuilt logs. `git diff --name-only 75ad1ba5 HEAD` also lists `HARNESS.md` and the SAR draft. Both are Markdown, which Prettier ignores and no gate reads, so the claim about the gates holds, but the list was incomplete. Corrected in `dfd5a319`.
 
 <!-- ai-log:pa5:end -->
