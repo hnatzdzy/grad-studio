@@ -2,7 +2,7 @@
 
 Brief `docs/brief/entries/pa4/2026-12-19T22-26-vy-sar-rows-8-10.md`.
 
-**What was checked.** Branch `vy/pa4-final` after the V7 rebuild `f6a7c01f` and the brief `bdebd73b`. Rows 8 and 9 were checked on the root `brief.md` and `AI-LOG.md`, which are what the marker reads; row 10 on the history of every branch of `origin` (fetched on 19 December) plus `HEAD`, which was `bdebd73b` when both scripts ran.
+**What was checked.** Branch `vy/pa4-final` after the V7 rebuild `f6a7c01f` and the brief `bdebd73b`. Rows 8 and 9 were checked on the root `brief.md` and `AI-LOG.md`, which are what the marker reads; row 10 on the history of every branch of `origin` (fetched on 19 December) plus `HEAD`, which was `bdebd73b` when both scripts first ran; on 20 December both were run again on a fresh clone of GitHub at `7f5d2680` (logs in this folder).
 
 **Who did it.** Claude Code (Claude Opus 5.5) for Vy, with read-only commands. No code, test, contract, seed, rules file or entry was changed.
 
@@ -72,16 +72,16 @@ The 24 blobs and trees counted above exist in the fresh clone.
 
 First scored 4 at 22:57; scored 5 at 23:18 after the recount below. The table keeps the script's raw counts.
 
-[`history-check.mjs`](history-check.mjs) reads every branch of `origin` and `HEAD` since 3 December 2026. Output: [`history-check.txt`](history-check.txt).
+[`history-check.mjs`](history-check.mjs) reads every branch of `origin` and `HEAD` since 3 December 2026. Output: [`history-check.txt`](history-check.txt). The output is from a fresh clone of GitHub with this branch fetched in, at `7f5d2680` (20 December); the first run, on 19 December at `bdebd73b`, counted 1038 commits and 262 briefs, the same exceptions.
 
 | Point of the rubric | Result |
 | --- | --- |
-| Commit under the name of whoever did the work | Three authors, the three members: Nguyễn Nhật Vy 685; Hằng 234 (`Truc Hang` 220, `Nguyễn Thị Trúc Hằng` 14); Yến 213 (`Tran Kim Yen` 193, `Trần Kim Yến` 20). No assistant or bot author; 0 `Co-authored-by` trailers |
-| Each message says what changed | 1038 non-merge commits, 0 that say only "update", "fix" or the like, and none shorter than three words |
+| Commit under the name of whoever did the work | Three authors, the three members: Nguyễn Nhật Vy 707; Hằng 235 (`Truc Hang` 221, `Nguyễn Thị Trúc Hằng` 14); Yến 213 (`Tran Kim Yen` 193, `Trần Kim Yến` 20). No assistant or bot author; 0 `Co-authored-by` trailers |
+| Each message says what changed | 1061 non-merge commits, 0 that say only "update", "fix" or the like, and none shorter than three words |
 | Merge commits only | `origin/main` since the start: 37 first-parent commits, 37 merges. No squash merge (the one subject ending in "(#86)" is an ordinary commit on a branch) |
 | The contract before the code | 0 commits change `docs/api/*.md` and `server/src/` together. Later `## Changes` lines are covered in SAR row 1 |
 | Each rule's tests before the code | For each of R1–R9 and S1–S5 the tests fail at the commit that first added them, 14/14 ([rubric check](../pa4-rubric-check-20261218/README.md)). But **5 commits change `server/test` and `server/src` together**: `6c19a32c`, `936ec533`, `215bb16f` (Vy; the last one adds ZaloPay to `R8-zalopay.test.js` with its code), `9940703e`, `7bd58609` (Hằng) |
-| A commit before each request to the assistant | Of 262 PA#4 brief entries, **194** were added in a commit of their own and **29** together with only their own AI-LOG entry (reviews with no code). The other **40** were committed together with work files. One of those 40 first appears in a merge commit (`2026-12-13T09-38-vy-integrate84.md`), and `7de23406` adds two briefs with seven client files |
+| A commit before each request to the assistant | Of 263 PA#4 brief entries, **195** were added in a commit of their own and **29** together with only their own AI-LOG entry (reviews with no code). The other **40** were committed together with work files. One of those 40 first appears in a merge commit (`2026-12-13T09-38-vy-integrate84.md`), and `7de23406` adds two briefs with seven client files |
 
 ### Recount of the raw numbers
 
@@ -105,7 +105,7 @@ At 23:13 Vy asked why row 10 lost a point when the team always followed the proc
 
 **Why 5 is claimed anyway (Vy's decision, 23:18).**
 
-- **Three among more than a thousand.** There are 3 exceptions among 1038 non-merge commits.
+- **Three among more than a thousand.** There are 3 exceptions among 1061 non-merge commits.
 - **None touches a rule or the flow.**
   - The two server commits add a read-only `SELECT` that returns one field for a screen to show: the opening hours in the footer, and the count of edited photos in the Admin progress.
   - `7de23406` changes only `client/` layout and colour; it has no server file.

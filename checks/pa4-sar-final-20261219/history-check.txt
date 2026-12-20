@@ -1,12 +1,12 @@
 commits since 2026-12-03T00:00:00+07:00 on origin's branches and HEAD, by author:
-  685	Nguyễn Nhật Vy <vynhat2k5@gmail.com>
-  220	Truc Hang <truchang20032005@gmail.com>
+  707	Nguyễn Nhật Vy <vynhat2k5@gmail.com>
+  221	Truc Hang <truchang20032005@gmail.com>
   193	Tran Kim Yen <trankimyen7335@gmail.com>
   20	Trần Kim Yến <trankimyen7335@gmail.com>
   14	Nguyễn Thị Trúc Hằng <truchang20032005@gmail.com>
 authors that look like an assistant or a bot: 0 
 commits with a Co-authored-by trailer: 0 
-non-merge commits: 1038; messages that do not say what changed: 0
+non-merge commits: 1061; messages that do not say what changed: 0
 origin/main first-parent commits since the start: 37; merges: 37; not merges: 0
 commits that look like a squash merge ("… (#N)"): 1
 commits changing docs/api/*.md and server/src together: 0
@@ -16,7 +16,7 @@ commits changing server/test and server/src together: 5
   9940703e	Decide gallery and staff payment expiry with the shared payment clock
   7bd58609	Map the PO36 invalidation reason in customer conversation responses
   215bb16f	Integrate ZaloPay sandbox orders and verify their settlement
-PA#4 brief entries: 262; added in a commit with no other file: 194
+PA#4 brief entries: 263; added in a commit with no other file: 195
   2026-12-04T01-21-vy-change-team-rules-for-pa4.md added in c05a59a2 with 3 other file(s): AI-LOG.md, brief.md, docs/ai-log/README.md
   2026-12-07T01-15-yen-review-bookings-admin-tests.md added in 86f9cc47 with 1 other file(s): docs/ai-log/entries/pa4/2026-12-07T01-15-yen-review-bookings-admin-tests.md
   2026-12-07T01-15-yen-review-f4-conversation-tests.md added in 5ed43675 with 1 other file(s): docs/ai-log/entries/pa4/2026-12-07T01-15-yen-review-f4-conversation-tests.md
