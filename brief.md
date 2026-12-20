@@ -11550,4 +11550,131 @@ Chạy lại test đỏ, nhóm R5/R6, gallery, staff jobs và các test liên qu
 ## PA#5 — task prompts
 
 <!-- brief:pa5:start -->
+
+### 2026-12-20 00:26 — Vy — PA#5 harness dossier: a short rules file, HARNESS.md in the rubric's seven sections, checks and a draft SAR
+
+- **Tool:** Claude Code, Claude Opus 5.5.
+- **Request:**
+
+> Nhánh mới vy/pa5 từ đầu vy/pa4-final (1b1374c9), worktree riêng D:\Nam4\Web\Project\grad-studio\vy-pa5. Làm phần hồ sơ PA#5 theo docs/requires/PA5-rubric-harness-and-ai-dossier.md, đọc sát chữ từng mức điểm. Đọc trước: rubric PA#5, HARNESS.md, AGENTS.md, AI-LOG.md, docs/team/KE-HOACH.md (phần PA#5).
+>
+> Không sửa code, test, contract, seed hay cấu hình gate (ci.yml, ESLint, Prettier, package.json); nếu cần sửa thì dừng và báo mình. Không dựng lần đỏ giả cho gate nào. Không sửa entry cũ của brief/AI-LOG, chỉ thêm dòng Update. Không đưa secret vào git, log hay chat. Chỉ làm ở local: không push, không mở PR.
+>
+> 0. Brief: ghi nguyên văn prompt này, commit riêng.
+> 1. Rút gọn AGENTS.md để đọc trong 2 phút (≤ 500 chữ), người lạ đọc vẫn làm theo được: stack, các lệnh (giống mục How to run của HARNESS), quy ước, và danh sách never riêng cho GradStudio (không commit .env, không sửa hay skip test để qua, không đổi schema ngoài migration, không gọi cổng thanh toán ngoài sandbox, không cors() thiếu option, không ghép chuỗi SQL, không thêm package có install script, không viết lại lịch sử đã push…). Phần chi tiết chuyển sang tài liệu nó thuộc về (FRONTEND.md, BACKEND.md, docs/ai-log/README.md, docs/team/KE-HOACH.md), không xóa mất, và AGENTS.md trỏ tới chúng. Một commit, message nói đổi gì và vì sao.
+> 2. HARNESS.md xếp lại đúng 7 mục của rubric, theo thứ tự. Nội dung cũ chuyển vào đúng mục, không xóa.
+>    - Team: họ tên, MSSV và phần mỗi người làm.
+>    - The gates: mỗi gate một dòng gồm kiểm gì, công cụ, lệnh, chạy ở đâu, commit thêm gate, và một lần chạy hoặc commit gate đó đỏ. Prettier và ESLint chưa từng đỏ trên CI: ghi đúng sự thật, dẫn tới lần đỏ ở local (HARNESS 21/11, AI-LOG.md:1435).
+>    - How to run them: từ bản clone mới, các bước cài (npm ci, server npm ci --ignore-scripts, PostgreSQL 17 qua DATABASE_URL, biến lấy từ .env.example), rồi mỗi gate một lệnh, kèm link trang Actions.
+>    - Rules file timeline: mỗi lần đổi AGENTS.md một dòng (theo git log --follow -p -- AGENTS.md), kể cả lần rút gọn ở bước 1. Ít nhất 2 dòng nối được với một sự cố ở mục Self-review hoặc với một entry AI-LOG.
+>    - Self-review: ít nhất 3 sự cố (nên lấy 5), từ ít nhất 2 mốc PA, ít nhất 1 sự cố do gate tự động bắt. Mỗi sự cố ghi trợ lý đã làm ra gì, cái gì bắt được, commit sửa, và rule thêm vào (một dòng timeline) hoặc lý do không cần rule.
+>    - Human gates: các bước không hoàn tác được trong GradStudio, ai làm và ghi ở đâu. Ít nhất 1 việc nhóm không giao cho AI, kèm entry Tool: none hoặc dòng Rejected tương ứng. Xác nhận chưa từng commit secret và .env.example không có giá trị.
+>    - What we would change: soạn nháp một đoạn, mình duyệt.
+> 3. checks/pa5-harness-20261220/: script và log kiểm 3 điều:
+>    - mọi commit được nhắc trong HARNESS.md đều có và với tới được từ origin hoặc HEAD;
+>    - mục timeline có đủ mọi commit đổi AGENTS.md;
+>    - quét toàn bộ lịch sử mọi nhánh không thấy secret.
+> 4. SAR PA#5 viết nháp trong checks/pa5-harness-20261220/SAR-draft.md (chưa thay SELF_ASSESSMENT_REPORT.md vì file đó còn là SAR PA#4). Bạn tự chấm theo rubric: hàng nào thỏa hết các ý của mức cao nhất thì cho điểm tối đa, thiếu thì cho mức tương ứng và ghi rõ thiếu gì; mỗi điểm phải có bằng chứng.
+> 5. npm run check trước mỗi commit; mỗi phần một commit dưới tên mình, không Co-Authored-By. Entry AI-LOG để cuối, trong docs/ai-log/entries/pa5/, để trống Rejected, Went wrong và Vy checked cho mình điền. Chưa chạy logs:build.
+>
+> Đạt khi:
+> - AGENTS.md ≤ 500 chữ và có đủ stack, lệnh, quy ước, danh sách never.
+> - HARNESS.md có đủ 7 mục đúng thứ tự.
+> - Script ở bước 3 báo 0 commit không tồn tại, timeline đủ mọi commit đổi AGENTS.md, và 0 secret.
+> - Có ≥ 3 sự cố thỏa điều kiện của rubric.
+> - SAR nháp có điểm và bằng chứng cho từng hàng.
+> - npm run check qua.
+> - git diff --stat 1b1374c9..HEAD chỉ gồm AGENTS.md, HARNESS.md, các tài liệu nhận phần chi tiết, checks/pa5-harness-20261220/, brief entry và AI-LOG entry.
+> - Chưa push.
+
+### 2026-12-20 14:25 — Vy — Merge main into vy/pa5 after the PA#4 hand-in
+
+- **Tool:** Claude Code, Claude Opus 5.5.
+- **Request:**
+
+> thực hiện merge main vào vy/pa5 để làm tiếp pa5 nhen,
+
+### 2026-12-20 16:19 — Vy — A red run or commit for every gate in HARNESS.md, and the Windows-only runner test failure
+
+- **Tool:** Claude Code, Claude Opus 5.5.
+- **Request:**
+
+> Nhánh vy/pa5, worktree D:\Nam4\Web\Project\grad-studio\vy-pa5. Nâng hàng 2 (Gates that run and can fail) của SAR PA#5 từ 23 lên 25 theo đúng dòng 22–25 của docs/requires/PA5-rubric-harness-and-ai-dossier.md: "For every gate, The gates names a run or commit where it went red", và gate trên bản sao sạch phải đạt "or HARNESS.md names exactly what fails and why".
+>
+> Việc cần làm:
+>
+> 1. HARNESS.md §2, cột "Went red":
+>    - Formatter: thêm commit dcb4b0fe (Yến, 02/12) đỏ ở npm run format:check, file checks/a2/w3c-2026-12-02-fixes.json; 8a7be828 làm xanh. Giữ lần đỏ local 21/11 đang có.
+>    - Contract runner tests: thay "No red run recorded" bằng a7208a81 → b131dcee và 8a08d212 → d64cf2a8, mỗi cặp ghi đỏ vì sao.
+>    - Linter: giữ lần đỏ local 28/11, kiểm lại entry AI-LOG đó được commit đúng ngày 28/11 và ghi commit id của entry.
+>    - Sửa câu đầu §2 cho khớp: "Red" là một run CI, một commit, hoặc một lần chạy local được ghi lại lúc đó.
+> 2. Ghi rõ trong HARNESS.md §2 và §3 lỗi chỉ có trên Windows: test "checker crashes, signals, missing or malformed JSON remain failures and later files run" (checks/contract-execution.test.mjs:10) báo null !== 'SIGTERM' trên Windows, trên CI Linux vẫn xanh; nói lý do.
+> 3. Thêm script vào checks/pa5-harness-20261220/: mỗi commit đỏ/xanh vừa nêu được checkout vào một worktree tạm, chạy đúng lệnh gate, và ghi exit code ra file .txt. Script tự dọn worktree tạm. Chạy lại harness-check.mjs để chắc mọi commit HARNESS nêu đều có trong một bản clone mới của GitHub.
+> 4. checks/pa5-harness-20261220/SAR-draft.md: hàng 2 thành 25 với bằng chứng mới, cập nhật tổng.
+>
+> Ràng buộc: không sửa code, test, contract, seed hay cấu hình gate (ci.yml, ESLint, Prettier, package.json); không sửa test SIGTERM cho qua. Không dựng lần đỏ giả: chỉ dùng commit đã có trên GitHub. Không sửa entry cũ của brief/AI-LOG, chỉ thêm dòng Update. Nếu một commit không đỏ/xanh như mô tả khi chạy thật thì dừng và báo mình.
+>
+> Thứ tự commit: brief trước; HARNESS; script và kết quả; SAR nháp; AI-LOG cuối. npm run check đạt trước mỗi commit. Chỉ làm ở local, không push.
+>
+> Xong khi: HARNESS §2 có lần đỏ cho đủ 9 gate; file kết quả của script cho thấy mỗi commit đỏ có exit khác 0 và commit xanh có exit 0; harness-check báo 0 commit thiếu trên bản clone mới; lỗi Windows được nêu đích danh.
+
+- **Follow-ups of 20 December 2026** (Vy's messages, verbatim):
+  - 16:44, after the assistant stopped because `d64cf2a8` is red on Windows (the SIGTERM test) and green in CI run 48109495238 at `0fa6d013` with the same runner files, and offered A (main pair `a7208a81` → `b131dcee`, `8a08d212` kept as a red, `d64cf2a8` recorded as green on Linux CI and red on Windows), B (drop the second pair) or C (run in a Linux container): "chọn A / tiếp tục"
+
+### 2026-12-20 20:07 — Vy — SAR row 6 claimed at 5 with the reasons, and a count of harness changes committed with code
+
+- **Tool:** Claude Code, Claude Opus 5.5.
+- **Request:**
+
+> Nhánh vy/pa5, worktree D:\Nam4\Web\Project\grad-studio\vy-pa5. Nhóm chọn nhận 5/5 cho hàng 6 (Commit history of the harness) của SAR PA#5, kèm lý do, giống cách làm với hàng 10 của PA#4. Không viết lại lịch sử: rubric ghi "A history split or rebuilt after the work was finished does not count".
+>
+> Việc cần làm:
+>
+> 1. Thêm script vào checks/pa5-harness-20261220/ đếm các commit harness (AGENTS.md, CLAUDE.md, AI-LOG.md, docs/ai-log/, HARNESS.md, .github/workflows/, eslint.config.js, .prettier\*) đi chung với file code (client/, mock/, server/src|db|test, docs/api, html/js/css ở gốc). Kết quả chia theo PA#2 / PA#3 / PA#4–5 và theo người, kèm danh sách commit. Ghi output ra file .txt.
+> 2. checks/pa5-harness-20261220/SAR-draft.md, hàng 6 = 5, phần bằng chứng ghi:
+>    - Rubric PA#2 (docs/requires/PA2-rubric-responsive-prototype.md, hàng commit) chỉ đòi rules file trước, một commit mỗi trang và một commit cho responsive; không đòi tách AI-LOG. "One commit per part" có từ tài liệu milestones ngày 19/11; nhóm đặt luật brief → work → AI-LOG từ 23/11 (dẫn commit của AGENTS.md).
+>    - Số liệu thật từ script: PA#2 bao nhiêu commit gộp trên tổng; từ PA#3 bao nhiêu trên tổng, ai, ngày nào (liệt kê đủ).
+>    - Những ý của dòng 5 vẫn đạt: message nói cái gì đổi và vì sao, mỗi thay đổi làm trong milestone của nó, không dồn vào tối cuối, tác giả là ba thành viên.
+>    - Dòng Risk: người chấm đếm các commit gộp thì có thể cho 4; lệch 1 điểm, nằm trong ±10 của honesty adjustment.
+>    - Cập nhật tổng và tên zip cho khớp.
+> 3. HARNESS.md: nếu §4 hoặc §7 cần nhắc bài học này (AI-LOG từng đi chung commit tính năng ở PA#2, nhóm đổi luật từ 23/11) thì thêm một câu có dẫn commit; không thì thôi.
+>
+> Ràng buộc: không sửa code, test, contract, seed hay cấu hình gate; không viết lại lịch sử, không tách hay amend commit cũ; không sửa entry cũ của brief/AI-LOG, chỉ thêm dòng Update. Số liệu trong SAR phải khớp đúng output của script; nếu đếm ra khác những gì mình nói ở trên thì ghi số thật và báo mình.
+>
+> Thứ tự commit: brief trước; script và kết quả; SAR nháp (và HARNESS nếu có); AI-LOG cuối. npm run check đạt trước mỗi commit. Chỉ làm ở local, không push.
+>
+> Xong khi: SAR nháp hàng 6 = 5 với đủ số liệu, lý do và dòng Risk; tổng và tên zip khớp; mọi commit được nêu đều có trên GitHub.
+
+### 2026-12-20 20:38 — Vy — AI-LOG entries for the PA#4 tag and zip and for the merge of main into vy/pa5
+
+- **Tool:** Claude Code, Claude Opus 5.5.
+- **Request** (15:40, held until Vy's go at 20:38):
+
+> bạn dựa vào những gì bạn làm vói mình bổ sung vào ai-log đi
+
+- **Follow-ups of 20 December 2026** (Vy's messages, verbatim):
+  - 20:38, after the assistant listed what is left for PA#5, starting with these two entries: "làm đi"
+
+### 2026-12-20 21:41 — Vy — Close the PA#5 dossier: SAR, gates-final.txt, ci-runs.png, logs and the pull request
+
+- **Tool:** Claude Code, Claude Opus 5.5.
+- **Request:**
+
+> Nhánh vy/pa5, worktree D:\Nam4\Web\Project\grad-studio\vy-pa5. Chốt hồ sơ PA#5 theo docs/requires/PA5-rubric-harness-and-ai-dossier.md, mục "What you hand in" và "What is scored". Làm ở local; chỉ push và mở PR khi mình kiểm xong và nói "push".
+>
+> Việc cần làm:
+>
+> 1. SELF_ASSESSMENT_REPORT.md: thay bản PA#4 bằng bản PA#5, lấy từ checks/pa5-harness-20261220/SAR-draft.md. Đủ 6 hàng theo rubric, mỗi hàng có điểm nhận, bằng chứng trỏ tới file, mục HARNESS, commit hoặc CI run, và phần "what we did not manage". Tổng khớp tên zip. Bỏ chữ "draft" và câu "Vy decides the final numbers". Đầu file ghi rằng bản PA#4 nằm ở tag pa4. Thêm một dòng ở đầu SAR-draft.md nói nó đã được thay bằng SELF_ASSESSMENT_REPORT.md.
+> 2. checks/gates-final.txt: clone mới từ GitHub, fetch vy/pa5 vào, rồi chạy đúng các lệnh gate trong HARNESS.md §3 theo phần setup của §3 (Node 22, PostgreSQL 17 trong Docker, server/.env từ .env.example, JWT_SECRET ngẫu nhiên, VNP giữ giá trị giả như §3). Đầu file ghi: commit đã chạy, giờ chạy, hệ điều hành, phiên bản Node, ai chạy. Sau đó là output của từng lệnh. Kỳ vọng: mọi gate đạt, trừ những lỗi §3 đã nêu (gallery.md:444; test SIGTERM nếu chạy trên Windows). Lỗi nào khác thì dừng và báo mình. Không in secret nào ra log hay file. Xong thì dọn container theo tên, kèm volume.
+> 3. checks/ci-runs.png: tới bước này thì dừng, chỉ mình mở trang nào trên GitHub Actions và chụp sao cho thấy run của nhiều milestone, có ít nhất một run đỏ và commit làm nó xanh. Mình lưu ảnh vào checks/ rồi bạn kiểm ảnh có đủ ý đó không.
+> 4. HARNESS.md: các chỗ nhắc gates-final.txt và ci-runs.png phải khớp file thật. Không sửa nội dung khác.
+> 5. Entry AI-LOG cho việc này. Sau đó npm run logs:build thành commit riêng, cuối cùng (message "Rebuild AI-LOG.md and brief.md from the entries (no new text)"). logs:check phải báo khớp.
+> 6. Khi mình nói "push": push vy/pa5 và mở PR vào main. Mô tả PR nhờ Hằng và Yến review: đọc hết HARNESS.md và SELF_ASSESSMENT_REPORT.md, vì PA#6 sẽ hỏi từng người về các dòng trong đó. Mỗi bạn viết một entry review trong docs/ai-log/entries/pa5/ (ghi Tool: none nếu tự làm tay); sau khi có entry review thì build lại logs trước khi merge. Merge bằng merge commit.
+>
+> Ràng buộc: không sửa code, test, contract, seed hay cấu hình gate; không sửa test SIGTERM. Không viết lại lịch sử. Không sửa entry cũ của brief/AI-LOG, chỉ thêm dòng Update. Commit dưới tên mình, không Co-Authored-By, PR không ghi "Generated with Claude Code".
+>
+> Thứ tự commit: brief trước; SAR; gates-final.txt; ci-runs.png; HARNESS nếu cần; AI-LOG; logs:build cuối. npm run check đạt trước mỗi commit.
+>
+> Xong khi: SELF_ASSESSMENT_REPORT.md là bản PA#5 với tổng khớp tên zip; gates-final.txt có output thật từ bản clone mới, chỉ đỏ đúng những gì §3 nêu; ci-runs.png có run đỏ rồi xanh của nhiều milestone; logs:check khớp; không còn chỗ (Vy) nào trống; PR mở cho Hằng và Yến.
+
 <!-- brief:pa5:end -->
