@@ -16,12 +16,12 @@
     - The README has the second round, the new row and a note under the CI-reds table. Its "Vy has not run them again" sentence was corrected to match the Update line of 00:58 in the dossier entry.
   - `39b8ce37` — `SAR-draft.md`: row 2 = 25 with a red run or commit for every gate; total 15 + 25 + 25 + 20 + 10 + 4 = 99.
   - Not changed: code, tests (the signal test included), contract, seed, `ci.yml`, ESLint, Prettier, `package.json`, `SELF_ASSESSMENT_REPORT.md`, and the root `AI-LOG.md` and `brief.md`.
-- **Rejected:** _(Vy)_
+- **Rejected:** Option B (drop the pair `8a08d212` → `d64cf2a8` and keep only `a7208a81` → `b131dcee`) and option C (run the commits in a Linux container), because Vy chose A: the second pair stays, with `d64cf2a8` recorded as green on Linux CI and red on Windows.
 - **Went wrong → caught by → told it:**
   - **`d64cf2a8` not green as described.** The brief named the pair `8a08d212` → `d64cf2a8`, but on Windows `d64cf2a8` is red: the signal test it added fails there. Caught by Claude Code's `red-commits.mjs` run (MISMATCH). Claude Code stopped as the brief says and offered A, B or C. Vy chose A (16:44).
   - **A commit made while `npm run check` was red.** `10b07e9d` was committed in the same shell line as `npm run check`, which failed on ESLint errors in the not yet committed `red-commits.mjs`. Caught by Claude Code reading that output. The committed tree was then checked without the two untracked files: `npm run check` exit 0. The script was fixed before its own commit.
   - **A count with no file behind it.** The first SAR draft text cited "0 of 2157 commits" failing ESLint, from a scratch scan that is not in the repository. Caught by Claude Code before the commit. The number was removed.
-  - _(Vy)_
+  - Vy read the three items above and agreed, with nothing to add.
 - **Checks:**
   - By Claude Code:
     - `red-commits.mjs` on Windows, Node 24: 6 commits, 0 not as expected.
