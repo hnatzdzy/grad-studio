@@ -13,11 +13,11 @@
     - `23120192-23120193-23120201_100.zip` (665 720 612 bytes);
     - `marking.env` beside the zip.
   - The team's own files (`docs/team/`, plans) are kept in the zip. They are part of the repository and of its `.git` history, and removing them would make `git status` show deletions against the tag.
-- **Rejected:** _(Vy)_
+- **Rejected:** nothing.
 - **Went wrong → caught by → told it:**
   - **Windows `tar.exe -a` broke a file name.** It stored the em dash of `docs/requires/Final project — milestones, features and rubrics (CQ2024-31).md` as "-". Caught by Claude Code: after extracting that zip, `git status` showed the file deleted and a new untracked one. The zip was rebuilt.
   - **PowerShell 5.1 `ZipFile.CreateFromDirectory` wrote `\` in every entry name** (6826 of 6826). Such names break on Linux and macOS. Caught by Claude Code listing the entries. The zip was rebuilt with Python `zipfile`, which writes `/` and the UTF-8 flag.
-  - _(Vy)_
+  - Vy read the two items above and agreed, with nothing to add.
 - **Checks:**
   - By Claude Code:
     - CI run 50591563192 on `1fb2d642`: job `gates` success. Job `backend`: PA#4 contracts 18/19, the known `gallery.md:444`. The tree of `1fb2d642` equals that of the PR head `8bca1e9e`.
@@ -32,4 +32,4 @@
     - Secret values in the repository: `VNP_TMN_CODE`, `VNP_HASH_SECRET` and `ZALOPAY_KEY_ONE` are found in 0 files. `ZALOPAY_APP_ID` is a three-digit number that matches unrelated text, and it is not secret.
     - `git ls-remote` shows `pa4` → `1fb2d642` on GitHub.
   - Not checked: the size limit of the hand-in. The zip is about 666 MB; `.git` is 381 MB, and the tracked `checks/` and `screenshots/` are about 260 MB. The assignment names no limit.
-  - **Vy checked:** _(Vy)_
+  - **Vy checked:** Vy looked at the tag `pa4` on GitHub.
