@@ -1,0 +1,18 @@
+Red and green commits of HARNESS.md section 2, run 2026-12-20T09:50:51.346Z
+Platform win32 10.0.26300, Node v24.12.0, repository HEAD 10b07e9d
+
+Formatter | dcb4b0fe | npm run format:check | expected red, exit 1 (red)
+    [warn] checks/a2/w3c-2026-12-02-fixes.json | [warn] Code style issues found in the above file. Run Prettier with --write to fix.
+Formatter | 8a7be828 | npm run format:check | expected green, exit 0 (green)
+    All matched files use Prettier code style!
+Contract runner tests | a7208a81 | node --test checks/*.test.mjs | expected red, exit 1 (red)
+    Error [ERR_MODULE_NOT_FOUND]: Cannot find module '<worktree>\checks\contract-view.mjs' imported from <worktree>\checks\contract-targets.test.mjs | ℹ pass 0 | ℹ fail 1
+Contract runner tests | b131dcee | node --test checks/*.test.mjs | expected green, exit 0 (green)
+    ℹ pass 4 | ℹ fail 0
+Contract runner tests | 8a08d212 | node --test checks/*.test.mjs | expected red, exit 1 (red)
+    Error [ERR_MODULE_NOT_FOUND]: Cannot find module '<worktree>\checks\contract-execution.mjs' imported from <worktree>\checks\contract-execution.test.mjs | ℹ pass 4 | ℹ fail 1
+Contract runner tests | d64cf2a8 | node --test checks/*.test.mjs | expected red, exit 1 (red)
+    ℹ pass 6 | ℹ fail 1 | AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+    note: green on Linux (CI run 48109495238 at 0fa6d013, same runner files); red on Windows: the SIGTERM test
+
+6 commits, 0 not as expected
