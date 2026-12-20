@@ -122,4 +122,10 @@ At 23:13 Vy asked why row 10 lost a point when the team always followed the proc
 
 **Cannot be fixed now.** Splitting or rewriting these commits would rewrite pushed history (`AGENTS.md` §9). The rubric also says that "a history split or rebuilt after the work was finished does not count". They are recorded here instead.
 
-The history was not split or rebuilt after the work.
+**What was pushed was not split or rebuilt after the work.** Three times, commits were undone on a laptop before any push. Each case is recorded:
+
+- **16 December.** A late brief (`5c391460`), written after a task that needed none, was dropped before the push (AI-LOG entry *2026-12-16 01:21 — Vy — Retarget, check and merge PR #101; review PR #104*, Update 01:33).
+- **16 December.** Two fixes committed before their brief (`b47d80b2`, `97a2d278`) were undone with `git reset --mixed` and committed again after the brief, with the same changes (`c46b48ce`, `078778be`; AI-LOG entry *2026-12-16 16:27 — Vy — Audit the PR #106 documents*).
+- **20 December.** Four commits on `vy/pa4-final` that removed a sentence from a brief entry were dropped with `git reset` when Vy said not to change entries that were already committed (AI-LOG entry *2026-12-20 — Vy — Act on Hằng's review of #110*).
+
+None of these commits is on GitHub.
