@@ -31,4 +31,4 @@
     - `npm run check` exit 0 before `9fd1f5c7`, `39b8ce37` and this entry.
     - `logs:check` still reports `AI-LOG.md` and `brief.md` out of date, left for the one rebuild at the end of PA#5.
     - Docker Desktop was not running, so the Linux result of `d64cf2a8` comes from CI, not a local container.
-  - **Vy checked:** _(Vy)_
+  - **Vy checked:** Vy read `HARNESS.md` and ran `node checks/pa5-harness-20261220/red-commits.mjs` in `vy-pa5` herself (Windows, Node 24, 19:55 Vietnam time): "6 commits, 0 not as expected". Claude Code then saw that no `gs-red-*` worktree was left and that the only change in `red-commits.txt` was its run time and `HEAD` (`b4e7567b`); the six gate lines were the same. The file was restored to its committed version.
