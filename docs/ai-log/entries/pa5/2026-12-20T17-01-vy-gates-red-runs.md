@@ -1,0 +1,34 @@
+### 2026-12-20 17:01 — Vy — A red run or commit for every gate in HARNESS.md, and the Windows-only runner test failure
+
+- **Who / Tool:** Nguyễn Nhật Vy / Claude Code, Claude Opus 5.5.
+- **Request:** the [brief](../../../brief/entries/pa5/2026-12-20T16-19-vy-gates-red-runs.md) (`240fcae8`, follow-up `7ad1c67c`). The aim is to raise SAR row 2 from 23 to 25 by the 22–25 line of the PA#5 rubric. Every gate in `HARNESS.md` §2 names a run or commit where it went red. What fails on a fresh copy is named, with why. The work is on branch `vy/pa5`, local only.
+- **Changed:**
+  - `10b07e9d` — `HARNESS.md`:
+    - §2, first paragraph: "Red" is now a CI run, a commit on GitHub, or a local run recorded in AI-LOG at the time.
+    - Formatter: the red commit `dcb4b0fe` (Yến, 02/12) and its fix `8a7be828`; the AI-LOG commit `0362a811` of the local red of 21/11.
+    - Linter: the AI-LOG commit `7e9f4c87` (28/11 02:16) of the local red of 28/11.
+    - Contract runner tests: "No red run recorded" replaced by `a7208a81` → `b131dcee` and `8a08d212` red. `d64cf2a8` is green on Linux: CI run 48109495238 at `0fa6d013`, with the same runner files. It stays red on Windows.
+    - A paragraph after the §2 table on the Windows-only failure: *checker crashes, signals, missing or malformed JSON remain failures and later files run* (`checks/contract-execution.test.mjs:10`, line 40, `null !== 'SIGTERM'`) and why it fails.
+    - §3 "Expected": two known failures, `gallery.md:444` (was 443) and the Windows-only signal test.
+  - `9fd1f5c7` — `checks/pa5-harness-20261220/`:
+    - `red-commits.mjs` checks out the six named commits into temporary worktrees, runs the gate command, records the exit code and removes the worktrees. `red-commits.txt`: 6 commits, 0 not as expected, on Windows.
+    - `harness-check.txt` comes from a fresh GitHub clone with `vy/pa5` at `10b07e9d` fetched in: 106 ids, 106 reachable, 0 not found; 22 `AGENTS.md` commits, 0 without a row.
+    - The README has the second round, the new row and a note under the CI-reds table. Its "Vy has not run them again" sentence was corrected to match the Update line of 00:58 in the dossier entry.
+  - `39b8ce37` — `SAR-draft.md`: row 2 = 25 with a red run or commit for every gate; total 15 + 25 + 25 + 20 + 10 + 4 = 99.
+  - Not changed: code, tests (the signal test included), contract, seed, `ci.yml`, ESLint, Prettier, `package.json`, `SELF_ASSESSMENT_REPORT.md`, and the root `AI-LOG.md` and `brief.md`.
+- **Rejected:** _(Vy)_
+- **Went wrong → caught by → told it:**
+  - **`d64cf2a8` not green as described.** The brief named the pair `8a08d212` → `d64cf2a8`, but on Windows `d64cf2a8` is red: the signal test it added fails there. Caught by Claude Code's `red-commits.mjs` run (MISMATCH). Claude Code stopped as the brief says and offered A, B or C. Vy chose A (16:44).
+  - **A commit made while `npm run check` was red.** `10b07e9d` was committed in the same shell line as `npm run check`, which failed on ESLint errors in the not yet committed `red-commits.mjs`. Caught by Claude Code reading that output. The committed tree was then checked without the two untracked files: `npm run check` exit 0. The script was fixed before its own commit.
+  - **A count with no file behind it.** The first SAR draft text cited "0 of 2157 commits" failing ESLint, from a scratch scan that is not in the repository. Caught by Claude Code before the commit. The number was removed.
+  - _(Vy)_
+- **Checks:**
+  - By Claude Code:
+    - `red-commits.mjs` on Windows, Node 24: 6 commits, 0 not as expected.
+    - CI run 48109495238 at `0fa6d013`: step *Contract target runner tests* success; `git diff d64cf2a8 0fa6d013` on the runner files empty.
+    - `harness-check.mjs` on a fresh GitHub clone with `vy/pa5` fetched in: exit 0.
+    - `git log` of the AI-LOG commits `0362a811` (21/11 16:41) and `7e9f4c87` (28/11 02:16).
+    - `npm run check` exit 0 before `9fd1f5c7`, `39b8ce37` and this entry.
+    - `logs:check` still reports `AI-LOG.md` and `brief.md` out of date, left for the one rebuild at the end of PA#5.
+    - Docker Desktop was not running, so the Linux result of `d64cf2a8` comes from CI, not a local container.
+  - **Vy checked:** _(Vy)_
