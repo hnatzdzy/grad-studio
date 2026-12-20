@@ -10,7 +10,7 @@ Brief `docs/brief/entries/pa5/2026-12-20T00-26-vy-pa5-harness-dossier.md`.
 
 | Check | Script and log | Result |
 | --- | --- | --- |
-| Every commit named in `HARNESS.md` exists, and a fresh clone has it (reachable from a branch of `origin`, a tag or `HEAD`) | [`harness-check.mjs`](harness-check.mjs), [`harness-check.txt`](harness-check.txt) | 106 ids, 106 reachable commits, 0 not found (99 before the second round) |
+| Every commit named in `HARNESS.md` exists, and a fresh clone has it (reachable from a branch of `origin`, a tag or `HEAD`) | [`harness-check.mjs`](harness-check.mjs), [`harness-check.txt`](harness-check.txt) | 107 ids, 107 reachable commits, 0 not found, on a fresh clone with `vy/pa5` at `d144510d` fetched in (99 before the second round, 106 after it) |
 | Each commit that `HARNESS.md` §2 names as red or green gives that result when it is checked out and its gate command is run | [`red-commits.mjs`](red-commits.mjs), [`red-commits.txt`](red-commits.txt) | 6 commits, 0 not as expected, on Windows (Node 24). `d64cf2a8` is expected red on Windows (the signal test) and green on Linux, where CI run 48109495238 at `0fa6d013`, with the same runner files, passed the step |
 | The rules file timeline has a row for every commit that changed `AGENTS.md` (`git log --follow`) | the same | 22 commits, 21 rows (one row names `99752cb` and `000f799`, the same change on two branches), 0 without a row |
 | No secret in any commit of any branch | [`secret-scan.mjs`](secret-scan.mjs), [`secret-scan.txt`](secret-scan.txt) | 2539 commits and 738 834 added lines read; see below |
