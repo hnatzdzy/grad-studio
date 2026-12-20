@@ -29,7 +29,7 @@ Brief `docs/brief/entries/pa5/2026-12-20T00-26-vy-pa5-harness-dossier.md`.
 
 Each was run by Claude Code, read-only:
 
-- **The PA#2 and PA#3 parts of `AI-LOG.md` are unchanged.** From `## PA#2` up to `## PA#4`, they are identical, character for character (279 810), to the `AI-LOG.md` handed in with PA#3 (`pa3-submission-20261202`, commit `a061798`). The PA#2 hand-in was not available to compare.
+- **The PA#2 and PA#3 parts of `AI-LOG.md` are unchanged.** From `## PA#2` up to `## PA#4`, they are identical, character for character (279 810), to the `AI-LOG.md` handed in with PA#3 (the copy `pa3-submission-20261202`, commit `a061798`). That commit is only in the PA#3 zip: it is the head of its branch `vy/pa3-submission`, three commits on top of `6a8d3116` that were never pushed, so GitHub and a fresh clone do not have it. The PA#2 hand-in was not available to compare.
 - **No gate was weakened.** No `eslint-disable` comment in `client/src`, `server`, `mock`, `checks` or `docs`, and no `test.skip`, `.only` or `todo` in any test folder.
 - **The log grew during the semester.** `AI-LOG.md` has commits on 18 different days from 4 November 2026. Entry headings per member: Vy 206, Yến 169, Hằng 140.
 - **CI reds, per step.** 267 red CI runs up to 19 December 2026, read step by step with `gh run view` ([`ci-red-runs.txt`](ci-red-runs.txt)):
