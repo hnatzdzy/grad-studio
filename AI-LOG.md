@@ -10343,8 +10343,13 @@ New test names:
     - every open item rewritten for the final walk and V7.
 
     Row 9 and its README numbers follow the rebuild below.
-- **Rejected:** _(Vy)_
-- **Went wrong → caught by → told it:** _(Vy)_
+- **Rejected:** nothing.
+- **Went wrong → caught by → told it:**
+  - **A check run on a working copy.** On 19 December `ai-log-check.mjs` ran on a working copy, where the local tree `9446da8b` exists, so it missed that a fresh clone lacks it → caught by Hằng's review, run on a fresh clone → explained in `explained-ids.json`, and the README now says to run the script on a fresh clone of GitHub.
+  - **An unpushed commit named in a new entry.** This entry names `b030bd37`, a commit never pushed → caught by the fresh-clone run of `ai-log-check.mjs` (1 unexplained id) → explained in `explained-ids.json` (`7f5d2680`).
+  - **Only one moment of GS-1024.** The walk record gave GS-1024 only as it was at 21:44 → caught by Hằng comparing it with `db-after-walk.txt` → both moments given (`77a645e2`).
+  - **A history sentence too broad.** "The history was not split or rebuilt" covered commits undone before a push → caught by Hằng's review → limited to pushed history, with the three local undos listed (`06e2f30e`).
+  - **An out-of-date SAR.** The SAR still had the working version of 17 December, row 1 at 17/18 and line 443, and row 9 at 255 entries → caught by Hằng's review → brought to the final head (`22830179`, `7f5d2680`, `64d84f8a`).
 - **Checks (by Claude Code):**
   - Read the database dump of the walk before changing the walk record: `pay-6` and the shoot job `Hoàn thành`.
   - `git branch -r --contains` for each undone commit: none on GitHub. `c46b48ce` and `078778be`, the redone ones, are on GitHub.
@@ -10352,7 +10357,8 @@ New test names:
   - The CI log of run 50510875827: 810/810, "18/19 files passed; 1 failing example", `FAIL gallery.md:444`.
   - A temporary build of `AI-LOG.md` (thrown away) to find the new line of each explained id.
   - `npm run check` before each commit.
-  - **Vy checked:** _(Vy)_
+  - **Vy checked:** read the four changes (the walk record's two moments of GS-1024, the history sentence and its three local undos, `9446da8b` and `b030bd37` in `explained-ids.json`, the SAR updates) and agreed with them and with the proposed Rejected and Went wrong lines.
+- **Update (2026-12-20 12:13):** after this entry was committed: `7f5d2680` explains `b030bd37` and gives row 9 the numbers of a fresh clone of GitHub with this branch fetched in (257 entries, 752 ids, 19 absent and explained, exit 0); `64d84f8a` gives row 10 the counts and both script logs of that run (1061 non-merge commits, 263 briefs). Checks: `npm run check`, `npm run logs:check`, root `npm test` 224/224; server tests not run again (no server, test, contract or seed file changed; CI runs them on push).
 
 <!-- ai-log:pa4:end -->
 
