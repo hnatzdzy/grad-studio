@@ -21,3 +21,6 @@
 > Thứ tự commit: brief trước; HARNESS; script và kết quả; SAR nháp; AI-LOG cuối. npm run check đạt trước mỗi commit. Chỉ làm ở local, không push.
 >
 > Xong khi: HARNESS §2 có lần đỏ cho đủ 9 gate; file kết quả của script cho thấy mỗi commit đỏ có exit khác 0 và commit xanh có exit 0; harness-check báo 0 commit thiếu trên bản clone mới; lỗi Windows được nêu đích danh.
+
+- **Follow-ups of 20 December 2026** (Vy's messages, verbatim):
+  - 16:44, after the assistant stopped because `d64cf2a8` is red on Windows (the SIGTERM test) and green in CI run 48109495238 at `0fa6d013` with the same runner files, and offered A (main pair `a7208a81` → `b131dcee`, `8a08d212` kept as a red, `d64cf2a8` recorded as green on Linux CI and red on Windows), B (drop the second pair) or C (run in a Linux container): "chọn A / tiếp tục"
