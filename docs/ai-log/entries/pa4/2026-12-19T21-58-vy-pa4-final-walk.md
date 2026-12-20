@@ -49,3 +49,4 @@
     - returning to the page after signing in again;
     - a real phone, zoom, a screen reader and W3C;
     - CI on the pushed head.
+- **Update (2026-12-20 11:17), the final state of GS-1024** (Hằng's review of #110). The G9 line above describes the state at 21:44: the shoot job `Đang làm`, the 70% blocked. After that, Tuấn's shoot job became `Hoàn thành`, and a 70% VNPay attempt `pay-6` (1 260 000 đ) was created at 21:45 and left `Chờ thanh toán`, as `checks/pa4-final-walk-20261219/db-after-walk.txt` shows. The walk record now gives both moments. No other result changes.
