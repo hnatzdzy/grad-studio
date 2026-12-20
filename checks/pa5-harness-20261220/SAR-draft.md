@@ -1,3 +1,5 @@
+> **Superseded.** This draft was replaced by the root [`SELF_ASSESSMENT_REPORT.md`](../../SELF_ASSESSMENT_REPORT.md) on 20 December 2026. It is kept as it was for the record.
+
 # Self-assessment — PA#5 (draft, 20 December 2026)
 
 Draft of `SELF_ASSESSMENT_REPORT.md` for PA#5. It replaces the PA#4 file only after the PA#4 hand-in. The rubric is `docs/requires/PA5-rubric-harness-and-ai-dossier.md`. A row gets the top of its band only when every point of the top line holds now; otherwise it gets the band that fits, with what is missing. Scored by Claude Code for Vy; Vy decides the final numbers.
