@@ -11677,4 +11677,7 @@ Chạy lại test đỏ, nhóm R5/R6, gallery, staff jobs và các test liên qu
 >
 > Xong khi: SELF_ASSESSMENT_REPORT.md là bản PA#5 với tổng khớp tên zip; gates-final.txt có output thật từ bản clone mới, chỉ đỏ đúng những gì §3 nêu; ci-runs.png có run đỏ rồi xanh của nhiều milestone; logs:check khớp; không còn chỗ (Vy) nào trống; PR mở cho Hằng và Yến.
 
+- **Follow-ups of 20 December 2026** (Vy's messages, verbatim):
+  - 22:45, before the push: "bạn phải check thật kĩ k còn lỗi nào mới push nhé, nhớ nói rõ là đây là pa5 tránh mấy bạn tưởng pa4". Added here at 22:58, after the checks it asked for had already led to three commits (`d144510d`, `cdb64677`, `02deddf3`).
+
 <!-- brief:pa5:end -->

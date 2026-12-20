@@ -10592,5 +10592,17 @@ New test names:
     - `npm run check` exit 0 before each commit.
   - **Vy checked:** Vy took and saved `checks/ci-runs.png`.
 - **Update (2026-12-20 22:35), caught by Claude Code before the push:** `HARNESS.md` §2 and SAR row 2 said that the commits after `75ad1ba5` add only the report, `gates-final.txt`, the screenshot, entry files and the rebuilt logs. `git diff --name-only 75ad1ba5 HEAD` also lists `HARNESS.md` and the SAR draft. Both are Markdown, which Prettier ignores and no gate reads, so the claim about the gates holds, but the list was incomplete. Corrected in `dfd5a319`.
+- **Update (2026-12-20 22:59), the check before the push** (Vy, 22:45: "bạn phải check thật kĩ k còn lỗi nào mới push nhé, nhớ nói rõ là đây là pa5 tránh mấy bạn tưởng pa4"). Claude Code checked the whole branch.
+  - **Found and fixed.**
+    - `d144510d`: SAR row 1 said "one timeline row each" for 22 `AGENTS.md` commits, but there are 21 rows, one naming the same change on two branches. Row 6 did not say its count is taken at `e71f7ffd`; the count at the head is 789 harness commits with the same 54 that change code. The checks README named `a061798` as the PA#3 hand-in commit without saying it is only in the PA#3 zip: the head of `vy/pa3-submission`, three commits on `6a8d3116` never pushed, so absent from GitHub.
+    - `cdb64677`: `harness-check.mjs` run again on a fresh GitHub clone with `vy/pa5` at `d144510d`: 107 of 107, so SAR row 2 and the README say 107 instead of 106.
+    - `02deddf3`: the files changed after the final gate run are now described by kind, and `git diff --name-only 75ad1ba5` lists no other kind.
+  - **Went wrong → caught by → told it.** Vy's message changed files, so it belonged in the brief before the work. It was added at 22:58 (`1a3c01a0`), after the three commits above. Caught by Claude Code while writing this Update.
+  - **Checks by Claude Code.**
+    - 46 relative links in the PA#5 documents and entries: 0 broken.
+    - 76 commit ids in the SAR, the checks README and the new entries: all found and reachable, except `a061798` (explained above) and the tag object `bf570596`.
+    - 39 commits of the branch: author Nguyễn Nhật Vy only, 0 `Co-authored-by` or "Generated with" lines, 0 vague messages.
+    - 7 secret values from `marking.env` and three local `server/.env` files: 0 found in the branch diff.
+    - On the fresh clone: `logs:check` matches, `npm run check` passes, root tests 224/224.
 
 <!-- ai-log:pa5:end -->
