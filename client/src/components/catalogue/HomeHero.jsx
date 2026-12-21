@@ -6,13 +6,7 @@ import { HERO_SLIDES } from './homeAssets.js';
 
 // The home hero (export: ServicesPage hero, HeroSlideshow, SlideDots).
 // Five photos cross-fade every 6 s with a slow zoom; the dots show the progress.
-// As in the prototype there is no visible pause button (the team decided on 2026-11-28
-// to remove the floating "Dừng" pill F1 had added). What is left for WCAG 2.2.2:
-// - the slides wait while anything in the dots group has focus;
-// - the first stop of that group is a pause/play button that is only drawn while it has
-//   focus (it is never aria-hidden, so it is named and reachable like any button); once
-//   pressed, the slides stay paused after focus leaves.
-// A mouse or touch user without a keyboard has no pause control: a known limit.
+// Dot focus temporarily holds the slide. The playback button works even while focused.
 // Under reduced motion the slides start paused, without zoom or parallax; the dots and
 // the play button still work.
 const SLIDE_MS = 6000;
@@ -158,24 +152,29 @@ export default function HomeHero() {
         </span>
       </div>
 
-      <div
-        className="f1-hero-dots"
-        role="group"
-        aria-label="Ảnh nền"
-        onFocus={() => {
-          if (!holding) {
-            freeze();
-            setHolding(true);
-          }
-        }}
-        onBlur={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget)) setHolding(false);
-        }}
-      >
-        <button type="button" className="f1-hero-play" onClick={togglePlay}>
-          {playing ? 'Dừng trình chiếu ảnh' : 'Phát trình chiếu ảnh'}
+      <div className="f1-hero-dots" role="group" aria-label="Ảnh nền">
+        <button
+          type="button"
+          className="f1-hero-play"
+          aria-label={playing ? 'Dừng trình chiếu ảnh' : 'Tiếp tục trình chiếu ảnh'}
+          onClick={togglePlay}
+        >
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+            <path d={playing ? 'M4 3h4v14H4zM12 3h4v14h-4z' : 'M5 2l12 8-12 8z'} />
+          </svg>
         </button>
-        <div className="f1-hero-dot-list">
+        <div
+          className="f1-hero-dot-list"
+          onFocus={() => {
+            if (!holding) {
+              freeze();
+              setHolding(true);
+            }
+          }}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) setHolding(false);
+          }}
+        >
           {HERO_SLIDES.map((photo, i) => (
             <button
               key={photo.key}
