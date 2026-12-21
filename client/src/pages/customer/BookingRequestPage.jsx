@@ -434,7 +434,9 @@ export default function BookingRequestPage() {
     catalogue.status !== 'ready'
       ? {
           status: catalogue.status,
-          error: catalogue.error,
+          error: {
+            message: `Không tải được danh sách gói chụp. ${catalogue.error?.message ?? ''}`.trim(),
+          },
           onRetry: catalogue.reload,
           loadingView: <Skeleton label="Đang tải danh sách gói" />,
         }
