@@ -15,6 +15,7 @@ GradStudio: one photo studio's website where one booking goes from the customer'
 - Before every commit: `npm run check` (Prettier and ESLint).
 - Tests: `npm test` (mock, logs) and `npm test --prefix server` (empty PostgreSQL in `DATABASE_URL`).
 - Build and data: `npm run build --prefix client`, `npm run seed --prefix server`.
+- Also run `node --test checks/*.test.mjs`, `node checks/run-mock-contract.mjs --base http://localhost:3001` (start and stop the mock as in HARNESS.md §3), `node --env-file-if-exists=server/.env checks/run-server-contract.mjs --output checks/server-contract-results.json` and, after rebuilding the logs, `npm run logs:check`.
 
 ## Conventions
 
