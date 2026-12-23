@@ -429,13 +429,18 @@ export default function BookingRequestPage() {
       : { to: '/goi', label: 'Xem các gói' };
 
   // The catalogue first, then the thread: the form is drawn only when both are there.
+  const reason = catalogue.error?.message?.trim();
+  const catalogueMessage = 'Không tải được danh sách gói chụp.';
   const threadFailed = fromThread && thread.status === 'error';
   const loadState =
     catalogue.status !== 'ready'
       ? {
           status: catalogue.status,
           error: {
-            message: `Không tải được danh sách gói chụp. ${catalogue.error?.message ?? ''}`.trim(),
+            message:
+              reason && reason !== 'Có lỗi xảy ra, vui lòng thử lại.'
+                ? `${catalogueMessage} ${reason}`
+                : catalogueMessage,
           },
           onRetry: catalogue.reload,
           loadingView: <Skeleton label="Đang tải danh sách gói" />,
