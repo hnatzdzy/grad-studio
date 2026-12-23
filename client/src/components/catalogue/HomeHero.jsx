@@ -6,13 +6,7 @@ import { HERO_SLIDES } from './homeAssets.js';
 
 // The home hero (export: ServicesPage hero, HeroSlideshow, SlideDots).
 // Five photos cross-fade every 6 s with a slow zoom; the dots show the progress.
-// As in the prototype there is no visible pause button (the team decided on 2026-11-28
-// to remove the floating "Dừng" pill F1 had added). What is left for WCAG 2.2.2:
-// - the slides wait while anything in the dots group has focus;
-// - the first stop of that group is a pause/play button that is only drawn while it has
-//   focus (it is never aria-hidden, so it is named and reachable like any button); once
-//   pressed, the slides stay paused after focus leaves.
-// A mouse or touch user without a keyboard has no pause control: a known limit.
+// A focused or selected dot pauses until the user explicitly resumes playback.
 // Under reduced motion the slides start paused, without zoom or parallax; the dots and
 // the play button still work.
 const SLIDE_MS = 6000;
@@ -43,9 +37,14 @@ export default function HomeHero() {
   const startedAt = useRef(0);
   const [slide, setSlide] = useState({ active: 0, previous: null });
   const [playing, setPlaying] = useState(() => !reduced);
-  const [holding, setHolding] = useState(false);
   const [elapsed, setElapsed] = useState(0);
-  const running = playing && !holding;
+
+  // Pause on a new request for less motion. Only the play button can restart it.
+  const [previousReduced, setPreviousReduced] = useState(reduced);
+  if (previousReduced !== reduced) {
+    setPreviousReduced(reduced);
+    if (reduced) setPlaying(false);
+  }
 
   // Parallax: the photo layer moves at 0.3 × the scroll.
   useEffect(() => {
@@ -69,6 +68,7 @@ export default function HomeHero() {
   }, [reduced]);
 
   const show = (next) => {
+    setPlaying(false);
     setSlide((current) =>
       current.active === next ? current : { active: next, previous: current.active },
     );
@@ -76,7 +76,7 @@ export default function HomeHero() {
   };
 
   useEffect(() => {
-    if (!running) return undefined;
+    if (!playing) return undefined;
     startedAt.current = performance.now();
     const timer = window.setTimeout(() => {
       setSlide((current) => ({
@@ -86,16 +86,13 @@ export default function HomeHero() {
       setElapsed(0);
     }, SLIDE_MS - elapsed);
     return () => window.clearTimeout(timer);
-  }, [running, slide.active, elapsed]);
+  }, [playing, slide.active, elapsed]);
 
   // Freezes the elapsed time of the current slide, so play continues where it stopped.
-  const freeze = () => {
-    if (running) setElapsed((e) => Math.min(SLIDE_MS, e + performance.now() - startedAt.current));
-  };
-
-  const togglePlay = () => {
-    freeze();
-    setPlaying((p) => !p);
+  const pause = () => {
+    if (!playing) return;
+    setElapsed((e) => Math.min(SLIDE_MS, e + performance.now() - startedAt.current));
+    setPlaying(false);
   };
 
   return (
@@ -107,7 +104,7 @@ export default function HomeHero() {
           return (
             <div
               key={photo.key}
-              className={`f1-hero-slide${state}${running ? '' : ' is-paused'}`}
+              className={`f1-hero-slide${state}${playing ? '' : ' is-paused'}`}
               aria-hidden={!on}
             >
               <img src={photo.src} alt={on ? photo.alt : ''} width="1280" height="714" />
@@ -158,24 +155,18 @@ export default function HomeHero() {
         </span>
       </div>
 
-      <div
-        className="f1-hero-dots"
-        role="group"
-        aria-label="Ảnh nền"
-        onFocus={() => {
-          if (!holding) {
-            freeze();
-            setHolding(true);
-          }
-        }}
-        onBlur={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget)) setHolding(false);
-        }}
-      >
-        <button type="button" className="f1-hero-play" onClick={togglePlay}>
-          {playing ? 'Dừng trình chiếu ảnh' : 'Phát trình chiếu ảnh'}
+      <div className="f1-hero-dots" role="group" aria-label="Ảnh nền">
+        <button
+          type="button"
+          className="f1-hero-play"
+          aria-label={playing ? 'Dừng trình chiếu ảnh' : 'Tiếp tục trình chiếu ảnh'}
+          onClick={playing ? pause : () => setPlaying(true)}
+        >
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+            <path d={playing ? 'M4 3h4v14H4zM12 3h4v14h-4z' : 'M5 2l12 8-12 8z'} />
+          </svg>
         </button>
-        <div className="f1-hero-dot-list">
+        <div className="f1-hero-dot-list" onFocus={pause}>
           {HERO_SLIDES.map((photo, i) => (
             <button
               key={photo.key}
@@ -190,7 +181,7 @@ export default function HomeHero() {
                 {i === slide.active && (
                   <span
                     key={`${slide.active}-${elapsed}`}
-                    className={`f1-hero-dot-fill${running ? '' : ' is-paused'}`}
+                    className={`f1-hero-dot-fill${playing ? '' : ' is-paused'}`}
                     style={{ animationDelay: `-${elapsed}ms` }}
                   />
                 )}
