@@ -47,7 +47,11 @@ Every command runs from the repository root (section 3). "Red" names a CI run, a
 
 Contract targets: CI runs `node checks/run-mock-contract.mjs --base http://localhost:3001` on a freshly started PA#3 mock. It copies every current shared resource byte-for-byte and substitutes only the explicit PA#3 payment contract and endpoint table; the unchanged course checker still checks every example. PA#4 Express contracts stay in the flat `docs/api/` files and run per file on a fresh seed. Passing the mock gate does not claim that Express implements every resource. The retained customer booking `mode=error` example remains a separately reported Express failure.
 
-**Historical run.** [checks/gates-final.txt](checks/gates-final.txt) records the Linux run on the fresh clone at `75ad1ba5`. Later changes on #111 include documentation, the abbreviated rules and commands, review entries, generated logs and evidence. The app at #111 before integration still matches `pa4`. #112 changes the home controls and booking request error in the client, the payment route documentation, screenshots and entries. These client changes require a new build and a new gate run before PA#6. No result at `75ad1ba5` certifies that integration. CI history: [`checks/ci-runs.png`](checks/ci-runs.png), the Actions page filtered to `actor:liberosis121 event:pull_request`. It shows PA#3 runs of 2 December and PA#4 runs up to 17 December. `yen/f4-conversations-admin` is red in CI #566 and #571 (8 December, server tests) and green in #581 the same evening. `yen/r9-reminder-mail` is red in #573 and green in #588.
+**Historical run.** [checks/gates-final.txt](checks/gates-final.txt) preserves the Linux run at `75ad1ba5` (evidence commit `08c6591b`). Subsequent changes include the shorter rules file, command corrections, team and assessment documents, review entries, interim generated logs and evidence. PR #112 landed on main at `f44e73bb` and joined PA#5 at `4aaec476`. The old transcript cannot verify this build.
+
+**Product changes since PA#4.** Run `git diff --name-status pa4 HEAD -- client server mock docs/api .github/workflows`. Only four client files changed. `HomeHero.jsx` and `catalogue.css` keep the pause control visible, distinguish the selected slide, resume in one action and pause when reduced motion is enabled. `BookingRequestPage.jsx` explains catalogue failures and preserves specific errors. `client/src/assets/home/README.md` records the control decision. The payment routes in `FRONTEND.md` now give concrete URLs and distinguish mock outcomes from pending gateway checkout. The two screenshots from #112 record an earlier review. Use a fresh build for the demo. Hằng reported that the progress bar can fill early after changing motion preferences and resuming.
+
+CI history: [`checks/ci-runs.png`](checks/ci-runs.png), the Actions page filtered to `actor:liberosis121 event:pull_request`. It shows PA#3 runs of 2 December and PA#4 runs up to 17 December. `yen/f4-conversations-admin` is red in CI #566 and #571 (8 December, server tests) and green in #581 the same evening. `yen/r9-reminder-mail` is red in #573 and green in #588.
 
 ## 3. How to run them
 
@@ -84,12 +88,18 @@ node --env-file-if-exists=server/.env checks/run-server-contract.mjs --output ch
 npm run logs:check
 ```
 
-Expected: every gate passes except two known failures, which section 2 explains:
+After the rebuild, expect every gate to pass except two known failures, which section 2 explains:
 
 - **PA#4 Express contracts** report one failure, the JPEG body of `gallery.md:444` (`gallery.md:443` before Hằng's GS-1019 item). The example shows no body; status 200 and `image/jpeg` match. The log below explains it.
 - **On Windows only**, `node --test checks/*.test.mjs` reports 1 failure: `null !== 'SIGTERM'` in *checker crashes, signals, missing or malformed JSON remain failures and later files run* (`checks/contract-execution.test.mjs:10`). Windows has no POSIX signals. On Linux, as in CI, the 7 tests pass.
-**Release check.** Preserve the earlier output at `75ad1ba5` and its evidence commit. After approved integration and the log rebuild, check out the proposed release SHA in a fresh clone. Install the locked dependencies, use a disposable PostgreSQL database and run the commands above, capturing output and exit status outside Git. Tag only the verified commit as `final` through the team hand-in process. In a fresh checkout of that tag, rerun the gates, place the sanitized transcript at `checks/gates-final.txt` in the hand-in copy and build `client/dist/` there. Keep the exact tag in the included Git history and demo a clean checkout at the same SHA. A commit that changes the release SHA requires a new check.
-The output of this run is in `checks/gates-final.txt` (section 2, last paragraph).
+### Release check
+
+The release is pending. The interim rebuild in #111 predates later entries, so `npm run logs:check` should report both root files out of date until the separately reviewed rebuild. Keep the submitted milestone text and append dated corrections.
+
+1. **Candidate A.** After the work PRs and the separate log rebuild have merged, record `git rev-parse HEAD` in a fresh clone. Install the locked dependencies, use a disposable PostgreSQL 17 database and run every command above. Record each command, exit code and sanitized output, including failures. Archive the original transcript from `75ad1ba5` unchanged under `checks/history/75ad1ba5.txt`. Keep A's transcript separately under `checks/history/<full-A-SHA>.txt`. In the reviewed evidence change, put a clearly labelled copy of A at `checks/gates-final.txt` with a pointer to the tag evidence below. Review the generated logs and any new entries again before release.
+2. **Release B.** The evidence commit and merge change the SHA. Verify the complete gate set again on B from a fresh clone and obtain the required human decisions before tagging. A team member tags only the verified B as `final`. From another clean clone, run `git checkout --detach final`, verify `git rev-parse HEAD` equals B and rerun the full set. Capture the actual B transcript outside the source tree with B's full SHA. A changed SHA requires another verification.
+3. **Locate B from a checkout.** The tracked file still describes A. The release owner must attach the sanitized B transcript as `gates-final.txt` to the [final release](https://github.com/hnatzdzy/grad-studio/releases/tag/final). From the checkout, run `gh release download final -p gates-final.txt -D ../final-evidence` and compare the recorded SHA with `git rev-parse HEAD`. If unavailable or mismatched, stop the hand-in. Never relabel A as B.
+4. **Verify the hand-in copy.** Include B's actual transcript at `checks/gates-final.txt` in the submission folder. This is an intentional working-tree difference from the tracked A copy. Extract the zip, compare that file byte for byte with the release asset, check the included `.git`, tag and HEAD, and confirm the client build is present. Exclude credentials, local uploads and dependencies. Use the verified checkout for PA#6.
 
 ## 4. Rules file timeline
 
@@ -177,7 +187,7 @@ Update (6 December 2026): Vy approved the explicit PA#3 payment overlay and CI r
 - Vy walked G1–G11 in a browser on 19/12. Claude Code prepared the environment, checked the database and ran reminders against Mailpit. Vy checked the captured mail and the in-account reminder (AI-LOG entry *2026-12-19 21:58*).
 - Approving and merging pull requests, and the gateway credentials in `marking.env`, stay with the members.
 
-**Secrets.** No secret is in any commit of any branch: see `checks/pa5-harness-20261220/` (the scan of every commit, and the values of `marking.env` searched for without printing them). `server/.env.example` lists every variable with a placeholder or a non-secret default.
+**Secrets.** For the scope and results of the December scan, see `checks/pa5-harness-20261220/` (the scan of every commit, and the values of `marking.env` searched for without printing them). `server/.env.example` lists every variable with a placeholder or a non-secret default.
 
 ### Human gates as kept during the semester
 
@@ -187,7 +197,7 @@ Update (8 December 2026): Vy explicitly authorized separating milestone contract
 | --- | --- | --- |
 | Pull-request review and merge | Every PR into `main` is approved by a member other than its author, whatever it changes. Vy reviews and merges the PRs of Hằng and Yến; Hằng or Yến review the PRs of Vy, and either of them may merge them after the approval. Nobody merges a PR that no other member approved (`AGENTS.md` §7, `docs/team/KE-HOACH.md` §6) | PR list on GitHub: the reviews, and the author of each merge commit |
 | Branch protection | Not available on our plan: for the branch protection and the rulesets of this repository GitHub answers 403 "Upgrade to GitHub Pro or make this repository public" (checked on 2026-12-04). The rule above, a PR with an approval by another member and a green `gates` check, is kept by agreement and checked by the reviewer | The answer of `gh api repos/NhatVy177/grad-studio/branches/main/protection`; PR list |
-| Rebuild of `AI-LOG.md` and `brief.md` | The hand-in checklist calls for a dedicated rebuild PR. #111 already contains an interim rebuild (684edcdd). The final rebuild needs separate review after the remaining entries land; `npm run logs:check` passes (steps in `docs/ai-log/README.md`) | The pull request; the commit message "built from the entries, no new text" |
+| Rebuild of `AI-LOG.md` and `brief.md` | The hand-in checklist calls for a dedicated rebuild PR. #111 already contains an interim rebuild (684edcdd). The final rebuild needs separate review after the remaining entries land. Require a passing `npm run logs:check` (steps in `docs/ai-log/README.md`) | The pull request; the commit message "built from the entries, no new text" |
 | Cross demo | End of each sprint, each member runs another member's part on their own machine (21/11, 29/11, 13/12) | Notes below |
 | Figma review | Vy approves each screen's frames before it is coded | Figma comments |
 
