@@ -520,6 +520,13 @@
   transition: background-color 0.3s;
 }
 
+.f1-hero-dot[aria-current='true'] .f1-hero-dot-track {
+  height: var(--space-1);
+  background: var(--ink);
+  outline: 2px solid var(--paper);
+  box-shadow: 0 0 0 var(--space-1) var(--ink);
+}
+
 .f1-hero-dot:hover .f1-hero-dot-track {
   background: var(--f1-gold);
 }

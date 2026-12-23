@@ -39,6 +39,13 @@ export default function HomeHero() {
   const [playing, setPlaying] = useState(() => !reduced);
   const [elapsed, setElapsed] = useState(0);
 
+  // Pause on a new request for less motion. Only the play button can restart it.
+  const [previousReduced, setPreviousReduced] = useState(reduced);
+  if (previousReduced !== reduced) {
+    setPreviousReduced(reduced);
+    if (reduced) setPlaying(false);
+  }
+
   // Parallax: the photo layer moves at 0.3 × the scroll.
   useEffect(() => {
     if (reduced) return undefined;
