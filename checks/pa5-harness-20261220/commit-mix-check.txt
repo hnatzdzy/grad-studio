@@ -1,0 +1,75 @@
+Harness commits that also change code (PA#5 criterion 6)
+Repository HEAD e71f7ffd; commits reachable from origin, tags and HEAD, merges left out
+
+PA#2 (due 2026-11-11 22:00): 67 harness commits on 5 days; 32 also change code; 3 in the last 24 hours before the due time; 0 with a message of fewer than three words or only "update", "fix" and the like
+    harness commits by member: Vy 67
+    commits with code by member: Vy 32
+PA#3 (due 2026-12-02 22:00): 362 harness commits on 11 days; 12 also change code; 77 in the last 24 hours before the due time; 0 with a message of fewer than three words or only "update", "fix" and the like
+    harness commits by member: Vy 179, Hằng 66, Yến 117
+    commits with code by member: Hằng 11, Vy 1
+PA#4–5 (due 2026-12-23 22:00): 346 harness commits on 17 days; 10 also change code; 0 in the last 24 hours before the due time; 0 with a message of fewer than three words or only "update", "fix" and the like
+    harness commits by member: Vy 210, Hằng 64, Yến 72
+    commits with code by member: Vy 10
+
+All milestones: 775 harness commits, 54 also change code
+
+== PA#2: 32 commits
+373f6891 2026-11-04 01:04 Vy | feat: add admin conversation and agreed-time booking form | AI-LOG + 1 code (scheduling.html)
+7935e0d0 2026-11-04 01:04 Vy | feat: build services and customer chat screen with local assets | AI-LOG + 2 code (index.html, …)
+9f90e61f 2026-11-04 01:05 Vy | feat: build customer appointment and pending-deposit screen | AI-LOG + 1 code (appointment.html)
+52da2743 2026-11-04 01:10 Vy | fix: improve tablet cards and Vietnamese headings after visual review | AI-LOG + 2 code (index.html, …)
+bc1ec361 2026-11-04 15:39 Vy | fix: strengthen hero keyboard focus and preserve disabled payment styling | AI-LOG + 1 code (styles.css)
+a67b0b75 2026-11-08 02:51 Vy | feat: card hover effects and CSS-only faces grid replace the invented reviews | AI-LOG + 2 code (index.html, …)
+6900f28d 2026-11-08 03:00 Vy | feat: polaroid pile with drop-in, tidier footer, remove chat handoff link | AI-LOG + 2 code (index.html, …)
+08c5b7f5 2026-11-08 03:34 Vy | feat: chat bubble, draggable polaroids, prototype footer, booking card like the prototype | AGENTS.md, AI-LOG + 4 code (app.js, …)
+b6ea29dc 2026-11-08 09:56 Vy | fix: booking page closer to the prototype, status name kept per brief | AI-LOG + 2 code (booking.html, …)
+79b0a9a9 2026-11-08 10:03 Vy | style: muted unselected calendar days and tabs, lining figures, upper-case week label | AI-LOG + 2 code (booking.html, …)
+f78a30b0 2026-11-08 10:13 Vy | feat: booking page rebuilt to follow the prototype, deviations only from Fix these | AI-LOG + 2 code (booking.html, …)
+12bd8f11 2026-11-08 10:17 Vy | style: booking colours follow the prototype where they pass 4.5:1, exact for icons and borders | AI-LOG + 1 code (styles.css)
+07cbab3c 2026-11-08 12:34 Vy | Refine muted booking calendar states | AI-LOG + 1 code (styles.css)
+d28c7ec3 2026-11-08 12:39 Vy | Keep booking date numbers distinct from weekday labels | AI-LOG + 1 code (styles.css)
+92fb0ccf 2026-11-08 12:51 Vy | Emphasize faded rejected booking time | AI-LOG + 1 code (styles.css)
+4f20ca4e 2026-11-08 12:57 Vy | Fit booking code and status on one desktop row | AI-LOG + 1 code (styles.css)
+e2371afe 2026-11-08 13:06 Vy | Compact booking badge within original card width | AI-LOG + 1 code (styles.css)
+d82bd118 2026-11-08 13:10 Vy | Subdue rejected booking slot within contrast rules | AI-LOG + 1 code (styles.css)
+4c040c2f 2026-11-08 13:17 Vy | Widen booking card slightly on desktop | AI-LOG + 1 code (styles.css)
+5ddbdaf3 2026-11-08 13:24 Vy | feat: studio conversation list follows the prototype panel (initials, brief status names, disabled search) | AI-LOG + 2 code (studio.html, …)
+655cd867 2026-11-08 14:11 Vy | style: tighter spacing like the prototype, text kept at 16 px | AI-LOG + 1 code (styles.css)
+f24c000f 2026-11-08 14:58 Vy | style: show studio resource bookings on a time axis | AI-LOG + 2 code (studio.html, …)
+adbcf4d6 2026-11-08 15:03 Vy | style: quiet studio conversation eyebrow at 16 px | AI-LOG + 1 code (styles.css)
+255c0fc7 2026-11-08 15:17 Vy | style: studio search field as one pill with its label inside, eyebrows kept at 16 px | AI-LOG + 2 code (studio.html, …)
+27445826 2026-11-09 08:21 Vy | style: studio resource calendar like the prototype chart (five rows, labelled blocks, rest band, 14h marker) | AI-LOG + 2 code (studio.html, …)
+6e5928df 2026-11-09 08:26 Vy | style: align studio conversation time and count chips | AI-LOG + 2 code (studio.html, …)
+75f6c582 2026-11-09 08:48 Vy | style: studio calendar legend uses the brief's booking status names | AI-LOG + 1 code (studio.html)
+0808b384 2026-11-09 08:54 Vy | style: striped clash block on the studio calendar | AI-LOG + 2 code (studio.html, …)
+aea941e1 2026-11-09 08:58 Vy | style: tighten spacing in selected studio conversation | AI-LOG + 2 code (studio.html, …)
+30814adb 2026-11-09 09:06 Vy | feat: yearbook section reveals its copy and drops polaroids with a small physics simulation | AGENTS.md, AI-LOG + 3 code (app.js, …)
+ebecdfa6 2026-11-09 09:20 Vy | feat: polaroids are rotating rigid rectangles with grab-and-throw dragging | AI-LOG + 2 code (app.js, …)
+15fa38bc 2026-11-09 09:48 Vy | chore: final check — shorter footer credit, nine screenshots only, docs match the pages, self-assessment 95 | AI-LOG + 4 code (booking.html, …)
+
+== PA#3: 12 commits
+59df466a 2026-11-22 11:13 Vy | Pair the failed sign-in example with its request | AI-LOG + 1 code (docs/api/README.md)
+d84433d6 2026-11-27 16:34 Hằng | Add public catalogue API contract | AI-LOG + 2 code (docs/api/README.md, …)
+0a19483c 2026-11-27 16:56 Hằng | Clarify catalogue pricing snapshots and remove unrequested limits | AI-LOG + 1 code (docs/api/catalogue.md)
+4ac039de 2026-11-27 17:18 Hằng | Add catalogue mock pending shared seed integration | AI-LOG + 9 code (client/vite.config.js, …)
+3e68f104 2026-11-27 19:09 Hằng | Draft customer conversations API contract | AI-LOG + 2 code (docs/api/README.md, …)
+45064e3d 2026-11-27 19:37 Hằng | Draft staff jobs and preview upload API contract | AI-LOG + 2 code (docs/api/README.md, …)
+0ccde29c 2026-11-27 19:56 Hằng | Integrate shared catalogue metadata and package request IDs | AI-LOG + 3 code (docs/api/catalogue.md, …)
+99049bda 2026-11-27 20:35 Hằng | Draft gallery selection and photo receipt API contract | AI-LOG + 2 code (docs/api/README.md, …)
+3b448fe3 2026-11-27 21:11 Hằng | Align gallery and staff contracts on selections and status locks | AI-LOG + 2 code (docs/api/gallery.md, …)
+e2a1b3b1 2026-11-27 21:43 Hằng | Align conversation routing and staff payment lock contracts | AI-LOG + 3 code (docs/api/conversations-customer.md, …)
+b8d2773c 2026-11-27 23:18 Hằng | Align customer and staff contracts with integrated shared data | AI-LOG + 5 code (docs/api/README.md, …)
+43832c6a 2026-11-27 23:30 Hằng | Clarify gallery previews and existing job statuses | AI-LOG + 1 code (docs/api/gallery.md)
+
+== PA#4–5: 10 commits
+c706a330 2026-12-06 00:23 Vy | Record F7 sandbox evidence and unresolved contract integration checks | HARNESS.md + 1 code (docs/api/payments.md)
+b2560096 2026-12-07 14:19 Vy | Prevent wrapped creation dates and record the layout checks | AI-LOG + 1 code (client/src/pages/superadmin/superadmin.css)
+0d5e3c1d 2026-12-09 16:08 Vy | Let F9 handle existing payment conflicts without navigation | AI-LOG + 1 code (client/src/components/customer/bookings/usePaymentStart.js)
+7de23406 2026-12-14 13:39 Vy | Place Google actions below password forms and highlight invalid fields in red | AI-LOG + 5 code (client/src/components/auth/GoogleLogin.css, …)
+b58d1a6b 2026-12-14 13:46 Vy | Put red validation messages next to the affected fields across roles | AI-LOG + 13 code (client/src/components/auth/AuthScene.jsx, …)
+ce836e6e 2026-12-14 13:50 Vy | Match customer account and notification menus to the studio header | AI-LOG + 3 code (client/src/components/customer/CustomerAccountMenu.jsx, …)
+aae5a38e 2026-12-14 13:58 Vy | Send customers home after authentication unless a safe return path is present | AI-LOG + 3 code (client/src/auth/roles.js, …)
+01401eb0 2026-12-14 14:13 Vy | Preserve the translucent authentication field background during browser autofill | AI-LOG + 1 code (client/src/components/auth/auth.css)
+543a7fec 2026-12-14 19:38 Vy | Show each customer's original booking request in Admin chat | AI-LOG + 3 code (client/src/pages/admin/ConversationsPage.jsx, …)
+a839a00f 2026-12-14 23:07 Vy | Restore the compact A5 payment receipt from the earlier preview | AI-LOG + 5 code (client/src/components/ReceiptActions.css, …)
+

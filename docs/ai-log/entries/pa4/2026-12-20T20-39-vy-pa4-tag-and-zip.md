@@ -1,0 +1,35 @@
+### 2026-12-20 20:39 — Vy — Tag pa4 and package the PA#4 hand-in
+
+- **Who / Tool:** Nguyễn Nhật Vy / Claude Code, Claude Opus 5.5.
+- **Request:** the work was done from 14:01 to 14:24 on 20 December. It made no commit, so it had no brief entry of its own. This entry was asked for in the [brief](../../../brief/entries/pa5/2026-12-20T20-38-vy-ai-log-tag-zip-merge.md) of 20:38. Vy's messages, verbatim:
+  - 14:01: "hằng merge xong rùi nha", meaning PR #110 was merged as `1fb2d642`.
+  - 14:17, with the PA#4 assignment text pasted: "check kĩ xem đúng bản nộp chưa nhé, à mà trên git có mấy file của riêng nhóm như file kế hoạch này kia vẫn nộp hết lun hả"
+  - 14:21: "push tag nớ để làm gì á m"
+  - 14:23: "oke z push đi"
+- **Changed:**
+  - No commit. Annotated tag `pa4` (tag object `bf570596`, tagger Nguyễn Nhật Vy) on `1fb2d642`, made in a fresh clone of GitHub and pushed to GitHub at 14:23.
+  - The hand-in folder `pa4-submission-20261220`, outside every repository, holds three things:
+    - the clone at `pa4`, with `client/dist` built and `node_modules` removed;
+    - `23120192-23120193-23120201_100.zip` (665 720 612 bytes);
+    - `marking.env` beside the zip.
+  - The team's own files (`docs/team/`, plans) are kept in the zip. They are part of the repository and of its `.git` history, and removing them would make `git status` show deletions against the tag.
+- **Rejected:** nothing.
+- **Went wrong → caught by → told it:**
+  - **Windows `tar.exe -a` broke a file name.** It stored the em dash of `docs/requires/Final project — milestones, features and rubrics (CQ2024-31).md` as "-". Caught by Claude Code: after extracting that zip, `git status` showed the file deleted and a new untracked one. The zip was rebuilt.
+  - **PowerShell 5.1 `ZipFile.CreateFromDirectory` wrote `\` in every entry name** (6826 of 6826). Such names break on Linux and macOS. Caught by Claude Code listing the entries. The zip was rebuilt with Python `zipfile`, which writes `/` and the UTF-8 flag.
+  - Vy read the two items above and agreed, with nothing to add.
+- **Checks:**
+  - By Claude Code:
+    - CI run 50591563192 on `1fb2d642`: job `gates` success. Job `backend`: PA#4 contracts 18/19, the known `gallery.md:444`. The tree of `1fb2d642` equals that of the PR head `8bca1e9e`.
+    - On the tag in the fresh clone: `npm run logs:check` matches, `npm run check` passes, root tests 224/224, `npm run build` in `client/` succeeds.
+    - The final zip was extracted twice, with `tar.exe` and with Python. Each copy: `git status` shows only `?? client/dist/`, `git describe` gives `pa4`, `git fsck` is clean, `logs:check` matches.
+    - The zip against the hand-in list of the assignment:
+      - `.git` and `client/dist` are there;
+      - no `node_modules`, `server/.env`, `server/uploads` or `*.db`;
+      - `BACKEND.md`, `brief.md`, `AI-LOG.md` and `SELF_ASSESSMENT_REPORT.md` (PA#4) are there;
+      - the name matches the SAR total of 100.
+    - `marking.env` has four variables: `VNP_TMN_CODE`, `VNP_HASH_SECRET`, `ZALOPAY_APP_ID` and `ZALOPAY_KEY_ONE`. Their names match `server/.env.example` and none is empty. No value was printed.
+    - Secret values in the repository: `VNP_TMN_CODE`, `VNP_HASH_SECRET` and `ZALOPAY_KEY_ONE` are found in 0 files. `ZALOPAY_APP_ID` is a three-digit number that matches unrelated text, and it is not secret.
+    - `git ls-remote` shows `pa4` → `1fb2d642` on GitHub.
+  - Not checked: the size limit of the hand-in. The zip is about 666 MB; `.git` is 381 MB, and the tracked `checks/` and `screenshots/` are about 260 MB. The assignment names no limit.
+  - **Vy checked:** Vy looked at the tag `pa4` on GitHub.

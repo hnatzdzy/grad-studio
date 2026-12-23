@@ -10360,9 +10360,249 @@ New test names:
   - **Vy checked:** read the four changes (the walk record's two moments of GS-1024, the history sentence and its three local undos, `9446da8b` and `b030bd37` in `explained-ids.json`, the SAR updates) and agreed with them and with the proposed Rejected and Went wrong lines.
 - **Update (2026-12-20 12:13):** after this entry was committed: `7f5d2680` explains `b030bd37` and gives row 9 the numbers of a fresh clone of GitHub with this branch fetched in (257 entries, 752 ids, 19 absent and explained, exit 0); `64d84f8a` gives row 10 the counts and both script logs of that run (1061 non-merge commits, 263 briefs). Checks: `npm run check`, `npm run logs:check`, root `npm test` 224/224; server tests not run again (no server, test, contract or seed file changed; CI runs them on push).
 
+### 2026-12-20 20:39 — Vy — Tag pa4 and package the PA#4 hand-in
+
+- **Who / Tool:** Nguyễn Nhật Vy / Claude Code, Claude Opus 5.5.
+- **Request:** the work was done from 14:01 to 14:24 on 20 December. It made no commit, so it had no brief entry of its own. This entry was asked for in the [brief](../../../brief/entries/pa5/2026-12-20T20-38-vy-ai-log-tag-zip-merge.md) of 20:38. Vy's messages, verbatim:
+  - 14:01: "hằng merge xong rùi nha", meaning PR #110 was merged as `1fb2d642`.
+  - 14:17, with the PA#4 assignment text pasted: "check kĩ xem đúng bản nộp chưa nhé, à mà trên git có mấy file của riêng nhóm như file kế hoạch này kia vẫn nộp hết lun hả"
+  - 14:21: "push tag nớ để làm gì á m"
+  - 14:23: "oke z push đi"
+- **Changed:**
+  - No commit. Annotated tag `pa4` (tag object `bf570596`, tagger Nguyễn Nhật Vy) on `1fb2d642`, made in a fresh clone of GitHub and pushed to GitHub at 14:23.
+  - The hand-in folder `pa4-submission-20261220`, outside every repository, holds three things:
+    - the clone at `pa4`, with `client/dist` built and `node_modules` removed;
+    - `23120192-23120193-23120201_100.zip` (665 720 612 bytes);
+    - `marking.env` beside the zip.
+  - The team's own files (`docs/team/`, plans) are kept in the zip. They are part of the repository and of its `.git` history, and removing them would make `git status` show deletions against the tag.
+- **Rejected:** nothing.
+- **Went wrong → caught by → told it:**
+  - **Windows `tar.exe -a` broke a file name.** It stored the em dash of `docs/requires/Final project — milestones, features and rubrics (CQ2024-31).md` as "-". Caught by Claude Code: after extracting that zip, `git status` showed the file deleted and a new untracked one. The zip was rebuilt.
+  - **PowerShell 5.1 `ZipFile.CreateFromDirectory` wrote `\` in every entry name** (6826 of 6826). Such names break on Linux and macOS. Caught by Claude Code listing the entries. The zip was rebuilt with Python `zipfile`, which writes `/` and the UTF-8 flag.
+  - Vy read the two items above and agreed, with nothing to add.
+- **Checks:**
+  - By Claude Code:
+    - CI run 50591563192 on `1fb2d642`: job `gates` success. Job `backend`: PA#4 contracts 18/19, the known `gallery.md:444`. The tree of `1fb2d642` equals that of the PR head `8bca1e9e`.
+    - On the tag in the fresh clone: `npm run logs:check` matches, `npm run check` passes, root tests 224/224, `npm run build` in `client/` succeeds.
+    - The final zip was extracted twice, with `tar.exe` and with Python. Each copy: `git status` shows only `?? client/dist/`, `git describe` gives `pa4`, `git fsck` is clean, `logs:check` matches.
+    - The zip against the hand-in list of the assignment:
+      - `.git` and `client/dist` are there;
+      - no `node_modules`, `server/.env`, `server/uploads` or `*.db`;
+      - `BACKEND.md`, `brief.md`, `AI-LOG.md` and `SELF_ASSESSMENT_REPORT.md` (PA#4) are there;
+      - the name matches the SAR total of 100.
+    - `marking.env` has four variables: `VNP_TMN_CODE`, `VNP_HASH_SECRET`, `ZALOPAY_APP_ID` and `ZALOPAY_KEY_ONE`. Their names match `server/.env.example` and none is empty. No value was printed.
+    - Secret values in the repository: `VNP_TMN_CODE`, `VNP_HASH_SECRET` and `ZALOPAY_KEY_ONE` are found in 0 files. `ZALOPAY_APP_ID` is a three-digit number that matches unrelated text, and it is not secret.
+    - `git ls-remote` shows `pa4` → `1fb2d642` on GitHub.
+  - Not checked: the size limit of the hand-in. The zip is about 666 MB; `.git` is 381 MB, and the tracked `checks/` and `screenshots/` are about 260 MB. The assignment names no limit.
+  - **Vy checked:** Vy looked at the tag `pa4` on GitHub.
+
 <!-- ai-log:pa4:end -->
 
 ## PA#5 — Harness and AI dossier
 
 <!-- ai-log:pa5:start -->
+
+### 2026-12-20 00:46 — Vy — PA#5 harness dossier: a short rules file, HARNESS.md in the rubric's seven sections, checks and a draft SAR
+
+- **Who / Tool:** Nguyễn Nhật Vy / Claude Code, Claude Opus 5.5.
+- **Request:** the [brief](../../../brief/entries/pa5/2026-12-20T00-26-vy-pa5-harness-dossier.md) (`0fef9d35`). The work is on branch `vy/pa5` from `1b1374c9`, local only. It is the PA#5 dossier, read against `docs/requires/PA5-rubric-harness-and-ai-dossier.md`. Limits: no change to code, tests, contract, seed or gate configuration, and no staged red run.
+- **Changed:**
+  - `fdffc3fc` — `AGENTS.md` cut from 3753 to 495 words. It keeps:
+    - the stack;
+    - the commands of `HARNESS.md` §3;
+    - the conventions;
+    - a never list about GradStudio, with two lines added: no schema change outside a migration, no gateway call outside its sandbox.
+
+    The former §1–§5 moved word for word to `FRONTEND.md`, §6 to `BACKEND.md`, §7, §9 and §10 to `docs/team/KE-HOACH.md`, and §8 to `docs/ai-log/README.md`, each under "Former AGENTS.md §n". A check found 0 old lines missing. KE-HOACH §6 now points to its new last section.
+  - `949963c6` — `HARNESS.md` in the rubric's seven sections:
+    1. Team.
+    2. The gates: nine gates, each with the commit that added it and its red run (local for Prettier and ESLint, none recorded for the contract runner tests).
+    3. How to run them, from a fresh clone.
+    4. The rules file timeline: 21 rows for all 22 `AGENTS.md` commits; `909518a` and `dfaf237` traced.
+    5. Self-review: five incidents, from PA#3 and PA#4, four caught by gates.
+    6. Human gates.
+    7. What we would change: drafted for Vy.
+
+    Every earlier line is kept under "kept during the semester".
+  - `acbf5376` — `checks/pa5-harness-20261220/`:
+    - `harness-check.mjs`: 99 commits named, 0 missing; 22 rules file commits, 0 without a row;
+    - `secret-scan.mjs`: 2539 commits, 0 files, 0 secret-looking lines, 0 real values found;
+    - `ci-red-runs.txt`: 267 red runs by step;
+    - the README.
+  - `cf7bbb57` — `checks/pa5-harness-20261220/SAR-draft.md`: 15 + 23 + 25 + 20 + 10 + 4 = 97, each row with its evidence and gaps.
+  - Not changed: code, tests, contract, seed, `ci.yml`, ESLint, Prettier, `package.json`, `SELF_ASSESSMENT_REPORT.md` (still PA#4's) and the root `AI-LOG.md` and `brief.md`.
+- **Rejected:** nothing of the assistant's proposals was rejected.
+- **Went wrong → caught by → told it:**
+  - **A message that says more than the facts.** The commit message of `949963c6` says "every gate's red run", but the contract runner tests have no recorded red run → caught by Claude Code when it wrote the SAR draft → not amended (the commit is local and the AGENTS.md rule is a stated one); `HARNESS.md` §2 and the SAR draft say it truthfully.
+  - **A placeholder read as a secret.** The first secret scan flagged `<random>`, a placeholder in a planned `docker run` command, as a database password → caught by Claude Code reading the flagged line (`be4b811f`) → the script treats `<…>` as a placeholder, and the log is from the second run.
+- **Checks (by Claude Code):**
+  - **Before each commit.** `npm run check`.
+  - **The rules file.** `wc -w AGENTS.md` gives 495. A script compared every line of the old `AGENTS.md` with the four documents and found 0 missing.
+  - **The gates' red runs.** The CI step that failed in each of the 267 red runs was read with `gh run view --json jobs`, and the failing logs of runs 45572959918, 47763774024, 49869367826 and 45826998719 were read.
+  - **The checks folder.** `harness-check.mjs` and `secret-scan.mjs`, exit 0.
+    - The first secret scan flagged one database URL in `be4b811f`. Its password is the placeholder `<random>` in a planned `docker run` command, so `<…>` is now treated as a placeholder.
+    - The real values came from `marking.env` and three local `server/.env` files. They were never printed.
+  - **The PA#3 hand-in.** The PA#2 and PA#3 parts of `AI-LOG.md` were compared with `pa3-submission-20261202`: identical.
+  - **Gate weakening.** A search for `eslint-disable`, `.skip`, `.only` and `todo` found 0.
+  - **The log build check.** `npm run logs:check` said "Out of date: brief.md" after the brief entry was added. This is the local red run `HARNESS.md` cites for the log build gate. As the brief asks, `logs:build` was not run.
+  - **Vy checked:** read Claude Code's Vietnamese summaries of the parts to check, not the English files themselves, and agreed with them:
+    - the new `AGENTS.md` (495 words, its never list);
+    - `HARNESS.md` §5 (the five incidents) and §6 (the human gates);
+    - the translation of §7;
+    - the rows of `SAR-draft.md` that lose points (rows 2 and 6) and the total of 97;
+    - the results of `secret-scan.txt` and `harness-check.txt` (0 secrets, 99 of 99 commits, 0 timeline gaps).
+    Vy did not run the scripts again.
+  - **Not checked:**
+    - the gates on a fresh clone of the `final` tag (`checks/gates-final.txt`);
+    - `checks/ci-runs.png`;
+    - CI on this branch (not pushed);
+    - the How-to-run commands as a sequence (each is the one CI or `BACKEND.md` uses);
+    - the paragraph of `HARNESS.md` §7, which waits for Vy's approval.
+- **Update (2026-12-20 00:58), Vy checked:** Vy ran both scripts herself, `harness-check.mjs` and `secret-scan.mjs`, in `vy-pa5`, with the commands Claude Code gave her. The line above that says she did not run them again no longer holds. She did not send the output, so the results recorded here and in `checks/pa5-harness-20261220/` are still the ones Claude Code ran.
+
+### 2026-12-20 17:01 — Vy — A red run or commit for every gate in HARNESS.md, and the Windows-only runner test failure
+
+- **Who / Tool:** Nguyễn Nhật Vy / Claude Code, Claude Opus 5.5.
+- **Request:** the [brief](../../../brief/entries/pa5/2026-12-20T16-19-vy-gates-red-runs.md) (`240fcae8`, follow-up `7ad1c67c`). The aim is to raise SAR row 2 from 23 to 25 by the 22–25 line of the PA#5 rubric. Every gate in `HARNESS.md` §2 names a run or commit where it went red. What fails on a fresh copy is named, with why. The work is on branch `vy/pa5`, local only.
+- **Changed:**
+  - `10b07e9d` — `HARNESS.md`:
+    - §2, first paragraph: "Red" is now a CI run, a commit on GitHub, or a local run recorded in AI-LOG at the time.
+    - Formatter: the red commit `dcb4b0fe` (Yến, 02/12) and its fix `8a7be828`; the AI-LOG commit `0362a811` of the local red of 21/11.
+    - Linter: the AI-LOG commit `7e9f4c87` (28/11 02:16) of the local red of 28/11.
+    - Contract runner tests: "No red run recorded" replaced by `a7208a81` → `b131dcee` and `8a08d212` red. `d64cf2a8` is green on Linux: CI run 48109495238 at `0fa6d013`, with the same runner files. It stays red on Windows.
+    - A paragraph after the §2 table on the Windows-only failure: *checker crashes, signals, missing or malformed JSON remain failures and later files run* (`checks/contract-execution.test.mjs:10`, line 40, `null !== 'SIGTERM'`) and why it fails.
+    - §3 "Expected": two known failures, `gallery.md:444` (was 443) and the Windows-only signal test.
+  - `9fd1f5c7` — `checks/pa5-harness-20261220/`:
+    - `red-commits.mjs` checks out the six named commits into temporary worktrees, runs the gate command, records the exit code and removes the worktrees. `red-commits.txt`: 6 commits, 0 not as expected, on Windows.
+    - `harness-check.txt` comes from a fresh GitHub clone with `vy/pa5` at `10b07e9d` fetched in: 106 ids, 106 reachable, 0 not found; 22 `AGENTS.md` commits, 0 without a row.
+    - The README has the second round, the new row and a note under the CI-reds table. Its "Vy has not run them again" sentence was corrected to match the Update line of 00:58 in the dossier entry.
+  - `39b8ce37` — `SAR-draft.md`: row 2 = 25 with a red run or commit for every gate; total 15 + 25 + 25 + 20 + 10 + 4 = 99.
+  - Not changed: code, tests (the signal test included), contract, seed, `ci.yml`, ESLint, Prettier, `package.json`, `SELF_ASSESSMENT_REPORT.md`, and the root `AI-LOG.md` and `brief.md`.
+- **Rejected:** Option B (drop the pair `8a08d212` → `d64cf2a8` and keep only `a7208a81` → `b131dcee`) and option C (run the commits in a Linux container), because Vy chose A: the second pair stays, with `d64cf2a8` recorded as green on Linux CI and red on Windows.
+- **Went wrong → caught by → told it:**
+  - **`d64cf2a8` not green as described.** The brief named the pair `8a08d212` → `d64cf2a8`, but on Windows `d64cf2a8` is red: the signal test it added fails there. Caught by Claude Code's `red-commits.mjs` run (MISMATCH). Claude Code stopped as the brief says and offered A, B or C. Vy chose A (16:44).
+  - **A commit made while `npm run check` was red.** `10b07e9d` was committed in the same shell line as `npm run check`, which failed on ESLint errors in the not yet committed `red-commits.mjs`. Caught by Claude Code reading that output. The committed tree was then checked without the two untracked files: `npm run check` exit 0. The script was fixed before its own commit.
+  - **A count with no file behind it.** The first SAR draft text cited "0 of 2157 commits" failing ESLint, from a scratch scan that is not in the repository. Caught by Claude Code before the commit. The number was removed.
+  - Vy read the three items above and agreed, with nothing to add.
+- **Checks:**
+  - By Claude Code:
+    - `red-commits.mjs` on Windows, Node 24: 6 commits, 0 not as expected.
+    - CI run 48109495238 at `0fa6d013`: step *Contract target runner tests* success; `git diff d64cf2a8 0fa6d013` on the runner files empty.
+    - `harness-check.mjs` on a fresh GitHub clone with `vy/pa5` fetched in: exit 0.
+    - `git log` of the AI-LOG commits `0362a811` (21/11 16:41) and `7e9f4c87` (28/11 02:16).
+    - `npm run check` exit 0 before `9fd1f5c7`, `39b8ce37` and this entry.
+    - `logs:check` still reports `AI-LOG.md` and `brief.md` out of date, left for the one rebuild at the end of PA#5.
+    - Docker Desktop was not running, so the Linux result of `d64cf2a8` comes from CI, not a local container.
+  - **Vy checked:** Vy read `HARNESS.md` and ran `node checks/pa5-harness-20261220/red-commits.mjs` in `vy-pa5` herself (Windows, Node 24, 19:55 Vietnam time): "6 commits, 0 not as expected". Claude Code then saw that no `gs-red-*` worktree was left and that the only change in `red-commits.txt` was its run time and `HEAD` (`b4e7567b`); the six gate lines were the same. The file was restored to its committed version.
+
+### 2026-12-20 20:16 — Vy — SAR row 6 claimed at 5 with the reasons, and a count of harness changes committed with code
+
+- **Who / Tool:** Nguyễn Nhật Vy / Claude Code, Claude Opus 5.5.
+- **Request:** the [brief](../../../brief/entries/pa5/2026-12-20T20-07-vy-harness-commit-history.md) (`e71f7ffd`). The team claims 5 for row 6 of the PA#5 rubric (Commit history of the harness). The claim comes with its reasons and real counts, as for PA#4 row 10. No history is rewritten. The work is on branch `vy/pa5`, local only.
+- **Changed:**
+  - `a8bcac67` — `checks/pa5-harness-20261220/commit-mix-check.mjs` and `.txt`. The script counts the harness commits that also change code, per milestone and per member, and lists each one. It was run on a fresh GitHub clone with `vy/pa5` fetched in, and gave the same result as the local run.
+    - 775 harness commits; 54 also change code.
+    - PA#2: 32 of 67.
+    - PA#3: 12 of 362 (Hằng 11, Vy 1).
+    - PA#4–5: 10 of 346 (Vy 10).
+    - 0 messages shorter than three words or only "update"/"fix".
+    - In the last 24 hours before a due time: PA#2 3, PA#3 77, PA#4–5 0.
+    - All 54 listed commits are on GitHub.
+  - `41f8f58f`:
+    - `SAR-draft.md` row 6 = 5. It has what holds of the 5-point line, the PA#2 rubric line (`PA2-rubric-responsive-prototype.md:141`), `1b23feb7` and `909518a` (21/11), all 22 commits after PA#2 by name, a Risk line (54 commits, and the 77 commits of the PA#3 hand-in day) and why it cannot be fixed. Total 15 + 25 + 25 + 20 + 10 + 5 = 100, zip name `_100`.
+    - `HARNESS.md` §4 has one closing paragraph on how the rules file changed how we commit, with `08c5b7f`, `30814ad`, `909518a` and the count.
+  - Not changed: code, tests, contract, seed, gate configuration, `SELF_ASSESSMENT_REPORT.md`, and the root `AI-LOG.md` and `brief.md`. No commit was split or amended.
+- **Rejected:** nothing.
+- **Went wrong → caught by → told it:**
+  - **The rule date in the brief.** The brief says the brief → work → AI-LOG rule dates from 23/11 and asks to cite the `AGENTS.md` commit. `AGENTS.md` has no commit on 23/11 for it. "One commit per part" and "Commit before each request to the assistant" came in `909518a` on 21/11. Caught by Claude Code reading `git log --follow -- AGENTS.md` and `git show 909518ad:AGENTS.md`. The SAR and HARNESS cite 21/11 and `909518a`, and Vy is told.
+  - **A finding the brief did not foresee.** 77 of the 362 PA#3 harness commits fall in the last 24 hours before its due time. That can read as "bunched into its last evening", a point of the 2–4 line. Caught by the script's own count. It is written in the Risk line, with 68 of the 77 messages starting "Record" or "Log".
+  - Vy read the two items above and agreed, with nothing to add.
+- **Checks:**
+  - By Claude Code:
+    - `commit-mix-check.mjs` locally and on a fresh GitHub clone with `vy/pa5` at `e71f7ffd`: the same output.
+    - The 54 listed commits are all in `git rev-list --remotes=origin` of that clone.
+    - `harness-check.mjs` after the HARNESS change: 106 ids, 0 not found.
+    - The 31 ids of SAR row 6: 0 not on GitHub.
+    - `npm run check` exit 0 before each commit.
+    - `logs:check` still reports `AI-LOG.md` and `brief.md` out of date, left for the one rebuild at the end of PA#5.
+  - **Vy checked:** Vy opened `checks/pa5-harness-20261220/SAR-draft.md` and read row 6.
+
+### 2026-12-20 20:40 — Vy — Merge main into vy/pa5 after the PA#4 hand-in
+
+- **Who / Tool:** Nguyễn Nhật Vy / Claude Code, Claude Opus 5.5.
+- **Request:** the [brief](../../../brief/entries/pa5/2026-12-20T14-25-vy-merge-main-into-pa5.md) (`d527d03d`): "thực hiện merge main vào vy/pa5 để làm tiếp pa5 nhen," (14:24). This entry was written later, as the [brief](../../../brief/entries/pa5/2026-12-20T20-38-vy-ai-log-tag-zip-merge.md) of 20:38 asks.
+- **Changed:**
+  - `caaa67ba`, a merge commit of `main` `1fb2d642` (tag `pa4`) into `vy/pa5`. Its first parent is `d527d03d`. There was no conflict.
+  - It brings the records of PR #110: the checks, the entries and the rebuilt logs.
+  - `server/`, `client/`, `mock/`, `docs/api/`, `.github/` and the package files are identical to `pa4`.
+- **Rejected:** nothing.
+- **Went wrong → caught by → told it:** nothing.
+- **Checks:**
+  - By Claude Code:
+    - `npm run check` passes and the root tests are 224/224.
+    - `git diff --stat 1fb2d642 HEAD` on the code paths is empty.
+    - `logs:check` reports `AI-LOG.md` and `brief.md` out of date: git merged the two built files, so they lack the new entries of both branches. They are left for the one `logs:build` at the end of PA#5.
+  - **Vy checked:** Vy did not check the merge herself.
+
+### 2026-12-20 22:11 — Vy — Close the PA#5 dossier: SAR, gates-final.txt, ci-runs.png, logs and the pull request
+
+- **Who / Tool:** Nguyễn Nhật Vy / Claude Code, Claude Opus 5.5.
+- **Request:** the [brief](../../../brief/entries/pa5/2026-12-20T21-41-vy-pa5-hand-in.md) (`34f406e3`). It covers the "What you hand in" and "What is scored" parts of the PA#5 rubric:
+  - the PA#5 self-assessment;
+  - the final gate run on a fresh clone;
+  - the CI screenshot;
+  - the logs;
+  - then, on Vy's "push", the pull request for Hằng and Yến.
+- **Changed:**
+  - `75ad1ba5` — `AI-LOG.md` and `brief.md` rebuilt from the entries. This rebuild was not in the brief's order. It is here because the gate `npm run logs:check` fails on any commit whose built logs are behind the entries, so the final run needed a commit where they match. The last commit of the branch is still a rebuild.
+  - `bccf939d` — `SELF_ASSESSMENT_REPORT.md` is now the PA#5 one: six rows, total 100, zip name `23120192-23120193-23120201_100.zip`, and a "What we did not manage" list. Its head points to tag `pa4` for the PA#4 version. The draft says at its top that it was superseded. Rows 2 and 4 were brought up to date:
+    - row 2: the final run;
+    - row 4: 257 PA#4 entries at the hand-in plus one; the PA#2 and PA#3 parts identical to the PA#3 and PA#4 hand-ins; the PA#4 part identical to the `pa4` one plus the tag-and-zip entry; log commits on 19 days; entries per member by heading.
+  - `08c6591b` — `checks/gates-final.txt`: every gate command of `HARNESS.md` §3 on a fresh GitHub clone with `vy/pa5` at `75ad1ba5` fetched in. It ran in `node:22` (Debian 12, Node 22.24.0) with `postgres:17` in Docker. The header gives the commit, time, system, who ran it and the two differences from §3 (the database host name and `UPLOAD_DIR`). The 90 non-text bytes of a JPEG answer that the checker quotes on two lines are written as `\xNN`.
+  - `bb592f5c` — `checks/ci-runs.png`, taken by Vy: the Actions page filtered to `actor:liberosis121 event:pull_request`, page 1. It shows 25 runs:
+    - 4 green PA#3 runs of 2 December;
+    - `yen/f4-conversations-admin` red in CI #566 and #571 (8 December, step *Server tests*), green in #581 at 22:34;
+    - `yen/r9-reminder-mail` red in #573, green in #588;
+    - PA#4 runs up to 17 December.
+  - `cf6bbf54` — `HARNESS.md`:
+    - §2: the final run, its commit, why later commits do not change any gate's result, and what the screenshot shows.
+    - §3: the leftover sentence "The output on the `final` tag…" moved out of the Windows bullet.
+  - Not changed: code, tests, contract, seed, gate configuration.
+- **Rejected:** nothing.
+- **Went wrong → caught by → told it:**
+  - **Commit order.** The brief's order had no rebuild before the gate run. `logs:check` would have been red on the run's commit. Caught by Claude Code before the run, from how the build check works. One extra rebuild commit was added, and Vy is told here and in the reply.
+  - **A wrong "identical".** The first comparison of the AI-LOG parts with the `pa4` version reported the PA#4 part identical. The cut used the first "## PA#5" anywhere in the file, not the heading at the start of a line. Caught by Claude Code when the new tag-and-zip entry did not show in it. The comparison was repeated, anchored at the headings. Result: one hunk, the added entry, 0 lines removed. That is what SAR row 4 says.
+  - **A misplaced sentence from `10b07e9d`.** That commit left "The output on the `final` tag is in `checks/gates-final.txt`." at the end of the Windows bullet in §3. Caught by Claude Code when looking for every mention of the two files for step 4. The sentence was moved and corrected in `cf6bbf54`.
+  - Vy read the three items above and agreed, with nothing to add.
+- **Checks:**
+  - By Claude Code:
+    - Docker Desktop was started for the run. The containers `gs-gf-run` and `gs-gf-pg` were removed with their volumes, and the network `gs-gf` was removed after it.
+    - Gate results in `gates-final.txt`:
+      - formatter and linter exit 0;
+      - runner tests 7/7;
+      - mock and log tests 224/224;
+      - PA#3 mock contracts 162/162;
+      - client build exit 0;
+      - server tests 810/810;
+      - PA#4 Express contracts 18/19 (`gallery.md:444`), exit 1;
+      - `logs:check` matches.
+    - No `JWT_SECRET` or `VNP_HASH_SECRET` value is in the file.
+    - The screenshot was read. Its run numbers and branches match `gh run view`, and the three red runs failed at *Server tests*.
+    - `harness-check.mjs` after the HARNESS change: 107 ids, 0 not found.
+    - `npm run check` exit 0 before each commit.
+  - **Vy checked:** Vy took and saved `checks/ci-runs.png`.
+- **Update (2026-12-20 22:35), caught by Claude Code before the push:** `HARNESS.md` §2 and SAR row 2 said that the commits after `75ad1ba5` add only the report, `gates-final.txt`, the screenshot, entry files and the rebuilt logs. `git diff --name-only 75ad1ba5 HEAD` also lists `HARNESS.md` and the SAR draft. Both are Markdown, which Prettier ignores and no gate reads, so the claim about the gates holds, but the list was incomplete. Corrected in `dfd5a319`.
+- **Update (2026-12-20 22:59), the check before the push** (Vy, 22:45: "bạn phải check thật kĩ k còn lỗi nào mới push nhé, nhớ nói rõ là đây là pa5 tránh mấy bạn tưởng pa4"). Claude Code checked the whole branch.
+  - **Found and fixed.**
+    - `d144510d`: SAR row 1 said "one timeline row each" for 22 `AGENTS.md` commits, but there are 21 rows, one naming the same change on two branches. Row 6 did not say its count is taken at `e71f7ffd`; the count at the head is 789 harness commits with the same 54 that change code. The checks README named `a061798` as the PA#3 hand-in commit without saying it is only in the PA#3 zip: the head of `vy/pa3-submission`, three commits on `6a8d3116` never pushed, so absent from GitHub.
+    - `cdb64677`: `harness-check.mjs` run again on a fresh GitHub clone with `vy/pa5` at `d144510d`: 107 of 107, so SAR row 2 and the README say 107 instead of 106.
+    - `02deddf3`: the files changed after the final gate run are now described by kind, and `git diff --name-only 75ad1ba5` lists no other kind.
+  - **Went wrong → caught by → told it.** Vy's message changed files, so it belonged in the brief before the work. It was added at 22:58 (`1a3c01a0`), after the three commits above. Caught by Claude Code while writing this Update.
+  - **Checks by Claude Code.**
+    - 46 relative links in the PA#5 documents and entries: 0 broken.
+    - 76 commit ids in the SAR, the checks README and the new entries: all found and reachable, except `a061798` (explained above) and the tag object `bf570596`.
+    - 39 commits of the branch: author Nguyễn Nhật Vy only, 0 `Co-authored-by` or "Generated with" lines, 0 vague messages.
+    - 7 secret values from `marking.env` and three local `server/.env` files: 0 found in the branch diff.
+    - On the fresh clone: `logs:check` matches, `npm run check` passes, root tests 224/224.
+
 <!-- ai-log:pa5:end -->

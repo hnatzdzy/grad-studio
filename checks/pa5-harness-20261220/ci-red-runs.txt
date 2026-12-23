@@ -1,0 +1,268 @@
+# Every red CI run up to 19 December 2026: date, run id, the step(s) that failed (gh run view --json jobs). 267 runs.
+2026-11-25 45572959918 Client build
+2026-11-25 45573119187 Client build
+2026-11-26 45826998719 Contract check
+2026-11-26 45828254043 Contract check
+2026-11-26 45831406204 Contract check
+2026-11-26 45833981369 Contract check
+2026-11-26 45834040940 Contract check
+2026-11-26 45834071646 Contract check
+2026-11-26 45834298189 Contract check
+2026-11-26 45834310341 Contract check
+2026-11-26 45856903910 Contract check
+2026-11-26 45856913366 Contract check
+2026-11-26 45857164694 Contract check
+2026-11-26 45857175532 Contract check
+2026-11-27 45974958097 Contract check
+2026-11-27 45977873705 Contract check
+2026-11-27 45978589497 Contract check
+2026-11-27 45981091825 Contract check
+2026-11-27 46004322886 Contract check
+2026-11-27 46010247780 Contract check
+2026-11-27 46013754274 Contract check
+2026-11-27 46013916502 Contract check
+2026-11-27 46021659657 Contract check
+2026-11-27 46023216860 Contract check
+2026-11-27 46026665317 Contract check
+2026-11-27 46032522068 Contract check
+2026-11-27 46034652374 Contract check
+2026-11-28 46096784747 Contract check
+2026-11-28 46103591413 Contract check
+2026-11-28 46125339455 Contract check
+2026-11-28 46133660610 Contract check
+2026-11-28 46135230349 Contract check
+2026-11-28 46157618234 Contract check
+2026-11-28 46168803726 Contract check
+2026-11-28 46168811922 Contract check
+2026-12-05 47547839110 Contract check
+2026-12-07 47763774024 Server tests
+2026-12-08 48016082940 Contract check
+2026-12-08 48016092567 Contract check
+2026-12-08 48016147662 Server tests
+2026-12-08 48016157399 Server tests
+2026-12-08 48019682967 Server tests
+2026-12-08 48019691217 Server tests
+2026-12-08 48019731941 Server tests
+2026-12-08 48019782134 Server tests
+2026-12-08 48022254621 Server tests
+2026-12-08 48057488246 Server tests; PA4 Express contracts with fresh seed and server per file
+2026-12-08 48057910039 Server tests; PA4 Express contracts with fresh seed and server per file
+2026-12-08 48058063411 Contract check
+2026-12-08 48058066355 Contract check
+2026-12-08 48096294429 Contract check
+2026-12-08 48096302359 Contract check
+2026-12-08 48109473214 Server tests; PA4 Express contracts with fresh seed and server per file
+2026-12-08 48109495238 Server tests; PA4 Express contracts with fresh seed and server per file
+2026-12-09 48213116681 Server tests; PA4 Express contracts with fresh seed and server per file
+2026-12-09 48214913949 Server tests; PA4 Express contracts with fresh seed and server per file
+2026-12-09 48263337045 PA4 Express contracts with fresh seed and server per file
+2026-12-09 48263380039 PA4 Express contracts with fresh seed and server per file
+2026-12-09 48267764460 Server tests; PA4 Express contracts with fresh seed and server per file
+2026-12-09 48310451549 PA4 Express contracts with fresh seed and server per file
+2026-12-09 48317086816 Contract check
+2026-12-09 48317096222 Contract check
+2026-12-09 48337665024 Contract check
+2026-12-09 48337678918 Contract check
+2026-12-09 48341458553 Contract check
+2026-12-09 48341478002 Contract check
+2026-12-09 48354516785 PA4 Express contracts with fresh seed and server per file
+2026-12-09 48359586354 PA4 Express contracts with fresh seed and server per file
+2026-12-09 48359586555 PA4 Express contracts with fresh seed and server per file
+2026-12-10 48463755790 PA4 Express contracts with fresh seed and server per file
+2026-12-10 48463760866 PA4 Express contracts with fresh seed and server per file
+2026-12-10 48479194443 Contract check
+2026-12-10 48479199088 Contract check
+2026-12-10 48483477168 PA4 Express contracts with fresh seed and server per file
+2026-12-10 48483484251 PA4 Express contracts with fresh seed and server per file
+2026-12-10 48511224380 PA4 Express contracts with fresh seed and server per file
+2026-12-10 48511230224 PA4 Express contracts with fresh seed and server per file
+2026-12-10 48537593568 PA4 Express contracts with fresh seed and server per file
+2026-12-10 48537603104 PA4 Express contracts with fresh seed and server per file
+2026-12-10 48540614791 PA4 Express contracts with fresh seed and server per file
+2026-12-10 48546737086 PA4 Express contracts with fresh seed and server per file
+2026-12-10 48575108092 Contract check
+2026-12-10 48575130511 Contract check
+2026-12-10 48585949551 PA4 Express contracts with fresh seed and server per file
+2026-12-10 48585957060 PA4 Express contracts with fresh seed and server per file
+2026-12-10 48590270147 PA4 Express contracts with fresh seed and server per file
+2026-12-10 48599046029 PA4 Express contracts with fresh seed and server per file
+2026-12-10 48606316389 PA4 Express contracts with fresh seed and server per file
+2026-12-10 48606320229 PA4 Express contracts with fresh seed and server per file
+2026-12-10 48606815527 PA4 Express contracts with fresh seed and server per file
+2026-12-11 48695719227 PA4 Express contracts with fresh seed and server per file
+2026-12-11 48709442385 PA4 Express contracts with fresh seed and server per file
+2026-12-11 48709448723 PA4 Express contracts with fresh seed and server per file
+2026-12-11 48717593076 PA4 Express contracts with fresh seed and server per file
+2026-12-11 48722006731 PA4 Express contracts with fresh seed and server per file
+2026-12-11 48723893907 PA4 Express contracts with fresh seed and server per file
+2026-12-11 48723958644 PA4 Express contracts with fresh seed and server per file
+2026-12-11 48737320667 PA4 Express contracts with fresh seed and server per file
+2026-12-11 48737319814 PA4 Express contracts with fresh seed and server per file
+2026-12-11 48743908533 PA4 Express contracts with fresh seed and server per file
+2026-12-11 48754145928 PA4 Express contracts with fresh seed and server per file
+2026-12-11 48768809571 PA4 Express contracts with fresh seed and server per file
+2026-12-11 48822202596 PA4 Express contracts with fresh seed and server per file
+2026-12-11 48831083026 PA4 Express contracts with fresh seed and server per file
+2026-12-11 48835032462 PA4 Express contracts with fresh seed and server per file
+2026-12-11 48835518171 PA4 Express contracts with fresh seed and server per file
+2026-12-12 48937717568 PA4 Express contracts with fresh seed and server per file
+2026-12-12 48970972339 PA4 Express contracts with fresh seed and server per file
+2026-12-12 48970977636 PA4 Express contracts with fresh seed and server per file
+2026-12-12 49003864609 PA4 Express contracts with fresh seed and server per file
+2026-12-12 49009410377 PA4 Express contracts with fresh seed and server per file
+2026-12-13 49057354011 PA4 Express contracts with fresh seed and server per file
+2026-12-13 49057591501 PA4 Express contracts with fresh seed and server per file
+2026-12-13 49057592163 PA4 Express contracts with fresh seed and server per file
+2026-12-13 49058157796 PA4 Express contracts with fresh seed and server per file
+2026-12-13 49059410501 PA4 Express contracts with fresh seed and server per file
+2026-12-13 49059415976 PA4 Express contracts with fresh seed and server per file
+2026-12-13 49059421173 PA4 Express contracts with fresh seed and server per file
+2026-12-13 49060467767 PA4 Express contracts with fresh seed and server per file
+2026-12-13 49064301978 PA4 Express contracts with fresh seed and server per file
+2026-12-13 49074527293 PA4 Express contracts with fresh seed and server per file
+2026-12-13 49074728182 PA4 Express contracts with fresh seed and server per file
+2026-12-13 49080856408 PA4 Express contracts with fresh seed and server per file
+2026-12-13 49080860549 PA4 Express contracts with fresh seed and server per file
+2026-12-13 49084111865 PA4 Express contracts with fresh seed and server per file
+2026-12-13 49084116097 PA4 Express contracts with fresh seed and server per file
+2026-12-13 49099334015 PA4 Express contracts with fresh seed and server per file
+2026-12-13 49112440832 PA4 Express contracts with fresh seed and server per file
+2026-12-13 49112444739 PA4 Express contracts with fresh seed and server per file
+2026-12-13 49112990505 PA4 Express contracts with fresh seed and server per file
+2026-12-13 49112994511 PA4 Express contracts with fresh seed and server per file
+2026-12-13 49122818508 PA4 Express contracts with fresh seed and server per file
+2026-12-13 49122822842 PA4 Express contracts with fresh seed and server per file
+2026-12-13 49124758723 PA4 Express contracts with fresh seed and server per file
+2026-12-13 49124765039 PA4 Express contracts with fresh seed and server per file
+2026-12-13 49126724709 PA4 Express contracts with fresh seed and server per file
+2026-12-13 49126730614 PA4 Express contracts with fresh seed and server per file
+2026-12-13 49130175048 Server tests; PA4 Express contracts with fresh seed and server per file
+2026-12-13 49130207291 Server tests; PA4 Express contracts with fresh seed and server per file
+2026-12-13 49145531366 PA4 Express contracts with fresh seed and server per file
+2026-12-13 49145536393 PA4 Express contracts with fresh seed and server per file
+2026-12-13 49149441848 PA4 Express contracts with fresh seed and server per file
+2026-12-13 49149447596 PA4 Express contracts with fresh seed and server per file
+2026-12-14 49217593846 PA4 Express contracts with fresh seed and server per file
+2026-12-14 49217856021 PA4 Express contracts with fresh seed and server per file
+2026-12-14 49228709646 PA4 Express contracts with fresh seed and server per file
+2026-12-14 49230265317 PA4 Express contracts with fresh seed and server per file
+2026-12-14 49231357598 PA4 Express contracts with fresh seed and server per file
+2026-12-14 49233467416 PA4 Express contracts with fresh seed and server per file
+2026-12-14 49286915855 PA4 Express contracts with fresh seed and server per file
+2026-12-14 49288150071 PA4 Express contracts with fresh seed and server per file
+2026-12-14 49288886895 PA4 Express contracts with fresh seed and server per file
+2026-12-14 49289211296 PA4 Express contracts with fresh seed and server per file
+2026-12-14 49289215890 PA4 Express contracts with fresh seed and server per file
+2026-12-14 49305930036 PA4 Express contracts with fresh seed and server per file
+2026-12-14 49305943782 PA4 Express contracts with fresh seed and server per file
+2026-12-14 49329948387 PA4 Express contracts with fresh seed and server per file
+2026-12-14 49329963401 PA4 Express contracts with fresh seed and server per file
+2026-12-14 49330581954 PA4 Express contracts with fresh seed and server per file
+2026-12-14 49330604397 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49438928141 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49438938291 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49453515074 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49453523120 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49468897085 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49468906727 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49497005741 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49497064308 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49499009716 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49499044593 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49500927513 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49500936629 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49501179449 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49501186814 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49502481222 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49502490334 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49502762909 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49539889740 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49539897517 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49547363926 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49547377451 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49549768140 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49555514475 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49555527010 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49555903129 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49558423141 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49558439684 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49559859418 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49559876828 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49568898739 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49568921884 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49572821960 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49573127988 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49573151425 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49573184882 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49578287758 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49578908021 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49582474697 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49590839415 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49590923248 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49593225798 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49604302306 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49604683935 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49605468236 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49605485476 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49610401901 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49610412813 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49611630968 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49612903411 PA4 Express contracts with fresh seed and server per file
+2026-12-15 49612913611 PA4 Express contracts with fresh seed and server per file
+2026-12-16 49701882049 PA4 Express contracts with fresh seed and server per file
+2026-12-16 49707131804 PA4 Express contracts with fresh seed and server per file
+2026-12-16 49707141907 PA4 Express contracts with fresh seed and server per file
+2026-12-16 49708090308 PA4 Express contracts with fresh seed and server per file
+2026-12-16 49708098857 PA4 Express contracts with fresh seed and server per file
+2026-12-16 49711886576 PA4 Express contracts with fresh seed and server per file
+2026-12-16 49711954400 PA4 Express contracts with fresh seed and server per file
+2026-12-16 49715616585 PA4 Express contracts with fresh seed and server per file
+2026-12-16 49717144159 PA4 Express contracts with fresh seed and server per file
+2026-12-16 49719723159 PA4 Express contracts with fresh seed and server per file
+2026-12-16 49720412759 PA4 Express contracts with fresh seed and server per file
+2026-12-16 49721926367 PA4 Express contracts with fresh seed and server per file
+2026-12-16 49721968901 PA4 Express contracts with fresh seed and server per file
+2026-12-16 49725496802 PA4 Express contracts with fresh seed and server per file
+2026-12-16 49727716450 PA4 Express contracts with fresh seed and server per file
+2026-12-16 49727723569 PA4 Express contracts with fresh seed and server per file
+2026-12-16 49730877730 PA4 Express contracts with fresh seed and server per file
+2026-12-16 49730885305 PA4 Express contracts with fresh seed and server per file
+2026-12-16 49749771289 PA4 Express contracts with fresh seed and server per file
+2026-12-16 49749782352 PA4 Express contracts with fresh seed and server per file
+2026-12-16 49756995570 PA4 Express contracts with fresh seed and server per file
+2026-12-16 49757005659 PA4 Express contracts with fresh seed and server per file
+2026-12-16 49764556479 PA4 Express contracts with fresh seed and server per file
+2026-12-16 49764567909 PA4 Express contracts with fresh seed and server per file
+2026-12-16 49782200500 PA4 Express contracts with fresh seed and server per file
+2026-12-16 49784460899 PA4 Express contracts with fresh seed and server per file
+2026-12-16 49784472108 PA4 Express contracts with fresh seed and server per file
+2026-12-16 49797636329 PA4 Express contracts with fresh seed and server per file
+2026-12-16 49869367826 PA4 Express contracts with fresh seed and server per file; Mock tests
+2026-12-16 49869460814 Mock tests; PA4 Express contracts with fresh seed and server per file
+2026-12-17 49970887175 PA4 Express contracts with fresh seed and server per file; Mock tests
+2026-12-17 49970895676 Mock tests; PA4 Express contracts with fresh seed and server per file
+2026-12-17 49973889299 PA4 Express contracts with fresh seed and server per file
+2026-12-17 49973896467 PA4 Express contracts with fresh seed and server per file
+2026-12-17 50001228926 PA4 Express contracts with fresh seed and server per file
+2026-12-17 50001240599 PA4 Express contracts with fresh seed and server per file
+2026-12-17 50025071933 PA4 Express contracts with fresh seed and server per file
+2026-12-17 50025087183 PA4 Express contracts with fresh seed and server per file
+2026-12-17 50025792294 PA4 Express contracts with fresh seed and server per file
+2026-12-17 50053381100 PA4 Express contracts with fresh seed and server per file
+2026-12-17 50053467597 PA4 Express contracts with fresh seed and server per file
+2026-12-17 50068374030 PA4 Express contracts with fresh seed and server per file
+2026-12-17 50068387788 PA4 Express contracts with fresh seed and server per file
+2026-12-17 50074878969 PA4 Express contracts with fresh seed and server per file
+2026-12-17 50074898694 PA4 Express contracts with fresh seed and server per file
+2026-12-17 50086760571 PA4 Express contracts with fresh seed and server per file
+2026-12-17 50086775116 PA4 Express contracts with fresh seed and server per file
+2026-12-17 50093405663 PA4 Express contracts with fresh seed and server per file
+2026-12-18 50327849127 PA4 Express contracts with fresh seed and server per file
+2026-12-18 50328071544 PA4 Express contracts with fresh seed and server per file
+2026-12-19 50445918598 PA4 Express contracts with fresh seed and server per file
+2026-12-19 50445922322 PA4 Express contracts with fresh seed and server per file
+2026-12-19 50453419098 PA4 Express contracts with fresh seed and server per file
+2026-12-19 50453424000 PA4 Express contracts with fresh seed and server per file
+2026-12-19 50459018856 PA4 Express contracts with fresh seed and server per file
+2026-12-19 50459024437 PA4 Express contracts with fresh seed and server per file
+2026-12-19 50462759296 PA4 Express contracts with fresh seed and server per file
