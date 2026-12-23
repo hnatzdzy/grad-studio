@@ -9,7 +9,6 @@ import { HERO_SLIDES } from './homeAssets.js';
 // A focused or selected dot pauses until the user explicitly resumes playback.
 // Under reduced motion the slides start paused, without zoom or parallax; the dots and
 // the play button still work.
-const SLIDE_MS = 6000;
 
 const VALUES = [
   'Tư vấn trực tiếp trên web',
@@ -34,10 +33,9 @@ function Check() {
 export default function HomeHero() {
   const reduced = useReducedMotion();
   const layer = useRef(null);
-  const startedAt = useRef(0);
   const [slide, setSlide] = useState({ active: 0, previous: null });
   const [playing, setPlaying] = useState(() => !reduced);
-  const [elapsed, setElapsed] = useState(0);
+  const [selection, setSelection] = useState(0);
 
   // Pause on a new request for less motion. Only the play button can restart it.
   const [previousReduced, setPreviousReduced] = useState(reduced);
@@ -67,32 +65,23 @@ export default function HomeHero() {
     };
   }, [reduced]);
 
+  const pause = () => setPlaying(false);
+
   const show = (next) => {
-    setPlaying(false);
+    pause();
     setSlide((current) =>
       current.active === next ? current : { active: next, previous: current.active },
     );
-    setElapsed(0);
+    // Restart the progress animation even when reselecting the current photo.
+    setSelection((value) => value + 1);
   };
 
-  useEffect(() => {
-    if (!playing) return undefined;
-    startedAt.current = performance.now();
-    const timer = window.setTimeout(() => {
-      setSlide((current) => ({
-        active: (current.active + 1) % HERO_SLIDES.length,
-        previous: current.active,
-      }));
-      setElapsed(0);
-    }, SLIDE_MS - elapsed);
-    return () => window.clearTimeout(timer);
-  }, [playing, slide.active, elapsed]);
-
-  // Freezes the elapsed time of the current slide, so play continues where it stopped.
-  const pause = () => {
-    if (!playing) return;
-    setElapsed((e) => Math.min(SLIDE_MS, e + performance.now() - startedAt.current));
-    setPlaying(false);
+  // The progress animation is the only clock, including after a motion preference change.
+  const advance = () => {
+    setSlide((current) => ({
+      active: (current.active + 1) % HERO_SLIDES.length,
+      previous: current.active,
+    }));
   };
 
   return (
@@ -180,9 +169,9 @@ export default function HomeHero() {
               <span className="f1-hero-dot-track">
                 {i === slide.active && (
                   <span
-                    key={`${slide.active}-${elapsed}`}
+                    key={selection}
                     className={`f1-hero-dot-fill${playing ? '' : ' is-paused'}`}
-                    style={{ animationDelay: `-${elapsed}ms` }}
+                    onAnimationEnd={advance}
                   />
                 )}
               </span>
