@@ -10396,6 +10396,24 @@ New test names:
   - Not checked: the size limit of the hand-in. The zip is about 666 MB; `.git` is 381 MB, and the tracked `checks/` and `screenshots/` are about 260 MB. The assignment names no limit.
   - **Vy checked:** Vy looked at the tag `pa4` on GitHub.
 
+### 2026-12-22 02:39 — Vy — Apply PA3 feedback to PA4
+
+- **Who / Tool:** Nguyễn Nhật Vy · Codex, GPT-6.
+- **Request:** See `docs/brief/entries/pa4/2026-12-22T02-36-vy-pa3-feedback.md` (7b134c61). Hằng was notified by email before editing F1/F3.
+- **Changed:** 2561f8eb lists seeded routes in `FRONTEND.md`. b17a6ad8 updates that walkthrough, `client/src/assets/home/README.md` and `client/src/components/catalogue/{HomeHero.jsx,catalogue.css}` for visible playback controls. 40cebc3a names the failed catalogue load in `client/src/pages/customer/BookingRequestPage.jsx`.
+- **Rejected:** No router or API edits. The seeded URLs already work.
+- **Went wrong → caught by → told it:** Codex committed the routes and hero before the brief. Checking `docs/ai-log/README.md` step 5 and Git history exposed the ordering mistake. Codex recorded the request separately without rewriting history. The first browser script expected /lich-chup after login and timed out on /. Codex checked sign-in before opening the target URLs directly. No human correction recorded.
+- **Checks:** Codex ran npm run check before each commit, root tests (224 passed), server tests on isolated PostgreSQL 17 (810 passed), client build and Chrome at 360/768/1280. Linh opened and reloaded both mock URLs. Hero measured 44 × 44 before focus. Tested touch, Tab, Space, Enter, reduced motion and accessibility tree. Catalogue slow, error and empty modes passed. Simulated package validation and catalogue errors preserved draft text and time on retry. Express served GS-1024 and /yeu-cau. No human verification reported.
+
+### 2026-12-22 02:47 — Vy — Walk the corrected screens and ask for team review
+
+- **Who / Tool:** Nguyễn Nhật Vy · Codex, GPT-6.
+- **Request:** See `docs/brief/entries/pa4/2026-12-22T02-45-vy-feedback-review.md` (870b8dec).
+- **Changed:** Review evidence in `screenshots/hero-play-360.png` and `screenshots/booking-request-error-360.png` for b17a6ad8 and 40cebc3a. No application or test changes in this review.
+- **Rejected:** Nothing.
+- **Went wrong → caught by → told it:** Nothing went wrong during this walkthrough.
+- **Checks:** Codex rebuilt the client and used Chrome with the mock at 360, 768 and 1280 px. Linh navigated from home through the package list and Premium details to the preselected request form. Both pay-9005 links opened and reloaded. The playback button measured 44 × 44 before focus. Touch, keyboard, reduced motion, landmarks, horizontal overflow and catalogue slow/error/empty/normal recovery checked. Simulated validation and service errors confirmed the draft text and time survived retry. Human review pending.
+
 <!-- ai-log:pa4:end -->
 
 ## PA#5 — Harness and AI dossier
@@ -10604,5 +10622,144 @@ New test names:
     - 39 commits of the branch: author Nguyễn Nhật Vy only, 0 `Co-authored-by` or "Generated with" lines, 0 vague messages.
     - 7 secret values from `marking.env` and three local `server/.env` files: 0 found in the branch diff.
     - On the fresh clone: `logs:check` matches, `npm run check` passes, root tests 224/224.
+
+### 2026-12-21 17:26 — Yến — PA#5 review
+
+- **Who / Tool:** Trần Kim Yến (liberosis121) · OpenAI Codex (GPT-6), using PowerShell, Git, Git Bash, GitHub CLI and Node.js.
+- **Request:** Vy’s review instructions in [PR #111](https://github.com/hnatzdzy/grad-studio/pull/111), quoted verbatim:
+
+```text
+1. **Đọc hết `HARNESS.md` và `SELF_ASSESSMENT_REPORT.md`.** Ở PA#6 thầy sẽ hỏi từng người về các dòng trong đó (commit nào, incident nào, dòng nào của rules file). Chỗ nào chưa hiểu hoặc thấy sai thì comment ngay trên PR.
+2. **Mỗi bạn viết một entry review** trong `docs/ai-log/entries/pa5/`, tên file kiểu `2026-12-2xTHH-MM-<tên>-pa5-review.md`. Ghi `Tool: none` nếu tự đọc bằng tay; ghi Request, Checked (đã đọc gì, kiểm gì), Went wrong (nếu thấy lỗi). Commit thẳng vào nhánh `vy/pa5`.
+3. Sau khi có đủ entry của hai bạn, Vy sẽ chạy `npm run logs:build` thêm một lần rồi mới merge.
+4. **Merge bằng merge commit** (không squash, không rebase).
+```
+
+- **Changed:** Only `docs/ai-log/entries/pa5/2026-12-21T17-26-yen-pa5-review.md` on `vy/pa5`. Reviewed `684edcddd90cc5a25a83fba7c4d9b3569c429954` before adding this entry. The entry commit is separate from the revision reviewed.
+- **Rejected:** No edits to Vy’s dossier or the gates. Kept the historical failures visible. The PA#4 exception and earlier HTTP evidence cannot establish approval for this PR.
+- **Went wrong → caught by → told it:** In a Git Bash check against an unused local port, the mock runner failed (0/162, exit 1) but successful cleanup with `kill %1` returned 0. Saving the status as in `.github/workflows/ci.yml:35–41` returned 1. Flagged the command in `HARNESS.md:80` for Vy. Git history also places the PA#3 contract step at `ef23058e`, mock script/CI at `85667850`/`9f1f952f`, log tests at `310a4433` and runner CI at `b131dcee` before the glob in `d64cf2a8`. Run 48737320667 started on 11 December at 14:33:35 UTC+7. The team decision on #84 was on 12 December.
+- **Checks:** Codex performed the following checks for Yến. Yến supplied her own conditional JPEG decision. No manual test run by Yến is claimed.
+  - Read the PA#5 rubric, all seven HARNESS sections, all six SAR rows and the gaps. The claims add to 100 (15 + 25 + 25 + 20 + 10 + 5). Compared the 34 changed files with `pa4` (`1fb2d642`, also origin/main). No application, contract, seed, test or workflow changes. Checked the rules on both revisions, the plan, log guide and templates.
+  - Checked the gate history, archived red results and selected Actions logs. Prettier rejected the A2 JSON from `dcb4b0fe` and accepted `8a7be828`. The ESLint failure was recorded locally in `7e9f4c87`. Verified the F4 and R9 red/green runs in the screenshot against Actions. Traced the five fixes through `909518a`/`5945922e`, `69c2bc8`, `93c7073`, `ad9054a` and `b48e3d1a`.
+  - Reran the dossier scripts for commit references and mixed commits. All 107 references resolved, with 22 AGENTS changes in 21 rows. The script counted 54 mixed commits out of 792 here (775 total at the recorded snapshot). It excludes runner tests under `checks/`, e.g. `8a08d212` also changed an R8 test. The rubric allows 2–4 for mixed history.
+  - Compared log headings and the diff against `pa4`. PA#2–3 are unchanged. PA#3 has 17 backward date transitions among ISO-dated headings, including lines 1211/1221. Counted 100 PA#3 and 69 PA#4 headings for Yến. Checked ownership, sampled A2, R9 and R7 commits, and read the database guard, sandbox restrictions and human check records. The 19 December walk credits Claude Code with running reminders into Mailpit and Vy with checking the result (`checks/pa4-final-walk-20261219/README.md:44`).
+  - The pre-commit `npm run check` passed (Prettier and ESLint). Before adding this file, `npm run logs:check` matched and `npm test` passed 224/224. On Windows, `node --test checks/*.test.mjs` passed 6/7 with the documented `null !== 'SIGTERM'` at `checks/contract-execution.test.mjs:40`.
+  - Read push [50647735505](https://github.com/hnatzdzy/grad-studio/actions/runs/50647735505) and PR [50647741218](https://github.com/hnatzdzy/grad-studio/actions/runs/50647741218) logs for the reviewed SHA. Both had green gates (7/7 runner, 162/162 mock examples, 224/224 root tests, build passed), 810/810 server tests and **backend FAIL**. Strict contracts passed 215/216 examples in 18/19 passing files. Only `gallery.md:444`, `GET /api/previews/ph-GS-1020-001`, failed with expected/actual 200/200 and JPEG bytes against an example with no body.
+- **Not checked yet:** Fresh HTTP access, headers and bytes on the final SHA, full fresh-clone gates on `final`, the submitted zip and demo. `checks/gates-final.txt:3` records the run by Claude Code for Vy at `75ad1ba5`. The historical secret scan and PA#3 zip comparison are the dossier’s results. I did not repeat them or compare the PA#2 zip. Vy will rebuild the logs after both reviews. No approval or merge.
+
+### 2026-12-22 09:42 — Hằng — PA#5 review
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng, Claude Code (Claude Opus 5.5) for the review checks of 21 December and Claude Code (Claude Opus 5.6) for this entry; OpenAI Codex (`gpt-6-astra`, VS Code extension) for the cross-check and the posted comment. The three model names are read from the tools' own session logs on Hằng's laptop.
+- **When:** the review took place on **21 December 2026** (Claude's checks 10:20–10:32, comment posted 10:38, UTC+7). This entry was written on 22 December, at the time in its heading, after Vy asked each reviewer for one.
+- **Request:** two excerpts, verbatim. The full requests are longer and are not in `brief.md`.
+
+> 21/12: "Tôi giao bạn review độc lập PR #111 của GradStudio cho PA#5 — Harness and AI dossier […] Lần này chỉ review và báo cáo. Tôi chưa cho phép sửa repo, commit, push, COMMENT, Approve, merge, tag hoặc nộp bài."
+>
+> 22/12: "Tôi đồng ý viết entry review theo đề nghị của Vy. Lần này chỉ cho phép tạo file entry trong docs/ai-log/entries/pa5/ trên bản làm việc theo vy/pa5; chưa commit, push hoặc chạy logs:build."
+
+- **Changed:** this file only. The review itself changed nothing in the repository. Reviewed `684edcddd90cc5a25a83fba7c4d9b3569c429954` against `1fb2d6423c218d1d6003b3f7a7f7f0f17ffd2b6c` (tag `pa4`). `74bb053dd7cf9cbfd36596228486389ae94443b0`, the head when this entry was written, adds only Yến's entry.
+- **Who did what:** Claude ran the checks below and wrote a report. Codex compared the source, the diff, the history and the evidence with that report, and posted [the comment to Vy](https://github.com/hnatzdzy/grad-studio/pull/111#issuecomment-7900763996) after Hằng allowed it. CI ran on GitHub. Hằng decided what to send. No test run, manual check, full reading of the dossier or demo by Hằng is claimed.
+- **Rejected:** wording of Claude's report that went further than its evidence, not repeated here:
+  - that the mock contract line of `HARNESS.md` §3 can never fail. It hides the runner's failure when `kill %1` succeeds;
+  - that the red JPEG example costs no marks. The rubric accepts a failing gate when `HARNESS.md` names exactly what fails and why; the mark is the lecturer's decision.
+- **Went wrong → caught by → told it:** found in the dossier and sent to Vy. None is fixed at `74bb053d`.
+  - `HARNESS.md:80`, PA#3 mock contracts → Claude pointed the runner at a port with no server: 0/162 examples passed and the whole line still exited 0. The form used in CI keeps the runner's status → asked Vy to write the command that way, with no change to the workflow or the runner.
+  - `HARNESS.md:25–27`, column *Added* → opening the commits: `efbda0fa` has only a comment about the contract check, the step came in `ef23058e` (26/11); `npm test` came in `85667850` and its CI step in `9f1f952f` (27/11), the log build tests in `310a4433` (04/12); the runner tests were already a CI step in `b131dcee`, before the glob of `d64cf2a8` → asked Vy to correct the commits.
+  - `HARNESS.md:30`, date of run 48737320667 → Actions shows 11 December, 14:33 (UTC+7), not 12 December → asked Vy to separate the run from the team's decision of 12 December.
+  - `checks/gates-final.txt` was run at `75ad1ba5` → its own header → asked Vy to run the gates on the final commit after the last rebuild and to agree how the evidence, the tag `final`, the zip and the PA#6 build stay on one commit.
+- **Also noted, not in the comment:**
+  - Incident 1 (port 4000) is told in `AI-LOG.md:549`. `5945922e` adds `docs/api/README.md` as a new file, so its diff does not show a change from 4000 to 3001.
+  - ESLint and `logs:check` have a recorded red run only locally, and the dossier says so. This is not in itself against the rubric.
+  - `commit-mix-check.mjs` counts `server/test/` and `mock/test/` as code, not as harness. Run again at `684edcdd`, it gives 54 mixed commits out of 792 harness commits.
+- **Checks:** by Claude on 21 December, on a fresh clone at `684edcdd`, Windows 11, Node 22.20.0:
+  - passed: `npm run logs:check`, `npm run format:check`, `npm run lint`, `npm test` (224/224), the PA#3 mock contracts in the form CI uses (162/162), the client build;
+  - failed: `node --test checks/*.test.mjs`, 6/7, with the Windows-only `null !== 'SIGTERM'` that `HARNESS.md` documents;
+  - the pattern part of the secret scan: 2583 commits, 0 matches. It does not show merge diffs or read binary files, and the comparison with real values was not repeated;
+  - the diffs and logs behind the five incidents and the red runs; the PA#2–PA#4 parts of `AI-LOG.md` against tag `pa4`; the move of the old `AGENTS.md` sections.
+  - CI, read by Claude and by Codex: push [50647735505](https://github.com/hnatzdzy/grad-studio/actions/runs/50647735505) and pull request [50647741218](https://github.com/hnatzdzy/grad-studio/actions/runs/50647741218). Job `gates` passed. Job `backend` **failed**: server tests 810/810, strict contracts 215/216. The one failure is `gallery.md:444`, `GET /api/previews/ph-GS-1020-001`, expected and actual status 200, JPEG bytes against an example with no body.
+- **Not checked yet:** server tests and PA#4 contracts on this laptop (they erase the database, which was not allowed); HTTP evidence for the JPEG; `a061798` and the PA#3 zip; the gates, tag, zip and demo of the final commit.
+- **Still open:** Vy's fixes to the four points above and the final log rebuild. Whether the "Temporary PA#4 exception" for the JPEG applies to this pull request needs a decision of the team and evidence on the final SHA. Hằng has neither approved #111 nor agreed to apply the exception to it.
+
+### 2026-12-22 13:50 — Vy — Review follow-up for #112
+
+- **Who / Tool:** Nguyễn Nhật Vy · Codex, GPT-6.
+- **Request:** See `docs/brief/entries/pa5/2026-12-22T13-45-vy-review-112.md` (8423efe3).
+- **Changed:** 213d00cc unifies pause and resume in `HomeHero.jsx` and records the revised decision in `client/src/assets/home/README.md`. 66574be5 explains pending checkout and the paid seed in `FRONTEND.md`.
+- **Rejected:** Automatic restart on blur. Choosing a dot should leave the photo in place until the user resumes it.
+- **Went wrong → caught by → told it:** The prior focus hold stopped the timer while the button still offered Pause. Hằng reported a two-tap restart on #112 and requested one action. The first local capture also lacked its output directory. Codex created it and reran the walk.
+- **Checks:** Codex built the client and walked the mock in Chrome at 360/768/1280. Observed slide advancement after one activation by mouse at all widths, simulated touch and keyboard at 360, including a separate reduced-motion run. Checked accessible button names, landmarks, overflow, Linh’s seeded payment URLs on load and reload, catalogue modes and draft recovery. No physical phone test or human approval claimed. PA#4 submission unchanged.
+
+### 2026-12-22 13:53 — Vy — Review follow-up for #111
+
+- **Who / Tool:** Nguyễn Nhật Vy · Codex, GPT-6.
+- **Request:** See `docs/brief/entries/pa5/2026-12-22T13-45-vy-review-111.md` (641a1f8d).
+- **Changed:** 837374c0 adds omitted commands to `AGENTS.md`. bd37c5d1 corrects the gate timeline, shell command, release procedure and reminder roles in `HARNESS.md` and the expiry reference in `docs/team/KE-HOACH.md`. fe2101d1 distinguishes historical results and pending #112 integration in `SELF_ASSESSMENT_REPORT.md`.
+- **Rejected:** Reusing the result at 75ad1ba5 for changed client code, applying the PA#4 exception without team confirmation, changing the team's claimed total without a decision or rewriting earlier entries.
+- **Went wrong → caught by → told it:** Hằng and Yến reproduced a mock failure masked by shell cleanup and requested the runner's status. Codex checked the revised command with a deliberately unused target port and then with the live mock.
+- **Checks:** In Docker Node 22 the command returned 1 for 0/162 and 0 for 162/162. Codex counted 17 date reversals in 259 dated PA#3 headings and checked the PA#4 entry paths against the tag. The check of generated logs reports both root files stale before the required rebuild. Final gates and member approval remain pending.
+- **Update (2026-12-23):** Hằng and Yến reported AI-assisted reviews on #111. For Hằng, Claude reproduced the masked exit status and Codex checked the result. For Yến, Codex reproduced it in Git Bash and Claude Code assisted in the second round. The reviewers reported these findings, without claiming manual test runs.
+
+### 2026-12-23 13:16 — Vy — Review PR 112 for PA5
+
+- **Who / Tool:** Nguyễn Nhật Vy · Codex, GPT-6.
+- **Request:** See `docs/brief/entries/pa5/2026-12-23T13-08-vy-112-review.md` (0a17298c).
+- **Changed:** 9ee4af11 pauses `HomeHero.jsx` on reduced motion and outlines the selected track in `catalogue.css`. 23c4e45e removes the generic retry suffix in `BookingRequestPage.jsx`. 8c95755d and 863ef9ee correct the routes and F7 walkthrough in `FRONTEND.md`.
+- **Rejected:** Restarting on preference reset would override the visitor's pause. Dropping all API messages would hide specific causes.
+- **Went wrong → caught by → told it:** Yến found an indistinguishable paused slide, continuing autoplay and an incorrect gallery read. Vy requested a persistent marker, pause and Network verification. The external Chrome check assumed vertical stacking at 768 px. The screenshot showed adjacent controls, so Codex checked text rectangles in both axes.
+- **Checks:** Codex built the client, checked Chrome at 360/768/1280, catalogue modes and draft recovery, and verified Linh's paid URLs and pending GS-1024 on mock and isolated Express. W3C Nu checked five rendered pages. Final CI and HTTP evidence goes on #112. No physical phone, live payment or human approval claimed.
+
+### 2026-12-23 18:30 — Vy — Merge main into PA5 after PR 112
+
+- **Who / Tool:** Nguyễn Nhật Vy · Codex, GPT-6.
+- **Request:** See docs/brief/entries/pa5/2026-12-23T18-27-vy-merge-main-111.md (cf6fb6df).
+- **Changed:** 4aaec476 merges origin/main at f44e73bb into vy/pa5, bringing in PR #112 including its hero controls, booking request error, payment notes, screenshots and entry files.
+- **Rejected:** No rebase or squash, preserving the commit IDs referenced by the team.
+- **Went wrong:** The first comparison expected FRONTEND.md to match main in full. Git showed PA5 also retains 116 lines of rules from AGENTS.md. Codex checked the merged document against the predicted merge tree.
+- **Checks:** Codex ran npm run check before the brief and merge commits and npm test on the integrated tree (224/224 passed). Verified ancestry and identical client, server and mock content against main. No manual review claimed.
+
+### 2026-12-23 18:47 — Vy — Review the integrated PA5 dossier for PR 111
+
+- **Who / Tool:** Nguyễn Nhật Vy · Codex, GPT-6.
+- **Request:** See `docs/brief/entries/pa5/2026-12-23T18-38-vy-post-merge-111.md` (6dec0774).
+- **Changed:** 75caa96b appends a dated attribution correction to the 22 December 13:53 entry. a242e677 updates `HARNESS.md` with the integrated client and release checks. 724b4db4 records 4/5 for history and 99/100 overall in `SELF_ASSESSMENT_REPORT.md`.
+- **Rejected:** Treating the old run as release evidence would misidentify its SHA. Rewriting mixed commits would erase the history under review.
+- **Went wrong → caught by → told it:** Hằng and Yến flagged ambiguous attribution and the stale transcript risk. Vy requested a dated correction and separate candidate and tag evidence. The external link check initially stopped at a parenthesis in a filename. Codex corrected its parser and reran it.
+- **Checks:** Codex compared the PA4 tag, counted 54 mixed commits under the existing filters, verified 115 harness references and all 23 rules changes, and rehearsed the log build on a temporary copy. Final automated results belong on #111. The official rebuild and human release checks remain pending.
+
+### 2026-12-23 21:57 — Vy — Follow up on Yến's review of PR 111
+
+- **Who / Tool:** Nguyễn Nhật Vy · Codex, GPT-6.
+- **Request:** See `docs/brief/entries/pa5/2026-12-23T21-49-vy-yen-followup.md` (30b48551) and [Yến’s review](https://github.com/hnatzdzy/grad-studio/pull/111#issuecomment-7994623972). Vy also requested a new PR for Hằng and Yến to review without self-merge.
+- **Changed:** cc7e6a9f advances the slide on animation completion in `HomeHero.jsx`. df2f12de distinguishes Vy’s manual walk from Claude Code’s seed in `HARNESS.md`. b3e46c39 updates the entry counts and slideshow status in `SELF_ASSESSMENT_REPORT.md`.
+- **Rejected:** Restarting a separate timer on resume would ignore progress already shown. Kept the original PA4 record unchanged.
+- **Went wrong → caught by → told it:** Hằng reported an early fill and Yến reproduced it. Vy requested a correction. Chrome measured a 2,238 ms gap after toggling reduced motion. Yến also found the seed attribution ambiguous.
+- **Checks:** Codex compared the 19 December walk record and log, built the client, ran npm test (224/224) and measured 2.3–4.7 ms from animation end to slide change in headless Chrome at 360/768/1280. Keyboard, mouse and simulated touch checked. No physical phone test.
+- **Update (2026-12-23):** In the [review of PR 111](https://github.com/hnatzdzy/grad-studio/pull/111#issuecomment-7994623972), Codex reproduced the early progress-bar fill on Yến’s behalf. Yến reported that result and [clarified who ran the browser check](https://github.com/hnatzdzy/grad-studio/pull/113#issuecomment-7998140967). The earlier wording did not distinguish those roles.
+
+### 2026-12-23 22:57 — Vy — Clarify the slideshow test attribution on PR 113
+
+- **Who / Tool:** Nguyễn Nhật Vy · Codex, GPT-6.
+- **Request:** See `docs/brief/entries/pa5/2026-12-23T22-51-vy-review-113.md` (630da14c).
+- **Changed:** 095614c7 appends a dated clarification to the 21:57 entry. 9bb19e28 corrects `HARNESS.md` §2. c3afd78d updates entry counts in `SELF_ASSESSMENT_REPORT.md`.
+- **Rejected:** Replacing the old entry would remove the original account of the review.
+- **Went wrong → caught by → told it:** The wording implied that Yến ran the browser check. Yến flagged it on #113 and requested a dated correction. Codex reproduced the issue for her and she reported the result.
+- **Checks:** Codex compared the two review comments and verified the harness references. No product change or new manual browser test.
+
+### 2026-12-24 11:37 — Vy — Record the PA5 JPEG review procedure
+
+- **Who / Tool:** Nguyễn Nhật Vy · Codex, GPT-6.
+- **Request:** See `docs/brief/entries/pa5/2026-12-24T11-29-vy-jpeg-review-113.md` (80b5daa9).
+- **Changed:** 2ede4292 records the conditional JPEG procedure in `docs/team/KE-HOACH.md`. e273dead cites the revised Classroom deadline in `HARNESS.md`. 6cc01078 updates `SELF_ASSESSMENT_REPORT.md` counts.
+- **Rejected:** Scope agreement alone cannot activate the procedure or approve a revision.
+- **Went wrong → caught by → told it:** Hằng flagged the earlier date and the circular merge condition. Vy requested the current course source and a separate record of all three confirmations on #113.
+- **Checks:** Codex checked the Classroom notice, PR discussion, harness references and 224 passing root tests. See #113 for SHA-specific CI and HTTP results. No new human browser test reported for this change.
+
+### 2026-12-24 12:59 — Vy — Rebuild the PA5 logs
+
+- **Who / Tool:** Nguyễn Nhật Vy · Codex, GPT-6.
+- **Request:** See `docs/brief/entries/pa5/2026-12-24T12-55-vy-rebuild-logs.md` (f9bd21f4).
+- **Changed:** 33640055 aligns `HARNESS.md` and `SELF_ASSESSMENT_REPORT.md` with the rebuild. The next commit, "Rebuild AI-LOG.md and brief.md from the entries (no new text)", generates both logs including this entry.
+- **Rejected:** Editing generated text or inserting the rebuild SHA here would make the logs diverge from their sources.
+- **Checks:** Codex checked the pa4 tag, entry dates, references and 224 passing root tests. Seven PA4 files were first committed the following day. Their text is unchanged. See the rebuild PR for final checks and independent review. No new manual UI test.
 
 <!-- ai-log:pa5:end -->
