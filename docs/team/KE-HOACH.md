@@ -3,6 +3,8 @@
 > Tài liệu nội bộ. Ai làm xong việc thì **tick `[x]` trong cùng commit/PR với việc đó** (không tick dồn), để lịch sử khớp với thực tế.
 > Cập nhật lần cuối: 7/12/2026 — bổ sung quyết định PO 34–36 và phần việc liên quan ở §10.1. Trước đó 4/12/2026: chia việc PA#4 để không ai phải chờ ai (mục 10). Ngày 25/11/2026: Vy nhận thêm màn F8 và F11, bỏ cột Review, dời hạn contract sang 27/11, mock sang 28/11 và màn sang 30/11 (mục 8). Ngày 22/11/2026: chia lại chủ tính năng và phân công PA#4–PA#6 (mục 7).
 
+**24 December 2026.** The 23 December PA#5 dates below describe the original plan. See the [current course deadline and source](../../HARNESS.md#release-check) and the separate [PA#5 JPEG review decision](#pa5-jpeg-review-decision).
+
 ## 1. Thay đổi so với bản phân công cũ (16/11)
 
 Bản cũ dồn **cả front end lẫn back end** vào hạn **6/12**. Rubric mới chia khác:
@@ -511,6 +513,15 @@ Moved here word for word from `AGENTS.md` on 20 December 2026, when the rules fi
   2. An independent reviewer must verify the exact PR head SHA, record the CI run ID, server test counts, every failing result and its detail on the PR, and approve that revision. The expected and actual HTTP status must both be 200. The only allowed diagnostic is `value: the example shows no body, the answer has …` for the verified file bytes. All other examples, endpoints, gates, build and server tests must pass.
   3. Attach sanitized HTTP evidence on that SHA for access controls, status, Content-Type and actual file contents. Record who reviewed and authorized the decision. Stop for missing evidence, any other error or expiry. Recheck after every SHA change. Keep prior failures in the record. All other review and merge requirements remain in force.
 - A branch may start from an unmerged branch of a teammate, at most three levels deep, so that a member does not wait for a merge. The member who continues also reviews the earlier part. Open the pull request of the later branch into `main` only after the earlier one is merged, and bring the earlier branch in with a merge commit, never a rebase.
+
+### PA5 JPEG review decision
+
+**24 December 2026 · scope agreed, activation requires a public record on [#113](https://github.com/hnatzdzy/grad-studio/pull/113).** [Vy proposed the scope](https://github.com/hnatzdzy/grad-studio/pull/113#issuecomment-7997589549), [Yến accepted with verification conditions](https://github.com/hnatzdzy/grad-studio/pull/113#issuecomment-7997922319) and [Hằng agreed](https://github.com/hnatzdzy/grad-studio/pull/113#issuecomment-8019225845). The PA#4 rule above expired at 22:00 on 23 December. That record stands.
+
+- **Start.** [Hằng proposed recording the decision on #113 itself](https://github.com/hnatzdzy/grad-studio/pull/113#issuecomment-8020017640). [Vy agreed and asked Yến to confirm that mechanism](https://github.com/hnatzdzy/grad-studio/pull/113#issuecomment-8020514035). Use the later GitHub creation time (Vietnam time, UTC+7) of the #113 comment linking this decision commit and the last of the three explicit confirmations of that mechanism. Record the links and actual start time on #113. Until both conditions are documented, including Yến's separate confirmation, require green CI. No backdating. Once effective, reviewers may apply this decision to #113 itself before it reaches `main`.
+- **Limits.** Only #113, the PA#5 root log rebuild PR and the final PA#5 evidence PR qualify. Stop at **22:00 on 30 December 2026 (UTC+7)** or earlier course guidance, whichever comes first. This internal cutoff neither sets nor extends the course deadline. No other PR or PA#6 qualifies.
+- **Only permitted mismatch.** For the team's green CI merge condition only, inspect `GET /api/previews/ph-GS-1020-001` (`gallery.md:444`, identified by request and response if lines move). Require expected/actual 200/200, `ok: false`, `problems: []` and exactly one known JPEG body note, `value: the example shows no body, the answer has …`. Report backend **FAIL**. Keep the checker, `--strict-values`, runner, workflow and branch protections unchanged.
+- **Each PR, each HEAD.** An independent reviewer verifies and records the full SHA, push and pull request CI runs, both artifacts, server test counts and the exact failure. Attach sanitized HTTP results for all eight access cases, including statuses, MIME types, byte counts, SHA-256 and byte comparison with the seed for both authorized images. All other examples, coverage, tests, build and gates must pass. Stop for other errors, missing evidence or expiry. Require fresh evidence and independent approval on each new SHA. Record the reviewer and merge decision separately. Agreement on this procedure grants neither approval nor permission to merge.
 
 ### Former AGENTS.md §9. Never
 
