@@ -11545,6 +11545,28 @@ Chạy lại test đỏ, nhóm R5/R6, gallery, staff jobs và các test liên qu
 
 > đọc comment mới nhất của Hằng và sửa theo yêu cầu của Hằng nhen. Test kĩ rồi push lại
 
+### 2026-12-22 02:36 — Vy — Apply PA3 feedback to PA4
+
+- **Tool:** Codex, GPT-6.
+- **Request:**
+
+> Sửa đúng 3 lỗi thầy góp ý PA3 trên bản PA4 của GradStudio. Đọc AGENTS.md và rubric PA4 trước khi làm. Fetch origin, kiểm tra main và PR #111. Tạo worktree riêng trên nhánh vy/pa4-pa3-feedback từ bản PA4 1fb2d642. Không đưa PA5 vào nhánh này. Báo chủ tính năng trước khi sửa theo quy định nhóm.
+>
+> 1. FRONTEND.md §4 — đặt /thanh-toan-thu/pay-9005 và /ket-qua-thanh-toan/pay-9005 đầu mỗi dòng, giữ mẫu :id và điều kiện sử dụng phía sau. Phân biệt mock PA3 với gateway PA4. Không đổi router.
+> 2. HomeHero.jsx và catalogue.css — nút Dừng/Tiếp tục luôn hiện, vùng bấm tối thiểu 44 × 44 px ngay cả trước focus. Kiểm tra cảm ứng, bàn phím và reduced motion.
+> 3. /yeu-cau — khi tải danh mục lỗi, hiện “Không tải được danh sách gói chụp.” cạnh “Thử lại”. Giữ lý do cụ thể từ API và dữ liệu đã nhập. Thử lại phải phục hồi không cần tải lại trang.
+>
+> Không đổi backend, contract, dependency hay hạ chuẩn test. Build client/dist, kiểm tra ba độ rộng 360/768/1280, accessibility, mock slow/error/empty rồi normal. Dùng Linh kiểm tra mở trực tiếp và reload hai URL trên mock, kiểm tra /yeu-cau trên Express.
+>
+> Tách commit từng phần, chạy npm run check trước mỗi commit và npm test trên môi trường riêng. Ghi ngắn gọn từng yêu cầu và kết quả thật trong docs/brief/entries/pa4/ và docs/ai-log/entries/pa4/. Không sửa hai file tổng ở root trên nhánh tính năng. Báo diff, kết quả và phần chưa kiểm tra. Không tự push, merge, đóng gói hay nộp lại.
+
+### 2026-12-22 02:45 — Vy — Walk the corrected screens and ask for team review
+
+- **Tool:** Codex, GPT-6.
+- **Request:**
+
+> check và đi lại giao diện. Sau đó pr hỏi 2 bạn có nên đổi không, đây là góp ý từ pa3 nma h vy mới đọc thấy
+
 <!-- brief:pa4:end -->
 
 ## PA#5 — task prompts
@@ -11679,5 +11701,269 @@ Chạy lại test đỏ, nhóm R5/R6, gallery, staff jobs và các test liên qu
 
 - **Follow-ups of 20 December 2026** (Vy's messages, verbatim):
   - 22:45, before the push: "bạn phải check thật kĩ k còn lỗi nào mới push nhé, nhớ nói rõ là đây là pa5 tránh mấy bạn tưởng pa4". Added here at 22:58, after the checks it asked for had already led to three commits (`d144510d`, `cdb64677`, `02deddf3`).
+
+### 2026-12-22 13:45 — Vy — Review follow-up for #111
+
+- **Tool:** Codex, GPT-6.
+- **Request (excerpt for #111):**
+
+> Đọc AGENTS.md, rubric PA5 và toàn bộ review của PR #111, #112 trước khi làm. Tuân thủ quy định Git, brief, AI-LOG và phân công nhóm.
+>
+> 5. Cập nhật hồ sơ PA5, đặc biệt HARNESS.md, SELF_ASSESSMENT_REPORT.md, các nhận định code giống PA4, phạm vi thay đổi sau gates-final và số lượng entry. Giữ nguyên lịch sử các milestone cũ. Rebuild log đúng quy trình và chạy lại các gate cần thiết trên phiên bản cuối.
+>
+> Tách commit từng phần, npm run check trước mỗi commit. Ghi brief trước khi thực hiện và AI-LOG ngắn gọn, trung thực theo đúng milestone. Không tự merge khi chưa đủ điều kiện, không đóng gói hoặc nộp lại PA4.
+>
+> Báo cáo kết quả, SHA, CI, evidence, rủi ro còn lại và những việc cần thành viên xác nhận.
+
+### 2026-12-22 13:45 — Vy — Review follow-up for #112
+
+- **Tool:** Codex, GPT-6.
+- **Request (excerpt for #112):**
+
+> Tiếp tục xử lý PR #112 theo góp ý mới nhất của Hằng. Giữ nguyên bản PA4 đã nộp, đưa các sửa đổi vào phiên bản PA5 để sử dụng cho PA6.
+>
+> 1. Giữ ba sửa đổi hiện có trên #112. Khắc phục thêm hai vấn đề Hằng phát hiện:
+> - Sau khi chọn một chấm slideshow, trạng thái nút Dừng/Tiếp tục phải chính xác và chỉ cần bấm một lần để chạy tiếp. Kiểm tra cảm ứng, chuột, bàn phím và reduced motion.
+> - Bổ sung FRONTEND.md rằng /thanh-toan-thu/:id trên PA4 vẫn dùng để tiếp tục khoản thanh toán đang chờ. pay-9005 đã thanh toán nên chỉ hiển thị kết quả tương ứng.
+>
+> 2. Ghi nhận quyết định mới về nút slideshow, giữ nguyên lịch sử quyết định cũ. Không sửa backend, contract, dependency hoặc hạ chuẩn test.
+>
+> 3. Build và kiểm tra lại giao diện 360/768/1280px, accessibility, mock modes, Retry và các luồng liên quan. Lưu evidence đúng commit cuối.
+>
+> 4. Cập nhật #112, phản hồi Hằng và Yến, xác nhận hướng đưa thay đổi vào PA5. Sau khi đủ review và điều kiện merge theo quy định nhóm, merge #112 vào main rồi cập nhật nhánh PA5 của #111 từ main bằng merge commit. Không rebase, amend hay force push.
+
+### 2026-12-23 13:08 — Vy — Address the remaining review on PR 112 for PA5
+
+- **Tool:** Codex, GPT-6.
+- **Request:**
+
+> Tiếp tục hoàn thiện PR #112 của GradStudio theo toàn bộ review mới nhất của Yến và Hằng. Mục tiêu là hoàn thành #112 sớm nhất có thể để tích hợp vào PA5 và chuẩn bị PA6. Không chờ gần deadline.
+>
+> Đọc AGENTS.md, rubric PA5, docs/team/KE-HOACH.md, docs/ai-log/README.md và toàn bộ review PR #111, #112 trước khi làm. Fetch origin, kiểm tra HEAD mới nhất và làm trực tiếp trên worktree, branch vy/pa4-pa3-feedback của #112. Không tạo PR mới cho công việc này.
+>
+> Giữ nguyên bản PA4 đã nộp, tag pa4 và toàn bộ lịch sử Git.
+>
+> 1. Xử lý đầy đủ góp ý mới của Yến trên #112
+>
+> - FRONTEND.md dòng 54–55: bỏ gallery khỏi danh sách API của hai route thanh toán sau khi đối chiếu source và Network thực tế. Giữ URL cụ thể pay-9005, giải thích chính xác trường hợp đã thanh toán, khoản đang chờ, mock PA3 và gateway PA4.
+> - HomeHero.jsx và catalogue.css: phân biệt rõ chấm của ảnh đang chọn ngay cả khi slideshow dừng, thanh tiến độ bằng 0 hoặc focus chuyển sang nút khác. Giữ aria-current và không chỉ dựa vào màu sắc.
+> - Khi người dùng bật prefers-reduced-motion giữa phiên, slideshow phải dừng ngay, không tự chạy lại ngoài ý muốn. Vẫn cho phép người dùng chủ động điều khiển.
+> - Trang /yeu-cau: loại bỏ riêng thông báo lỗi chung bị lặp. Giữ câu “Không tải được danh sách gói chụp.”, lý do cụ thể từ API nếu có, nút Thử lại và dữ liệu đã nhập.
+> - Giữ nguyên các sửa đổi đã được Hằng và Yến xác nhận hoạt động đúng. Không thay đổi thiết kế ngoài phạm vi cần thiết.
+>
+> 2. Kiểm tra hồi quy
+>
+> Build client/dist và kiểm tra bằng Chrome trên 360/768/1280px, ưu tiên kiểm tra trực tiếp giao diện và hành vi thực tế.
+>
+> - Slideshow: chuột, cảm ứng mô phỏng, Tab, Shift+Tab, Enter, Space, chọn ảnh, chuyển focus, dừng và tiếp tục chỉ bằng một lần kích hoạt.
+> - Reduced motion khi mở trang và khi thay đổi giữa phiên. Kiểm tra cả bật và tắt.
+> - Nút luôn hiện, tối thiểu 44×44px, chấm đang chọn dễ nhận biết, không tràn ngang hoặc che nội dung.
+> - Accessibility tree, keyboard focus, contrast và W3C HTML.
+> - Hai URL pay-9005 mở trực tiếp và reload bằng tài khoản Linh. Kiểm tra thêm khoản đang chờ trên mock và Express. Đối chiếu Network với FRONTEND.md.
+> - /yeu-cau với normal, slow, error, empty, lỗi cụ thể, Retry thành công mà không reload, giữ nguyên dữ liệu form.
+> - Đi lại các luồng liên quan bằng demo account và kiểm tra GS-1024 để tránh regression.
+>
+> Lưu screenshot, kết quả và bằng chứng kiểm thử. Phân biệt rõ kiểm tra tự động, mô phỏng và kiểm tra thật. Không tự nhận đã kiểm trên điện thoại thật.
+>
+> 3. Tuân thủ Git và AI-LOG
+>
+> - Thông báo chủ tính năng theo quy định nhóm trước khi chỉnh sửa.
+> - Ghi brief trước khi thực hiện, dùng entry PA5 vì đây là công việc dành cho bản cuối PA5.
+> - Tách commit từng phần, message tiếng Anh rõ ràng, npm run check phải pass trước mỗi commit.
+> - Ghi AI-LOG ngắn gọn, chính xác, có SHA, Changed, Rejected, Went wrong và Checks. Không bịa lỗi hoặc kết quả.
+> - Không sửa trực tiếp AI-LOG.md và brief.md ở root. Không rebuild log tổng trong PR này.
+> - Không sửa backend, API contract, seed, dependency, checker, test hoặc workflow để làm gate xanh.
+> - Không amend, rebase, force push, sửa lịch sử hoặc commit secret.
+>
+> 4. Kiểm tra và cập nhật PR #112
+>
+> Sau khi hoàn tất tất cả thay đổi, push lên đúng branch #112. Chờ CI push và pull_request hoàn thành, đọc log và artifact thực tế trên đúng HEAD mới nhất.
+>
+> Kiểm tra:
+> - npm run check.
+> - npm test.
+> - Contract runner tests trên Linux.
+> - PA3 mock contract.
+> - Client build.
+> - Server tests với PostgreSQL 17 riêng.
+> - PA4 strict contract và coverage.
+>
+> Nếu backend vẫn FAIL duy nhất do JPEG gallery.md:444, giữ nguyên kết quả FAIL. Chạy lại HTTP probe trên đúng SHA cuối bằng môi trường cô lập. Gửi raw JSON đã làm sạch lên PR, gồm SHA, lệnh chạy, môi trường, status, Content-Type, byte count, SHA-256, so sánh với seed và các ca phân quyền Linh, Tuấn, chưa đăng nhập, customer2, Thảo, Mai, staff3, superadmin. Không để lộ token, cookie hoặc secret.
+>
+> Lưu evidence cuối ngoài source hoặc trong PR để không làm thay đổi HEAD vừa được kiểm tra. Nếu SHA đổi, kiểm tra lại theo quy định.
+>
+> 5. Phản hồi Hằng và Yến
+>
+> Trả lời trực tiếp trên #112 bằng tiếng Việt, xưng Vy, tag @TrucHang676 và @liberosis121.
+>
+> - Cảm ơn hai bạn và trả lời lần lượt từng góp ý, kèm commit và bằng chứng.
+> - Xác nhận giữ nguyên PA4 đã nộp, đưa các thay đổi vào PA5 và PA6.
+> - Vy đồng ý áp dụng ngoại lệ JPEG riêng cho #112 theo đầy đủ điều kiện mà Hằng và Yến đã nêu, nếu ngoại lệ còn hiệu lực. Không tự mở rộng sang PR khác.
+> - Ghi rõ CI run ID, số test, kết quả HTTP, lỗi còn tồn tại và phần chưa kiểm.
+> - Nhờ hai bạn review độc lập trên đúng HEAD cuối và Approve, merge bằng merge commit khi đủ điều kiện. Nói rõ Vy muốn hoàn thành PA5 sớm để còn thời gian chuẩn bị PA6.
+> - Nếu ngoại lệ đã hết hạn hoặc có lỗi khác, báo rõ và xin nhóm thống nhất cách xử lý. Không tự bỏ qua quy định.
+>
+> 6. Kết thúc
+>
+> Báo cáo cho Vy:
+> - Các góp ý đã xử lý và bằng chứng tương ứng.
+> - Danh sách commit, HEAD cuối, link PR, link bình luận, CI và HTTP evidence.
+> - Các lỗi còn tồn tại, điều kiện merge và việc đang chờ thành viên xác nhận.
+> - Những việc tiếp theo cần làm trên #111 sau khi #112 merge.
+>
+> Chủ động hoàn thành toàn bộ phần việc được phép trong một lượt. Không dừng giữa chừng để hỏi lại các quyết định kỹ thuật thông thường. Nếu phát hiện lỗi trong phạm vi #112 thì tự sửa và kiểm lại.
+>
+> Không tự approve hoặc merge PR của Vy. Không sửa #111 trong lượt này, không đóng gói, không gắn tag final và không nộp lại PA4.
+
+### 2026-12-23 18:27 — Vy — Merge main into PA5 after PR 112
+
+- **Tool:** Codex, GPT-6.
+- **Request:**
+
+> 112 đã được merge, bạn giúp mình merge main vào nhánh #111 nha
+
+### 2026-12-23 18:38 — Vy — Review the integrated PA5 dossier for PR 111
+
+- **Tool:** Codex, GPT-6.
+- **Request:**
+
+> Tiếp tục hoàn thiện PR #111 của GradStudio sau khi đã merge #112 vào nhánh vy/pa5 tại 4aaec476. Mục tiêu hoàn thành PA5 sớm nhất có thể để chuẩn bị PA6.
+>
+> Đọc AGENTS.md, rubric PA5, docs/team/KE-HOACH.md, docs/ai-log/README.md và toàn bộ review, bình luận mới nhất của Hằng, Yến trên #111 và #112. Fetch origin, xác nhận HEAD và làm trên worktree vy-pa5.
+>
+> 1. Xử lý đầy đủ các góp ý còn tồn tại
+> - Cập nhật HARNESS.md, đặc biệt §3, Release check, phạm vi thay đổi sau gates-final và các nhận định code giống PA4.
+> - Đối chiếu git diff với tag pa4, ghi chính xác các thay đổi từ #112.
+> - Giữ nguyên evidence lịch sử tại 75ad1ba5. Làm rõ phương án evidence SHA A/B theo thống nhất của nhóm, bảo đảm checkout final có thể tìm và đối chiếu kết quả thực chạy trên SHA cuối.
+> - Cập nhật SELF_ASSESSMENT_REPORT.md: hàng 6 còn 4/5, tổng 99/100, phép cộng, lý do, ngưỡng honesty adjustment dưới 89, tên 23120192-23120193-23120201_99.zip và mô tả PR.
+> - Ghi rõ giới hạn bộ đếm 54 commit trộn, chưa tính runner trong checks/. Tính lại số liệu nếu cần.
+> - Bổ sung Update có ngày vào entry 2026-12-22T13-53-vy-review-111.md theo yêu cầu Hằng và Yến. Phân biệt chính xác AI thực hiện và con người kiểm chứng. Không sửa hoặc xóa nội dung lịch sử.
+> - Đếm lại toàn bộ entry PA4, PA5 và cập nhật mọi số liệu liên quan.
+> - Rà soát toàn bộ #111 theo từng tiêu chí rubric PA5, chủ động sửa các điểm có nguy cơ bị trừ trong phạm vi hồ sơ PA5. Không tự nâng điểm.
+>
+> 2. Tuân thủ quy định nhóm
+> - Brief trước khi làm, AI-LOG ngắn gọn sau khi làm, đúng entry PA5, thời gian thực tế và SHA.
+> - Tách commit từng phần, npm run check trước mỗi commit.
+> - Không sửa trực tiếp hai log tổng ở root, không rebuild chính thức trong #111. Có thể dựng thử trên bản sao cô lập để kiểm tra.
+> - Không thay đổi sản phẩm, backend, contract, dependency, checker, test, workflow hoặc lịch sử milestone cũ.
+> - Không amend, rebase, force push, commit secret hoặc sửa entry của thành viên khác.
+>
+> 3. Kiểm tra trên HEAD cuối
+> - npm run check, npm test, Linux contract runner, PA3 mock contract, client build, server tests PostgreSQL 17 riêng, PA4 strict contract và endpoint coverage.
+> - Kiểm tra harness, commit references, số liệu, các claim trong hồ sơ và tính nhất quán của evidence.
+> - Push đúng nhánh #111, cập nhật mô tả PR, chờ cả CI push và pull_request hoàn thành. Đọc log và artifact thực tế.
+> - Nếu backend chỉ FAIL do JPEG gallery.md:444, giữ nguyên FAIL. Chạy HTTP probe mới trên đúng SHA cuối với đủ tám ca phân quyền như #112. Gửi raw JSON đã làm sạch, status, Content-Type, byte count, SHA-256 và so sánh seed.
+> - Không tái sử dụng evidence hay approval của SHA cũ. Không tự gia hạn ngoại lệ JPEG. Kiểm tra hiệu lực và thống nhất riêng của nhóm đối với #111.
+>
+> 4. Phản hồi trực tiếp trên #111
+> - Viết tiếng Việt, xưng Vy, tag @TrucHang676 và @liberosis121.
+> - Cảm ơn và trả lời từng yêu cầu của hai bạn, kèm SHA, CI, evidence và phần chưa kiểm.
+> - Xác nhận phương án chấm 99/100, evidence A/B và PR rebuild log riêng.
+> - Nhờ hai bạn review độc lập, Approve và merge bằng merge commit khi đủ điều kiện. Nói rõ Vy muốn hoàn thành PA5 sớm để chuẩn bị PA6.
+>
+> 5. Báo cáo cuối
+> - Checklist từng góp ý đã giải quyết.
+> - Đánh giá khách quan từng tiêu chí PA5, dự đoán điểm và rủi ro còn lại.
+> - Danh sách commit, HEAD, link PR, bình luận, CI và evidence.
+> - Checklist công việc sau khi #111 merge để hoàn tất PA5.
+>
+> Chủ động hoàn thành toàn bộ công việc được phép trong một lượt, không hỏi lại các quyết định kỹ thuật thông thường. Không tự approve hoặc merge PR của Vy. Chưa tạo PR rebuild log, chưa gắn tag final, chưa đóng gói hay nộp bài. Giữ nguyên PA4 đã nộp.
+
+### 2026-12-23 21:49 — Vy — Follow up on Yến's review of PR 111
+
+- **Tool:** Codex, GPT-6.
+- **Request:**
+
+> đọc pr mới của Yến và thực hiện những phần mà yến đề xuất sửa nhé
+
+> Sửa cả slideshow và báo Hằng trên GitHub
+
+### 2026-12-23 22:51 — Vy — Clarify the slideshow test attribution on PR 113
+
+- **Tool:** Codex, GPT-6.
+- **Request:**
+
+> đọc nhận xét mới của Yến và thực hiện theo nhận xét và yêu cầu của Yến nhen
+
+See [Yến's attribution request](https://github.com/hnatzdzy/grad-studio/pull/113#issuecomment-7998140967) and [her conditions for a future team decision](https://github.com/hnatzdzy/grad-studio/pull/113#issuecomment-7997922319).
+
+### 2026-12-24 11:29 — Vy — Record the PA5 JPEG review procedure
+
+- **Tool:** Codex, GPT-6.
+- **Request:**
+
+> Tiếp tục hoàn thiện PR #113 theo hai bình luận mới nhất của Hằng và các yêu cầu của Yến. Đọc AGENTS.md, quy định nhóm, hướng dẫn AI-LOG và toàn bộ thảo luận #113 trước khi làm. Fetch origin, kiểm tra HEAD và làm trên đúng nhánh hiện có.
+>
+> 1. Ghi nhận quyết định gia hạn JPEG ngay trong #113
+> - Giữ nguyên lịch sử ngoại lệ cũ, dẫn đầy đủ ý kiến của Vy, Yến và Hằng.
+> - Phạm vi chỉ gồm #113, PR dựng log tổng PA5 và PR lưu bằng chứng cuối PA5.
+> - Hạn đến 22:00 ngày 30/12/2026 giờ Việt Nam, hoặc dừng sớm khi môn có hướng dẫn.
+> - Ghi rõ hình thức ghi nhận và thời điểm bắt đầu hiệu lực thực tế, không hồi tố, không coi đây là deadline môn học.
+> - Xác nhận phía Vy đồng ý cách ghi nhận trong #113 để xét merge chính PR này. Nhờ Yến xác nhận cùng cơ chế Hằng đã đề xuất. Chưa coi cơ chế đó có hiệu lực nếu còn thiếu xác nhận cần thiết.
+>
+> 2. Giữ đầy đủ điều kiện kiểm chứng
+> - Chỉ xét lỗi thân JPEG của GET /api/previews/ph-GS-1020-001, expected/actual 200/200, problems rỗng và đúng một note lệch body đã biết.
+> - Giữ nguyên checker, strict mode, runner, workflow, bảo vệ nhánh và backend FAIL.
+> - Mỗi PR và mỗi HEAD cần reviewer độc lập, CI/artifact và HTTP đã làm sạch đủ phân quyền, MIME và byte ảnh so với seed.
+> - Có lỗi khác, thiếu evidence hoặc hết hạn thì dừng áp dụng ngoại lệ.
+>
+> 3. Cập nhật hồ sơ chính xác
+> - Tìm thông báo chính thức của môn để xác minh deadline PA5 hiện hành, dẫn nguồn trong tài liệu đang dùng. Giữ nguyên rubric lịch sử.
+> - Ghi brief PA5 trước khi sửa, AI-LOG ngắn gọn sau khi làm. File tiếng Anh, prompt gốc giữ nguyên.
+> - Tách commit từng phần, npm run check trước mỗi commit.
+> - Cập nhật số entry trong hồ sơ nếu thay đổi. Không sửa hai log tổng hoặc rebuild chính thức trong #113.
+> - Không thay đổi code sản phẩm, backend, contract, dependency, test hay workflow.
+>
+> 4. Kiểm tra và cập nhật #113
+> - Push đúng nhánh, chờ cả CI push và pull_request trên HEAD cuối, đọc log và hai artifact thực tế.
+> - Chạy HTTP probe mới trên đúng SHA cuối bằng PostgreSQL 17 cô lập, đủ tám ca như trước. Đăng raw JSON đã làm sạch cùng SHA, môi trường, lệnh chạy và kết quả.
+> - Không dùng evidence hoặc approval của SHA cũ để duyệt SHA mới. Không cần đi lại toàn bộ slideshow khi code không đổi.
+> - Phản hồi tiếng Việt, xưng Vy, tag Hằng và Yến. Trả lời từng yêu cầu, dẫn commit và evidence, nhờ xác nhận cơ chế hiệu lực và review độc lập trước khi Approve.
+> - Ghi đúng giới hạn lượt kiểm của Hằng, gồm 69/69 assertion chức năng đạt và 15 assertion console lỗi do mock thiếu /api/reviews. Không nhận toàn bộ lượt đó xanh và không tự mở rộng sửa lỗi này.
+>
+> Chủ động hoàn thành mọi phần đã được phép. Không amend, rebase, force push, tự approve, merge, gắn tag, đóng gói hay nộp bài. Báo HEAD, commit, CI, HTTP, phần còn chờ thành viên xác nhận và AI-LOG tiếng Việt để Vy duyệt.
+
+### 2026-12-24 12:55 — Vy — Rebuild the PA5 logs
+
+- **Tool:** Codex, GPT-6.
+- **Request:**
+
+> Tiếp tục hoàn thiện PA5 của GradStudio sau khi #113 đã merge vào main tại 05e7a24c. Mục tiêu hiện tại là hoàn thành PR rebuild AI-LOG.md và brief.md tổng, chuẩn bị cho PR evidence cuối PA5.
+>
+> Đọc AGENTS.md, rubric PA5, docs/team/KE-HOACH.md, docs/ai-log/README.md, HARNESS.md, SELF_ASSESSMENT_REPORT.md và các quyết định mới nhất trên #111, #112, #113 trước khi làm.
+>
+> Fetch origin, xác nhận #113 đã merge, kiểm tra main mới nhất và tạo worktree riêng trên nhánh vy/pa5-rebuild-logs từ origin/main.
+>
+> 1. Rebuild log tổng đúng quy trình
+> - Ghi brief PA5 trước khi thực hiện.
+> - Kiểm tra đầy đủ entry PA4, PA5 của cả ba thành viên, thời gian, heading, commit reference, entry trùng hoặc thiếu.
+> - Giữ nguyên lịch sử PA1–PA4 và các Update đã ghi nhận. Không sửa entry của thành viên khác.
+> - Ghi AI-LOG ngắn gọn, trung thực bằng tiếng Anh, giữ nguyên prompt gốc. Phân biệt AI thực hiện và con người kiểm chứng.
+> - Xử lý đúng thứ tự commit entry và rebuild để không phát sinh vòng lặp log thiếu chính entry của lượt rebuild.
+> - Chỉ dùng npm run logs:build để tạo hai log tổng, không sửa thủ công.
+> - npm run logs:check phải PASS trên HEAD cuối. Kiểm tra rebuild lần hai không phát sinh diff.
+>
+> 2. Kiểm tra tính nhất quán hồ sơ
+> - Đếm lại entry thực tế và cập nhật số liệu liên quan trong SAR nếu cần, đúng phạm vi PR rebuild theo quy định nhóm.
+> - Giữ mức tự đánh giá 99/100, kiểm tra phép cộng, commit reference và các nhận định liên quan.
+> - Xác minh 257 AI-LOG đã nộp PA4 vẫn được bảo toàn, cùng toàn bộ lịch sử milestone trước.
+> - Không thay đổi code sản phẩm, backend, contract, dependency, checker, test, workflow hoặc evidence lịch sử.
+>
+> 3. Git và kiểm chứng
+> - Tách commit từng phần, npm run check trước mỗi commit.
+> - Chạy npm test, harness check, logs:check và các gate cần thiết theo HARNESS.md.
+> - Push và mở PR mới vào main, nhờ Hằng và Yến review độc lập.
+> - Chờ CI push và pull_request hoàn thành trên HEAD cuối, đọc log và cả hai artifact thực tế.
+> - Áp dụng đúng quy định JPEG tại 2ede4292 đã có hiệu lực từ 12:42:07 ngày 24/12/2026, kiểm tra còn hiệu lực tại thời điểm thực hiện.
+> - Nếu backend chỉ FAIL do lỗi JPEG đã biết, giữ nguyên FAIL. Chạy HTTP probe mới trên đúng SHA cuối với PostgreSQL 17 cô lập, đủ tám ca phân quyền, MIME, byte count, SHA-256 và so sánh seed.
+> - Đăng raw JSON đã làm sạch, môi trường, lệnh chạy, CI và artifact lên PR. Không sử dụng lại evidence hoặc approval của #113.
+> - Có lỗi khác hoặc thiếu evidence thì báo rõ, không tự mở rộng ngoại lệ.
+>
+> 4. Giao tiếp và báo cáo
+> - Viết mô tả PR bằng tiếng Việt, xưng Vy, tag @TrucHang676 và @liberosis121. Nêu rõ phạm vi rebuild, kết quả kiểm tra và nhờ hai bạn review, Approve khi đủ điều kiện.
+> - Báo cáo commit, HEAD, link PR, CI, số entry từng milestone, kết quả kiểm tra và rủi ro còn lại.
+> - Cuối phản hồi trình bày bản AI-LOG tiếng Việt để Vy duyệt. Nội dung trong file vẫn bằng tiếng Anh.
+>
+> Chủ động hoàn thành toàn bộ công việc được phép trong một lượt. Không amend, rebase, force push, tự approve hoặc merge. Không tạo PR evidence cuối trong lượt này, chưa gắn tag final, đóng gói hay nộp bài. Giữ nguyên PA4 đã nộp.
 
 <!-- brief:pa5:end -->
