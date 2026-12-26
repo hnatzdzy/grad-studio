@@ -129,8 +129,12 @@ export async function lockItems(db, code) {
     [code],
   );
   const keys = [...new Set(rows.flatMap((r) => r.resources))].sort();
-  // Stable resource locks serialize different bookings competing for the same people/room.
-  await db.query('SELECT key FROM resources WHERE key = ANY($1) ORDER BY key FOR UPDATE', [keys]);
+  // Stable resource locks serialize different bookings competing for the same people/room. NO KEY
+  // UPDATE, as in a reschedule (lockResources, repositories/bookings-admin.js): FOR UPDATE could
+  // deadlock with the KEY SHARE locks a booking creation takes on the same rows.
+  await db.query('SELECT key FROM resources WHERE key = ANY($1) ORDER BY key FOR NO KEY UPDATE', [
+    keys,
+  ]);
   return rows.map((r) => ({
     resources: r.resources,
     start: vnIso(r.start_at),
