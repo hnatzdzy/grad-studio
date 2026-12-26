@@ -141,17 +141,16 @@ export async function editing(req, res) {
   res.json({ job: await service.updateEditing(ctxOf(req), req.params.jobId, body) });
 }
 
-/** An absolute `https://` URL with a host, trimmed, 1–2048 characters; null when not. */
+/**
+ * An absolute `https://` URL with a host, trimmed, 1–2048 characters; null when not. `new URL` also
+ * takes `HTTPS://` and `https:host`, which the CHECK of `editing_records.handoff_url` refuses (a
+ * 500): both slashes are required here and the prefix is lowered; the rest is kept as sent.
+ */
 function handoffUrlOf(value) {
   if (typeof value !== 'string') return null;
   const url = value.trim();
-  if (url === '' || url.length > MAX_URL) return null;
-  try {
-    const parsed = new URL(url);
-    return parsed.protocol === 'https:' && parsed.hostname !== '' ? url : null;
-  } catch {
-    return null;
-  }
+  if (url.length > MAX_URL || !/^https:\/\//i.test(url) || !URL.canParse(url)) return null;
+  return `https://${url.slice('https://'.length)}`;
 }
 
 /** POST /api/staff/jobs/{jobId}/editing/report: `version` and an optional `handoffUrl`. */

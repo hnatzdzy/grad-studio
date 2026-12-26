@@ -1,0 +1,25 @@
+### 2026-12-26 16:02 — Hằng — Hand-off links the database refused no longer answer 500
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng / Claude Code, Claude Opus 5.6.
+- **Request:** [brief](../../../brief/entries/pa5/2026-12-26T15-53-hang-handoff-link-scheme.md), committed in `5bb19904a9b8064b89d8a7a99c4f8dba38dd80fd` on `hang/handoff-link-scheme`, after Yến's check of `final` (`82d128b1`) reported that an upper-case `HTTPS://` hand-off link could answer `500` at `server/src/controllers/staff-jobs.js:151`. Yến had read the code but not run it.
+- **Changed:** three commits on `hang/handoff-link-scheme`, from `main` at `82d128b1`. The work was done and checked in one pass, then committed in this order after Hằng approved.
+  - `docs/api/staff-jobs.md`, `2bde36773e7e5b922469bea756a15c7568253ca2`: `handoffUrl` must start with `https://` in any letter case; that prefix is stored and returned in lower case, the rest as sent. One `## Changes` line. Endpoint, statuses, messages and examples unchanged.
+  - `server/test/staff-jobs.test.js`, `46554058a677db5ee9546acebdf189bd0a2f3e27`: three new tests, for `HTTPS://`, `Https://` and links without both slashes. No existing test changed.
+  - `server/src/controllers/staff-jobs.js`, `07c2b2d7345233cb3ba516965b8fecd06176f5b3`: `handoffUrlOf` now requires `https://` and lowers that prefix.
+- **Cause:** `handoffUrlOf` relied on `new URL`, which also accepts `HTTPS://host` and `https:host`, but returned the text as typed. The `CHECK (handoff_url ~ '^https://')` of `editing_records` is case-sensitive, so the insert failed with an error the server does not expect, and the answer was `500 INTERNAL`.
+- **Rejected:**
+  - Storing `new URL(url).href`: it would also rewrite other parts of the link, while only the prefix is the problem.
+  - Loosening the database CHECK in a migration: not needed, and it would let two spellings of one link into the table.
+  - The same kind of bug on the Admin's final link in `bookings-admin.js` was left to Yến, who owns it.
+- **Went wrong → caught by → told it:**
+  - Yến's report named only the upper-case link. While reading the function, the assistant ran `new URL` on other spellings and found that `https:host` and `https:/host` pass it too. The red test confirmed a 500 for `https:host`; it stopped there, before reaching `https:/host`.
+  - The brief asked for the container `gradstudio-hang-pg17-test`. It did not start because Windows had reserved port 55437 (the case in `BACKEND.md` §2). The assistant left it as it was and used a temporary PostgreSQL 17 container on port 15437 with its own databases.
+- **Checks:** all run by the assistant on Windows, Node 22.20, Express over HTTP with PostgreSQL 17 and `APP_NOW=2026-10-23T14:00`. Logs are outside the repository in `../handoff-link-scheme-evidence/`.
+  - Before the fix, `staff-jobs.test.js`: 35 of 38 pass; the three new tests fail with `500`.
+  - After the fix, all server tests: 813/813 (the 810 of `final` and the three new ones), in four shards, each on its own database.
+  - `npm run check` passes. Root `npm test`: 224/224. Mock contract: 162/162.
+  - Express contract with `--strict-values`, one file at a time (`--only`): 17 of 18 files pass, `staff-jobs.md` 52/52. `gallery.md` is **FAIL** on one example, the known JPEG body of `GET /api/previews/ph-GS-1020-001`.
+  - `node --test checks/*.test.mjs`: 6/7. The failure is the `SIGTERM` assertion in `contract-execution.test.mjs:40`. That file is the same as in `final` and does not load the changed code. It was not run on `final` for comparison.
+  - `npm run logs:check` reports only that the built files at the root are out of date, which waits for the rebuild. No entry error.
+  - Hằng checked by hand: nothing yet.
+- **Not checked yet:** the staff screen in a browser, the client build (no client file changed), CI and another member's review.

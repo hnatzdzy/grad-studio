@@ -866,6 +866,42 @@ describe('staff jobs', () => {
       assert.equal(b.rows[0].final_link, null);
     });
 
+    for (const scheme of ['HTTPS', 'Https']) {
+      test(`F8 report: a ${scheme}:// hand-off link is stored as https://, the rest as sent`, async () => {
+        await ready();
+        let res = await editing('job-GS-1020-edit', { version: 1, changes: allDone });
+        assert.equal(res.status, 200, res.text);
+        const rest = '://files.example.org/GS-1020/Edited?Key=AbC';
+        const sent = { version: 2, handoffUrl: `${scheme}${rest}` };
+        res = await report('job-GS-1020-edit', sent);
+        assert.equal(res.status, 200, res.text);
+        const e = res.body.job.editing;
+        assert.equal(e.handoff.url, `https${rest}`);
+        const { rows } = await db.query(
+          "SELECT handoff_url FROM editing_records WHERE booking_code = 'GS-1020'",
+        );
+        assert.equal(rows[0].handoff_url, `https${rest}`);
+        // The same request again is a retry: no new version, the same report time.
+        const retry = await report('job-GS-1020-edit', sent);
+        assert.equal(retry.status, 200, retry.text);
+        assert.equal(retry.body.job.editing.version, e.version);
+        assert.equal(retry.body.job.editing.reportedAt, e.reportedAt);
+      });
+    }
+
+    test('F8 report: a hand-off link without both slashes is 400 and changes nothing', async () => {
+      await ready();
+      const res = await editing('job-GS-1020-edit', { version: 1, changes: allDone });
+      assert.equal(res.status, 200, res.text);
+      const state = await snapshot();
+      for (const handoffUrl of ['https:files.example.org/x', 'https:/files.example.org/x']) {
+        const bad = await report('job-GS-1020-edit', { version: 2, handoffUrl });
+        assert.equal(bad.status, 400, `${handoffUrl} ${bad.text}`);
+        assert.deepEqual(bad.body.error.details.fields, { handoffUrl: HANDOFF_MESSAGE });
+        assert.deepEqual(await snapshot(), state);
+      }
+    });
+
     test('F8 report retry: after a due-date-only edit, the preceding input version is stale', async () => {
       await ready();
       let res = await editing('job-GS-1020-edit', { version: 1, changes: allDone });
