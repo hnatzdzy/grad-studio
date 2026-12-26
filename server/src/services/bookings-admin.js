@@ -388,6 +388,13 @@ export async function reschedule(ctx, code, items) {
 
     // Labels stay those of the agreed milestones.
     const moved = items.map((item, n) => ({ ...item, label: current[n].label }));
+    // The clash check only reads. Holding the people and the room first makes a deposit or another
+    // reschedule for the same slot wait, then see this booking's new times once it commits. Same lock
+    // order as the deposit: the booking, then the resources by key.
+    await repo.lockResources(
+      q,
+      moved.flatMap((item) => item.resources),
+    );
     await assertSchedulable(q, moved, code);
     await repo.updateItemTimes(q, code, items);
 
