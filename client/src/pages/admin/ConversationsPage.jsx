@@ -299,7 +299,7 @@ function Chat({ thread, onRefresh, run, pending, apply, lookup, historyRef }) {
   );
 }
 
-function Workspace({ loaded, templates, resources, onChange }) {
+function Workspace({ loaded, templates, resources, onChange, onRefresh }) {
   const [thread, setThread] = useState(loaded);
   const [view, setView] = useState('chat');
   const [pending, setPending] = useState('');
@@ -309,6 +309,7 @@ function Workspace({ loaded, templates, resources, onChange }) {
   const historyRef = useRef(null);
   const bookingLinkRef = useRef(null);
   const focusAfterSuccess = useRef(null);
+  const focusAfterRefresh = useRef(null);
   const waitingAtAction = useRef(false);
   useEffect(() => {
     const target = focusAfterSuccess.current?.current;
@@ -317,6 +318,12 @@ function Workspace({ loaded, templates, resources, onChange }) {
       target.focus();
     }
   }, [pending, thread, view]);
+  useEffect(() => {
+    if (pending || !focusAfterRefresh.current) return;
+    // Disabling the controls dropped the focus to body; give it back unless the user moved it.
+    if (document.activeElement === document.body) focusAfterRefresh.current.focus();
+    focusAfterRefresh.current = null;
+  }, [pending]);
   function apply(next) {
     setThread(next);
     onChange(next);
@@ -358,7 +365,8 @@ function Workspace({ loaded, templates, resources, onChange }) {
   }
   const actions = { thread, pending, run, apply, lookup, resources, onSent: sent };
   function refresh() {
-    run('refresh', async () => apply((await getConversation(thread.conversationId)).conversation));
+    focusAfterRefresh.current = document.activeElement;
+    run('refresh', async () => apply(await onRefresh(thread.conversationId)));
   }
   return (
     <div className={'a1-workspace a1-view-' + view}>
@@ -417,7 +425,13 @@ function Desk({ data }) {
   const [open, setOpen] = useState(false);
   // Read once for each load of the screen: it names resources and lists the staff to assign.
   const resources = useApi(getResources);
-  const threads = data.conversations.map((t) => changes[t.conversationId] ?? t);
+  // The rows of the last ↻, with the changes made here before it: those are already in the rows.
+  const [inbox, setInbox] = useState({ rows: data.conversations, seen: {} });
+  const latestRefresh = useRef(null);
+  const threads = inbox.rows.map((t) => {
+    const change = changes[t.conversationId];
+    return change && change !== inbox.seen[t.conversationId] ? change : t;
+  });
   const [defaultId] = useState(
     () =>
       (
@@ -426,7 +440,22 @@ function Desk({ data }) {
       ).conversationId,
   );
   const selected = params.get('conversationId') ?? defaultId;
-  const templates = threads.map((t) => t.currentProposal).filter((t) => t?.items.length);
+  // An unsent schedule starts from the people of these offers, so ↻ does not replace or reorder them.
+  const templates = data.conversations
+    .map((t) => (changes[t.conversationId] ?? t).currentProposal)
+    .filter((t) => t?.items.length);
+  // Both reads succeed or nothing on the screen changes.
+  async function refresh(id) {
+    const ticket = {};
+    latestRefresh.current = ticket;
+    const seen = changes;
+    const [{ conversations }, { conversation }] = await Promise.all([
+      listConversations(),
+      getConversation(id),
+    ]);
+    if (latestRefresh.current === ticket) setInbox({ rows: conversations, seen });
+    return conversation;
+  }
   return (
     <div className="a1-desk">
       <Inbox
@@ -444,6 +473,7 @@ function Desk({ data }) {
         id={selected}
         templates={templates}
         resources={resources}
+        onRefresh={refresh}
         onChange={(next) => setChanges((prev) => ({ ...prev, [next.conversationId]: next }))}
       />
     </div>

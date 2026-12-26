@@ -144,8 +144,9 @@ export function validateSchedule(req, _res, next) {
   next();
 }
 
+// Lower case only, as the contract and the CHECK of bookings.final_link ask.
 const isHttpsUrl = (value) => {
-  if (!/^https:\/\//i.test(value) || !URL.canParse(value)) return false;
+  if (!/^https:\/\//.test(value) || !URL.canParse(value)) return false;
   const url = new URL(value);
   return url.protocol === 'https:' && url.hostname !== '';
 };

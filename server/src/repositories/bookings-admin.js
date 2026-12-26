@@ -148,6 +148,21 @@ export async function itemsOf(db, codes) {
   return rows;
 }
 
+/**
+ * Locks people and rooms for the rest of the transaction, in key order like the deposit's lockItems
+ * (repositories/payments.js), so operations competing for one of them run one after the other.
+ * NO KEY UPDATE conflicts with itself and with the deposit's FOR UPDATE, but not with the KEY SHARE
+ * lock that inserting booking_item_resources takes through its foreign key: a booking creation
+ * takes those in milestone order, and FOR UPDATE here could deadlock with it.
+ * @param {import('pg').PoolClient} q
+ * @param {string[]} keys
+ */
+export async function lockResources(q, keys) {
+  await q.query('SELECT key FROM resources WHERE key = ANY($1) ORDER BY key FOR NO KEY UPDATE', [
+    keys,
+  ]);
+}
+
 /** Moves each milestone of a booking to its new time; position n gets times[n]. */
 export async function updateItemTimes(q, code, times) {
   for (const [position, { start, end }] of times.entries()) {

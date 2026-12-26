@@ -358,6 +358,8 @@ for (const [description, body, field] of [
   ['missing URL', {}, 'finalFileUrl'],
   ['HTTP URL', { finalFileUrl: 'http://files.example.org/a' }, 'finalFileUrl'],
   ['relative URL', { finalFileUrl: '/images' }, 'finalFileUrl'],
+  ['upper-case scheme', { finalFileUrl: 'HTTPS://files.example.org/x' }, 'finalFileUrl'],
+  ['mixed-case scheme', { finalFileUrl: 'Https://files.example.org/x' }, 'finalFileUrl'],
   ['missing host', { finalFileUrl: 'https://' }, 'finalFileUrl'],
   ['overlong URL', { finalFileUrl: 'https://example.org/' + 'a'.repeat(2048) }, 'finalFileUrl'],
   ['unknown field', { ...finalLink, publish: true }, 'publish'],
