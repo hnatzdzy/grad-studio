@@ -19,6 +19,14 @@ function fromBodyParser(err) {
   return null;
 }
 
+// PostgreSQL cannot store the NUL character: 22021 in a text, 22P05 in a JSON value. The database
+// says so after the token, role and field checks of the route, so their answers still come first.
+function fromDatabase(err) {
+  return err.code === '22021' || err.code === '22P05'
+    ? validationFailed({}, 'Nội dung gửi lên chứa ký tự không hợp lệ.')
+    : null;
+}
+
 /**
  * The one error handler. Every answer has the shape { error: { code, message, details? } }; an
  * error the server did not expect is logged here and answered with a generic message, never with
@@ -38,7 +46,7 @@ export function createErrorHandler(logger) {
         ? err
         : invalidPath
           ? validationFailed({}, 'Đường dẫn không hợp lệ.')
-          : fromBodyParser(err);
+          : (fromBodyParser(err) ?? fromDatabase(err));
     if (known) {
       const error = { code: known.code, message: known.message };
       if (known.details !== undefined) error.details = known.details;
