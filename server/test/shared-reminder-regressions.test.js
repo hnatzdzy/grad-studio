@@ -40,6 +40,35 @@ describe('shared reminder replacement after rescheduling or cancellation (PO 30�
     return reminder;
   }
 
+  for (const between of ['Chưa gửi', 'Gửi lỗi']) {
+    test(`PO 30 moving back to a time already reminded drops the ${between} reminder in between`, async () => {
+      const first = await initial('Đã gửi');
+      const move = (by) =>
+        db.query(
+          `UPDATE booking_items SET start_at = start_at + $1::interval,
+           end_at = end_at + $1::interval WHERE booking_code = 'GS-1024'`,
+          [by],
+        );
+      await move('1 day');
+      const second = await initial(between);
+      assert.notEqual(second.id, first.id);
+      await move('-1 day');
+      for (let call = 0; call < 2; call += 1) {
+        const back = await scheduleReminders(ctx, { code: 'GS-1024' });
+        assert.equal(back.id, first.id, 'the sent reminder of this time is kept, none is added');
+      }
+      const visible = (await list()).filter((r) => r.bookingCode === 'GS-1024');
+      assert.deepEqual(
+        visible.map((r) => r.id),
+        [first.id],
+      );
+      const { rows } = await db.query('SELECT replaced_at FROM reminders WHERE id = $1', [
+        second.id,
+      ]);
+      assert.equal(rows[0].replaced_at.getTime(), ctx.now().getTime());
+    });
+  }
+
   for (const status of ['Chưa gửi', 'Gửi lỗi', 'Đã gửi']) {
     test(`PO 30–31 rescheduling replaces ${status} only if it was not sent and keeps one new reminder`, async () => {
       const first = await initial(status);
