@@ -27,3 +27,9 @@
   - **Left for Vy:** `main` is now ahead of tag `final` (`82d128b1`). The release steps in `HARNESS.md` (log rebuild, gates, a new `final`, the zip) must be done again, inside the cutoff of 22:00 on 30 December.
   - **Went wrong → caught by → told it.** The command that ran the eight HTTP cases was cut off while Claude Code was shutting down and left a PostgreSQL container running. Caught by the assistant listing containers when resuming. It was run again, and the containers and network of the review were removed.
 
+- **Update (2026-12-28), after Hằng's review of #118.**
+  - **Approval times.** GitHub shows Vy's approval of #116 at 23:26:17 and of #117 at 23:26:48 (UTC+7), not 23:25 and 23:27 as written above. The merges at 23:27:05 and 23:27:13 are as written.
+  - **Order.** The sentence "in the order Vy gave" is wrong: Vy left the order open ("theo thứ tự nào cũng được"), and #116 was merged first.
+  - **Start.** The start of the extension is 23:13:59 on 26 December 2026, and the section in `KE-HOACH.md` now says it applies from then, whether or not it has reached `main`. The start was also recorded on #116 in a new comment.
+  - **#118.** The section now names #118 among the pull requests that qualify, with the three confirmations (23:40:56 and 23:43:05 on 26 December, 00:08:23 on 27 December).
+  - **Went wrong → caught by → told it.** The assistant wrote the two approval times and the order from memory instead of reading them on GitHub. Caught by Hằng's review, which compared them with GitHub. They were corrected here, with the times read from the API.
