@@ -33,3 +33,4 @@
   - **Start.** The start of the extension is 23:13:59 on 26 December 2026, and the section in `KE-HOACH.md` now says it applies from then, whether or not it has reached `main`. The start was also recorded on #116 in a new comment.
   - **#118.** The section now names #118 among the pull requests that qualify, with the three confirmations (23:40:56 and 23:43:05 on 26 December, 00:08:23 on 27 December).
   - **Went wrong → caught by → told it.** The assistant wrote the two approval times and the order from memory instead of reading them on GitHub. Caught by Hằng's review, which compared them with GitHub. They were corrected here, with the times read from the API.
+  - **Vy read the section.** On 2026-12-28 (2026-12-28 00:52) Vy said she had read the section *Extension of the PA5 JPEG review decision (26 December 2026)* in `KE-HOACH.md`, as changed by this update. The line above that says she had not read it was true on 26 December and is superseded.
