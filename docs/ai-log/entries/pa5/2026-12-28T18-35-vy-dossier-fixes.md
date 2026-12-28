@@ -26,3 +26,4 @@
     - `npm run check` before each commit.
   - **Vy checked:** Vy read the corrected passages, and agreed to the proposed lines of this entry and to the sentence in row 5.
 - **Not checked:** CI and review of this branch by another member; the PA#4 contracts were read from the CI of `main`, not run again here.
+- **Update (2026-12-28), cross-demo notes:** Hằng's notes of two runs on tag `final` arrived after the lines above, so part 5 is now done: `9ef23b4f` records them verbatim in the brief and `2c08634d` adds an English translation to `HARNESS.md` §6, which also says that no notes of the three sprint demos are recorded. These two commits and this line were made with Claude Code, Claude Sonnet 5.6. Claude Code did not repeat Hằng's runs.
