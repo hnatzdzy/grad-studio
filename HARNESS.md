@@ -53,7 +53,7 @@ Contract targets: CI runs `node checks/run-mock-contract.mjs --base http://local
 
 *Before tag `final` (#111, #112):* four client files. `HomeHero.jsx` and `catalogue.css` keep the pause control visible, distinguish the selected slide, resume in one action and pause when reduced motion is enabled. `BookingRequestPage.jsx` explains catalogue failures and preserves specific errors. `client/src/assets/home/README.md` records the control decision. The payment routes in `FRONTEND.md` now give concrete URLs and distinguish mock outcomes from pending gateway checkout. The two screenshots from #112 record an earlier review. Use a fresh build for the demo. Hằng reported that the progress bar filled early after a change in motion preferences. Codex reproduced the issue for Yến, who [reported the result on PR #111](https://github.com/hnatzdzy/grad-studio/pull/111#issuecomment-7994623972). In `cc7e6a9f`, the progress animation itself advances the slide when it finishes, including after a pause.
 
-*After tag `final` (`82d128b1`):* fixes for faults found when that build was checked again, each with its contract line and, for the server, its tests.
+*After tag `final` (`82d128b1`):* fixes for faults found when that build was checked again, with tests for the server faults and a contract line where an answer changed.
 
 - #116 (Yến): a reschedule locks its people and rooms, so two bookings cannot take the same time; `HTTPS://` in a final link is refused with 400; ↻ reloads the whole Admin inbox.
 - #117 (Hằng): a hand-off link the database would refuse no longer answers 500.
@@ -228,7 +228,7 @@ Checked on 28 December 2026 by Claude Code for Vy, from the reviews and comments
 | No review and no comment by another member (25) | #1–#11, #13, #19, #23, #28, #46, #53, #55, #66, #67, #68, #74, #81, #82, #83 |
 | Written review by another member as a comment, no *Approve* (5) | #12, #76, #85 (posted three minutes after the merge), #98, #107 |
 | The same, and the commits reached `main` through #84, which was approved (3) | #77, #80, #86 |
-| The last review asks for changes (1) | #63: Hằng asked for the conflict with `main` to be resolved and for a missing AI-LOG entry; Yến's `2c10f194` merged `main` in, then Hằng merged the pull request without a new review |
+| The last review asks for changes (1) | #63: Hằng asked for the conflict with `main` to be resolved and for a missing AI-LOG entry; she merged `main` in herself (`2c10f194`), then merged the pull request without a new review |
 
 20 of the 34 were merged before #65 (4 December) wrote "every pull request … whatever it changes" into the rules file; 14 came after it. From #87 on, only #98 and #107 have no *Approve*. A review given outside GitHub does not show here.
 
