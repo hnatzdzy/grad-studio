@@ -38,18 +38,28 @@ Every command runs from the repository root (section 3). "Red" names a CI run, a
 | --- | --- | --- | --- | --- |
 | Formatter | `npm run format:check` (Prettier) | locally, CI | 2026-11-21 | any file is not formatted |
 | Linter | `npm run lint` (ESLint) | locally, CI | 2026-11-21 | a lint error, e.g. unused variable, hooks rule |
-| CI | `.github/workflows/ci.yml` job `gates` | GitHub Actions on every push and PR | Workflow committed 2026-11-21; first run pending | any step above fails |
+| CI | `.github/workflows/ci.yml` job `gates` | GitHub Actions on every push and PR | 2026-11-21 (`efbda0fa`); first run on GitHub 2026-11-22, green ([44984115787](https://github.com/hnatzdzy/grad-studio/actions/runs/44984115787)) | any step above fails |
 | Contract check | `contract-check` (PA#3 assignment) | CI | 2026-11-26 | an example in `docs/api/` is malformed or the mock answers differently |
 | Server tests | `npm test` (`node:test`) | CI | 2026-11-27 (the mock tests in `mock/test/`; the tests of `docs/ai-log/build.mjs` from 2026-12-04; the tests of `server/` are the next row) | a contract example or a rule's failure case fails |
 | Server tests (PA#4) | `npm test` in `server/`, after `npm ci --ignore-scripts` | locally against your own PostgreSQL, CI step "Server tests" against a `postgres:17` service | 2026-12-04 (the service and `--ignore-scripts` came in 1bab153) | a test of the skeleton or of a rule fails, or PostgreSQL does not answer on `DATABASE_URL`. `npm test` erases that database |
-| Client build | `npm run build` in `client/` | CI | <date added> | the build breaks |
+| Client build | `npm run build` in `client/` | CI | 2026-11-21 (`efbda0fa`, with the workflow; skipped until `client/package.json` existed) | the build breaks |
 | AI-LOG and brief build check | `npm run logs:check` | locally, before each hand-in (not in CI) | 2026-12-04 | `AI-LOG.md` or `brief.md` is behind the entry files, or an entry file has a wrong name or heading, a repeated heading or a conflict marker |
 
 Contract targets: CI runs `node checks/run-mock-contract.mjs --base http://localhost:3001` on a freshly started PA#3 mock. It copies every current shared resource byte-for-byte and substitutes only the explicit PA#3 payment contract and endpoint table; the unchanged course checker still checks every example. PA#4 Express contracts stay in the flat `docs/api/` files and run per file on a fresh seed. Passing the mock gate does not claim that Express implements every resource. The retained customer booking `mode=error` example remains a separately reported Express failure.
 
 **Historical run.** [checks/history/75ad1ba5.txt](checks/history/75ad1ba5.txt) preserves the Linux run at `75ad1ba5` (evidence commit `08c6591b`). Subsequent changes include the shorter rules file, command corrections, team and assessment documents, review entries, interim generated logs and evidence. PR #112 landed on main at `f44e73bb` and joined PA#5 at `4aaec476`. The old transcript cannot verify this build.
 
-**Product changes since PA#4.** Run `git diff --name-status pa4 HEAD -- client server mock docs/api .github/workflows`. Only four client files changed. `HomeHero.jsx` and `catalogue.css` keep the pause control visible, distinguish the selected slide, resume in one action and pause when reduced motion is enabled. `BookingRequestPage.jsx` explains catalogue failures and preserves specific errors. `client/src/assets/home/README.md` records the control decision. The payment routes in `FRONTEND.md` now give concrete URLs and distinguish mock outcomes from pending gateway checkout. The two screenshots from #112 record an earlier review. Use a fresh build for the demo. Hằng reported that the progress bar filled early after a change in motion preferences. Codex reproduced the issue for Yến, who [reported the result on PR #111](https://github.com/hnatzdzy/grad-studio/pull/111#issuecomment-7994623972). In `cc7e6a9f`, the progress animation itself advances the slide when it finishes, including after a pause.
+**Product changes since PA#4.** Run `git diff --name-status pa4 HEAD -- client server mock docs/api .github/workflows`. At `0d453b40` it lists 31 files, in two groups.
+
+*Before tag `final` (#111, #112):* four client files. `HomeHero.jsx` and `catalogue.css` keep the pause control visible, distinguish the selected slide, resume in one action and pause when reduced motion is enabled. `BookingRequestPage.jsx` explains catalogue failures and preserves specific errors. `client/src/assets/home/README.md` records the control decision. The payment routes in `FRONTEND.md` now give concrete URLs and distinguish mock outcomes from pending gateway checkout. The two screenshots from #112 record an earlier review. Use a fresh build for the demo. Hằng reported that the progress bar filled early after a change in motion preferences. Codex reproduced the issue for Yến, who [reported the result on PR #111](https://github.com/hnatzdzy/grad-studio/pull/111#issuecomment-7994623972). In `cc7e6a9f`, the progress animation itself advances the slide when it finishes, including after a pause.
+
+*After tag `final` (`82d128b1`):* fixes for faults found when that build was checked again, with tests for the server faults and a contract line where an answer changed.
+
+- #116 (Yến): a reschedule locks its people and rooms, so two bookings cannot take the same time; `HTTPS://` in a final link is refused with 400; ↻ reloads the whole Admin inbox.
+- #117 (Hằng): a hand-off link the database would refuse no longer answers 500.
+- #119 (Vy): a NUL character answers 400; a lost database connection no longer stops the server; moving a booking back to a reminded time drops the unsent reminder in between; a deposit no longer deadlocks with a booking creation; an ended session leads to sign-in. What stays open is in [BACKEND.md, Not done](BACKEND.md#10-not-done).
+
+The server suite has 834 tests at `0d453b40` (810 at `75ad1ba5`): 834 pass in [CI run 52250391966](https://github.com/hnatzdzy/grad-studio/actions/runs/52250391966) and in a run by Claude Code on Linux (Node 22, PostgreSQL 17) on 28 December. On Windows with PostgreSQL in Docker, the `gallery-expiry-clock-*` tests can fail: they set a deadline 1 ms ahead and compare the clocks of two systems. That day three of the 834 failed there; later runs of the same two files gave 9/9 on Windows twice and on Linux five times.
 
 CI history: [`checks/ci-runs.png`](checks/ci-runs.png), the Actions page filtered to `actor:liberosis121 event:pull_request`. It shows PA#3 runs of 2 December and PA#4 runs up to 17 December. `yen/f4-conversations-admin` is red in CI #566 and #571 (8 December, server tests) and green in #581 the same evening. `yen/r9-reminder-mail` is red in #573 and green in #588.
 
@@ -96,7 +106,11 @@ After the rebuild, expect every gate to pass except two known failures, which se
 
 **PA#5 hand-in · 30 December 2026 at 22:00 (Vietnam time).** See Nguyễn Huy Khánh, Google Classroom, *2609-WAD-24/31 Web application development*, assignment *PA#5 — Harness and AI dossier (GradStudio)*, posted 14 December 2026 at 13:13. The assignment explicitly moves the hand-in with the final build from 23 to 30 December. Keep the earlier rubric as a historical copy. The [team's JPEG review decision](docs/team/KE-HOACH.md#pa5-jpeg-review-decision) has its own activation conditions and cutoff. It cannot change this deadline or turn the backend gate green.
 
-The release is pending. The dedicated rebuild in #114 supersedes the interim output from #111. Its merge on main is candidate A, [`b19b36e88c9601ab6050b982aed424b0cec998e5`](checks/history/b19b36e88c9601ab6050b982aed424b0cec998e5.txt). The evidence PR changes the SHA again. Its generated log commit includes the evidence request and AI-LOG entry and needs independent review. Run `npm run logs:check` on the reviewed revision. If a later PR adds entries, regenerate both logs from the entry files under separate review before release. Keep the submitted milestone text and append dated corrections.
+**The release must be made again (28 December 2026).** Tag `final` is at `82d128b1`, the merge of #115 on 24 December, and its [release](https://github.com/hnatzdzy/grad-studio/releases/tag/final) describes that build. #116, #117, #118 and #119 were merged after it, so the tagged build does not have their fixes: `main` was at `0d453b40` when this was written.
+
+Not done yet: the rebuild of both logs, the new evidence PR, the check of its merge, and moving the tag, the release transcript and the zip to it. The steps below apply again. The merge of the log rebuild becomes the new candidate A, and the merge of the evidence PR becomes the new release B. The first candidate A was [`b19b36e88c9601ab6050b982aed424b0cec998e5`](checks/history/b19b36e88c9601ab6050b982aed424b0cec998e5.txt), the merge of #114.
+
+Run `npm run logs:check` on the reviewed revision. If a later PR adds entries, regenerate both logs from the entry files under separate review before release. Keep the submitted milestone text and append dated corrections.
 
 1. **Candidate A.** After the work PRs and the separate log rebuild have merged, record `git rev-parse HEAD` in a fresh clone. Install the locked dependencies, use a disposable PostgreSQL 17 database and run every command above. Record each command, exit code and sanitized output, including failures. Keep the original transcript from `75ad1ba5` unchanged in `checks/history/75ad1ba5.txt`. The tracked [checks/gates-final.txt](checks/gates-final.txt) is a labelled copy of A with directions to the B transcript below. Review the generated logs and any new entries again before release.
 2. **Release B.** The evidence commit and merge change the SHA. Verify the complete gate set again on B from a fresh clone and obtain the required human decisions before tagging. A team member tags only the verified B as `final`. From another clean clone, run `git checkout --detach final`, verify `git rev-parse HEAD` equals B and rerun the full set. Capture the actual B transcript outside the source tree with B's full SHA. A changed SHA requires another verification.
@@ -199,19 +213,50 @@ Update (8 December 2026): Vy explicitly authorized separating milestone contract
 
 | Gate | Rule | Evidence |
 | --- | --- | --- |
-| Pull-request review and merge | Every PR into `main` is approved by a member other than its author, whatever it changes. Vy reviews and merges the PRs of Hằng and Yến; Hằng or Yến review the PRs of Vy, and either of them may merge them after the approval. Nobody merges a PR that no other member approved (`AGENTS.md` §7, `docs/team/KE-HOACH.md` §6) | PR list on GitHub: the reviews, and the author of each merge commit |
-| Branch protection | Not available on our plan: for the branch protection and the rulesets of this repository GitHub answers 403 "Upgrade to GitHub Pro or make this repository public" (checked on 2026-12-04). The rule above, a PR with an approval by another member and a green `gates` check, is kept by agreement and checked by the reviewer | The answer of `gh api repos/NhatVy177/grad-studio/branches/main/protection`; PR list |
+| Pull-request review and merge | Every PR into `main` is approved by a member other than its author, whatever it changes. Vy reviews and merges the PRs of Hằng and Yến; Hằng or Yến review the PRs of Vy, and either of them may merge them after the approval. Nobody merges a PR that no other member approved (`AGENTS.md` §7, `docs/team/KE-HOACH.md` §6). **This is the rule; it was not always kept**, see [the pull requests without an approval](#pull-requests-without-an-approval) | PR list on GitHub: the reviews, and the author of each merge commit |
+| Branch protection | Not available on our plan: for the branch protection and the rulesets of this repository GitHub answers 403 "Upgrade to GitHub Pro or make this repository public" (checked on 2026-12-04). The rule above, a PR with an approval by another member and a green `gates` check, rests on agreement and on the reviewer; GitHub does not stop a merge without them | The answer of `gh api repos/NhatVy177/grad-studio/branches/main/protection`; PR list |
 | Rebuild of `AI-LOG.md` and `brief.md` | The hand-in checklist calls for a dedicated rebuild PR. #111 already contains an interim rebuild (684edcdd). Review the dedicated rebuild against its source entries, including the rebuild request and AI-LOG entry. Check again if later entries land. Require a passing `npm run logs:check` (steps in `docs/ai-log/README.md`) | PR #114 and the separately reviewed generated diff in the evidence PR. Check the commit message "Rebuild AI-LOG.md and brief.md from the entries (no new text)" |
 | Cross demo | End of each sprint, each member runs another member's part on their own machine (21/11, 29/11, 13/12) | Notes below |
 | Figma review | Vy approves each screen's frames before it is coded | Figma comments |
 
+#### Pull requests without an approval
+
+Checked on 28 December 2026 by Claude Code for Vy, from the reviews and comments of every pull request up to #119 (GitHub API). 110 were merged into `main`. 76 of them have an *Approve* review by another member from before the merge; these 34 do not:
+
+| What GitHub shows | Pull requests |
+| --- | --- |
+| No review and no comment by another member (25) | #1–#11, #13, #19, #23, #28, #46, #53, #55, #66, #67, #68, #74, #81, #82, #83 |
+| Written review by another member as a comment, no *Approve* (5) | #12, #76, #85 (posted three minutes after the merge), #98, #107 |
+| The same, and the commits reached `main` through #84, which was approved (3) | #77, #80, #86 |
+| The last review asks for changes (1) | #63: Hằng asked for the conflict with `main` to be resolved and for a missing AI-LOG entry; she merged `main` in herself (`2c10f194`), then merged the pull request without a new review |
+
+20 of the 34 were merged before #65 (4 December) wrote "every pull request … whatever it changes" into the rules file; 14 came after it. From #87 on, only #98 and #107 have no *Approve*. A review given outside GitHub does not show here.
+
 #### Cross-demo notes
 
-<!-- ### <date> — demo <n>
-- Ran: …
-- Found: …
-- Fixed in: … -->
+No notes of the three sprint demos (21/11, 29/11, 13/12) are recorded here. The two runs below are an extra cross demo before the PA#5 hand-in. Hằng made them and wrote the notes in Vietnamese ([verbatim](docs/brief/entries/pa5/2026-12-28T18-12-vy-dossier-fixes.md)); this is a translation. Claude Code did not repeat the runs.
 
+##### 28 December 2026: Hằng runs Vy's part
+
+- Ran: tag `final` (`82d128b1`).
+  - F2 sign-in and roles: Bảo signs in from the request form and returns to it through `?next=`; separate sessions for Admin, staff and Superadmin.
+  - F5 clash check and time suggestion: 09:00 on 24/10 clashes, "Mai bận 08:00–12:00"; make-up 13:00 and shoot 14:00 in Phòng B are suggested.
+  - F7 my bookings and deposit, VNPay sandbox: after cancelling at the gateway the deposit is failed and the booking stays `Chờ cọc 30%`; paid again with the NCB test card it is `Đã đặt lịch`; the notifications page shows the e-mail as sent.
+  - F8 staff screens: Tuấn moves the job to in progress, then done; uploads and sends 8 previews, marks 6 edited photos and hands the link to the Admin.
+  - F11 Superadmin: creates the Admin `phuong@gradstudio.test`, changes the reminder lead time from 24 to 48 hours and saves.
+- Found: no functional fault.
+- Fixed in: nothing to fix.
+
+##### 28 December 2026: Hằng runs Yến's part
+
+- Ran: tag `final` (`82d128b1`).
+  - F4 Admin inbox: the `Chưa trả lời` filter; a reply moves the conversation to `Đang tư vấn`; at the end of the flow Bảo's conversation is `Hoàn thành`.
+  - F5 Admin clash screen: shows the reason and sends the suggested time into the chat.
+  - F6 create booking: the button stays disabled while the customer has not agreed; assigns Mai, Tuấn and Phòng B; creates GS-1025 as `Chờ cọc 30%`.
+  - F7 reminder e-mail: `npm run reminders` printed `{"sent":1,"failed":0}` and Mailpit received the reminder of GS-1025.
+  - F10 manage bookings: GS-1025 with deposit and 70% paid gets the final photo link; moving GS-1023 to 08:00 on 24/10 is refused, "Mai bận 08:00–12:00", and the old time stays.
+- Found: no functional fault.
+- Fixed in: nothing to fix.
 
 ## 7. What we would change
 

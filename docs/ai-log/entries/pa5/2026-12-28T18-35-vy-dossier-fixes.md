@@ -1,0 +1,29 @@
+### 2026-12-28 18:35 — Vy — PA#5 dossier corrections and log rebuild
+
+- **Who / Tool:** Nguyễn Nhật Vy / Claude Code, Claude Opus 5.6.
+- **Request:** the [brief](../../../brief/entries/pa5/2026-12-28T18-12-vy-dossier-fixes.md) (`5c401b41`): correct what is out of date or wrong in the dossier, add Yến's Update line to her entry, and rebuild both logs, in one pull request with one commit per part. The work is on `vy/pa5-dossier-fixes`, from `main` `0d453b40`.
+- **Changed:**
+  - `c4d3c844`, `HARNESS.md`: the client build gate dates from 21 November (`efbda0fa`).
+  - `32a60062`, `HARNESS.md`: tag `final` is at `82d128b1`, before #116–#119; the release must be made again and is not yet.
+  - `ea62c425`, `0b2f62ce`, `HARNESS.md`: of the 110 pull requests merged into `main`, 34 have no *Approve* by another member from before the merge. They are listed by what GitHub shows. The list in the request had 29 of them; the check added #77, #80, #86, #98 and #107.
+  - `009ae049`, `README.md`: the commands work, so the sentence that they do not is gone; `npm ci` replaces `npm install`, which rewrote both lock files when tried.
+  - `6c12a71b`, `BACKEND.md` §10: two known limits (a booking moved A → B → A with both e-mails sent; a session ended with two tabs open) and two parts of #119 without an automated test.
+  - `3e7664f4`, `HARNESS.md` and `SELF_ASSESSMENT_REPORT.md`: what changed after tag `final`, 834 server tests, the first CI run, the number of entry files. Dated results of earlier builds stay as they were.
+  - `04be5f65`: corrects two mistakes of the commits above (who resolved the conflict of #63; 22 brief files, not 23).
+  - `69340cb4`: Yến's Update line, copied from her message, at the end of her entry of 26 December.
+  - `4c7aa41f`, the brief: Vy's go-ahead for one more change. `e676cf0f`, `SELF_ASSESSMENT_REPORT.md` row 5: the 34 pull requests without an *Approve* are stated; the score stays 10.
+  - Not done: the cross-demo notes of `HARNESS.md` §6. Yến's notes of 11 December had not arrived, so the section stays empty.
+- **Rejected:** none.
+- **Went wrong → caught by → told it:** Claude Code wrote that Yến had resolved the conflict of #63 (it was Hằng, `2c10f194`) and that the brief has 23 PA#5 entry files (there were 22) → caught by Claude Code when it compared its own text with the git history again → nothing had to be told; corrected in `04be5f65`, before Vy read the text.
+- **Checks:**
+  - By Claude Code, on 28 December:
+    - Pull requests: reviews and comments of all of them up to #119 read through the GitHub API, then counted by a script.
+    - README commands on Windows, Node 24.12: the mock, then Express after `npm run seed`, answered `GET /api/catalogue` with 200 directly and through Vite.
+    - Linux, Node 22.23.5, PostgreSQL 17: server 834/834 in three parts, each with its own database; runner 7/7. Windows: root 224/224, client 17/17, client build passes, runner 6/7 (the known `SIGTERM` case).
+    - Windows, server: 831/834. The three failures are in `gallery-expiry-clock-regression.test.js` and `gallery-expiry-clock-controls.test.js`, which set a deadline 1 ms ahead. Alone, the two files failed three more times on Windows, then passed 9/9 twice there and five times on Linux. The likely cause is the difference between the clocks of Windows and Docker; it was not proved.
+    - The two limits were reproduced: the reminder with GS-1024 and a mailer that only records; the two tabs with Linh in headless Chrome and a changed `JWT_SECRET`. The two parts without a test: each removed in a copy, and the tests still passed.
+    - CI run `52250391966` of `main` `0d453b40` read: `gates` pass; `backend` **FAIL**, only `gallery.md:444`.
+    - `npm run check` before each commit.
+  - **Vy checked:** Vy read the corrected passages, and agreed to the proposed lines of this entry and to the sentence in row 5.
+- **Not checked:** CI and review of this branch by another member; the PA#4 contracts were read from the CI of `main`, not run again here.
+- **Update (2026-12-28), cross-demo notes:** Hằng's notes of two runs on tag `final` arrived after the lines above, so part 5 is now done: `9ef23b4f` records them verbatim in the brief and `2c08634d` adds an English translation to `HARNESS.md` §6, which also says that no notes of the three sprint demos are recorded. These two commits and this line were made with Claude Code, Claude Sonnet 5.6. Claude Code did not repeat Hằng's runs.

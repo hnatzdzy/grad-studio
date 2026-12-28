@@ -12027,4 +12027,261 @@ See [Yến's attribution request](https://github.com/hnatzdzy/grad-studio/pull/1
 >
 > Chủ động hoàn thành toàn bộ công việc được phép trong một lượt. Không amend, rebase, force push, tự approve hoặc merge. Chưa gắn tag final, tạo GitHub Release, đóng gói hay nộp bài. Không thay đổi PA4 đã nộp.
 
+### 2026-12-26 15:35 — Yến — F4 and F10 fixes before the final build
+
+- **Tool:** Claude Code, Claude Opus 5.6.
+- **Request:**
+
+> Tôi là Trần Kim Yến (GitHub liberosis121), thành viên nhóm GradStudio. Hãy sửa ba lỗi thuộc phần tôi phụ trách (F4 phía Admin và F10), tự kiểm tra, rồi mở một pull request vào `main` để Vy review. Hạn nộp PA#5 là 22:00 ngày 30/12/2026, nhóm muốn sửa xong code trước tối 27/12.
+>
+> Đây là phiên có sửa file nên BẮT BUỘC ghi brief và AI-LOG theo mục 2 và mục 6.
+>
+> ## 1. Chuẩn bị
+>
+> - Repo: https://github.com/hnatzdzy/grad-studio. Bản sao trên máy tôi: `D:\HK7\WAD\PA - GradStudio\gradstudio-team` (`main` ở đó đã cũ, remote cũ tự chuyển hướng). Lệnh `gh` dùng `-R hnatzdzy/grad-studio`.
+> - Fetch origin. Lúc tôi giao việc, `origin/main` và tag `final` đều ở `82d128b1a2a0681d6d5548b8323ecc8fe2e5ddc5`, chưa có PR nào mở. Nếu `main` đã đổi, đọc phần đổi trước rồi mới làm.
+> - Tạo worktree mới, không dùng lại worktree cũ và không đụng file đang sửa dở ở đó:
+>   - thư mục `D:\HK7\WAD\PA - GradStudio\yen-pa5-f4-f10`
+>   - nhánh `yen/pa5-f4-f10-fixes` tách từ `origin/main`
+> - Đọc `AGENTS.md`, `docs/ai-log/README.md`, mục "Former AGENTS.md §7. Git" và "PA5 JPEG review decision" trong `docs/team/KE-HOACH.md`, `docs/api/bookings-admin.md`, `docs/api/conversations-admin.md`, `HARNESS.md` §3 và `.github/pull_request_template.md`.
+> - Commit bằng tên và email Git đang cấu hình sẵn của tôi. Không thêm `Co-Authored-By` hay dòng ghi công cho trợ lý.
+>
+> ## 2. Ghi brief trước khi sửa
+>
+> - Trước khi sửa bất kỳ file nào khác, tạo entry trong `docs/brief/entries/pa5/`. Đọc giờ từ đồng hồ máy: `Get-Date -Format "yyyy-MM-ddTHH-mm"`.
+> - Tên file `<giờ đó>-yen-f4-f10-fixes.md`. Dòng đầu `### <YYYY-MM-DD HH:MM> — Yến — F4 and F10 fixes before the final build`, cùng giờ với tên file. Tiếp theo là dòng `Tool:` ghi đúng công cụ và model bạn đang chạy, rồi NGUYÊN VĂN toàn bộ prompt này dạng trích dẫn `> `, không tóm tắt. UTF-8 không BOM.
+> - Chỉ ghi yêu cầu của phiên này. Không chép nội dung các phiên trao đổi khác.
+> - Chạy `npm run check` rồi commit riêng entry này.
+> - Không sửa `brief.md`, `AI-LOG.md` ở thư mục gốc và không chạy `npm run logs:build`. Vy dựng lại hai file đó ở PR riêng.
+>
+> ## 3. Ba lỗi cần sửa
+>
+> Tự tái hiện từng lỗi trên code hiện tại trước khi sửa. Nếu không tái hiện được hoặc nguyên nhân khác mô tả, dừng phần đó và báo tôi.
+>
+> ### Lỗi 1. F10: hai thao tác cùng lúc tạo trùng lịch (nặng nhất)
+>
+> - Vị trí: hàm `reschedule` trong `server/src/services/bookings-admin.js`.
+> - Tái hiện trên seed mới, đồng hồ `2026-10-23T14:00`: Linh xác nhận cọc GS-1024 (24/10, 13:00 trang điểm với Mai, 14:00–16:00 chụp với Tuấn ở Phòng B) cùng lúc Admin đổi GS-1023 sang đúng các giờ đó. Hai lệnh đổi lịch cùng lúc của hai booking đã đặt cũng bị.
+> - Hiện tại: cả hai trả 200, hai booking `Đã đặt lịch` trùng người và phòng. Đúng ra: một lệnh 200, lệnh kia 409 `SLOT_CLASH`, và lịch của bên bị từ chối giữ nguyên.
+> - Nguyên nhân dự đoán: đường trả cọc khóa các dòng `resources` (`lockItems` trong `server/src/repositories/payments.js`), còn `reschedule` kiểm trùng mà không khóa.
+> - Hướng sửa: trong cùng transaction, khóa các dòng `resources` của lịch mới theo thứ tự `key` bằng `FOR UPDATE`, ngay trước `assertSchedulable`. Kiểm thứ tự khóa để không gây deadlock với luồng trả cọc.
+> - Test viết trước, ở file mới `server/test/bookings-admin-reschedule-race.test.js`: ca trả cọc và đổi lịch, ca hai lệnh đổi lịch. Kiểm cả mã trả về lẫn dữ liệu trong DB: mỗi người, mỗi phòng chỉ có một booking giữ giờ đó. Test phải đỏ vì ra hai lần 200, không phải vì lỗi dựng dữ liệu. Sau khi sửa, chạy lặp lại ít nhất 5 lần.
+>
+> ### Lỗi 2. F10: link ảnh cuối viết hoa `HTTPS://` trả 500
+>
+> - Vị trí: `isHttpsUrl` trong `server/src/controllers/bookings-admin.js`. Controller nhận mọi kiểu chữ, còn CHECK của DB chỉ nhận `^https://`.
+> - Tái hiện: `PUT /api/admin/bookings/GS-1022/final-link` với `HTTPS://files.example.org/x`.
+> - Đúng ra: 400 `VALIDATION_FAILED` kèm lỗi ở trường `finalFileUrl`, không lưu gì. Không đổi schema.
+> - Ghi rõ trong contract rằng link phải bắt đầu bằng `https://` chữ thường. Thêm ca test vào bảng ca lỗi của final-link trong `server/test/bookings-admin.test.js`, không sửa ca đã có.
+> - `server/src/controllers/staff-jobs.js` có chỗ tương tự nhưng là phần của Hằng. Không sửa file đó, chỉ nhắc trong PR.
+>
+> ### Lỗi 3. F4: Admin bấm ↻ không thấy khách mới
+>
+> - Vị trí: `client/src/pages/admin/ConversationsPage.jsx`. Nút "Cập nhật phản hồi" chỉ tải lại hội thoại đang mở, danh sách chỉ tải một lần lúc vào trang.
+> - Tái hiện: Thảo mở Hội thoại, một khách mới đăng ký và gửi yêu cầu đặt lịch, Thảo bấm ↻. Khách mới không hiện, phải F5.
+> - Đúng ra: bấm ↻ tải lại cả danh sách và hội thoại đang mở. Giữ nguyên hội thoại đang chọn, nội dung đang gõ dở và vị trí focus. Nếu tải lỗi thì hiện thông báo lỗi và không làm mất danh sách đang có. Không thêm polling.
+>
+> ### Sửa kèm một câu sai trong contract
+>
+> - `docs/api/bookings-admin.md` dòng 24 ghi đề xuất kỷ yếu lớp "return 500 INTERNAL" và việc ghép seed của Hằng còn "pending". Kiểm lại bằng HTTP trên Express; nếu thực tế trả 201 thì sửa câu này cho đúng.
+>
+> ## 4. Thứ tự commit
+>
+> Mỗi phần một commit, message là câu tiếng Anh nói rõ đã đổi gì. Chạy `npm run check` trước mỗi commit. Không amend, rebase, squash hay force-push.
+>
+> 1. Entry brief
+> 2. Contract: sửa câu ở dòng 24 và nêu `https://` chữ thường, kèm dòng có ngày trong `## Changes`
+> 3. Test đỏ của lỗi 1
+> 4. Sửa lỗi 1
+> 5. Test đỏ của lỗi 2
+> 6. Sửa lỗi 2
+> 7. Sửa lỗi 3
+> 8. Entry AI-LOG
+>
+> Lưu lại kết quả đỏ trước khi sửa và xanh sau khi sửa để ghi vào AI-LOG và PR.
+>
+> Giới hạn: không sửa, bỏ qua hay nới test đã có; không đổi seed, schema, checker, `--strict-values`, runner, workflow; không thêm hay nâng dependency; không sửa phần của Vy và Hằng, kể cả `HARNESS.md`, `SELF_ASSESSMENT_REPORT.md`, `KE-HOACH.md`. Thấy lỗi ngoài phạm vi thì báo tôi, không tự sửa.
+>
+> ## 5. Kiểm tra trước khi mở PR
+>
+> - Dùng PostgreSQL 17 riêng trong Docker, tên DB kết thúc bằng `_test`, cổng và thư mục upload riêng. Nếu Docker chưa chạy: `D:\Docker\DockerDesktop\Docker Desktop.exe`. Không dùng DB demo, không gửi mail thật, không gọi cổng thanh toán thật. Chỉ dừng và xóa những gì phiên này tạo ra.
+> - Chạy đủ các lệnh trong `HARNESS.md` §3 trên Linux (Node 22 trong Docker), trừ `npm run logs:check`. Lệnh đó sẽ báo hai file log gốc cũ vì có entry mới; ghi rõ điều này, không dựng lại log. Chạy thêm `node --test client/test/*.test.mjs`.
+> - Mốc so sánh ở `82d128b1`: server 810/810, root 224/224, runner 7/7, client 11/11, contract PA#3 162/162. Contract PA#4 đạt 215/216, chỉ hỏng ở thân ảnh JPEG của `GET /api/previews/ph-GS-1020-001` (`gallery.md:444`). Giữ nguyên trạng thái FAIL này và báo đúng như vậy. Có thêm bất kỳ lỗi nào khác thì phải xử lý trước.
+> - Trình duyệt, bản build với Express: lỗi 3 trước và sau khi sửa. Kiểm màn Hội thoại ở 360, 768, 1280 px và mock mode `slow`, `error`, `empty`. Kiểm hộp thoại đổi lịch hiện đúng thông báo khi nhận 409.
+> - Đọc lại toàn bộ diff so với `origin/main`: chỉ có file thuộc phạm vi trên.
+>
+> ## 6. Ghi AI-LOG sau cùng
+>
+> - Tạo entry trong `docs/ai-log/entries/pa5/`, cùng quy tắc tên file, heading và giờ như brief. Viết tiếng Anh theo mẫu ở đầu `AI-LOG.md`: Who / Tool, Request (link tới entry brief), Changed (file và mã commit), Rejected, Went wrong → caught by → told it, Checks, Not checked yet.
+> - Phân biệt rõ phần trợ lý chạy với phần tôi tự kiểm bằng tay. Tôi chưa tự kiểm gì thì ghi là chưa. Không bịa lỗi, đề xuất bị loại, phép kiểm hay kết quả.
+> - Đây là commit cuối trước khi push. Nếu sau đó phải sửa tiếp, thêm dòng `- **Update (<ngày>):** …` vào entry của tôi, không viết lại nội dung cũ.
+>
+> ## 7. Mở pull request
+>
+> - Push nhánh rồi mở PR vào `main`, không để draft. Tiêu đề tiếng Anh, nêu F4 và F10. Dùng đúng mẫu PR của repo, chỉ tick mục đã làm thật. Ghi reviewer là Vy (`@NhatVy177`).
+> - Nội dung PR bằng tiếng Việt, ngắn gọn: ba lỗi, cách sửa, kết quả đỏ và xanh, số liệu test, cách Vy tự kiểm (tài khoản, đường dẫn, tên test), phần chưa kiểm. Ghi rõ backend vẫn FAIL ở JPEG. Nhắc Hằng về chỗ tương tự trong `staff-jobs.js`. Nhắc Vy rằng code đã đổi sau tag `final`, nên các số liệu và câu mô tả thay đổi trong HARNESS và SAR, hai log gốc, gate, tag và release cần làm lại ở PR hồ sơ cuối.
+> - Chờ CI xong. `gates` phải xanh, `backend` chỉ được hỏng đúng ở JPEG. Tải artifact để kiểm, không chỉ nhìn màu. Nếu có lỗi khác thì sửa bằng commit mới và kiểm lại từ đầu.
+> - Sau khi CI xong, comment trên PR cho đúng SHA cuối: link hai lượt CI (push và pull request), số test server, chi tiết lỗi JPEG, và kết quả HTTP đã làm sạch của đủ 8 ca truy cập ảnh theo "PA5 JPEG review decision" (mã trả về, MIME, số byte, SHA-256, so với seed). Tham khảo `checks/pa4-review-pr84-pr94-pr95-20261213/probe/jpeg-probe.mjs`, chạy bản sao ngoài repo. Không để lộ token hay secret.
+> - Quy định JPEG hiện tại chỉ cho #113, #114, #115, nên PR này CHƯA được merge theo quy định đó. Kiểm trên GitHub xem ba thành viên đã đồng ý mở rộng chưa. Nếu rồi, dẫn link trong PR. Nếu chưa, đăng một comment riêng với nội dung sau, thay `<PR này>` bằng link:
+>
+>   @NhatVy177 @TrucHang676 Vy, Hằng ơi, mình đề xuất áp dụng tiếp quy định JPEG của PA5 cho các PR sửa lỗi trước khi nộp (gồm <PR này> và PR sửa lỗi của Vy, Hằng nếu có), PR dựng lại log và PR hồ sơ cuối. Hạn vẫn là 22:00 ngày 30/12/2026 giờ Việt Nam. Mọi điều kiện giữ nguyên: backend vẫn ghi FAIL, chỉ được lệch đúng thân ảnh JPEG đã biết, mỗi SHA có bằng chứng và người khác duyệt. Quy định có hiệu lực từ lúc đủ ba người xác nhận trên PR này, không hồi tố. Mình đồng ý. Hai bạn đồng ý thì trả lời ngay dưới đây giúp mình, rồi nhờ Vy ghi vào KE-HOACH.md nha.
+>
+> - Không approve, không merge, không gắn tag, không sửa release.
+>
+> ## 8. Báo lại cho tôi
+>
+> Trả lời bằng tiếng Việt: link PR, SHA cuối, danh sách commit, kết quả từng lỗi, kết quả gate và CI, link brief và AI-LOG, phần chưa kiểm. Giải thích ngắn từng thay đổi trong code để tôi hiểu và trả lời được khi vấn đáp, nhất là vì sao khóa `resources` ngăn được trùng lịch. Cuối cùng nêu những gì tôi nên tự bấm thử bằng tay; nếu tôi thử xong và báo kết quả, bổ sung vào entry AI-LOG bằng dòng Update có ngày.
+
+### 2026-12-26 15:53 — Hằng — Refuse or store hand-off links the database accepts, never a 500
+
+- **Tool:** Claude Code, Claude Opus 5.6.
+- **Request:**
+
+## Việc tôi giao bạn
+
+Yến kiểm lại bản `final` (`82d128b1`) và báo link bàn giao ảnh viết hoa `HTTPS://` có thể trả lỗi 500, ở `server/src/controllers/staff-jobs.js:151`. Yến mới đọc code, chưa chạy thử. Đây là phần F8 của tôi nên tôi nhận sửa. Tôi muốn nhân viên dán link hợp lệ thì lưu được, dán link sai thì nhận lỗi 400 có câu hướng dẫn, không gặp lỗi 500.
+
+Đọc CODEX.md ở workspace cha, AGENTS.md, CLAUDE.md và quy định áp dụng. Làm trong repo chính, nhánh `hang/handoff-link-scheme` tách từ `main` tại `82d128b1`. Kiểm nhánh, HEAD và working tree trước khi sửa. Không tự đồng bộ nhánh, không chạy agent khác.
+
+## 1. Contract trước
+
+Trong `docs/api/staff-jobs.md`, phần `POST /api/staff/jobs/{jobId}/editing/report`, ghi rõ link phải bắt đầu bằng `https://`, không phân biệt hoa thường, và phần này được lưu, trả về bằng chữ thường. Phần còn lại của link giữ nguyên. Thêm một dòng `## Changes` có ngày thực. Giữ nguyên endpoint, mã lỗi, câu báo lỗi và các ví dụ.
+
+## 2. Test đỏ trước khi sửa
+
+Thêm test qua HTTP vào `server/test/staff-jobs.test.js`, chạy trên code chưa sửa và lưu kết quả đỏ. Không sửa hay nới test cũ.
+
+- `HTTPS://` và `Https://` trả 200, lưu thành `https://`, đường dẫn và tham số phía sau giữ nguyên chữ hoa thường. Gửi lại cùng link viết hoa vẫn là lần gửi lặp, không tăng version.
+- Link thiếu gạch chéo như `https:files.example.org/x` và `https:/files.example.org/x` trả 400 đúng trường `handoffUrl`, dữ liệu không đổi.
+
+## 3. Sửa code
+
+Chỉ sửa `handoffUrlOf` trong `server/src/controllers/staff-jobs.js`. Không đổi migration, ràng buộc của database, mock, giao diện hay contract khác. Lỗi link ảnh cuối của Admin ở `bookings-admin.js` là phần của Yến, bạn không đụng vào. Nếu thấy cần sửa rộng hơn thì dừng và báo tôi.
+
+## Cách kiểm
+
+- Chạy test staff jobs trước và sau khi sửa, rồi toàn bộ server tests, `npm test` ở gốc và `npm run check`. Chạy `npm run logs:check`, phân biệt hai file tổng hợp chờ dựng lại với lỗi entry.
+- Dùng container `gradstudio-hang-pg17-test` nhưng tạo database thử riêng cho lượt này. Không reset hoặc ghi vào `gradstudio_test`. Chạy tuần tự, xong thì xóa database vừa tạo. Không gọi Google, gateway hay SMTP thật, không in secret.
+- Lưu log ngoài repo ở `../handoff-link-scheme-evidence/`. Ghi rõ phần chưa chạy. Không ghi là tôi đã kiểm tay.
+
+## Bàn giao
+
+Viết entry AI-LOG của tôi trong ngày ở `docs/ai-log/entries/pa5/`, để trống hash cho đến khi có commit thật. Không sửa hai file tổng hợp ở gốc. Giữ nguyên các file chưa theo dõi đang có trong repo.
+
+Báo tôi diff, kết quả đỏ và xanh, phần chưa kiểm và cách chia commit. Bạn không stage, commit, push, mở PR hay đăng GitHub khi tôi chưa cho phép. Giải thích ngắn nguyên nhân để tôi tự trả lời được khi vấn đáp.
+
+### 2026-12-26 22:28 — Vy — Confirm the extension of the PA5 JPEG review decision and record it in KE-HOACH.md
+
+- **Tool:** Claude Code, Claude Sonnet 5.5.
+- **Request:**
+
+> đọc pr mới nhất của Yến và Hằng, xem có cái nào yêu cầu mình review hay merge k thì thực hiện giúp mình nhen
+
+- **Follow-ups of 26 December 2026** (Vy's messages, verbatim):
+  - 23:02, after the assistant reported that #116 and #117 ask Vy to review, that Yến and Hằng ask Vy to confirm and record the extension of the JPEG decision, and that the assistant would not confirm a team rule on its own: "oke thực hiện theo thứ tự các việc trên giúp mình nhé", with the list:
+
+> Đăng comment xác nhận quy định trên #116.
+> Ghi quy định vào KE-HOACH.md, trong một PR riêng.
+> Approve hai PR.
+> Merge bằng merge commit: #116 và #117 theo thứ tự nào cũng được.
+
+### 2026-12-26 23:42 — Vy — Fix five faults found in the final build
+
+- **Tool:** Claude Code, Claude Opus 5.6.
+- **Request:**
+
+> thực hiện việc sửa 5 lỗi code đã nêu trước đó giúp mình
+
+- **The five faults**, as listed to Vy in the message before this request, from Yến's check of `final` (`82d128b1`) and #116:
+
+> Gửi ký tự NUL (\u0000) vào đăng nhập, đăng ký, chat… thì server trả 500, đúng ra phải là 400.
+> Mất kết nối database giữa lúc đang lưu thì server tắt luôn.
+> Đang dùng mà phiên đăng nhập hết hạn thì chỉ hiện "Thử lại", bấm hoài không được. Đúng ra phải về trang đăng nhập.
+> Đổi lịch từ ngày A sang B rồi về lại A (mail nhắc ngày A đã gửi) thì nhắc lịch ngày B vẫn còn.
+
+> luồng trả cọc có cùng deadlock với tạo booking. `lockItems` trong `server/src/repositories/payments.js` dùng `FOR UPDATE`; tái hiện được, lệnh xác nhận cọc trả 500 (`40P01`).
+
+- **Agreed way of working:** one pull request, failing test first, then the fix; stop before the push so that Vy can check.
+
+### 2026-12-28 00:46 — Vy — Fix the remarks of Hằng on #118
+
+- **Tool:** Claude Code, Claude Sonnet 5.5.
+- **Request:**
+
+> sửa #118 giúp mình theo 4 điểm của Hằng
+
+- **The four points**, as listed to Vy in the message before this request, from [Hằng's review of #118](https://github.com/hnatzdzy/grad-studio/pull/118#pullrequestreview-6515750733) and her comment 8098086501:
+
+> Ghi thêm #118 vào *Limits* trong `KE-HOACH.md`, kèm link tới comment của Vy, Yến và Hằng.
+> Ghi giờ hiệu lực 23:13:59 ngày 26/12 lên #116 và thêm câu quy định có hiệu lực từ lúc đó, dù mục này chưa vào `main`.
+> Sửa trong AI-LOG giờ approve (23:26:17 và 23:26:48) và câu nói về thứ tự merge.
+> Vy tự đọc mục mới trong `KE-HOACH.md`, vì AI-LOG đang ghi là Vy chưa đọc.
+
+### 2026-12-28 18:12 — Vy — PA#5 dossier corrections and log rebuild
+
+- **Tool:** Claude Code, Claude Opus 5.6.
+- **Scope:** PA#5, last dossier pull request before the final evidence. The corrections and the log rebuild share one pull request, one commit per part. The cross-demo notes (part 5) were not in the request, so that part is left out.
+- **Request:**
+
+> Đây là PA#5 (không phải PA#4). Hạn nội bộ 22:00 ngày 30/12/2026 (UTC+7).
+>
+> # Việc: PR hồ sơ cuối, giai đoạn 1 — sửa hồ sơ, thêm dòng Update của Yến, dựng lại log
+>
+> Nhánh mới `vy/pa5-dossier-fixes` từ `main` hiện tại (0d453b40). Làm trong worktree riêng, KHÔNG push cho tới khi mình kiểm xong. Quy trình như mọi lần: brief trước (ghi nguyên văn prompt này), AI-LOG sau cùng, mỗi việc một commit, tên commit là câu tiếng Anh nói rõ đã đổi gì, commit dưới tên Nguyễn Nhật Vy, không có dòng Co-Authored-By hay "Generated with Claude Code".
+>
+> ## Các việc, theo thứ tự (mỗi việc một commit)
+>
+> 1. **Brief** của PR này (tiếng Anh, nêu rõ PA#5).
+> 2. **HARNESS.md dòng 45:** bảng gate còn `<date added>` ở hàng Client build. Điền ngày thật từ git (commit thêm gate đó), không đoán.
+> 3. **HARNESS.md dòng 99:** "The release is pending…" đã cũ. Viết lại đúng thực tế: tag `final` hiện ở 82d128b1, trước #116–#119; sẽ chuyển sau PR bằng chứng. Chỉ ghi điều đã đúng tại thời điểm commit; việc chưa làm thì nói là chưa làm.
+> 4. **HARNESS.md dòng 202:** câu nói mọi PR đều có người khác approve là SAI. Đối chiếu từng PR bằng `gh` (reviews VÀ comments): không có review nào ở #66, 67, 68, 74, 81, 82, 83 và các PR cũ #1–#13, 19, 23, 28, 46, 53, 55; #63 review cuối là CHANGES_REQUESTED; #76 và #85 chỉ review trong comment. Lập danh sách đã kiểm, rồi sửa câu cho đúng với danh sách đó. Không viết số nào mà bạn chưa đếm.
+> 5. **HARNESS.md dòng 208 (Cross-demo notes):** đang trống. Yến sẽ gửi ghi chú demo chéo ngày 11/12. Nếu mình chưa dán ghi chú vào đây thì BỎ QUA việc này, nói rõ là bỏ qua, và không bịa nội dung.
+> 6. **README.md dòng 20:** "the command does not work yet" đã cũ. Chạy lệnh đó thật rồi viết đúng.
+> 7. **BACKEND.md §10 "Not done"** thêm hai hạn chế do Yến chỉ ra ở review #119 (tự chạy lại và xác nhận):
+>    - Khi mail nhắc của cả ngày A và ngày B đều đã gửi rồi lịch quay về A thì khách không nhận mail mới, mail cuối vẫn ghi B. Lệch PO 30 (PO 31 không cản). Lỗi có từ trước, hiếm, không sửa trước khi nộp vì quy định JPEG không còn PR sửa lỗi nào.
+>    - Hết phiên khi mở hai tab: tab đầu về trang đăng nhập, tab thứ hai vẫn hiện "Bạn cần đăng nhập." và "Thử lại" bấm không được tới khi tải lại.
+>    Cũng ghi hai chỗ chưa có test tự động: nhánh 22P05 (NUL trong JSON) và phần nối trong AuthContext.jsx.
+> 8. **Số liệu cũ do code đổi sau tag final** (#116, #117, #119): tìm trong HARNESS.md, BACKEND.md, SAR, README các số test server (810/817/820/813/834…), số test client, mô tả hai lỗi cũ đã sửa. Chỉ sửa chỗ nào thật sự sai so với `main` bây giờ, và chạy lại lệnh để lấy số mới, không suy ra.
+> 9. **Dòng Update của Yến** vào cuối `docs/ai-log/entries/pa5/2026-12-26T16-08-yen-f4-f10-fixes.md` (cách 1 Yến đề nghị; Vy cần trả lời Yến, xem cuối). Dán NGUYÊN VĂN dòng này, không sửa chữ nào, commit riêng, message đúng:
+>    `Add the manual check of the F4 and F10 fixes to Yến's AI-LOG entry, at Yến's request`
+>
+>    ```
+>    - **Update (2026-12-27), checked by hand by Yến:** Yến checked the three fixes in the browser on `main` `0e895924` and reported all three as passed: ↻ in the inbox (a new customer appears, the unsent reply stays), an `HTTPS://` final link on GS-1022 (refused under the field), and a reschedule of GS-1024 to a time already held (refused as busy, the old times stay). Claude Code had prepared the test build and run the same three steps first. Two reschedules at the same moment were not checked by hand; `bookings-admin-reschedule-race.test.js` covers them.
+>    ```
+> 10. **AI-LOG entry của PR này** (viết sau cùng của phần nội dung). Rejected, Went wrong, Vy checked: để `_(Vy)_` cho mình điền. Không tự điền.
+> 11. **`npm run logs:build`** ở commit riêng CUỐI CÙNG, sau mọi entry. Rồi `npm run logs:check` phải sạch.
+>
+> ## Nghiệm thu
+> - `npm run check` đạt trước mỗi commit; `npm run logs:check` sạch ở commit cuối.
+> - Không sửa dòng nào đã commit của entry khác ngoài việc thêm dòng Update ở mục 9. Không sửa code, test, contract, seed, workflow, checker.
+> - Mỗi câu mình/bạn viết vào HARNESS/BACKEND phải kiểm được bằng lệnh hay lịch sử git; ghi trong báo cáo từng lệnh đã chạy.
+> - Báo rõ ai chạy gì (Claude Code hay Vy). Đừng ghi "Vy tự chạy" nếu bạn chạy.
+>
+> ## Không được làm
+> - Không push, không mở PR, không đụng tag `final`. Dừng sau commit cuối và báo mình kiểm.
+> - Không bịa ghi chú demo chéo, không thêm phụ thuộc, không đụng nhánh khác.
+> - Không chạy quá nhiều việc nặng cùng lúc (máy còn ít RAM); vẫn chạy đủ mọi kiểm tra.
+>
+> ## Cách này làm theo cách A
+> Vì `backend` còn FAIL ở gallery.md:444, PR này chỉ merge được theo quy định JPEG mở rộng khi nó là "PR dựng lại log". Vì vậy phần sửa hồ sơ nằm chung PR với logs:build, mỗi việc một commit, và phần mô tả PR phải nói thẳng điều đó, kèm SHA đầu cùng danh sách commit, để Yến kiểm.
+
+- **Update (2026-12-28), after the first twelve commits:** Claude Code reported the work and proposed one more change: state in row 5 (Human gates) of `SELF_ASSESSMENT_REPORT.md` that 34 pull requests have no *Approve* by another member, and keep the score of 10. Vy's answer, verbatim:
+
+> mình đã đọc r, đồng ý theo đề xuất của bạn nhé
+
+- **Update (2026-12-28), the cross-demo notes (part 5):** Vy asked Hằng for notes and pasted Hằng's answer, verbatim. They go into `HARNESS.md` §6. The model of Claude Code changed to Claude Sonnet 5.6 before this update.
+
+> Ngày chạy: 28/12/2026
+> Chạy phần của ai, chức năng nào: Vy. F2 Đăng nhập và phân quyền (Bảo đăng nhập ở form yêu cầu, quay lại đúng form qua ?next=; phiên riêng cho Admin, nhân viên, Superadmin); F5 hàm kiểm tra trùng và gợi ý giờ (09:00 ngày 24/10 trùng Mai bận 08:00–12:00, gợi ý trang điểm 13:00, chụp 14:00 ở Phòng B); F7 Lịch chụp của tôi và đặt cọc (VNPay sandbox: hủy ở cổng thì cọc Thất bại, booking vẫn Chờ cọc 30%; trả lại bằng thẻ thử NCB thì Đã đặt lịch; trang Thông báo hiện e-mail Đã gửi); F8 màn nhân viên (Tuấn: Đang làm rồi Hoàn thành, tải và gửi 8 ảnh xem trước, đánh dấu 6 ảnh đã chỉnh, bàn giao link cho Admin); F11 Superadmin (tạo Admin phuong@gradstudio.test, đổi nhắc trước từ 24 lên 48 giờ rồi Lưu)
+> Chạy trên bản nào: tag final, commit 82d128b1
+> Người thao tác: Hằng
+> Thấy lỗi gì: Không thấy lỗi chức năng
+> Sửa ở PR/commit nào: Không có
+> Ngày chạy: 28/12/2026
+> Chạy phần của ai, chức năng nào: Yến. F4 Hội thoại Admin (lọc Chưa trả lời, trả lời khách thì chuyển Đang tư vấn, cuối luồng hội thoại của Bảo chuyển Hoàn thành); F5 màn kiểm tra trùng của Admin (hiện lý do trùng và gửi giờ gợi ý vào chat); F6 tạo booking (nút Tạo booking khóa khi khách chưa đồng ý; phân công Mai, Tuấn, Phòng B; tạo GS-1025 Chờ cọc 30%); F7 e-mail nhắc lịch (npm run reminders in {"sent":1,"failed":0}, Mailpit nhận e-mail nhắc GS-1025); F10 Quản lý booking (GS-1025 đã trả cọc và 70%, gắn link ảnh cuối; đổi lịch GS-1023 sang 08:00 ngày 24/10 bị từ chối "Mai bận 08:00–12:00", giữ lịch cũ)
+> Chạy trên bản nào: tag final, commit 82d128b1
+> Người thao tác: Hằng
+> Thấy lỗi gì: Không thấy lỗi chức năng
+> Sửa ở PR/commit nào: Không có
+
 <!-- brief:pa5:end -->
