@@ -49,3 +49,18 @@
 - **Update (2026-12-28), after the first twelve commits:** Claude Code reported the work and proposed one more change: state in row 5 (Human gates) of `SELF_ASSESSMENT_REPORT.md` that 34 pull requests have no *Approve* by another member, and keep the score of 10. Vy's answer, verbatim:
 
 > mình đã đọc r, đồng ý theo đề xuất của bạn nhé
+
+- **Update (2026-12-28), the cross-demo notes (part 5):** Vy asked Hằng for notes and pasted Hằng's answer, verbatim. They go into `HARNESS.md` §6. The model of Claude Code changed to Claude Sonnet 5.6 before this update.
+
+> Ngày chạy: 28/12/2026
+> Chạy phần của ai, chức năng nào: Vy. F2 Đăng nhập và phân quyền (Bảo đăng nhập ở form yêu cầu, quay lại đúng form qua ?next=; phiên riêng cho Admin, nhân viên, Superadmin); F5 hàm kiểm tra trùng và gợi ý giờ (09:00 ngày 24/10 trùng Mai bận 08:00–12:00, gợi ý trang điểm 13:00, chụp 14:00 ở Phòng B); F7 Lịch chụp của tôi và đặt cọc (VNPay sandbox: hủy ở cổng thì cọc Thất bại, booking vẫn Chờ cọc 30%; trả lại bằng thẻ thử NCB thì Đã đặt lịch; trang Thông báo hiện e-mail Đã gửi); F8 màn nhân viên (Tuấn: Đang làm rồi Hoàn thành, tải và gửi 8 ảnh xem trước, đánh dấu 6 ảnh đã chỉnh, bàn giao link cho Admin); F11 Superadmin (tạo Admin phuong@gradstudio.test, đổi nhắc trước từ 24 lên 48 giờ rồi Lưu)
+> Chạy trên bản nào: tag final, commit 82d128b1
+> Người thao tác: Hằng
+> Thấy lỗi gì: Không thấy lỗi chức năng
+> Sửa ở PR/commit nào: Không có
+> Ngày chạy: 28/12/2026
+> Chạy phần của ai, chức năng nào: Yến. F4 Hội thoại Admin (lọc Chưa trả lời, trả lời khách thì chuyển Đang tư vấn, cuối luồng hội thoại của Bảo chuyển Hoàn thành); F5 màn kiểm tra trùng của Admin (hiện lý do trùng và gửi giờ gợi ý vào chat); F6 tạo booking (nút Tạo booking khóa khi khách chưa đồng ý; phân công Mai, Tuấn, Phòng B; tạo GS-1025 Chờ cọc 30%); F7 e-mail nhắc lịch (npm run reminders in {"sent":1,"failed":0}, Mailpit nhận e-mail nhắc GS-1025); F10 Quản lý booking (GS-1025 đã trả cọc và 70%, gắn link ảnh cuối; đổi lịch GS-1023 sang 08:00 ngày 24/10 bị từ chối "Mai bận 08:00–12:00", giữ lịch cũ)
+> Chạy trên bản nào: tag final, commit 82d128b1
+> Người thao tác: Hằng
+> Thấy lỗi gì: Không thấy lỗi chức năng
+> Sửa ở PR/commit nào: Không có
