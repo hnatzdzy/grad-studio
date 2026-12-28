@@ -8,27 +8,27 @@ Booking and shoot management for one photo studio, from the first question to th
 
 ## Run it
 
-Requires Node.js 22 or later; from sprint 3 (PA#4) also a PostgreSQL server running on your own machine. Git setup and the daily workflow are in [docs/team/HUONG-DAN.md](docs/team/HUONG-DAN.md) (Vietnamese).
+Requires Node.js 22 or later; the Express back end also needs a PostgreSQL 17 server running on your own machine. Git setup and the daily workflow are in [docs/team/HUONG-DAN.md](docs/team/HUONG-DAN.md) (Vietnamese).
 
-What runs today (the gates only):
+The gates:
 
 ```bash
-npm install              # Prettier and ESLint at the root
+npm ci                   # Prettier and ESLint at the root
 npm run check            # format + lint; run it before every commit
 ```
 
-The rest is built in the sprints of [KE-HOACH.md](docs/team/KE-HOACH.md#3-các-sprint). Until its sprint is done, the command does not work yet:
+The application. The mock and Express both listen on port 3001, so run one of them at a time:
 
-| Part | Command | Starts in | What it gives |
+| Part | Command | Needs | What it gives |
 | --- | --- | --- | --- |
-| Mock API | `npm run mock` | sprint 1 (by 25/11) | `http://localhost:3001`, `MOCK_MODE=normal\|slow\|error\|empty` |
-| Front end | `cd client && npm install && npm run dev` | sprint 1 | `http://localhost:5173`, `/api` proxied to `:3001` |
-| Express back end | see below | sprint 3 (from 3/12) | the same contract on `:3001`, with PostgreSQL |
+| Mock API | `npm run mock` | Node.js only | `http://localhost:3001`, `MOCK_MODE=normal\|slow\|error\|empty` |
+| Front end | `cd client && npm ci && npm run dev` | the mock or Express | `http://localhost:5173`, `/api` proxied to `:3001` |
+| Express back end | see below | PostgreSQL 17 | the same contract on `:3001`, with PostgreSQL |
 
-PA#4, once `server/` exists:
+Express:
 
 ```bash
-cd server && npm install
+cd server && npm ci
 cp .env.example .env        # set DATABASE_URL (your own local PostgreSQL) and JWT_SECRET
 npm run seed && npm start   # Express on :3001, same contract
 ```
