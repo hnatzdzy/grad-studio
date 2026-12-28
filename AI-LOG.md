@@ -10948,5 +10948,6 @@ New test names:
   - `npm run check` before the commits up to `60318b91`; the two commits after it ran the formatter only, and the full `npm run check` passed afterwards on the same files.
   - **Vy checked:** Vy agreed to the two proposed lines above and to the push; Vy reported no other check.
 - **Not checked:** release B, the merge of this pull request; the review by another member; the eight HTTP cases on the head of this pull request.
+- **Update (2026-12-29), which commits ran the formatter only:** the line in *Checks* that says "the two commits after it" is wrong. Three commits after `60318b91` ran the formatter only: `13282bd8`, `3bf91256` and `d9fb97dc`. The full `npm run check` ran before `22df9581` and passed on the same files. Claude Code wrote the wrong count; Hằng asked in the review of #121 for the two to be named, and Claude Code found the third while naming them.
 
 <!-- ai-log:pa5:end -->

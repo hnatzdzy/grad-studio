@@ -12296,4 +12296,8 @@ Báo tôi diff, kết quả đỏ và xanh, phần chưa kiểm và cách chia c
 
 > oke mình chấp nhận đề xuất, push lên đi nha
 
+- **Update (2026-12-29), the comment of Hằng on #121:** Hằng reviewed #121 with one comment that does not block. Vy's order, verbatim:
+
+> ủa khoan Hằng có yêu cầu sửa góp ý 121 á, bạn sửa r yêu cầu Hằng approve và merge
+
 <!-- brief:pa5:end -->
