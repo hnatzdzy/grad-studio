@@ -108,7 +108,7 @@ After the rebuild, expect every gate to pass except two known failures, which se
 
 **The release must be made again (28 December 2026).** Tag `final` is at `82d128b1`, the merge of #115 on 24 December, and its [release](https://github.com/hnatzdzy/grad-studio/releases/tag/final) describes that build. #116, #117, #118 and #119 were merged after it, so the tagged build does not have their fixes: `main` was at `0d453b40` when this was written.
 
-Not done yet: the rebuild of both logs, the new evidence PR, the check of its merge, and moving the tag, the release transcript and the zip to it. The steps below apply again. The merge of the log rebuild becomes the new candidate A, and the merge of the evidence PR becomes the new release B. The first candidate A was [`b19b36e88c9601ab6050b982aed424b0cec998e5`](checks/history/b19b36e88c9601ab6050b982aed424b0cec998e5.txt), the merge of #114.
+Done on 28 December: both logs were rebuilt in #120, and its merge `b51a254f` is the new candidate A ([run](checks/history/b51a254ff6d167b0642df7e7b5a8535a74add655.txt)). Every gate passed there except the PA#4 Express contracts, which fail on the JPEG body of `gallery.md:444` only (215/216 examples). Not done when this was written: the merge of the evidence PR, the check of that merge as release B, and moving the tag, the release transcript and the zip to it. The steps below apply again. The first candidate A was [`b19b36e88c9601ab6050b982aed424b0cec998e5`](checks/history/b19b36e88c9601ab6050b982aed424b0cec998e5.txt), the merge of #114.
 
 Run `npm run logs:check` on the reviewed revision. If a later PR adds entries, regenerate both logs from the entry files under separate review before release. Keep the submitted milestone text and append dated corrections.
 
@@ -228,7 +228,7 @@ Checked on 28 December 2026 by Claude Code for Vy, from the reviews and comments
 | No review and no comment by another member (25) | #1–#11, #13, #19, #23, #28, #46, #53, #55, #66, #67, #68, #74, #81, #82, #83 |
 | Written review by another member as a comment, no *Approve* (5) | #12, #76, #85 (posted three minutes after the merge), #98, #107 |
 | The same, and the commits reached `main` through #84, which was approved (3) | #77, #80, #86 |
-| The last review asks for changes (1) | #63: Hằng asked for the conflict with `main` to be resolved and for a missing AI-LOG entry; she merged `main` in herself (`2c10f194`), then merged the pull request without a new review |
+| The last review asks for changes (1) | #63: Hằng asked for the conflict with `main` to be resolved and for a missing AI-LOG entry; Hằng then merged `main` in (`2c10f194`) and merged the pull request without a new review |
 
 20 of the 34 were merged before #65 (4 December) wrote "every pull request … whatever it changes" into the rules file; 14 came after it. From #87 on, only #98 and #107 have no *Approve*. A review given outside GitHub does not show here.
 
