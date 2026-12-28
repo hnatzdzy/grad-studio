@@ -108,7 +108,7 @@ After the rebuild, expect every gate to pass except two known failures, which se
 
 **The release must be made again (28 December 2026).** Tag `final` is at `82d128b1`, the merge of #115 on 24 December, and its [release](https://github.com/hnatzdzy/grad-studio/releases/tag/final) describes that build. #116, #117, #118 and #119 were merged after it, so the tagged build does not have their fixes: `main` was at `0d453b40` when this was written.
 
-Not done yet: the rebuild of both logs, the new evidence PR, the check of its merge, and moving the tag, the release transcript and the zip to it. The steps below apply again. The merge of the log rebuild becomes the new candidate A, and the merge of the evidence PR becomes the new release B. The first candidate A was [`b19b36e88c9601ab6050b982aed424b0cec998e5`](checks/history/b19b36e88c9601ab6050b982aed424b0cec998e5.txt), the merge of #114.
+Done on 28 December: both logs were rebuilt in #120, and its merge `b51a254f` is the new candidate A ([run](checks/history/b51a254ff6d167b0642df7e7b5a8535a74add655.txt)). Every gate passed there except the PA#4 Express contracts, which fail on the JPEG body of `gallery.md:444` only (215/216 examples). Not done when this was written: the merge of the evidence PR, the check of that merge as release B, and moving the tag, the release transcript and the zip to it. The steps below apply again. The first candidate A was [`b19b36e88c9601ab6050b982aed424b0cec998e5`](checks/history/b19b36e88c9601ab6050b982aed424b0cec998e5.txt), the merge of #114.
 
 Run `npm run logs:check` on the reviewed revision. If a later PR adds entries, regenerate both logs from the entry files under separate review before release. Keep the submitted milestone text and append dated corrections.
 
