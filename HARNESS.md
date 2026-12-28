@@ -234,11 +234,29 @@ Checked on 28 December 2026 by Claude Code for Vy, from the reviews and comments
 
 #### Cross-demo notes
 
-<!-- ### <date> — demo <n>
-- Ran: …
-- Found: …
-- Fixed in: … -->
+No notes of the three sprint demos (21/11, 29/11, 13/12) are recorded here. The two runs below are an extra cross demo before the PA#5 hand-in. Hằng made them and wrote the notes in Vietnamese ([verbatim](docs/brief/entries/pa5/2026-12-28T18-12-vy-dossier-fixes.md)); this is a translation. Claude Code did not repeat the runs.
 
+##### 28 December 2026: Hằng runs Vy's part
+
+- Ran: tag `final` (`82d128b1`).
+  - F2 sign-in and roles: Bảo signs in from the request form and returns to it through `?next=`; separate sessions for Admin, staff and Superadmin.
+  - F5 clash check and time suggestion: 09:00 on 24/10 clashes, "Mai bận 08:00–12:00"; make-up 13:00 and shoot 14:00 in Phòng B are suggested.
+  - F7 my bookings and deposit, VNPay sandbox: after cancelling at the gateway the deposit is failed and the booking stays `Chờ cọc 30%`; paid again with the NCB test card it is `Đã đặt lịch`; the notifications page shows the e-mail as sent.
+  - F8 staff screens: Tuấn moves the job to in progress, then done; uploads and sends 8 previews, marks 6 edited photos and hands the link to the Admin.
+  - F11 Superadmin: creates the Admin `phuong@gradstudio.test`, changes the reminder lead time from 24 to 48 hours and saves.
+- Found: no functional fault.
+- Fixed in: nothing to fix.
+
+##### 28 December 2026: Hằng runs Yến's part
+
+- Ran: tag `final` (`82d128b1`).
+  - F4 Admin inbox: the `Chưa trả lời` filter; a reply moves the conversation to `Đang tư vấn`; at the end of the flow Bảo's conversation is `Hoàn thành`.
+  - F5 Admin clash screen: shows the reason and sends the suggested time into the chat.
+  - F6 create booking: the button stays disabled while the customer has not agreed; assigns Mai, Tuấn and Phòng B; creates GS-1025 as `Chờ cọc 30%`.
+  - F7 reminder e-mail: `npm run reminders` printed `{"sent":1,"failed":0}` and Mailpit received the reminder of GS-1025.
+  - F10 manage bookings: GS-1025 with deposit and 70% paid gets the final photo link; moving GS-1023 to 08:00 on 24/10 is refused, "Mai bận 08:00–12:00", and the old time stays.
+- Found: no functional fault.
+- Fixed in: nothing to fix.
 
 ## 7. What we would change
 
