@@ -203,11 +203,24 @@ Update (8 December 2026): Vy explicitly authorized separating milestone contract
 
 | Gate | Rule | Evidence |
 | --- | --- | --- |
-| Pull-request review and merge | Every PR into `main` is approved by a member other than its author, whatever it changes. Vy reviews and merges the PRs of Hằng and Yến; Hằng or Yến review the PRs of Vy, and either of them may merge them after the approval. Nobody merges a PR that no other member approved (`AGENTS.md` §7, `docs/team/KE-HOACH.md` §6) | PR list on GitHub: the reviews, and the author of each merge commit |
-| Branch protection | Not available on our plan: for the branch protection and the rulesets of this repository GitHub answers 403 "Upgrade to GitHub Pro or make this repository public" (checked on 2026-12-04). The rule above, a PR with an approval by another member and a green `gates` check, is kept by agreement and checked by the reviewer | The answer of `gh api repos/NhatVy177/grad-studio/branches/main/protection`; PR list |
+| Pull-request review and merge | Every PR into `main` is approved by a member other than its author, whatever it changes. Vy reviews and merges the PRs of Hằng and Yến; Hằng or Yến review the PRs of Vy, and either of them may merge them after the approval. Nobody merges a PR that no other member approved (`AGENTS.md` §7, `docs/team/KE-HOACH.md` §6). **This is the rule; it was not always kept**, see [the pull requests without an approval](#pull-requests-without-an-approval) | PR list on GitHub: the reviews, and the author of each merge commit |
+| Branch protection | Not available on our plan: for the branch protection and the rulesets of this repository GitHub answers 403 "Upgrade to GitHub Pro or make this repository public" (checked on 2026-12-04). The rule above, a PR with an approval by another member and a green `gates` check, rests on agreement and on the reviewer; GitHub does not stop a merge without them | The answer of `gh api repos/NhatVy177/grad-studio/branches/main/protection`; PR list |
 | Rebuild of `AI-LOG.md` and `brief.md` | The hand-in checklist calls for a dedicated rebuild PR. #111 already contains an interim rebuild (684edcdd). Review the dedicated rebuild against its source entries, including the rebuild request and AI-LOG entry. Check again if later entries land. Require a passing `npm run logs:check` (steps in `docs/ai-log/README.md`) | PR #114 and the separately reviewed generated diff in the evidence PR. Check the commit message "Rebuild AI-LOG.md and brief.md from the entries (no new text)" |
 | Cross demo | End of each sprint, each member runs another member's part on their own machine (21/11, 29/11, 13/12) | Notes below |
 | Figma review | Vy approves each screen's frames before it is coded | Figma comments |
+
+#### Pull requests without an approval
+
+Checked on 28 December 2026 by Claude Code for Vy, from the reviews and comments of every pull request up to #119 (GitHub API). 110 were merged into `main`. 76 of them have an *Approve* review by another member from before the merge; these 34 do not:
+
+| What GitHub shows | Pull requests |
+| --- | --- |
+| No review and no comment by another member (25) | #1–#11, #13, #19, #23, #28, #46, #53, #55, #66, #67, #68, #74, #81, #82, #83 |
+| Written review by another member as a comment, no *Approve* (5) | #12, #76, #85 (posted three minutes after the merge), #98, #107 |
+| The same, and the commits reached `main` through #84, which was approved (3) | #77, #80, #86 |
+| The last review asks for changes (1) | #63: Hằng asked for the conflict with `main` to be resolved; `2c10f194` merged `main` in, then Hằng merged it |
+
+20 of the 34 were merged before #65 (4 December) wrote "every pull request … whatever it changes" into the rules file; 14 came after it. From #87 on, only #98 and #107 have no *Approve*. A review given outside GitHub does not show here.
 
 #### Cross-demo notes
 
