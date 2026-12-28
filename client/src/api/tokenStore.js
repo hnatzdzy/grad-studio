@@ -20,6 +20,22 @@ export function setToken(token) {
   }
 }
 
+// AuthProvider listens here for a session the server no longer accepts.
+const refusedListeners = new Set();
+
+export function onSessionRefused(listener) {
+  refusedListeners.add(listener);
+  return () => refusedListeners.delete(listener);
+}
+
+// A protected call sent `token` and got 401. A late answer for an older token, after a new
+// sign-in, changes nothing; of several refused calls only the first ends the session.
+export function refuseToken(token) {
+  if (!token || token !== getToken()) return;
+  clearToken();
+  refusedListeners.forEach((listener) => listener());
+}
+
 export function clearToken() {
   memoryToken = null;
   try {

@@ -45,6 +45,7 @@ A missing or invalid token → `401 UNAUTHENTICATED`. A valid token of the wrong
 - `code`: UPPER_SNAKE_CASE, from the table below.
 - `message`: Vietnamese, safe to show to the user as is.
 - `details`: optional, machine-readable. For validation errors: `{ "fields": { "<field>": "<message>" } }`.
+- Text sent to any endpoint, in the body or the path, cannot hold the NUL character (U+0000), which PostgreSQL cannot store. When such a text reaches the database, the answer is `400 VALIDATION_FAILED`, `Nội dung gửi lên chứa ký tự không hợp lệ.`, with empty `fields`, and nothing is saved. The token, role and field checks of the endpoint come first and keep their own answers.
 
 | HTTP | `code` | When |
 | --- | --- | --- |
@@ -215,6 +216,8 @@ One owner per file, so two people never edit the same file. The files are listed
 Each resource file ends with a `## Changes` section. Once front-end code calls an endpoint, every later change to it gets a line there: the date, what changed, and why. A contract change is its own commit, before the code that uses it.
 
 ## Changes
+
+- 2026-12-26: a text with the NUL character answers `400 VALIDATION_FAILED` on every endpoint and saves nothing; Express answered `500` because only the database refused it. No endpoint, field, code or example changes.
 
 - 2026-12-18 (recorded late): three additions to the endpoint table had no line here, although each resource file says what changed: on 2026-12-09 (`1d35cec5`) `PUT /api/admin/notifications/{id}/read` of `notifications-admin.md`; on 2026-12-11 (`339bee9d`) `GET /api/customer/notifications`, `PUT /api/customer/notifications/{id}/read` and `PUT /api/customer/notifications/read` of `notifications-customer.md`; on 2026-12-13 (`69a5ec7c`) the four studio Calendar routes of `calendar-invitations.md`, replaced on 2026-12-14 as the line below says. No endpoint changes now.
 

@@ -1,5 +1,5 @@
 import { ApiError, request } from './client.js';
-import { getToken } from './tokenStore.js';
+import { getToken, refuseToken } from './tokenStore.js';
 
 // docs/api/gallery.md (F9): the customer's gallery of one booking, her saved photo choice,
 // Nhận ảnh, and the bytes of one private preview. Paths are built here from the booking
@@ -45,6 +45,8 @@ export async function fetchPreview(photoId, signal) {
     if (error.name === 'AbortError') throw error;
     throw new ApiError({ status: 0, code: 'NETWORK', message: NETWORK_MESSAGE });
   }
+
+  if (response.status === 401) refuseToken(token);
 
   const type = response.headers.get('Content-Type') ?? '';
   if (!response.ok || !type.startsWith('image/')) {

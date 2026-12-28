@@ -43,7 +43,8 @@ const toReminder = (r) => ({
  * nothing: `npm run reminders` does.
  *
  * - Called again for the same milestone time, it changes nothing and returns the same reminder (a
- *   payment result applied twice, R8).
+ *   payment result applied twice, R8). A booking moved back to a time already reminded keeps that
+ *   reminder, and the unsent one of the time in between is replaced.
  * - After a change of time, an unsent or failed reminder is replaced (`replaced_at`, never sent);
  *   one already sent stays, and a new one is added (PO 30–31).
  * - A booking in `Chờ cọc 30%` gets none; a cancelled one gets none and loses its unsent one.
@@ -64,12 +65,13 @@ export async function scheduleReminders(ctx, booking) {
     ).rows[0];
     if (!row) throw notFound('Không tìm thấy booking này.');
     const now = ctx.now();
-    const dropUnsent = () =>
+    // Every unsent reminder, except those of the milestone time `keep`.
+    const dropUnsent = (keep = null) =>
       q.query(
         `UPDATE reminders SET replaced_at = $2
          WHERE booking_code = $1 AND replaced_at IS NULL
-           AND email_status IN ('Chưa gửi', 'Gửi lỗi')`,
-        [row.code, now],
+           AND email_status IN ('Chưa gửi', 'Gửi lỗi') AND milestone_at IS DISTINCT FROM $3`,
+        [row.code, now, keep],
       );
 
     if (row.status !== 'Đã đặt lịch') {
@@ -90,7 +92,11 @@ export async function scheduleReminders(ctx, booking) {
         [row.code, first.start_at],
       )
     ).rows;
-    if (live.length > 0) return toReminder(live.at(-1));
+    if (live.length > 0) {
+      // Moved away and back: the reminder of the time in between must not go out.
+      await dropUnsent(first.start_at);
+      return toReminder(live.at(-1));
+    }
 
     const settings = (
       await q.query('SELECT reminder_lead_hours, reminder_send_window FROM settings WHERE id = 1')

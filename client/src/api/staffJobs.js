@@ -1,5 +1,5 @@
 import { ApiError, request } from './client.js';
-import { getToken } from './tokenStore.js';
+import { getToken, refuseToken } from './tokenStore.js';
 
 // staff-jobs.md: the server owns assignment, status permissions and upload eligibility.
 export const JOB_ID = /^job-GS-[0-9]{4,}-(makeup|shoot|edit)$/;
@@ -48,6 +48,7 @@ export async function uploadStaffPreview(id, file, signal) {
       message: 'Không kết nối được máy chủ. Vui lòng thử lại.',
     });
   }
+  if (response.status === 401) refuseToken(token);
   let data;
   try {
     data = await response.json();

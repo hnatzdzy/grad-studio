@@ -1,4 +1,4 @@
-import { getToken } from './tokenStore.js';
+import { getToken, refuseToken } from './tokenStore.js';
 
 // Every call to the API goes through request(): relative /api paths only, the token
 // in the Authorization header, and every failure turned into one ApiError that
@@ -51,6 +51,9 @@ export async function request(path, { method = 'GET', body, signal } = {}) {
       data = null;
     }
   }
+
+  // The /api/auth/ calls answer 401 for reasons of their own (a wrong password); their callers read it.
+  if (response.status === 401 && !path.startsWith('/api/auth/')) refuseToken(token);
 
   if (!response.ok) {
     const error = data?.error;

@@ -1,6 +1,6 @@
 import { createContext, useCallback, useEffect, useMemo, useState } from 'react';
 import { getCurrentUser, login } from '../api/auth.js';
-import { clearToken, getToken, setToken } from '../api/tokenStore.js';
+import { clearToken, getToken, onSessionRefused, setToken } from '../api/tokenStore.js';
 
 // The signed-in user and the token live here, and screens read them through useAuth().
 // status: 'checking' (a stored token is being checked), 'signedIn', 'signedOut', or
@@ -37,6 +37,10 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     if (getToken()) checkSession();
   }, [checkSession]);
+
+  // Any protected call can be the first to learn that the session has ended: the guarded screen
+  // then goes to sign-in and comes back after.
+  useEffect(() => onSessionRefused(() => setState(SESSION_EXPIRED)), []);
 
   const retry = useCallback(() => {
     setState({ status: 'checking', user: null, error: null });
