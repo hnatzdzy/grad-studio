@@ -10770,4 +10770,164 @@ New test names:
 - **Rejected:** Relabelling A as release B would misstate which checkout was tested.
 - **Checks:** Codex ran HARNESS §3 on Linux with Node 22 and PostgreSQL 17. Strict failed only on the JPEG body (215/216), server 810/810. The root install reported two audit findings. See the evidence PR for HEAD checks. Independent review and release B remain pending.
 
+### 2026-12-26 16:02 — Hằng — Hand-off links the database refused no longer answer 500
+
+- **Who / Tool:** Nguyễn Thị Trúc Hằng / Claude Code, Claude Opus 5.6.
+- **Request:** [brief](../../../brief/entries/pa5/2026-12-26T15-53-hang-handoff-link-scheme.md), committed in `5bb19904a9b8064b89d8a7a99c4f8dba38dd80fd` on `hang/handoff-link-scheme`, after Yến's check of `final` (`82d128b1`) reported that an upper-case `HTTPS://` hand-off link could answer `500` at `server/src/controllers/staff-jobs.js:151`. Yến had read the code but not run it.
+- **Changed:** three commits on `hang/handoff-link-scheme`, from `main` at `82d128b1`. The work was done and checked in one pass, then committed in this order after Hằng approved.
+  - `docs/api/staff-jobs.md`, `2bde36773e7e5b922469bea756a15c7568253ca2`: `handoffUrl` must start with `https://` in any letter case; that prefix is stored and returned in lower case, the rest as sent. One `## Changes` line. Endpoint, statuses, messages and examples unchanged.
+  - `server/test/staff-jobs.test.js`, `46554058a677db5ee9546acebdf189bd0a2f3e27`: three new tests, for `HTTPS://`, `Https://` and links without both slashes. No existing test changed.
+  - `server/src/controllers/staff-jobs.js`, `07c2b2d7345233cb3ba516965b8fecd06176f5b3`: `handoffUrlOf` now requires `https://` and lowers that prefix.
+- **Cause:** `handoffUrlOf` relied on `new URL`, which also accepts `HTTPS://host` and `https:host`, but returned the text as typed. The `CHECK (handoff_url ~ '^https://')` of `editing_records` is case-sensitive, so the insert failed with an error the server does not expect, and the answer was `500 INTERNAL`.
+- **Rejected:**
+  - Storing `new URL(url).href`: it would also rewrite other parts of the link, while only the prefix is the problem.
+  - Loosening the database CHECK in a migration: not needed, and it would let two spellings of one link into the table.
+  - The same kind of bug on the Admin's final link in `bookings-admin.js` was left to Yến, who owns it.
+- **Went wrong → caught by → told it:**
+  - Yến's report named only the upper-case link. While reading the function, the assistant ran `new URL` on other spellings and found that `https:host` and `https:/host` pass it too. The red test confirmed a 500 for `https:host`; it stopped there, before reaching `https:/host`.
+  - The brief asked for the container `gradstudio-hang-pg17-test`. It did not start because Windows had reserved port 55437 (the case in `BACKEND.md` §2). The assistant left it as it was and used a temporary PostgreSQL 17 container on port 15437 with its own databases.
+- **Checks:** all run by the assistant on Windows, Node 22.20, Express over HTTP with PostgreSQL 17 and `APP_NOW=2026-10-23T14:00`. Logs are outside the repository in `../handoff-link-scheme-evidence/`.
+  - Before the fix, `staff-jobs.test.js`: 35 of 38 pass; the three new tests fail with `500`.
+  - After the fix, all server tests: 813/813 (the 810 of `final` and the three new ones), in four shards, each on its own database.
+  - `npm run check` passes. Root `npm test`: 224/224. Mock contract: 162/162.
+  - Express contract with `--strict-values`, one file at a time (`--only`): 17 of 18 files pass, `staff-jobs.md` 52/52. `gallery.md` is **FAIL** on one example, the known JPEG body of `GET /api/previews/ph-GS-1020-001`.
+  - `node --test checks/*.test.mjs`: 6/7. The failure is the `SIGTERM` assertion in `contract-execution.test.mjs:40`. That file is the same as in `final` and does not load the changed code. It was not run on `final` for comparison.
+  - `npm run logs:check` reports only that the built files at the root are out of date, which waits for the rebuild. No entry error.
+  - Hằng checked by hand: nothing yet.
+- **Not checked yet:** the staff screen in a browser, the client build (no client file changed), CI and another member's review.
+
+### 2026-12-26 16:08 — Yến — F4 and F10 fixes before the final build
+
+- **Who / Tool:** Trần Kim Yến (liberosis121) · Claude Code (Claude Opus 5.6), using Git Bash, PostgreSQL 17.11 and Node 22 in Docker, Node 24 on Windows and the app's built-in browser.
+- **Request:** Fix three faults in Yến's own part and one outdated contract note, test first, then open a pull request: [brief entry](../../../brief/entries/pa5/2026-12-26T15-35-yen-f4-f10-fixes.md). During the work the assistant asked one question, about the lock type in `reschedule`; Yến chose `FOR NO KEY UPDATE`.
+- **Changed:** eight commits on `yen/pa5-f4-f10-fixes`, from `82d128b1`, before this entry's own commit.
+  - Brief: `62e025d8`.
+  - Contract, `docs/api/bookings-admin.md`: `0aa23ab0`. The final link starts with lower-case `https://`; a valid class proposal returns 201, not 500, as an HTTP call to Express showed.
+  - F10 double booking: red test `43667ef8` (`server/test/bookings-admin-reschedule-race.test.js`), fix `7f4fe577` (`lockResources` in `server/src/repositories/bookings-admin.js`, called in `reschedule` of `server/src/services/bookings-admin.js` just before the clash check), lock-order test `3a669a47` (`server/test/bookings-admin-reschedule-create-lock.test.js`).
+  - F10 final link: red test `859aa817` (two rows added to the table in `server/test/bookings-admin.test.js`), fix `d1b03c25` (`isHttpsUrl` in `server/src/controllers/bookings-admin.js`).
+  - F4 inbox: `0f9f95b2` (`client/src/pages/admin/ConversationsPage.jsx`). ↻ reads the list and the open conversation together.
+- **Rejected:** `FOR UPDATE` in `reschedule`, the lock the brief asked for. It stopped the double booking, but a reschedule during a booking creation with the same people and room then ended in a deadlock (`40P01`, HTTP 500), which it did not before. The creation takes `KEY SHARE` locks on the same rows through a foreign key, in milestone order. `FOR NO KEY UPDATE` still conflicts with the deposit's `FOR UPDATE` and with itself, but not with `KEY SHARE`.
+- **Went wrong → caught by → told it:**
+  - The first focus fix in `ConversationsPage.jsx` checked the focus before the browser had dropped it, so a refresh that failed at once left the focus on `body` → caught by the assistant's browser check with a failing list request → the assistant moved the check to after the controls are enabled again. It never reached a commit.
+  - The first contract edit was a Python script, and this machine has no Python, so nothing changed and no commit was made → caught by the assistant in the command output → redone with Node before the test was committed.
+- **Checks:** the assistant ran everything below. Yến has not checked anything by hand yet.
+  - Double booking, red on the old code: 4 of 4 tests failed with 200 and 200, and GS-1023 and GS-1024 both held Mai, Tuấn and Phòng B. Green after the fix, with the lock-order test: 5/5, ten runs in a row. With `FOR UPDATE` put back for one run, the lock-order test failed with 500.
+  - Final link, red: 2 of 66 tests of the file failed with 500 instead of 400. Green: 66/66. Over HTTP, `HTTPS://files.example.org/x` returns 400 at `finalFileUrl` and the stored link stays `null`.
+  - Inbox, client build with Express, before: after ↻ the list kept 11 rows although a new customer had written, only the detail was requested, and the focus fell to `body`. After: the new customer appears; the open conversation, the unsent reply, the typed time and the focus stay. List 500, detail 500 and offline each show the error and keep the list. An older list answer that arrives after a reply does not undo the reply's status.
+  - Conversations screen at 360, 768 and 1280 px without horizontal scroll, and with mock modes `slow`, `error` (first load, ↻ and Thử lại) and `empty`.
+  - Reschedule dialog: the request waited for a transaction holding the same people and room, then got 409 and showed "Mai bận 13:00–14:00 ngày 24/10/2026." with the old times kept.
+  - Linux gates on `0f9f95b2` (Node 22.24.0, own PostgreSQL 17 database): format, lint and build pass; runner 7/7; root 224/224; client 11/11; PA#3 contracts 162/162; server 817/817 (810 before, 7 new). **PA#4 contracts FAIL, 215/216**: only `gallery.md:444`, `GET /api/previews/ph-GS-1020-001`, expected and actual 200, a JPEG body where the example shows none.
+  - `npm run logs:check` reports the root logs out of date, because this branch adds entries. They were not rebuilt; Vy does that in a separate pull request.
+- **Not checked yet:** any manual check by Yến; CI, the JPEG access evidence and Vy's review of this branch; a real payment through a gateway sandbox (the tests sign the return themselves). There is no automated test of the inbox change. Seen and left alone: `server/src/controllers/staff-jobs.js` (Hằng) also answers 500 to `HTTPS://`; a deposit confirmed during a booking creation can hit the same deadlock through `lockItems` in `server/src/repositories/payments.js` (Vy), reproduced once by the assistant; `mock/bookings-admin.mjs` still accepts `HTTPS://` for the final link.
+- **Update (2026-12-27), checked by hand by Yến:** Yến checked the three fixes in the browser on `main` `0e895924` and reported all three as passed: ↻ in the inbox (a new customer appears, the unsent reply stays), an `HTTPS://` final link on GS-1022 (refused under the field), and a reschedule of GS-1024 to a time already held (refused as busy, the old times stay). Claude Code had prepared the test build and run the same three steps first. Two reschedules at the same moment were not checked by hand; `bookings-admin-reschedule-race.test.js` covers them.
+
+### 2026-12-26 23:10 — Vy — Confirm the extension of the PA5 JPEG review decision and record it in KE-HOACH.md
+
+- **Who / Tool:** Nguyễn Nhật Vy / Claude Code, Claude Sonnet 5.5.
+- **Request:** the [brief](../../../brief/entries/pa5/2026-12-26T22-28-vy-jpeg-rule-extension.md) (`0856ebd1`). Vy asked the assistant to read the newest pull requests of Yến and Hằng and do what they ask of her. They are #116 and #117, each asking Vy to review; and Yến and Hằng ask Vy to confirm and record the extension of the JPEG decision. The assistant reviewed first and held back the team rule for Vy's own decision. Vy then gave the order of the steps (23:02).
+- **Changed:**
+  - No commit: Vy's confirmation on #116, [comment 8097283767](https://github.com/hnatzdzy/grad-studio/pull/116#issuecomment-8097283767), posted at 23:03:11 on 26 December 2026 (UTC+7), as the third confirmation after Yến and Hằng.
+  - `36a594d7` — `docs/team/KE-HOACH.md`: a section *Extension of the PA5 JPEG review decision (26 December 2026)*, under the decision of 24 December. It widens the *Limits* to the pull requests that fix faults in the `final` build (#116, #117, one by Vy if there is one), the log rebuild that follows them and the final evidence PR after that. The cutoff of 22:00 on 30 December 2026, the only permitted mismatch (`gallery.md:444`), *Each PR, each HEAD* and "no approval, no permission to merge" are unchanged. The start is the later of the comment that links this commit and Vy's confirmation.
+  - Not changed: code, tests, contract, seed, gate configuration, the earlier decision's text.
+- **Rejected:** nothing.
+- **Went wrong → caught by → told it:**
+  - The first draft of the comment on #116 had two links to comments of Yến and Hằng with made-up ids. Caught by the assistant when it listed the real comment ids, before posting. The links in the posted comment are the real ones.
+  - The first `gh pr comment` ran outside a repository and posted nothing. Caught by the assistant reading the empty output and listing the comments on #116, which showed none by Vy. It was run again with `-R hnatzdzy/grad-studio`.
+- **Checks:**
+  - By Claude Code:
+    - The posted comment was read back and has all its lines.
+    - `npm run check` exit 0 before each commit.
+    - The scope in `KE-HOACH.md` is the one in Yến's proposal and Hằng's reply, with Vy's confirmation as the third.
+  - **Vy checked:** Vy read the assistant's report on #116 and #117 and ordered the four steps. She has not yet read the section in `KE-HOACH.md`.
+- **Update (2026-12-26 23:28), the rest of the ordered steps.**
+  - **Start of the extension.** The comment on #116 that links `36a594d7` and names PR #118 is [comment 8097500589](https://github.com/hnatzdzy/grad-studio/pull/116#issuecomment-8097500589), created at 23:13:59 (UTC+7). That is the start, as it is later than Vy's confirmation of 23:03:11.
+  - **Independent check.** Vy is not the author of #116 or #117. On the exact heads `a3611dd4c10a6f812982bf62b182797f35a94ed0` and `9322076b860068c1f67205d81bd7c037b4fd6f5c` the assistant checked, for Vy:
+    - the four CI runs `51926298018`, `51926360274`, `51927219680` and `51927225387`: `gates` pass, `backend` FAIL, server 817/817 and 813/813, and the `pa4-contract-results` artifact of each (19 files, 216 examples, 215 pass, only `gallery.md:444`);
+    - a rerun on Linux (Node 22.24, PostgreSQL 17): format, lint, build, root 224/224, runner 7/7, server 817/817 and 813/813, race tests 5/5 ten times in a row, `staff-jobs.test.js` 38/38;
+    - the eight HTTP access cases on a server started from each head, with the image equal to the seed byte for byte (SHA-256 `f4cace54…c821f`).
+  - **Approval and merge.** Vy approved #116 and #117 with these results written in the review, at 23:25 and 23:27. Merge commits: `2d90abc1` (#116) and `0e895924` (#117), at 23:27:05 and 23:27:13. Both are first-parent merge commits on `main`, in the order Vy gave.
+  - **Not checked by anyone yet:** the ↻ button of the Conversations screen in a browser (#116 has no automated test for it) and the staff screen for the hand-off link.
+  - **Left for Vy:** `main` is now ahead of tag `final` (`82d128b1`). The release steps in `HARNESS.md` (log rebuild, gates, a new `final`, the zip) must be done again, inside the cutoff of 22:00 on 30 December.
+  - **Went wrong → caught by → told it.** The command that ran the eight HTTP cases was cut off while Claude Code was shutting down and left a PostgreSQL container running. Caught by the assistant listing containers when resuming. It was run again, and the containers and network of the review were removed.
+
+- **Update (2026-12-28), after Hằng's review of #118.**
+  - **Approval times.** GitHub shows Vy's approval of #116 at 23:26:17 and of #117 at 23:26:48 (UTC+7), not 23:25 and 23:27 as written above. The merges at 23:27:05 and 23:27:13 are as written.
+  - **Order.** The sentence "in the order Vy gave" is wrong: Vy left the order open ("theo thứ tự nào cũng được"), and #116 was merged first.
+  - **Start.** The start of the extension is 23:13:59 on 26 December 2026, and the section in `KE-HOACH.md` now says it applies from then, whether or not it has reached `main`. The start was also recorded on #116 in a new comment.
+  - **#118.** The section now names #118 among the pull requests that qualify, with the three confirmations (23:40:56 and 23:43:05 on 26 December, 00:08:23 on 27 December).
+  - **Went wrong → caught by → told it.** The assistant wrote the two approval times and the order from memory instead of reading them on GitHub. Caught by Hằng's review, which compared them with GitHub. They were corrected here, with the times read from the API.
+  - **Vy read the section.** On 2026-12-28 (2026-12-28 00:52) Vy said she had read the section *Extension of the PA5 JPEG review decision (26 December 2026)* in `KE-HOACH.md`, as changed by this update. The line above that says she had not read it was true on 26 December and is superseded.
+
+### 2026-12-27 00:11 — Vy — Five faults of the final build fixed, test first
+
+- **Who / Tool:** Nguyễn Nhật Vy / Claude Code, Claude Opus 5.6.
+- **Request:** the [brief](../../../brief/entries/pa5/2026-12-26T23-42-vy-five-faults.md) (`4158487c`): fix the five faults that Yến's check of `final` (`82d128b1`) and #116 left to Vy. The work is on `vy/pa5-fault-fixes`, from `main` `0e895924`; pushed on 2026-12-28, after Vy's check.
+- **Changed:** contract `a3f3790c` (`docs/api/README.md`, `docs/api/reminders.md`), then for each fault a red test and its fix:
+
+  | Fault | Red test | Fix |
+  | --- | --- | --- |
+  | A NUL character in a text answered 500 | `f88ccc36` | `2c8d76d6`: the error handler answers 400 to PostgreSQL's 22021 and 22P05, after the token, role and field checks |
+  | A database connection lost while saving ended the server | `bf2371d0` | `b47327a0`: `createDb` listens for the error of every connection; `inTransaction` reports the first error and closes the lost connection |
+  | A → B → A kept the unsent reminder of B | `1a9f3d5d` | `cd508249`: `scheduleReminders` replaces it when it finds the sent reminder of A |
+  | A deposit confirmed during a booking creation deadlocked (500) | `1d160001` | `191a05ac`: `lockItems` takes `FOR NO KEY UPDATE`, as Yến's `lockResources` does; one comment in `repositories/bookings-admin.js` (Yến) follows |
+  | An expired session only offered Thử lại | `beb4f795` | `e5ff30d4`: a 401 on any protected call ends the session, so the screen goes to sign-in and comes back after |
+
+- **Rejected:** none.
+- **Went wrong → caught by → told it:**
+  - Two of the first tests for the lost connection passed on the old code, because the test runner survives the error that ends a server. Caught by the red run. The first test now starts the real `src/index.js` in its own process, and it failed on the old code with `Unhandled 'error' event`.
+  - A contract run on Linux failed three more examples (`bookings-admin.md:396`, `notifications-admin.md:71` and `:118`) because the assistant's command did not set `APP_NOW`. Caught by comparing with `main`; with the clock of CI only `gallery.md:444` fails.
+- **Checks:**
+  - By Claude Code, at `e5ff30d4`:
+    - Red before the fixes: NUL 6 of 7, lost connection 4 of 4, reminders 2 of 8, deposit 1 of 1, session 4 of 6. All green after.
+    - Server 834/834 (820 before, 14 new) on Windows and on Linux with Node 22.24, in three shards, each with its own PostgreSQL 17 database. The deposit lock, lost connection and Yến's race tests: 9/9, ten times in a row on Linux.
+    - Linux: PA#4 contracts **FAIL**, 18/19 files, only `gallery.md:444`; runner 7/7; client 17/17 (6 new). Windows: root 224/224; runner 6/7, the known `SIGTERM` case; the contract checker process crashed on exit in three files after their examples had passed.
+    - Built client with Express in headless Chrome: Linh at 360 px, Tuấn at 768 px and Thảo at 1280 px, with a token the server refuses, each went to sign-in with "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại." and returned to the page they had opened. No horizontal scroll.
+    - `npm run check` before each test commit. For the five fixes, Prettier and ESLint passed once on the finished tree, before the first of them was committed.
+  - **Vy checked:** read the changed files again and checked the website, then agreed to the push (2026-12-28).
+- **Not checked:** CI and review by another member; a real payment; text being typed when the session ends, which is lost.
+- **Seen and left alone:** when the reminders of both A and B were already sent and the booking goes back to A, no new e-mail goes out, although the customer's last one says B. PO 30 may ask for one.
+
+### 2026-12-28 00:52 — Vy — Fix the remarks of Hằng on #118
+
+- **Who / Tool:** Nguyễn Nhật Vy / Claude Code, Claude Sonnet 5.5.
+- **Request:** the [brief](../../../brief/entries/pa5/2026-12-28T00-46-vy-fix-118-remarks.md) (`58252920`): "sửa #118 giúp mình theo 4 điểm của Hằng", the four points of [Hằng's review](https://github.com/hnatzdzy/grad-studio/pull/118#pullrequestreview-6515750733).
+- **Changed:**
+  - `KE-HOACH.md`: #118 added to the *Limits* of the extension with the three confirmations (23:40:56 and 23:43:05 on 26 December, 00:08:23 on 27 December); the start, 23:13:59 on 26 December, written in the section; the extension applies from the start even if the section is not yet in `main`.
+  - The entry `2026-12-26T23-10-vy-jpeg-rule-extension.md`: an Update line of 2026-12-28 with the approval times 23:26:17 and 23:26:48, the order left open, the start and that Vy read the section. No earlier line was changed.
+  - No commit: [comment 8126627820](https://github.com/hnatzdzy/grad-studio/pull/116#issuecomment-8126627820) on #116 records the start.
+- **Rejected:** nothing.
+- **Went wrong → caught by → told it:** see the Update line of the entry `2026-12-26T23-10-vy-jpeg-rule-extension.md`: the approval times and the order were written from memory and Hằng's review caught them.
+- **Checks:**
+  - By Claude Code: the approval and comment times were read from the GitHub API; `npm run check` exit 0 before the commits.
+  - **Vy checked:** Vy read the new section of `KE-HOACH.md` (2026-12-28).
+- **Not checked:** review of the new head of #118 by another member, with CI, artifacts and the eight HTTP cases.
+
+### 2026-12-28 18:35 — Vy — PA#5 dossier corrections and log rebuild
+
+- **Who / Tool:** Nguyễn Nhật Vy / Claude Code, Claude Opus 5.6.
+- **Request:** the [brief](../../../brief/entries/pa5/2026-12-28T18-12-vy-dossier-fixes.md) (`5c401b41`): correct what is out of date or wrong in the dossier, add Yến's Update line to her entry, and rebuild both logs, in one pull request with one commit per part. The work is on `vy/pa5-dossier-fixes`, from `main` `0d453b40`.
+- **Changed:**
+  - `c4d3c844`, `HARNESS.md`: the client build gate dates from 21 November (`efbda0fa`).
+  - `32a60062`, `HARNESS.md`: tag `final` is at `82d128b1`, before #116–#119; the release must be made again and is not yet.
+  - `ea62c425`, `0b2f62ce`, `HARNESS.md`: of the 110 pull requests merged into `main`, 34 have no *Approve* by another member from before the merge. They are listed by what GitHub shows. The list in the request had 29 of them; the check added #77, #80, #86, #98 and #107.
+  - `009ae049`, `README.md`: the commands work, so the sentence that they do not is gone; `npm ci` replaces `npm install`, which rewrote both lock files when tried.
+  - `6c12a71b`, `BACKEND.md` §10: two known limits (a booking moved A → B → A with both e-mails sent; a session ended with two tabs open) and two parts of #119 without an automated test.
+  - `3e7664f4`, `HARNESS.md` and `SELF_ASSESSMENT_REPORT.md`: what changed after tag `final`, 834 server tests, the first CI run, the number of entry files. Dated results of earlier builds stay as they were.
+  - `04be5f65`: corrects two mistakes of the commits above (who resolved the conflict of #63; 22 brief files, not 23).
+  - `69340cb4`: Yến's Update line, copied from her message, at the end of her entry of 26 December.
+  - Not done: the cross-demo notes of `HARNESS.md` §6. Yến's notes of 11 December had not arrived, so the section stays empty.
+- **Rejected:** _(Vy)_
+- **Went wrong → caught by → told it:** _(Vy)_
+- **Checks:**
+  - By Claude Code, on 28 December:
+    - Pull requests: reviews and comments of all of them up to #119 read through the GitHub API, then counted by a script.
+    - README commands on Windows, Node 24.12: the mock, then Express after `npm run seed`, answered `GET /api/catalogue` with 200 directly and through Vite.
+    - Linux, Node 22.23.5, PostgreSQL 17: server 834/834 in three parts, each with its own database; runner 7/7. Windows: root 224/224, client 17/17, client build passes, runner 6/7 (the known `SIGTERM` case).
+    - Windows, server: 831/834. The three failures are in `gallery-expiry-clock-regression.test.js` and `gallery-expiry-clock-controls.test.js`, which set a deadline 1 ms ahead. Alone, the two files failed three more times on Windows, then passed 9/9 twice there and five times on Linux. The likely cause is the difference between the clocks of Windows and Docker; it was not proved.
+    - The two limits were reproduced: the reminder with GS-1024 and a mailer that only records; the two tabs with Linh in headless Chrome and a changed `JWT_SECRET`. The two parts without a test: each removed in a copy, and the tests still passed.
+    - CI run `52250391966` of `main` `0d453b40` read: `gates` pass; `backend` **FAIL**, only `gallery.md:444`.
+    - `npm run check` before each commit.
+  - **Vy checked:** _(Vy)_
+- **Not checked:** CI and review of this branch by another member; the PA#4 contracts were read from the CI of `main`, not run again here.
+
 <!-- ai-log:pa5:end -->
