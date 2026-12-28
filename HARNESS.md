@@ -228,7 +228,7 @@ Checked on 28 December 2026 by Claude Code for Vy, from the reviews and comments
 | No review and no comment by another member (25) | #1–#11, #13, #19, #23, #28, #46, #53, #55, #66, #67, #68, #74, #81, #82, #83 |
 | Written review by another member as a comment, no *Approve* (5) | #12, #76, #85 (posted three minutes after the merge), #98, #107 |
 | The same, and the commits reached `main` through #84, which was approved (3) | #77, #80, #86 |
-| The last review asks for changes (1) | #63: Hằng asked for the conflict with `main` to be resolved and for a missing AI-LOG entry; she merged `main` in herself (`2c10f194`), then merged the pull request without a new review |
+| The last review asks for changes (1) | #63: Hằng asked for the conflict with `main` to be resolved and for a missing AI-LOG entry; Hằng then merged `main` in (`2c10f194`) and merged the pull request without a new review |
 
 20 of the 34 were merged before #65 (4 December) wrote "every pull request … whatever it changes" into the rules file; 14 came after it. From #87 on, only #98 and #107 have no *Approve*. A review given outside GitHub does not show here.
 
