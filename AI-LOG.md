@@ -10915,9 +10915,10 @@ New test names:
   - `3e7664f4`, `HARNESS.md` and `SELF_ASSESSMENT_REPORT.md`: what changed after tag `final`, 834 server tests, the first CI run, the number of entry files. Dated results of earlier builds stay as they were.
   - `04be5f65`: corrects two mistakes of the commits above (who resolved the conflict of #63; 22 brief files, not 23).
   - `69340cb4`: Yến's Update line, copied from her message, at the end of her entry of 26 December.
+  - `4c7aa41f`, the brief: Vy's go-ahead for one more change. `e676cf0f`, `SELF_ASSESSMENT_REPORT.md` row 5: the 34 pull requests without an *Approve* are stated; the score stays 10.
   - Not done: the cross-demo notes of `HARNESS.md` §6. Yến's notes of 11 December had not arrived, so the section stays empty.
-- **Rejected:** _(Vy)_
-- **Went wrong → caught by → told it:** _(Vy)_
+- **Rejected:** none.
+- **Went wrong → caught by → told it:** Claude Code wrote that Yến had resolved the conflict of #63 (it was Hằng, `2c10f194`) and that the brief has 23 PA#5 entry files (there were 22) → caught by Claude Code when it compared its own text with the git history again → nothing had to be told; corrected in `04be5f65`, before Vy read the text.
 - **Checks:**
   - By Claude Code, on 28 December:
     - Pull requests: reviews and comments of all of them up to #119 read through the GitHub API, then counted by a script.
@@ -10927,7 +10928,7 @@ New test names:
     - The two limits were reproduced: the reminder with GS-1024 and a mailer that only records; the two tabs with Linh in headless Chrome and a changed `JWT_SECRET`. The two parts without a test: each removed in a copy, and the tests still passed.
     - CI run `52250391966` of `main` `0d453b40` read: `gates` pass; `backend` **FAIL**, only `gallery.md:444`.
     - `npm run check` before each commit.
-  - **Vy checked:** _(Vy)_
+  - **Vy checked:** Vy read the corrected passages, and agreed to the proposed lines of this entry and to the sentence in row 5.
 - **Not checked:** CI and review of this branch by another member; the PA#4 contracts were read from the CI of `main`, not run again here.
 
 <!-- ai-log:pa5:end -->
