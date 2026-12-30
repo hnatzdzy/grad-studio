@@ -28,10 +28,11 @@ export function onSessionRefused(listener) {
   return () => refusedListeners.delete(listener);
 }
 
-// A protected call sent `token` and got 401. A late answer for an older token, after a new
-// sign-in, changes nothing; of several refused calls only the first ends the session.
+// A protected call sent `token` (null when there was none) and got 401. A late answer for an older
+// token, after a new sign-in, changes nothing; of several refused calls only the first ends the
+// session. No token at all means that another tab removed it: this tab's session has ended too.
 export function refuseToken(token) {
-  if (!token || token !== getToken()) return;
+  if (token !== getToken()) return;
   clearToken();
   refusedListeners.forEach((listener) => listener());
 }

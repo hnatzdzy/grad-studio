@@ -39,8 +39,14 @@ export function AuthProvider({ children }) {
   }, [checkSession]);
 
   // Any protected call can be the first to learn that the session has ended: the guarded screen
-  // then goes to sign-in and comes back after.
-  useEffect(() => onSessionRefused(() => setState(SESSION_EXPIRED)), []);
+  // then goes to sign-in and comes back after. A visitor who is not signed in has none to end.
+  useEffect(
+    () =>
+      onSessionRefused(() =>
+        setState((current) => (current.status === 'signedOut' ? current : SESSION_EXPIRED)),
+      ),
+    [],
+  );
 
   const retry = useCallback(() => {
     setState({ status: 'checking', user: null, error: null });
