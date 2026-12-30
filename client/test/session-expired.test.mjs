@@ -64,3 +64,21 @@ test('a wrong password and other errors do not end the session', async (t) => {
   assert.equal(ended, 0);
   assert.equal(tokens.getToken(), 'old');
 });
+
+test('a 401 after another tab removed the token ends the session of this tab too', async (t) => {
+  tokens.clearToken();
+  t.mock.method(globalThis, 'fetch', async () => refused());
+  await assert.rejects(request('/api/bookings'), { status: 401 });
+  assert.equal(ended, 1);
+});
+
+test('a late 401 for a call without a token leaves a new session alone', async (t) => {
+  tokens.clearToken();
+  t.mock.method(globalThis, 'fetch', async () => {
+    tokens.setToken('new');
+    return refused();
+  });
+  await assert.rejects(request('/api/bookings'), { status: 401 });
+  assert.equal(ended, 0);
+  assert.equal(tokens.getToken(), 'new');
+});
