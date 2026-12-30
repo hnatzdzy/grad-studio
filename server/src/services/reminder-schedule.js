@@ -44,7 +44,8 @@ const toReminder = (r) => ({
  *
  * - Called again for the same milestone time, it changes nothing and returns the same reminder (a
  *   payment result applied twice, R8). A booking moved back to a time already reminded keeps that
- *   reminder, and the unsent one of the time in between is replaced.
+ *   reminder, and the unsent one of the time in between is replaced; if that one was sent too, a
+ *   new reminder is added, so the customer's last e-mail names the current time.
  * - After a change of time, an unsent or failed reminder is replaced (`replaced_at`, never sent);
  *   one already sent stays, and a new one is added (PO 30–31).
  * - A booking in `Chờ cọc 30%` gets none; a cancelled one gets none and loses its unsent one.
@@ -86,17 +87,19 @@ export async function scheduleReminders(ctx, booking) {
         [row.code],
       )
     ).rows[0];
-    const live = (
+    // The reminder of a time in between must not go out.
+    await dropUnsent(first.start_at);
+    // What is left was sent, or is for the current time. Only the latest one counts: when it names
+    // another time, the customer was last told that time. With a fixed APP_NOW several reminders have
+    // the same created_at, so the number of the id decides.
+    const latest = (
       await q.query(
-        'SELECT * FROM reminders WHERE booking_code = $1 AND replaced_at IS NULL AND milestone_at = $2',
-        [row.code, first.start_at],
+        `SELECT * FROM reminders WHERE booking_code = $1 AND replaced_at IS NULL
+         ORDER BY created_at DESC, substring(id FROM '[0-9]+$')::bigint DESC NULLS LAST LIMIT 1`,
+        [row.code],
       )
-    ).rows;
-    if (live.length > 0) {
-      // Moved away and back: the reminder of the time in between must not go out.
-      await dropUnsent(first.start_at);
-      return toReminder(live.at(-1));
-    }
+    ).rows[0];
+    if (latest?.milestone_at.getTime() === first.start_at.getTime()) return toReminder(latest);
 
     const settings = (
       await q.query('SELECT reminder_lead_hours, reminder_send_window FROM settings WHERE id = 1')
@@ -107,7 +110,6 @@ export async function scheduleReminders(ctx, booking) {
       settings.reminder_send_window,
     );
     const { time, date } = vnParts(first.start_at);
-    await dropUnsent();
     const { rows } = await q.query(
       `INSERT INTO reminders (id, booking_code, milestone, milestone_at, send_at, created_at)
        VALUES ('rem-' || nextval('reminder_number_seq'), $1, $2, $3, $4, $5) RETURNING *`,
