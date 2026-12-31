@@ -52,7 +52,7 @@ export function AuthProvider({ children }) {
     [acceptSession],
   );
   const signOut = useCallback(() => {
-    clearToken();
+    clearToken({ byUser: true });
     setState(SIGNED_OUT_BY_USER);
   }, []);
 
