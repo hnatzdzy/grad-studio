@@ -1,5 +1,6 @@
-// Keeps the sign-in token. localStorage can be blocked (private window, strict
-// settings), so the token also lives in memory for the current tab.
+// Keeps the sign-in token in localStorage, which all tabs share, so Đăng xuất in one tab signs
+// out the others. Only when storing fails (private window, strict settings) is it kept in the
+// memory of this tab.
 const KEY = 'gradstudio.token';
 // Kept from Đăng xuất to the next sign-in, so another tab can tell it from an expired session.
 const BY_USER_KEY = 'gradstudio.signedOutByUser';
@@ -17,6 +18,7 @@ export function setToken(token) {
   memoryToken = token;
   try {
     window.localStorage.setItem(KEY, token);
+    memoryToken = null;
     window.localStorage.removeItem(BY_USER_KEY);
   } catch {
     // Storage blocked: the token stays in memory until the tab closes.
