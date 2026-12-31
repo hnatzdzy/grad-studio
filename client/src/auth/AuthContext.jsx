@@ -7,7 +7,7 @@ import {
   onTokenRemovedElsewhere,
   setToken,
 } from '../api/tokenStore.js';
-import { refusedState, SIGNED_OUT, SIGNED_OUT_BY_USER } from './sessionState.js';
+import { checkedState, refusedState, SIGNED_OUT, SIGNED_OUT_BY_USER } from './sessionState.js';
 
 // The signed-in user and the token live here, and screens read them through useAuth().
 // status: 'checking' (a stored token is being checked), 'signedIn', 'signedOut', or
@@ -21,17 +21,7 @@ export function AuthProvider({ children }) {
   );
 
   const checkSession = useCallback(() => {
-    getCurrentUser().then(
-      (data) => setState({ status: 'signedIn', user: data.user, error: null }),
-      (error) => {
-        if (error.status === 401) {
-          clearToken();
-          setState(refusedState);
-        } else {
-          setState({ status: 'error', user: null, error });
-        }
-      },
-    );
+    checkedState(getCurrentUser).then(setState);
   }, []);
 
   useEffect(() => {

@@ -1,4 +1,4 @@
-import { wasSignedOutByUser } from '../api/tokenStore.js';
+import { clearToken, wasSignedOutByUser } from '../api/tokenStore.js';
 
 // The signed-out states of AuthContext, and which of them a refused session leads to.
 export const SIGNED_OUT = { status: 'signedOut', user: null, error: null };
@@ -13,4 +13,16 @@ export const SESSION_EXPIRED = { ...SIGNED_OUT, expired: true };
 export function refusedState(current) {
   if (current.status === 'signedOut') return current;
   return wasSignedOutByUser() ? SIGNED_OUT_BY_USER : SESSION_EXPIRED;
+}
+
+// Asks the server who the stored token belongs to, and gives the change of state that follows.
+export async function checkedState(getUser) {
+  try {
+    const { user } = await getUser();
+    return () => ({ status: 'signedIn', user, error: null });
+  } catch (error) {
+    if (error.status !== 401) return () => ({ status: 'error', user: null, error });
+    clearToken();
+    return refusedState;
+  }
 }
