@@ -50,3 +50,20 @@ test('a tab that stopped listening is not told', () => {
   changedElsewhere(KEY);
   assert.equal(removed, 0);
 });
+
+test('a tab learns at once that another account signed in in another tab', () => {
+  let replaced = 0;
+  const stopReplaced = tokens.onTokenReplacedElsewhere(() => (replaced += 1));
+  changedElsewhere('gradstudio.other');
+  assert.equal(replaced, 0);
+  stored.set(KEY, 'new');
+  changedElsewhere(KEY);
+  assert.equal(replaced, 1);
+  stored.delete(KEY);
+  changedElsewhere(KEY);
+  assert.equal(replaced, 1);
+  stopReplaced();
+  stored.set(KEY, 'newer');
+  changedElsewhere(KEY);
+  assert.equal(replaced, 1);
+});

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
 import * as thisTab from '../src/api/tokenStore.js';
-import { refusedState } from '../src/auth/sessionState.js';
+import { checkedState, refusedState } from '../src/auth/sessionState.js';
 
 // Two copies of the token store that share one localStorage stand for two tabs of one browser.
 const stored = new Map();
@@ -79,4 +79,49 @@ test('Đăng xuất removes the token even when the browser cannot store the mar
   });
   thisTab.clearToken({ byUser: true });
   assert.equal(thisTab.getToken(), null);
+});
+
+const linh = { role: 'customer', name: 'Linh' };
+const checking = { status: 'checking', user: null, error: null };
+// The server answers a check only after `before` has happened in another tab.
+const answerAfter = (before, answer) => async () => {
+  before();
+  return answer();
+};
+const refuse = () => {
+  throw Object.assign(new Error('Bạn cần đăng nhập.'), { status: 401 });
+};
+
+test('a check of the stored token gives the user, an expired session or an error', async () => {
+  thisTab.setToken('mine');
+  const user = (await checkedState(async () => ({ user: linh })))(checking);
+  assert.deepEqual(user, { status: 'signedIn', user: linh, error: null });
+  const down = new Error('Không kết nối được máy chủ.');
+  const failed = (await checkedState(() => Promise.reject(down)))(checking);
+  assert.deepEqual(failed, { status: 'error', user: null, error: down });
+  assert.equal(thisTab.getToken(), 'mine');
+  assert.equal((await checkedState(async () => refuse()))(checking).expired, true);
+  assert.equal(thisTab.getToken(), null);
+});
+
+test('a late answer for an older token does not bring the earlier user back', async () => {
+  thisTab.setToken('mine');
+  const signInElsewhere = () => otherTab.setToken('theirs');
+  const change = await checkedState(answerAfter(signInElsewhere, () => ({ user: linh })));
+  assert.equal(change(checking), checking);
+});
+
+test('a late refusal of an older token leaves the new session alone', async () => {
+  thisTab.setToken('mine');
+  const signInElsewhere = () => otherTab.setToken('theirs');
+  const change = await checkedState(answerAfter(signInElsewhere, refuse));
+  assert.equal(change(checking), checking);
+  assert.equal(thisTab.getToken(), 'theirs');
+});
+
+test('a user who signed out elsewhere during the check is not signed in again', async () => {
+  thisTab.setToken('mine');
+  const signOutElsewhere = () => otherTab.clearToken({ byUser: true });
+  const change = await checkedState(answerAfter(signOutElsewhere, () => ({ user: linh })));
+  assert.equal(change(checking).byUser, true);
 });
