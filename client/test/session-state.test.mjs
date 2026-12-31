@@ -53,3 +53,21 @@ test('a new sign-in forgets the earlier Đăng xuất, so a later refusal is an 
   otherTab.clearToken();
   assert.equal(refusedState(signedIn).expired, true);
 });
+
+test('Đăng xuất in another tab also signs out the tab where the user signed in', () => {
+  thisTab.setToken('mine');
+  otherTab.clearToken({ byUser: true });
+  assert.equal(thisTab.getToken(), null);
+  assert.equal(refusedState(signedIn).byUser, true);
+});
+
+test('a browser that refuses to store the token keeps it for this tab only', (t) => {
+  t.mock.method(globalThis.window.localStorage, 'setItem', () => {
+    throw new Error('QuotaExceededError');
+  });
+  thisTab.setToken('mine');
+  assert.equal(thisTab.getToken(), 'mine');
+  assert.equal(otherTab.getToken(), null);
+  thisTab.clearToken({ byUser: true });
+  assert.equal(thisTab.getToken(), null);
+});
