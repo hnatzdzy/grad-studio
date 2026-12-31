@@ -12,3 +12,4 @@
     - `npm run check` on the finished tree; Prettier and ESLint on the client before the test and fix commits.
   - **Vy checked:** Vy had the local demo and the two cases to try, then asked on 2026-12-31 to push and to answer the review, without reporting a separate result.
 - **Not checked:** CI and Linux for these commits, and browsers other than Chrome. Text being typed in the other tab is lost when it goes to sign-in. The server tests were not run again, because no server file changed.
+- **Update (2027-01-01):** Vy reported having tried the last version on the local demo and that it works ("đã thử, ổn").
