@@ -1,4 +1,4 @@
-import { clearToken, wasSignedOutByUser } from '../api/tokenStore.js';
+import { clearToken, getToken, wasSignedOutByUser } from '../api/tokenStore.js';
 
 // The signed-out states of AuthContext, and which of them a refused session leads to.
 export const SIGNED_OUT = { status: 'signedOut', user: null, error: null };
@@ -15,14 +15,19 @@ export function refusedState(current) {
   return wasSignedOutByUser() ? SIGNED_OUT_BY_USER : SESSION_EXPIRED;
 }
 
-// Asks the server who the stored token belongs to, and gives the change of state that follows.
+// Asks the server who the stored token belongs to, and gives the change of state that follows. The
+// token can change before the answer comes: an answer about an older token decides nothing.
 export async function checkedState(getUser) {
+  const token = getToken();
+  let checked;
   try {
     const { user } = await getUser();
-    return () => ({ status: 'signedIn', user, error: null });
+    checked = { status: 'signedIn', user, error: null };
   } catch (error) {
-    if (error.status !== 401) return () => ({ status: 'error', user: null, error });
-    clearToken();
-    return refusedState;
+    if (error.status === 401 && getToken() === token) clearToken();
+    checked = { status: 'error', user: null, error };
   }
+  const now = getToken();
+  if (now === null) return refusedState;
+  return (current) => (now === token ? checked : current);
 }

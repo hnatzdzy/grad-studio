@@ -5,6 +5,7 @@ import {
   getToken,
   onSessionRefused,
   onTokenRemovedElsewhere,
+  onTokenReplacedElsewhere,
   setToken,
 } from '../api/tokenStore.js';
 import { checkedState, refusedState, SIGNED_OUT, SIGNED_OUT_BY_USER } from './sessionState.js';
@@ -39,6 +40,10 @@ export function AuthProvider({ children }) {
     setState({ status: 'checking', user: null, error: null });
     checkSession();
   }, [checkSession]);
+
+  // Another tab signed in: this tab asks again who the user is, so it never shows one account's
+  // screens while it calls the API as another.
+  useEffect(() => onTokenReplacedElsewhere(retry), [retry]);
 
   const acceptSession = useCallback((data) => {
     setToken(data.token);

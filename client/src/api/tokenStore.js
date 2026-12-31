@@ -43,13 +43,21 @@ export function refuseToken(token) {
 }
 
 // The browser sends `storage` to the other tabs only, with a null key when everything was cleared.
-// A token that is there again belongs to a new sign-in, so nothing is reported.
-export function onTokenRemovedElsewhere(listener) {
+function onTokenChangedElsewhere(listener) {
   const check = ({ key }) => {
-    if ((key === KEY || key === null) && getToken() === null) listener();
+    if (key === KEY || key === null) listener(getToken());
   };
   window.addEventListener('storage', check);
   return () => window.removeEventListener('storage', check);
+}
+
+export function onTokenRemovedElsewhere(listener) {
+  return onTokenChangedElsewhere((token) => token === null && listener());
+}
+
+// Another tab signed in, perhaps with another account: this tab now calls the API with that token.
+export function onTokenReplacedElsewhere(listener) {
+  return onTokenChangedElsewhere((token) => token !== null && listener());
 }
 
 export function clearToken({ byUser = false } = {}) {
