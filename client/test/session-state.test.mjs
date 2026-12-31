@@ -71,3 +71,12 @@ test('a browser that refuses to store the token keeps it for this tab only', (t)
   thisTab.clearToken({ byUser: true });
   assert.equal(thisTab.getToken(), null);
 });
+
+test('Đăng xuất removes the token even when the browser cannot store the mark', (t) => {
+  thisTab.setToken('mine');
+  t.mock.method(globalThis.window.localStorage, 'setItem', () => {
+    throw new Error('QuotaExceededError');
+  });
+  thisTab.clearToken({ byUser: true });
+  assert.equal(thisTab.getToken(), null);
+});
