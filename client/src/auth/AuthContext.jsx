@@ -1,19 +1,13 @@
 import { createContext, useCallback, useEffect, useMemo, useState } from 'react';
 import { getCurrentUser, login } from '../api/auth.js';
 import { clearToken, getToken, onSessionRefused, setToken } from '../api/tokenStore.js';
+import { refusedState, SIGNED_OUT, SIGNED_OUT_BY_USER } from './sessionState.js';
 
 // The signed-in user and the token live here, and screens read them through useAuth().
 // status: 'checking' (a stored token is being checked), 'signedIn', 'signedOut', or
 // 'error' (the check failed for another reason than 401: the token is kept and the
 // user can press Thử lại).
 export const AuthContext = createContext(null);
-
-const SIGNED_OUT = { status: 'signedOut', user: null, error: null };
-// After the user presses Đăng xuất, a guarded screen must not send them to sign-in
-// with ?next=<that screen>: the next person to sign in may have another role.
-const SIGNED_OUT_BY_USER = { ...SIGNED_OUT, byUser: true };
-// A stored token the server refused (401): the sign-in screen says the session expired.
-const SESSION_EXPIRED = { ...SIGNED_OUT, expired: true };
 
 export function AuthProvider({ children }) {
   const [state, setState] = useState(() =>
@@ -26,7 +20,7 @@ export function AuthProvider({ children }) {
       (error) => {
         if (error.status === 401) {
           clearToken();
-          setState(SESSION_EXPIRED);
+          setState(refusedState);
         } else {
           setState({ status: 'error', user: null, error });
         }
@@ -39,14 +33,8 @@ export function AuthProvider({ children }) {
   }, [checkSession]);
 
   // Any protected call can be the first to learn that the session has ended: the guarded screen
-  // then goes to sign-in and comes back after. A visitor who is not signed in has none to end.
-  useEffect(
-    () =>
-      onSessionRefused(() =>
-        setState((current) => (current.status === 'signedOut' ? current : SESSION_EXPIRED)),
-      ),
-    [],
-  );
+  // then goes to sign-in and comes back after.
+  useEffect(() => onSessionRefused(() => setState(refusedState)), []);
 
   const retry = useCallback(() => {
     setState({ status: 'checking', user: null, error: null });
