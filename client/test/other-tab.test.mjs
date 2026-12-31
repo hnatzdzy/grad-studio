@@ -22,7 +22,7 @@ beforeEach(() => {
   stored.clear();
   tokens.setToken('mine');
   removed = 0;
-  stop = tokens.onTokenRemovedElsewhere?.(() => (removed += 1));
+  stop = tokens.onTokenRemovedElsewhere(() => (removed += 1));
 });
 
 test('a tab learns at once that another tab removed the token', () => {
@@ -45,7 +45,7 @@ test('another key, or a new token already in place, signs nobody out', () => {
 });
 
 test('a tab that stopped listening is not told', () => {
-  stop?.();
+  stop();
   stored.delete(KEY);
   changedElsewhere(KEY);
   assert.equal(removed, 0);
