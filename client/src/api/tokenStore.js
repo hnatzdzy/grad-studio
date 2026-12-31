@@ -42,6 +42,16 @@ export function refuseToken(token) {
   refusedListeners.forEach((listener) => listener());
 }
 
+// The browser sends `storage` to the other tabs only, with a null key when everything was cleared.
+// A token that is there again belongs to a new sign-in, so nothing is reported.
+export function onTokenRemovedElsewhere(listener) {
+  const check = ({ key }) => {
+    if ((key === KEY || key === null) && getToken() === null) listener();
+  };
+  window.addEventListener('storage', check);
+  return () => window.removeEventListener('storage', check);
+}
+
 export function clearToken({ byUser = false } = {}) {
   memoryToken = null;
   try {
