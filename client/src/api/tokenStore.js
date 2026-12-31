@@ -47,6 +47,10 @@ export function clearToken({ byUser = false } = {}) {
   try {
     // The mark goes first: another tab must never see the token gone without it.
     if (byUser) window.localStorage.setItem(BY_USER_KEY, '1');
+  } catch {
+    // The mark only chooses the message of the other tabs; the token still has to go.
+  }
+  try {
     window.localStorage.removeItem(KEY);
   } catch {
     // Storage blocked: nothing was stored there.
