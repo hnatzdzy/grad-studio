@@ -7,7 +7,7 @@
   - `d6f7aa74` moves the session check of `AuthContext.jsx` to `checkedState` in `client/src/auth/sessionState.js`, without a change of behaviour.
   - `0d7ba8ce` adds 5 tests, 4 of them red. `314f3c52` is the fix: when another tab stores a token, this tab checks the session again; an answer about an older token decides nothing.
   - `cb841b83` adds a row to `BACKEND.md` §10.
-- **Rejected:** pending (Vy).
+- **Rejected:** none named by Vy.
 - **Went wrong → caught by → told it:** the listener of `632b6137` ignored a token that was replaced instead of removed, so the tab kept showing the earlier user. Caught by Hằng's review; Vy asked for the fix.
 - **Checks:**
   - By Claude Code, on Windows with Node 24:
@@ -15,5 +15,5 @@
     - Headless Chrome with two tabs on the local demo, nothing clicked in the other tab. With Linh on `/lich-chup` and Thảo's token stored by the second tab, the first showed "Bạn không có quyền xem trang này". With both tabs at sign-in, signing in in one signed the other in with the same account. Đăng xuất and an expired session still reached the other tab.
     - The first run of that browser script stopped at its time limit, and one picture was taken while the check was still running. It was split in two and repeated with a wait for the check to end.
     - `npm run check` on the finished tree; Prettier and ESLint on the client before the test and fix commits.
-  - **Vy checked:** pending (Vy).
+  - **Vy checked:** on 2027-01-01, by hand on the local demo with four steps written by Claude Code: Linh in two tabs, Đăng xuất in tab 2, Thảo signing in in tab 2, then Linh again in tab 1. Vy reported that it works ("đã thử, ổn").
 - **Not checked:** CI and Linux for these commits, and browsers other than Chrome. That `AuthContext.jsx` registers the listeners has no automated test. The server tests were not run again, because no server file changed.
