@@ -532,6 +532,17 @@ Moved here word for word from `AGENTS.md` on 20 December 2026, when the rules fi
 - **Start.** Use the later GitHub creation time (Vietnam time, UTC+7) of the #116 comment linking the commit that records this section and the last of the three confirmations (Vy's, at 23:03:11 on 26 December 2026). Record the links and the actual start time on #116. Until then, require green CI. No backdating. The start is 23:13:59 on 26 December 2026 (UTC+7), the creation time of [comment 8097500589](https://github.com/hnatzdzy/grad-studio/pull/116#issuecomment-8097500589) on #116. The extension applies from that start, whether or not this section has reached `main`.
 - **Each PR, each HEAD.** *Each PR, each HEAD* of the decision above applies in full: the full SHA, the push and pull request CI runs, both artifacts, the server test counts, the exact failure, and the sanitized HTTP results of all eight access cases, checked by a reviewer who is not the author, and checked again on each new SHA. The author's own evidence is an input, not the review. Agreement on this extension grants neither approval nor permission to merge.
 
+### PA6 JPEG decision for #122 (2 January 2027)
+
+**Only [#122](https://github.com/hnatzdzy/grad-studio/pull/122); agreed by Vy and Hằng. Yến does not take part.** The PA#5 decision and its extension above stay as they were and do not apply to PA#6.
+
+- **Record.** [Vy asked both members](https://github.com/hnatzdzy/grad-studio/pull/122#issuecomment-8272226311) on 1 January 2027. [Hằng agreed with five conditions](https://github.com/hnatzdzy/grad-studio/pull/122#issuecomment-8272404937) and [Vy agreed](https://github.com/hnatzdzy/grad-studio/pull/122#issuecomment-8275835226). Yến did not answer. On 2 January [Hằng replaced condition 5](https://github.com/hnatzdzy/grad-studio/pull/122#issuecomment-8297970863), which required Yến's agreement: #122 merges when Vy and Hằng agree. Conditions 1–4 stay.
+- **Start.** The GitHub creation time of Vy's comment on #122 that confirms this replacement and links the commit of this section. No backdating.
+- **Limits.** #122 only, at its final HEAD. This is not a decision for PA#6 as a whole: any other pull request needs green CI or its own agreement of all three members.
+- **Only permitted mismatch.** `GET /api/previews/ph-GS-1020-001` (`gallery.md:444`, identified by request and response if lines move), on both the push and the pull request run: expected and actual 200, with exactly one body note, `value: the example shows no body, the answer has …`. Server tests, client, gates, build and all other examples pass. Any other error stops the merge.
+- **Unchanged.** The checker, `--strict-values`, the runner, the workflow and branch protection. Backend is reported **FAIL**, never PASS.
+- **Each HEAD.** A new commit on #122, this record included, needs the check again by Hằng before the merge.
+
 ### Former AGENTS.md §9. Never
 
 - Never rewrite pushed history (`push --force`, `rebase`, `commit --amend`, `filter-branch`).
