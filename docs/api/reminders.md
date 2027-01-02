@@ -83,6 +83,8 @@ Content-Type: application/json
 
 ## Changes
 
+- 2026-12-30: when a booking moves to a new time and back, and the reminders of both times were already sent, a new reminder for the current time is created (PO 30: a customer already reminded gets one more e-mail for the new time). Express added none, so the customer's last e-mail named the wrong time. Both sent reminders stay listed. No endpoint, field or example changes.
+
 - 2026-12-26: when a booking moves to a new time and then back to a time whose reminder was already sent, the unsent reminder of the time in between is replaced (PO 30): it is neither listed nor sent. Express kept it. No endpoint, field or example changes.
 
 - 2026-12-19: the seed gives Phúc's completed GS-1019 the reminder its deposit set (R4, R9): `rem-9019`, `Trang điểm 08:30 ngày 10/10/2026`, `sendAt` `2026-10-09T08:30:00+07:00` (24 hours before the make-up), `Đã gửi`, so Phúc's account does not list an empty reminder history for a paid booking, as the review of #109 found. It is a seed row, like the two of GS-1020 and GS-1022; it is not one of the examples of this file, and the sequence still gives `rem-3` to the next reminder created. No endpoint, field, rule or example changes.

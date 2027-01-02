@@ -1,6 +1,14 @@
 import { createContext, useCallback, useEffect, useMemo, useState } from 'react';
 import { getCurrentUser, login } from '../api/auth.js';
-import { clearToken, getToken, onSessionRefused, setToken } from '../api/tokenStore.js';
+import {
+  clearToken,
+  getToken,
+  onSessionRefused,
+  onTokenRemovedElsewhere,
+  onTokenReplacedElsewhere,
+  setToken,
+} from '../api/tokenStore.js';
+import { checkedState, refusedState, SIGNED_OUT, SIGNED_OUT_BY_USER } from './sessionState.js';
 
 // The signed-in user and the token live here, and screens read them through useAuth().
 // status: 'checking' (a stored token is being checked), 'signedIn', 'signedOut', or
@@ -8,30 +16,13 @@ import { clearToken, getToken, onSessionRefused, setToken } from '../api/tokenSt
 // user can press Thử lại).
 export const AuthContext = createContext(null);
 
-const SIGNED_OUT = { status: 'signedOut', user: null, error: null };
-// After the user presses Đăng xuất, a guarded screen must not send them to sign-in
-// with ?next=<that screen>: the next person to sign in may have another role.
-const SIGNED_OUT_BY_USER = { ...SIGNED_OUT, byUser: true };
-// A stored token the server refused (401): the sign-in screen says the session expired.
-const SESSION_EXPIRED = { ...SIGNED_OUT, expired: true };
-
 export function AuthProvider({ children }) {
   const [state, setState] = useState(() =>
     getToken() ? { status: 'checking', user: null, error: null } : SIGNED_OUT,
   );
 
   const checkSession = useCallback(() => {
-    getCurrentUser().then(
-      (data) => setState({ status: 'signedIn', user: data.user, error: null }),
-      (error) => {
-        if (error.status === 401) {
-          clearToken();
-          setState(SESSION_EXPIRED);
-        } else {
-          setState({ status: 'error', user: null, error });
-        }
-      },
-    );
+    checkedState(getCurrentUser).then(setState);
   }, []);
 
   useEffect(() => {
@@ -40,12 +31,19 @@ export function AuthProvider({ children }) {
 
   // Any protected call can be the first to learn that the session has ended: the guarded screen
   // then goes to sign-in and comes back after.
-  useEffect(() => onSessionRefused(() => setState(SESSION_EXPIRED)), []);
+  useEffect(() => onSessionRefused(() => setState(refusedState)), []);
+
+  // The session ended in another tab: this one leaves its screen at once, without waiting for a call.
+  useEffect(() => onTokenRemovedElsewhere(() => setState(refusedState)), []);
 
   const retry = useCallback(() => {
     setState({ status: 'checking', user: null, error: null });
     checkSession();
   }, [checkSession]);
+
+  // Another tab signed in: this tab asks again who the user is, so it never shows one account's
+  // screens while it calls the API as another.
+  useEffect(() => onTokenReplacedElsewhere(retry), [retry]);
 
   const acceptSession = useCallback((data) => {
     setToken(data.token);
@@ -58,7 +56,7 @@ export function AuthProvider({ children }) {
     [acceptSession],
   );
   const signOut = useCallback(() => {
-    clearToken();
+    clearToken({ byUser: true });
     setState(SIGNED_OUT_BY_USER);
   }, []);
 

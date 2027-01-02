@@ -2,6 +2,7 @@ import { after, before, beforeEach, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { seed } from '../db/seed/index.js';
 import { makeNow } from '../src/clock.js';
+import { sendReminders } from '../src/services/reminder-mail.js';
 import { scheduleReminders } from '../src/services/reminder-schedule.js';
 import { seededTestDb, setBookingState, startTestServer, tokenFor } from './helpers/index.js';
 
@@ -68,6 +69,45 @@ describe('shared reminder replacement after rescheduling or cancellation (PO 30�
       assert.equal(rows[0].replaced_at.getTime(), ctx.now().getTime());
     });
   }
+
+  test('PO 30 moving back after both reminders were sent adds one more for the current time', async () => {
+    const move = (by) =>
+      db.query(
+        `UPDATE booking_items SET start_at = start_at + $1::interval,
+         end_at = end_at + $1::interval WHERE booking_code = 'GS-1024'`,
+        [by],
+      );
+    const mails = [];
+    const send = () =>
+      sendReminders({
+        db,
+        now: makeNow('2026-10-24T14:00'),
+        mailer: { send: async (mail) => mails.push(mail.text) },
+      });
+
+    const first = await scheduleReminders(ctx, { code: 'GS-1024' });
+    await send();
+    await move('1 day');
+    const second = await scheduleReminders(ctx, { code: 'GS-1024' });
+    await send();
+    await move('-1 day');
+    const third = await scheduleReminders(ctx, { code: 'GS-1024' });
+    assert.ok(![first.id, second.id].includes(third.id), 'the last e-mail named the other time');
+    assert.equal(third.milestone, first.milestone);
+    assert.equal(third.emailStatus, 'Chưa gửi');
+    assert.deepEqual(await scheduleReminders(ctx, { code: 'GS-1024' }), third);
+
+    await send();
+    await send();
+    assert.equal(mails.length, 3, 'one e-mail per change of time, never repeated');
+    assert.match(mails[1], /25\/10\/2026/);
+    assert.match(mails[2], /24\/10\/2026/);
+    assert.equal((await scheduleReminders(ctx, { code: 'GS-1024' })).id, third.id);
+    assert.deepEqual(
+      (await list()).filter((r) => r.bookingCode === 'GS-1024').map((r) => r.emailStatus),
+      ['Đã gửi', 'Đã gửi', 'Đã gửi'],
+    );
+  });
 
   for (const status of ['Chưa gửi', 'Gửi lỗi', 'Đã gửi']) {
     test(`PO 30–31 rescheduling replaces ${status} only if it was not sent and keeps one new reminder`, async () => {
